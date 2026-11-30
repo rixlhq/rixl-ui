@@ -34,6 +34,19 @@ describe("pre-rendered pages", () => {
     expect(await hydrate(pathname)).toEqual([]);
   });
 
+  it.each(["/", ...showcases.map((s) => `/${s.path}`)])("hydrates %s in a browser that sorts text in Czech", async (pathname) => {
+    const html = renderApp(pathname);
+    const compare = String.prototype.localeCompare;
+    vi.spyOn(String.prototype, "localeCompare").mockImplementation(function (this: string, that, locales, options) {
+      return compare.call(this, that, locales ?? "cs", options);
+    });
+    try {
+      expect(await hydrate(pathname, html)).toEqual([]);
+    } finally {
+      vi.restoreAllMocks();
+    }
+  });
+
   it("leaves focus where the visitor put it before hydration", async () => {
     window.history.replaceState(null, "", "/button");
     container = document.createElement("div");
