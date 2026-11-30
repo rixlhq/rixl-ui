@@ -7,7 +7,7 @@
 ## What Changes
 
 - Component pages move from hash routes (`/#/button`) to paths (`/button`). Old hash links redirect to the path on load.
-- The production build pre-renders the overview, every showcase page and a 404 page to static HTML with the page's own title, description, canonical URL and Open Graph tags. The client hydrates that HTML.
+- The production build pre-renders the overview and every showcase page to static HTML, plus the app shell as the 404 page. Each page has its own title, description, canonical URL and Open Graph tags, and the client hydrates that HTML.
 - The build writes `robots.txt` (allow all), `sitemap.xml` and `llms.txt`.
 - Cloudflare serves `/button` from `button.html` and answers unknown paths with `404.html` and status 404.
 
@@ -23,7 +23,7 @@ None.
 
 ## Impact
 
-Docs app only (`apps/docs`): routing, entry points, build script and Wrangler asset settings. No library exports or defaults change; non-breaking for library consumers. Old `#/` links keep working through the redirect.
+Docs app only (`apps/docs`): routing, the Vite/TanStack Start config and Wrangler asset settings. No library exports or defaults change; non-breaking for library consumers. Old `#/` links keep working through the redirect.
 
 ## Non-goals
 
