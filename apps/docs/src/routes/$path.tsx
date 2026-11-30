@@ -12,7 +12,7 @@ export const Route = createFileRoute("/$path")({
   component: ShowcasePage,
 });
 
-// An unknown path renders the same tree as the pre-rendered 404.html that Cloudflare serves for it, so it hydrates cleanly.
+// An unknown path renders the not-found view, matching the pre-rendered 404.html that Cloudflare serves for it.
 function ShowcasePage() {
   const {path} = Route.useParams();
   const showcase = findShowcase(path);
