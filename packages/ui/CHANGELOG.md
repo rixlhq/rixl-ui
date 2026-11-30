@@ -1,5 +1,197 @@
 # Changelog
 
+## [0.5.0](https://github.com/rixlhq/rixl-ui/compare/@rixl/ui-v0.4.0...@rixl/ui-v0.5.0) (2026-11-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* **sidebar:** the data-sidebar attributes are removed; every part already carries data-slot, which is the supported selector hook. The one internal selector that read data-sidebar (end padding for a menu action) now reads data-slot=sidebar-menu-action.
+* **copy-block:** CopyBlock's `value` prop is now `text`, as in Kumo's ClipboardText. `labels` gains revealAction and hideAction.
+* **progress:** className on Progress styles the wrapper, not the bar. Move height and colour classes to trackClassName and indicatorClassName.
+* **tooltip:** TooltipTrigger and TooltipContent are removed; use <Tooltip content render side align delay closeDelay>children</Tooltip>. SidebarMenuButton's object tooltip is {content, side, align} instead of the popup's props.
+* **button:** Button size "default" is now "base"; sizes "icon", "icon-sm", "icon-xs" and "icon-lg" are replaced by shape="square" with size "base", "sm", "xs" and "lg".
+* **button:** Button variant "default" is now "primary"; variant "link" is removed (use "ghost" for an anchor styled as a button).
+* **tabs:** Tabs size "md" is now "base".
+* **dialog:** DialogContent size "default" is now "base".
+* **empty:** Empty size "default" is now "base".
+* **radio-group:** RadioGroup renders a <fieldset role="radiogroup"> in place of a <div role="radiogroup">, so its ref is an HTMLFieldSetElement. Its items sit in an inner wrapper (data-slot="radio-group-items") that lays them out, so a className that arranged them on the root now goes on the fieldset and no longer reaches the items. className is a string; render is no longer a prop.
+* **label:** RixlLocaleProvider translations={{input: {optional}}} is now translations={{label: {optional}}}, and the InputFieldLabels type is LabelLabels, exported from @rixl/ui/label. labels={{optional}} on Input, InputArea, InputGroup and Select is unchanged.
+* **classes:** buttonPressClasses is no longer exported from @rixl/ui/button. Use active:scale-[var(--rixl-press-scale)]
+* **dropdown-menu:** DropdownMenuItem variant="destructive" is now variant="danger", and data-variant carries "danger".
+* **collapsible:** CollapsibleContent and CollapsibleContentProps are removed from @rixl/ui/collapsible and the package barrel. Use CollapsiblePanel and CollapsiblePanelProps.
+* **empty:** Empty no longer accepts commandTitle; pass commandLine alone.
+* **copy-block:** CopyBlock labels is {copyAction, copied}; labels.copy, labels.copying and labels.error are removed, and the tooltip only renders when the tooltip prop is set. The provider group copyBlock takes the same keys. RixlTranslations["pagination"] as a labels type is now PaginationLabels. Empty's command copy button is named "Copy to clipboard".
+* **tokens:** the preset now redefines Tailwind's `rounded-xs|sm|md|lg|xl`, `shadow-xs|sm|md|lg`, `ease-out` and `ease-in-out` in the consuming app, so those utilities resolve to the Rixl tokens instead of Tailwind's defaults. The custom utilities are removed; rename them: rounded-rixl-{xs,sm,md,lg,xl} -> rounded-{xs,sm,md,lg,xl} (also rounded-s-*, rounded-t-*, and variant prefixes), rounded-rixl-full -> rounded-full, shadow-rixl-{xs,sm,md,lg} -> shadow-{xs,sm,md,lg}, ease-rixl-out -> ease-out, ease-rixl-in-out -> ease-in-out, ease-rixl-drawer -> ease-(--rixl-ease-drawer), duration-rixl-{fast,base,slow} -> duration-(--rixl-motion-{fast,base,slow}), duration-sidebar -> duration-(--rixl-motion-sidebar), ease-curve-sidebar -> ease-(--rixl-ease-drawer).
+* **cn:** className no longer replaces rixl-* token utilities (radius, shadow, easing, duration, colour). `rounded-full` beside `rounded-rixl-md` now keeps both classes and CSS order decides.
+* **tabs:** Tabs no longer accepts `fullWidth`. Pass `className="w-full"` to TabsList and `className="flex-1"` to each TabsTrigger instead.
+* **toaster:** Empty no longer takes labels; pass commandTitle with commandLine.
+* **sidebar:** Sidebar, SidebarTrigger and SidebarRail no longer take labels; pass aria-label.
+* **tabs:** TabsList and BreadcrumbEllipsis no longer take labels.
+* **input:** replace labels={{moreInformation}} with labelTooltipAriaLabel, and set the optional text through RixlLocaleProvider.
+* **dialog:** render DialogClose with your own Button and aria-label.
+* **date-picker:** a DatePicker in a container that is not a Popover, Card or Dialog now draws its own border, background and shadow, and one in those containers loses its p-3. Pass className="border-0 bg-transparent p-0 shadow-none" to remove the surface.
+* **copy-block:** CopyBlock no longer accepts tooltipText; pass labels={{copy: () => "..."}}.
+* **pagination:** Pagination props and parts are renamed or removed.
+* **pagination:** PaginationPageSize props are SelectTrigger (button) attributes instead of select attributes, and its ref reaches the trigger button.
+* **select:** SelectTrigger size "default" is removed; use "base" or omit it. The trigger is w-full instead of w-fit; pass a width through className.
+* **table:** replace <tr data-state="selected"> with <tr aria-selected="true">.
+* **button:** replace <Button color="destructive"> with <Button variant="destructive"> and color="primary" with variant="default". A color prop is now an ordinary HTML attribute.
+* **date-picker:** replace value/onSelect with selected/onChange, pass mode explicitly, and add showOutsideDays to multi-month grids that relied on outside days showing.
+* **alert:** Alert no longer renders role="alert". A static banner was announced assertively on mount. Pass role="alert" for an urgent message that appears after load, or role="status" for a polite one; a banner present at page load needs no role.
+* **dialog:** DialogContent no longer accepts the side prop and the edge presentation is gone. There is no replacement in the library; build a panel on @base-ui/react/dialog if one is needed. The Sheet exports that relied on it were removed in the previous breaking commit.
+* **dialog:** @rixl/ui/alert-dialog, @rixl/ui/sheet and every AlertDialog* and Sheet* export (components and *Props types) are removed.
+* **card:** `Card` and `cardVariants` no longer accept `interactive`. Delete the prop: `<Card interactive>` renders the same as `<Card>`. For a clickable card, put a Button or link inside it, or pass `onClick`, `role` and `tabIndex` to the Card yourself.
+* **date-picker:** `@rixl/ui/calendar` is removed, with `Calendar`, `CalendarProps`, `CalendarDayButton` and `CalendarDayButtonProps`. The `DatePickerCalendar`, `DatePickerCalendarProps`, `DatePickerCalendarDayButton` and `DatePickerCalendarDayButtonProps` exports of `@rixl/ui/date-picker` are removed too.
+* **input:** inputSize, variant on Input, and resolveInputSize are removed. Migration:
+    - inputSize="sm" -> size="sm"; inputSize="default" -> size="base" (the
+      default); inputSize="lg" -> size="lg".
+    - size="xs" now renders h-7 where it used to render h-8.
+    - variant="error" -> error="Message", or aria-invalid for styling only.
+    - inputVariants({inputSize}) -> inputVariants({size}).
+* **empty:** `size="compact"` is now `size="sm"`, and Empty no longer renders a default info icon. Pass `icon={<InfoIcon />}` to keep it.
+* **empty:** `@rixl/ui/empty-state` and `EmptyState` are removed. Use `Empty` from `@rixl/ui/empty`: `<EmptyState icon={X} action={{label, onClick}} />` becomes `<Empty icon={<X />} action={<Button onClick={onClick}>{label}</Button>} />`.
+* **input:** Input no longer accepts `startIcon`, `endIcon` or `wrapperClassName`, and a plain Input inside InputGroup no longer reads the group's required/disabled. Migration:
+    - <Input startIcon={<SearchIcon/>} aria-label="Search" /> becomes
+      <InputGroup><InputGroupAddon><SearchIcon/></InputGroupAddon>
+      <InputGroupInput aria-label="Search" /></InputGroup>
+    - endIcon becomes <InputGroupAddon align="end"> after the input.
+    - <InputGroup><Input/></InputGroup> becomes
+      <InputGroup><InputGroupInput/></InputGroup>.
+    - Selectors on [data-slot=input-wrapper] are gone; inside a group the input
+      has data-slot=input-group-input.
+    Docs showcases and the docs component search move to InputGroup.
+* **input:** removed `@rixl/ui/field`, `@rixl/ui/input-area` and `@rixl/ui/textarea`, plus the exports FieldRoot, FieldLabel, FieldDescription, FieldError, normalizeFieldError, FieldErrorMatch, FieldErrorProp, NormalizedFieldError, FieldRootProps, FieldRootActions, FieldLabelProps, FieldDescriptionProps, FieldErrorProps and Textarea/TextareaProps. Migration:
+    - FieldRoot + FieldLabel + Input + FieldDescription + FieldError becomes
+      <Input label description error />; a custom `validate` becomes `error`
+      (string, or {message, match}).
+    - import {InputArea} from "@rixl/ui/input" (also replaces Textarea).
+    - Selectors on data-slot field, field-label, field-description, field-error
+      become input-field, input-label, input-description, input-error.
+    - The new error type names are InputErrorProp and InputErrorMatch.
+
+### Features
+
+* **alert:** render no implicit role and let titles wrap ([e33cd23](https://github.com/rixlhq/rixl-ui/commit/e33cd2382d0f69436726834f0d833a66664fbd8b))
+* **breadcrumb:** add size, icon and a loading current page ([3ceb4bc](https://github.com/rixlhq/rixl-ui/commit/3ceb4bc05af01765fceab3a239b8413378449e6b))
+* **breadcrumb:** name the landmark and ellipsis from the locale provider ([ff782e1](https://github.com/rixlhq/rixl-ui/commit/ff782e1d1be8e93d883c448f383d2c8ca6ce53db))
+* **button:** add a title prop that wraps the button in a tooltip and names it ([c2f20ce](https://github.com/rixlhq/rixl-ui/commit/c2f20ce1990088b82cf07b174c03d920bb3855db))
+* **button:** add an icon prop rendered before the children ([48e39f0](https://github.com/rixlhq/rixl-ui/commit/48e39f01950c362eb03b0c018d1d0869c05ba2ac))
+* **button:** name the filled variant primary, add secondary-destructive, drop link ([ca3a8db](https://github.com/rixlhq/rixl-ui/commit/ca3a8db83d9d59545d50af546c3505368fe67ee5))
+* **button:** remove the color alias for variant ([ca38d80](https://github.com/rixlhq/rixl-ui/commit/ca38d8003d20b2d1ed5bc274c73a11ebf79dddd1))
+* **button:** sizes xs|sm|base|lg and a shape prop replace the icon sizes ([aebe640](https://github.com/rixlhq/rixl-ui/commit/aebe640630f427336211887f756617944dca582a))
+* **card:** remove the interactive prop ([3e51182](https://github.com/rixlhq/rixl-ui/commit/3e51182e122e5ace3acc756f3d2657e96a0cd4d6))
+* **checkbox:** add CheckboxGroup with legend, description, error and orientation ([b8a6b44](https://github.com/rixlhq/rixl-ui/commit/b8a6b44eaf3db22bfa788eb14e9173d0a0bb2740))
+* **checkbox:** take label, labelTooltip, controlFirst, required and variant, as in Kumo ([d98ff13](https://github.com/rixlhq/rixl-ui/commit/d98ff13deefd50c24047e2c5fa99a56662a201d8))
+* **collapsible:** drop the CollapsibleContent alias, as in Kumo ([2ab26b5](https://github.com/rixlhq/rixl-ui/commit/2ab26b581c2d5b309de0b34cccf6d3e4ad2142b1))
+* **copy-block:** own each component's English defaults and follow Kumo's ClipboardText ([59c95f1](https://github.com/rixlhq/rixl-ui/commit/59c95f12323330ae591e601be023bd7b953dcffe))
+* **copy-block:** rename value to text; add textToCopy, size and masked ([d7bdf7e](https://github.com/rixlhq/rixl-ui/commit/d7bdf7e4f4836ee144e3ce974851fb27956cf43c))
+* **copy-block:** take labels and drop tooltipText ([1554c16](https://github.com/rixlhq/rixl-ui/commit/1554c16902918844fe9dd2b3d4f610a23ae1afd6))
+* **date-picker:** draw a surface standalone and defer to Popover, Card and Dialog ([e0b0ba1](https://github.com/rixlhq/rixl-ui/commit/e0b0ba1f5c82c0dadb066b4aa53df725835f73b4))
+* **date-picker:** match Kumo's selected/onChange API ([d001395](https://github.com/rixlhq/rixl-ui/commit/d0013953f4be154ef04bb2220afc8b839780fdec))
+* **date-picker:** name month navigation from the locale provider ([9ede1d4](https://github.com/rixlhq/rixl-ui/commit/9ede1d4f8d063f02d8019e6246420a67dbff7439))
+* **date-picker:** remove calendar entry and DatePickerCalendar aliases ([e982e3c](https://github.com/rixlhq/rixl-ui/commit/e982e3c266118294628f0a9d0c523437339e0a8e))
+* **dialog:** name the middle size base ([37b3daa](https://github.com/rixlhq/rixl-ui/commit/37b3daaa991153cecc02438c7a9cced2e06f1a78))
+* **dialog:** remove side from DialogContent ([5a6b5df](https://github.com/rixlhq/rixl-ui/commit/5a6b5df93d5370862e5de4687dac5f9cf85ccd68))
+* **dialog:** remove the Sheet and AlertDialog aliases ([4c2bfbd](https://github.com/rixlhq/rixl-ui/commit/4c2bfbd411276fe2f42722b66eab03a71e3fe7e1))
+* **dialog:** share one content base between dialog and alertdialog through a placement variant ([f9cadcf](https://github.com/rixlhq/rixl-ui/commit/f9cadcf05af9548521d575f34bc935950594eb03))
+* **dialog:** stop rendering a close button of our own ([f49c5dc](https://github.com/rixlhq/rixl-ui/commit/f49c5dc71cd5373e64c8e36782fc9cfa8bcc6cb0))
+* **direction-provider:** re-export Base UI's DirectionProvider ([46b744c](https://github.com/rixlhq/rixl-ui/commit/46b744cd6361bea810bbf3d1b5fdec6d2b94149d))
+* **dropdown-menu:** rename the item variant destructive to danger, as in Kumo ([5b72adb](https://github.com/rixlhq/rixl-ui/commit/5b72adbc78100ed3e5990a5753a206c5e7acfdbd))
+* **empty:** add a copyable commandLine ([7abc3e5](https://github.com/rixlhq/rixl-ui/commit/7abc3e574c6888182c24abaee892dbc47ac82f3b))
+* **empty:** name the middle size base ([ae62523](https://github.com/rixlhq/rixl-ui/commit/ae625232b0760d15c87ef80b6e808f4d59d33966))
+* **empty:** remove the deprecated EmptyState ([74a9fce](https://github.com/rixlhq/rixl-ui/commit/74a9fcecbfa4844e4467a21da760c76274076425))
+* **empty:** size scale, optional icon and heading level ([d29b59c](https://github.com/rixlhq/rixl-ui/commit/d29b59c35b8c72e1ce244798e131582e666455a8))
+* **empty:** take a command line alone, as in Kumo ([3385670](https://github.com/rixlhq/rixl-ui/commit/33856703b7dccd4c7092e2939192db2e299d0c5b))
+* **empty:** take labels for the command block title ([4f851f1](https://github.com/rixlhq/rixl-ui/commit/4f851f1d3d7912b4ade5cd9a32da16c12a13b12c))
+* **input-group:** add tooltip and tooltipSide to InputGroupButton ([376717f](https://github.com/rixlhq/rixl-ui/commit/376717fd4dee9d02e953de71201e18bde6cfb96b))
+* **input:** collapse inputSize and size into one size prop ([74b6133](https://github.com/rixlhq/rixl-ui/commit/74b6133bba68464b5316ee086d10494fe9b457d7))
+* **input:** fold Field into Input and InputArea, drop Textarea ([35d7c36](https://github.com/rixlhq/rixl-ui/commit/35d7c36b08b85b2f91eec5950f4acc6a6488593c))
+* **input:** move icons and adornments to InputGroup ([2fc4660](https://github.com/rixlhq/rixl-ui/commit/2fc4660ee6cb61d9cf253a31fbb8f05b4fa8c92b))
+* **input:** name the label tooltip trigger from a prop ([2684d4d](https://github.com/rixlhq/rixl-ui/commit/2684d4d685e352b5c2cf88990e7369160ff04539))
+* **input:** take labels for the field chrome ([ab64026](https://github.com/rixlhq/rixl-ui/commit/ab64026cfcc2dad7f5874c40d9781ffd726facf4))
+* **label:** own the optional marker and tooltip, as in Kumo ([a1c2b74](https://github.com/rixlhq/rixl-ui/commit/a1c2b74e289c3af80dff7276aeb76591eec0d781))
+* **locale:** add RixlLocaleProvider with English defaults and per-key overrides ([cf893e1](https://github.com/rixlhq/rixl-ui/commit/cf893e14a116b0cc9526081dcdde9fc50078342a))
+* **pagination:** read labels from the locale provider ([c29d2bf](https://github.com/rixlhq/rixl-ui/commit/c29d2bf8d7a7eedc8b8d6ae8252d4f1e0e1af6f1))
+* **pagination:** render the page-size control with Select ([b4e0bd9](https://github.com/rixlhq/rixl-ui/commit/b4e0bd94ba685c0766ea6c9df131de54dda301de))
+* **pagination:** take Kumo's props and drop the legacy model ([8fe6078](https://github.com/rixlhq/rixl-ui/commit/8fe6078a15e12363454170b4684ebb638126d57a))
+* **progress:** add label, showValue and customValue, as Kumo's Meter ([53c72ae](https://github.com/rixlhq/rixl-ui/commit/53c72ae19f549330a819e4ad667b0cd3498e09cf))
+* **radio-group:** take legend, description, error and orientation, and a label per item ([45808ff](https://github.com/rixlhq/rixl-ui/commit/45808ffa0fe1cdefe4a84377ce33e792cc1ea710))
+* **select:** add Kumo's built-in field props ([5d9f883](https://github.com/rixlhq/rixl-ui/commit/5d9f883b54f34092689e7a9f3f311dbb70c8b22a))
+* **select:** share Input's control surface and size scale ([01950c8](https://github.com/rixlhq/rixl-ui/commit/01950c8d909296bddc2c4cb18f639d51472da887))
+* **sidebar:** name the sidebar parts from props ([309e0f7](https://github.com/rixlhq/rixl-ui/commit/309e0f70afd8f6b86ae20aabedb42adf460deb25))
+* **sidebar:** take labels for the toggle and the mobile sheet ([102ef71](https://github.com/rixlhq/rixl-ui/commit/102ef715397721d070442d0fa85bce055f57748f))
+* **skeleton:** add a circle shape ([6c336d6](https://github.com/rixlhq/rixl-ui/commit/6c336d699085ab8f36bac8f09538c5c459f56b5d))
+* **slider:** publish @rixl/ui/slider ([0c147b4](https://github.com/rixlhq/rixl-ui/commit/0c147b43544aafce8ae5d4bd0303c7f648af3b57))
+* **switch:** take label, labelTooltip, controlFirst and required, as in Kumo ([de008f6](https://github.com/rixlhq/rixl-ui/commit/de008f61f4d620fe73de95c76d810d4232d1c878))
+* **table:** drop data-state=selected from TableRow ([97a80b9](https://github.com/rixlhq/rixl-ui/commit/97a80b9c43e49a187028e60887d1a78585420654))
+* **tabs:** hide the overflow scroll buttons from assistive technology ([9506f22](https://github.com/rixlhq/rixl-ui/commit/9506f2262d9f7abbc1b06d3dbafbece878f45ffe))
+* **tabs:** name the middle size base ([5cda0ae](https://github.com/rixlhq/rixl-ui/commit/5cda0aeacfa060b99980bb1f7484710ee81d6fca))
+* **tabs:** remove the fullWidth mode ([a612896](https://github.com/rixlhq/rixl-ui/commit/a612896ce38bb0b4f77aed11032c603bfc9cb9d5))
+* **tabs:** take labels for the overflow buttons ([a67445f](https://github.com/rixlhq/rixl-ui/commit/a67445fad3fcf2bea514035fb88ee6ce1efa5b51))
+* **toaster:** default the region and close-button names to the locale provider ([4aa4ef6](https://github.com/rixlhq/rixl-ui/commit/4aa4ef692ee8f06887dff6992622cbf6fa97cf15))
+* **toaster:** leave the toast names to sonner's props ([d439697](https://github.com/rixlhq/rixl-ui/commit/d43969738368256432b93cdd04431565f97e6f4e))
+* **tokens:** register radii, shadows and easing on Tailwind's standard theme keys ([1c3cf18](https://github.com/rixlhq/rixl-ui/commit/1c3cf18e6c6bbf7fc6d49f8bb7f83d3f8dd161a7))
+* **tooltip:** one Tooltip component with content and render, as in Kumo ([8ef8b03](https://github.com/rixlhq/rixl-ui/commit/8ef8b0356c88f786d2276ceae2e0dc7d40221c5a))
+
+
+### Bug Fixes
+
+* **avatar:** forward refs to the root, image and fallback ([54118d3](https://github.com/rixlhq/rixl-ui/commit/54118d348f669fbaf7b862734db733a281ba3a47))
+* **badge:** use the border token and the shared focus ring ([0366a76](https://github.com/rixlhq/rixl-ui/commit/0366a76f8be31aa2b729e94a018a7462f7bc8c2d))
+* **branding:** use canonical company name Rixl Inc., rixl.com and Wilmington DE address ([#79](https://github.com/rixlhq/rixl-ui/issues/79)) ([7a58c2f](https://github.com/rixlhq/rixl-ui/commit/7a58c2ff4da47bf20db345e7affaa416596de12c))
+* **breadcrumb:** add a focus ring to links and forward refs ([0eee40b](https://github.com/rixlhq/rixl-ui/commit/0eee40bce0c8e4db705f25aefdd95429f5bd85a8))
+* **checkbox,radio-group,switch,select:** style disabled, hover and press on data-disabled ([d1daae1](https://github.com/rixlhq/rixl-ui/commit/d1daae13c23a048aa5eb4e3b02110caeb87bb813))
+* **checkbox:** forward refs to the root element ([695dbbd](https://github.com/rixlhq/rixl-ui/commit/695dbbda529e6174069d3a630760f9d21a6dd87e))
+* **checkbox:** size the box itself instead of relying on its parent ([aa19a94](https://github.com/rixlhq/rixl-ui/commit/aa19a94bc38e25f677036996e7f839ae5c3b628d))
+* **cn:** make composed radius and shadow overrides independent of CSS order ([d15beef](https://github.com/rixlhq/rixl-ui/commit/d15beef8d6f68332eb28401d9e4bce7b77600600))
+* **cn:** merge consumer classes against rixl token utilities ([73e1119](https://github.com/rixlhq/rixl-ui/commit/73e111990463c39df18a9d4eb5eb07c5b7f69f93))
+* **collapsible:** keep Button press transition on the default trigger ([42a29af](https://github.com/rixlhq/rixl-ui/commit/42a29afedd2473d19c9fe899ed4bd108b3551305))
+* **components:** add the missing data-slot attributes and drop the ones Base UI discards ([aa398e4](https://github.com/rixlhq/rixl-ui/commit/aa398e4eb3193ac60202e7d69363004ca954567e))
+* **config:** annotate the RTL test helper's return type so vp pack can emit declarations ([f5f9d9a](https://github.com/rixlhq/rixl-ui/commit/f5f9d9af67a907c7908c56f738df8fecace17eaa))
+* **date-picker:** fill the cell with the day button and give today, ranges and focus one look ([6f8b9f4](https://github.com/rixlhq/rixl-ui/commit/6f8b9f4818bf9a24ecd6011136b67af8479303a0))
+* **date-picker:** flank the caption with the nav buttons so dropdowns fit the grid ([49dc367](https://github.com/rixlhq/rixl-ui/commit/49dc3670b71bbf0ac81fa1ffc918fb1e0eaf5979))
+* **date-picker:** let the react-day-picker locale own every calendar string ([154aed4](https://github.com/rixlhq/rixl-ui/commit/154aed44a5ea30e0fea9d19fb5b4002fc383ffb5))
+* **date-picker:** round a range band at the edge of a week ([fa01885](https://github.com/rixlhq/rixl-ui/commit/fa01885b8fbcdcaa0e0d9b64389a18d29ff88a65))
+* **date-picker:** wrap a long footer instead of widening the calendar ([71c10ff](https://github.com/rixlhq/rixl-ui/commit/71c10ffb9227b1983ce4c612d58d37fe62e1ba35))
+* **dialog:** clear the safe-area inset of the edge the close button sits on ([7dbdbe9](https://github.com/rixlhq/rixl-ui/commit/7dbdbe96a6548b791a215792bb222b57ae07516b))
+* **dropdown-menu:** forward refs to every part that renders an element ([432cb20](https://github.com/rixlhq/rixl-ui/commit/432cb20bb65351872ca842dd4d034ac56399d994))
+* **input-group:** inset buttons evenly and nest their corners ([c8150df](https://github.com/rixlhq/rixl-ui/commit/c8150df496bca6b07b00361bd62be4e040bcb857))
+* **input-otp:** forward refs to the input, group, slot and separator ([4ebeec3](https://github.com/rixlhq/rixl-ui/commit/4ebeec3e276edc34d1adcd688208530aa73f675d))
+* **label:** forward a ref under React 18 ([b3c5c2d](https://github.com/rixlhq/rixl-ui/commit/b3c5c2d8d7c1bbf6888fc107d101f7e66ca06cdc))
+* **pagination:** forward refs to controls, nav buttons and page size ([ae1994f](https://github.com/rixlhq/rixl-ui/commit/ae1994f807cb2159fa4178df6ee1fe6cbdc24a2e))
+* **popover:** forward refs to the trigger and the popup ([de836b3](https://github.com/rixlhq/rixl-ui/commit/de836b3268aac5ecf98c64f13a0a97d572032cec))
+* **progress:** forward refs to the root element ([f4a79eb](https://github.com/rixlhq/rixl-ui/commit/f4a79eb29c421d0fd7e145e07524a661abe6ffe6))
+* **progress:** render indeterminate value as a sliding band ([1c96c4f](https://github.com/rixlhq/rixl-ui/commit/1c96c4f1375d5af1cf378f8aee0275810f3d59f8))
+* **radio-group:** forward refs to the root element ([ca35163](https://github.com/rixlhq/rixl-ui/commit/ca351631da77f735dae0fab6a846eb0bcdeb1bf7))
+* **select:** forward refs and name each part ([65ab766](https://github.com/rixlhq/rixl-ui/commit/65ab7662011d28cc1c0ce390333a0b5c33ef124d))
+* **separator:** forward a ref under React 18 ([4928754](https://github.com/rixlhq/rixl-ui/commit/49287540d4bd088dfefd9bf7518aa76b2686a287))
+* **sidebar:** forward refs to every part that renders an element ([cfdcd5c](https://github.com/rixlhq/rixl-ui/commit/cfdcd5c39fd886ca046b09b8e94c660a5bf85d0c))
+* **sidebar:** honour --sidebar-width on the mobile sheet ([f39d297](https://github.com/rixlhq/rixl-ui/commit/f39d2978bec44b9c294823866bad3b1d4075b91c))
+* **sidebar:** pin and slide the mobile panel by reading direction ([145e0b3](https://github.com/rixlhq/rixl-ui/commit/145e0b3cf7507103729fff082c8af7b7fe59d06e))
+* **slider:** name the root in React DevTools ([94b8585](https://github.com/rixlhq/rixl-ui/commit/94b8585b6d85e417ea6ba116254c810704d873dd))
+* **switch:** forward refs to the root element ([3895aab](https://github.com/rixlhq/rixl-ui/commit/3895aaba1a386f7b61f200cca0fe0fef00f9847b))
+* **switch:** mirror checked thumb translation under rtl ([90fee91](https://github.com/rixlhq/rixl-ui/commit/90fee915ebb00ea6502663742ab53a18d3f3b126))
+* **table:** use the border token, support aria-selected, forward refs ([df4a536](https://github.com/rixlhq/rixl-ui/commit/df4a5365252a918d6262d3f4212736ddb058dd2c))
+* **toaster:** follow the rixl theme and restyle toast parts from tokens ([869a8d9](https://github.com/rixlhq/rixl-ui/commit/869a8d93ae7bc3d5945a26b79f2f47e23a1f72ae))
+* **tokens:** meet AA contrast for success and warning text in light ([43cf87a](https://github.com/rixlhq/rixl-ui/commit/43cf87a49cb396342ac825e0eba004219011e0d6))
+* **tokens:** resolve rixl utilities at the element so nested data-theme works ([7e6b6f9](https://github.com/rixlhq/rixl-ui/commit/7e6b6f927882aa744f1031de1fb06fce8aca2b7c))
+* **tokens:** tint Alert, Badge and Toaster with one 10% recipe that meets AA ([f9c699a](https://github.com/rixlhq/rixl-ui/commit/f9c699ada3f37ba18536ecc8cc0cc359b827ce5d))
+* **tooltip:** forward refs to the trigger and the popup ([0c985f6](https://github.com/rixlhq/rixl-ui/commit/0c985f68c64be2549ecddaf93d10efffd97c586c))
+* **tooltip:** inherit delay from the nearest TooltipProvider ([1b37b05](https://github.com/rixlhq/rixl-ui/commit/1b37b05382d74992e528a15216c3e5cdadedd340))
+
+
+### Performance Improvements
+
+* **build:** leave JSDoc out of dist JS, -7.46 kB ([c1760d7](https://github.com/rixlhq/rixl-ui/commit/c1760d7ee13d9df582267a5b009de66190a71755))
+* **skeleton:** sweep shimmer with a translated band ([af535c8](https://github.com/rixlhq/rixl-ui/commit/af535c880c3820a3e299616d36b3f0b8a34ea5fa))
+
+
+### Code Refactoring
+
+* **classes:** share press, invalid and toggle classes in lib/classes.ts ([d479660](https://github.com/rixlhq/rixl-ui/commit/d479660ecd12ba5a1f1567f7d96c378ae388a84a))
+* **cn:** use the cn package as-is, like Kumo ([fdbcf8c](https://github.com/rixlhq/rixl-ui/commit/fdbcf8cec31ee3ec0e4f1c908015c4371db4c44a))
+* **sidebar:** drop data-sidebar, hook parts by data-slot ([62b8ae6](https://github.com/rixlhq/rixl-ui/commit/62b8ae61c5754e5da8a89f14e46ce50c456727fb))
+
 ## [0.4.0](https://github.com/rixlhq/rixl-ui/compare/@rixl/ui-v0.3.0...@rixl/ui-v0.4.0) (2026-11-17)
 
 
