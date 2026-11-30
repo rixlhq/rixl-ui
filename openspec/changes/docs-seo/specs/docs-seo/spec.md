@@ -27,7 +27,7 @@ The docs SHALL serve the overview at `/` and each showcase at `/<path>`, and SHA
 
 ### Requirement: Pre-rendered page content
 
-The production build SHALL write static HTML for the overview and every showcase, containing the page's rendered content, plus the app shell as the 404 page, and the client SHALL hydrate it without a mismatch.
+The production build SHALL write static HTML for the overview, every showcase and the "Page not found" view (`404.html`), containing the page's rendered content, and the client SHALL hydrate every page in the sitemap without a mismatch.
 
 #### Scenario: Crawler without JavaScript
 
@@ -36,7 +36,7 @@ The production build SHALL write static HTML for the overview and every showcase
 
 #### Scenario: Hydration
 
-- **WHEN** any pre-rendered page loads in a browser, including on a later day than the build or in a non-English locale
+- **WHEN** any page in the sitemap loads in a browser, including on a later day than the build or in a non-English locale
 - **THEN** React hydrates it without a recoverable hydration error
 
 ### Requirement: Page metadata
@@ -55,8 +55,8 @@ Each pre-rendered page SHALL have its own `<title>`, meta description, Open Grap
 
 #### Scenario: Not-found head
 
-- **WHEN** the "Page not found" view renders
-- **THEN** the document has `<meta name="robots" content="noindex" />`, the title `Page not found · Rixl UI` and no canonical link
+- **WHEN** a client fetches an unknown path such as `/nope` or `/button/extra`, with or without JavaScript
+- **THEN** the response is HTTP 404 and the document has `<meta name="robots" content="noindex" />`, the title `Page not found · Rixl UI` and no canonical link
 
 ### Requirement: Crawler files
 

@@ -14,16 +14,10 @@ import {tanstackStart} from "@tanstack/react-start/plugin/vite";
 export default defineConfig({
   plugins: [
     tanstackStart({
-      // Unknown paths get the content-free shell as 404.html; Cloudflare serves it with a 404 status.
-      spa: {
-        enabled: true,
-        maskPath: "/_shell",
-        prerender: {enabled: true, outputPath: "/404", crawlLinks: false, autoSubfolderIndex: false},
-      },
       // Crawling from the overview reaches every showcase through the sidebar. `button.html` rather than
       // `button/index.html`, so Cloudflare serves /button without a trailing-slash redirect.
       prerender: {enabled: true, crawlLinks: true, autoSubfolderIndex: false, failOnError: true},
-      pages: [{path: "/"}, {path: "/robots.txt"}, {path: "/sitemap.xml"}, {path: "/llms.txt"}],
+      pages: [{path: "/"}, {path: "/404"}, {path: "/robots.txt"}, {path: "/sitemap.xml"}, {path: "/llms.txt"}],
       router: {quoteStyle: "double"},
     }),
     react({compiler: true}),

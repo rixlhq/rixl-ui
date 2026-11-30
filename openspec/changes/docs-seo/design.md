@@ -8,8 +8,8 @@ Verified against source: before this change the docs app was a client-only Vite+
 
 ### TanStack Start file routes and prerender
 
-- **Chosen:** The docs app becomes a TanStack Start app, set up like `rixlhq/docs` and `rixlhq/landing`. File routes `/` and `/$path` (its loader throws `notFound()` for an unknown path), with each page's tags in the route's `head()`. `robots[.]txt`, `sitemap[.]xml` and `llms[.]txt` are server routes. `tanstackStart({prerender, pages, spa})` pre-renders `/`, the crawler files and every showcase it reaches through the sidebar links (`crawlLinks`), and writes the content-free SPA shell (`maskPath: "/_shell"`) as `404.html`. `<Link>` handles in-app navigation. A `#/…` hash on load is replaced with its path by the inline head script before React hydrates (a redirect from an effect interrupted hydration in the production build); on `hashchange` the layout replaces it through the router.
-- **Alternatives considered:** A hand-rolled router plus a Vite SSR entry and a prerender script (the first version of this change) duplicates what the framework the other Rixl sites use already does, and adds a build step of its own.
+- **Chosen:** The docs app becomes a TanStack Start app, set up like `rixlhq/docs` and `rixlhq/landing`. File routes `/` and `/$path`, with each page's tags in the route's `head()`; `/$path` renders the "Page not found" view for an unknown path, `/$` catches paths with more segments, and `/404` renders the same view. `robots[.]txt`, `sitemap[.]xml` and `llms[.]txt` are server routes. `tanstackStart({prerender, pages, spa})` pre-renders `/`, `/404`, the crawler files and every showcase it reaches through the sidebar links (`crawlLinks`); `/404` becomes `404.html`, so the static 404 response has the "Page not found" heading, title and `noindex`. Header and sidebar state come from the router's `path` param. `<Link>` handles in-app navigation. A `#/…` hash on load is replaced with its path by the inline head script before React hydrates (a redirect from an effect interrupted hydration in the production build); on `hashchange` the layout replaces it through the router.
+- **Alternatives considered:** A hand-rolled router plus a Vite SSR entry and a prerender script (the first version of this change) duplicates what the framework the other Rixl sites use already does, and adds a build step of its own. The SPA shell as `404.html` (as `rixlhq/docs` does) serves a 404 without a title, `noindex` or text before JavaScript.
 - **Dropped:** `entry-server.tsx`, `scripts/prerender.ts`, `index.html`, `main.tsx`, `use-route.ts` and `applyHead`.
 - **Evidence:** `apps/docs/vite.config.ts`, `src/routes/`; measured `dist/client` after `vpr docs:build`.
 
@@ -31,7 +31,8 @@ Verified against source: before this change the docs app was a client-only Vite+
 
 - The site URL `https://ui.rixl.com` is a constant in `src/seo.ts`; a domain change needs that edit.
 - Each page's HTML carries the full sidebar and examples (about 165 KB uncompressed), which is the content crawlers need.
-- Showcases that read the clock, locale or browser APIs during render must stay hydration-safe. The tests render routes through a plain router without TanStack Start, so a hydration mismatch is caught by the Playwright check against the build, not by `vp test`.
+- Showcases that read the clock, locale or browser APIs during render must stay hydration-safe. The tests render routes through a plain router without TanStack Start, so `vp test` and CI don't catch a hydration mismatch; the Playwright check against the build recorded in tasks.md was run by hand and is not in the repo.
+- An unknown path is served `404.html`, which was rendered for `/404`; the client renders it for its own path, so React logs a recoverable mismatch (#418) and re-renders that page. The end state is right, and the page is not indexed.
 
 ## Migration Plan
 
