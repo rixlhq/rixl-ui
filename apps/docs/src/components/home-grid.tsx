@@ -1,11 +1,11 @@
 import {memo, useMemo} from "react";
 import {SidebarTrigger} from "@rixl/ui/sidebar";
 import {showcaseHref} from "../hooks/use-route";
-import type {Showcase} from "../showcases/registry";
+import {byTitle, type Showcase} from "../showcases/registry";
 import {ArrowRightIcon} from "./icons";
 
 export function HomeGrid({showcases}: {showcases: Showcase[]}) {
-  const sorted = useMemo(() => [...showcases].sort((a, b) => a.title.localeCompare(b.title)), [showcases]);
+  const sorted = useMemo(() => [...showcases].sort(byTitle), [showcases]);
   return (
     <div>
       <div className="docs-page-heading">

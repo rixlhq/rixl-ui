@@ -127,3 +127,8 @@ export const showcases: Showcase[] = [
   locale,
   direction,
 ];
+
+/** Sorts by title in English, so the browser's locale can't reorder a pre-rendered page while it hydrates. */
+export function byTitle(a: {title: string}, b: {title: string}): number {
+  return a.title.localeCompare(b.title, "en");
+}

@@ -3,7 +3,7 @@ import {Button} from "@rixl/ui/button";
 import {InputGroup, InputGroupAddon, InputGroupInput} from "@rixl/ui/input-group";
 import {Popover, PopoverContent, PopoverTrigger} from "@rixl/ui/popover";
 import {matchesShowcase, showcaseHref} from "../hooks/use-route";
-import {showcases} from "../showcases/registry";
+import {byTitle, showcases} from "../showcases/registry";
 import {ArrowRightIcon, SearchIcon} from "./icons";
 
 export function ComponentSearch() {
@@ -13,7 +13,7 @@ export function ComponentSearch() {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLElement>(null);
-  const results = showcases.filter((showcase) => matchesShowcase(showcase, query)).sort((a, b) => a.title.localeCompare(b.title));
+  const results = showcases.filter((showcase) => matchesShowcase(showcase, query)).sort(byTitle);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
