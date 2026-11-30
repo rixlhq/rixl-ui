@@ -3,7 +3,8 @@ import {Label} from "@rixl/ui/label";
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@rixl/ui/select";
 import {Switch} from "@rixl/ui/switch";
 import {Tabs, TabsList, TabsTrigger} from "@rixl/ui/tabs";
-import {showcases} from "../showcases/registry";
+import {showcaseHref} from "../hooks/use-route";
+import {showcaseImport, showcases} from "../showcases/registry";
 import {CopyButton} from "./copy-button";
 import {CodePreview} from "./code-preview";
 import type {Control, ControlValue, Example, Showcase} from "../showcases/registry";
@@ -25,8 +26,8 @@ export const Detail = memo(function Detail({showcase}: {showcase: Showcase}) {
           {showcase.description ? <p>{showcase.description}</p> : null}
         </div>
         <div className="docs-import">
-          <code>@rixl/ui/{showcase.path}</code>
-          <CopyButton text={`@rixl/ui/${showcase.path}`} label="Copy import path" />
+          <code>{showcaseImport(showcase)}</code>
+          <CopyButton text={showcaseImport(showcase)} label="Copy import path" />
         </div>
         {examples.length > 1 ? (
           <div className="docs-example-picker">
@@ -66,14 +67,14 @@ export const Detail = memo(function Detail({showcase}: {showcase: Showcase}) {
         ) : null}
         <nav aria-label="Adjacent components" className="docs-pagination">
           {previous ? (
-            <a href={`#/${previous.path}`}>
+            <a href={showcaseHref(previous.path)}>
               <span>Previous</span>← {previous.title}
             </a>
           ) : (
             <span />
           )}
           {next ? (
-            <a href={`#/${next.path}`} className="text-right">
+            <a href={showcaseHref(next.path)} className="text-right">
               <span>Next</span>
               {next.title} →
             </a>
@@ -93,7 +94,7 @@ export const Detail = memo(function Detail({showcase}: {showcase: Showcase}) {
             {example.title}
           </button>
         ))}
-        <a href="#/">← All components</a>
+        <a href={showcaseHref()}>← All components</a>
       </aside>
     </div>
   );
@@ -135,9 +136,8 @@ function ExampleCard({example}: {example: Example}) {
           <div className="docs-example-stage">
             <Render state={state} />
           </div>
-        ) : (
-          <CodePreview code={example.code ?? ""} />
-        )}
+        ) : null}
+        {hasCode ? <CodePreview code={example.code ?? ""} hidden={mode !== "code"} /> : null}
         {example.controls && mode === "preview" ? (
           <div className="docs-example-controls">
             {example.controls.map((control) => (

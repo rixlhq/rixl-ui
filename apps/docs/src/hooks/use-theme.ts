@@ -1,21 +1,28 @@
-import {useEffect, useState} from "react";
+import {useEffect, useSyncExternalStore} from "react";
 
 export type Theme = "light" | "dark" | "system";
 
 const THEME_STORAGE_KEY = "rixl-ui-playground-theme";
 
-function getInitialTheme(): Theme {
-  if (typeof localStorage === "undefined") return "system";
+const listeners = new Set<() => void>();
+
+function subscribe(onChange: () => void): () => void {
+  listeners.add(onChange);
+  return () => listeners.delete(onChange);
+}
+
+function readTheme(): Theme {
   const saved = localStorage.getItem(THEME_STORAGE_KEY);
   return saved === "light" || saved === "dark" || saved === "system" ? saved : "system";
 }
 
+/** Pre-rendered pages use the system theme; hydration then switches to the saved one. */
 export function useTheme(): [Theme, (next: Theme) => void] {
-  const [theme, setThemeState] = useState<Theme>(getInitialTheme);
+  const theme = useSyncExternalStore<Theme>(subscribe, readTheme, () => "system");
 
   const setTheme = (next: Theme) => {
     localStorage.setItem(THEME_STORAGE_KEY, next);
-    setThemeState(next);
+    for (const onChange of listeners) onChange();
   };
 
   useEffect(() => {

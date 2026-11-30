@@ -63,8 +63,10 @@ export type Example = {
 };
 
 export type Showcase = {
-  /** URL-safe id, used in the hash route (e.g. `#/button`). */
+  /** URL-safe id, used in the page URL (e.g. `/button`). */
   path: string;
+  /** `@rixl/ui` subpath to import from, when it differs from `path`. */
+  importPath?: string;
   /** Human-readable name shown in the sidebar. */
   title: string;
   /** Sidebar group; components omit it, context providers set `"providers"`. */
@@ -78,6 +80,10 @@ export type Showcase = {
   /** The examples the detail page renders as ExampleCards. */
   examples: Example[];
 };
+
+export function showcaseImport(showcase: Showcase): string {
+  return `@rixl/ui/${showcase.importPath ?? showcase.path}`;
+}
 
 /**
  * Ordered registry. Add a new component: create `showcases/<name>.tsx` and

@@ -1,9 +1,10 @@
-import {useState} from "react";
+import {type ReactNode, useState} from "react";
 import {DatePicker, type DateRange} from "@rixl/ui/date-picker";
 import {Button} from "@rixl/ui/button";
 import {Popover, PopoverContent, PopoverTrigger} from "@rixl/ui/popover";
 import type {Example} from "./registry";
 import {Group} from "../components/showcase-layout";
+import {useHydrated} from "../hooks/use-hydrated";
 
 export const path = "date-picker";
 export const title = "Date Picker";
@@ -34,7 +35,9 @@ function SingleExample() {
   const [value, setValue] = useState<Date | undefined>();
   return (
     <Group label="Single date">
-      <DatePicker mode="single" selected={value} onChange={setValue} />
+      <AfterHydration>
+        <DatePicker mode="single" selected={value} onChange={setValue} />
+      </AfterHydration>
     </Group>
   );
 }
@@ -43,7 +46,9 @@ function MultipleExample() {
   const [value, setValue] = useState<Date[] | undefined>();
   return (
     <Group label="Multiple dates (max 5)">
-      <DatePicker mode="multiple" max={5} selected={value} onChange={setValue} />
+      <AfterHydration>
+        <DatePicker mode="multiple" max={5} selected={value} onChange={setValue} />
+      </AfterHydration>
     </Group>
   );
 }
@@ -52,7 +57,9 @@ function RangeExample() {
   const [value, setValue] = useState<DateRange | undefined>();
   return (
     <Group label="Date range">
-      <DatePicker mode="range" numberOfMonths={2} selected={value} onChange={setValue} />
+      <AfterHydration>
+        <DatePicker mode="range" numberOfMonths={2} selected={value} onChange={setValue} />
+      </AfterHydration>
     </Group>
   );
 }
@@ -61,7 +68,9 @@ function MinMaxExample() {
   const [value, setValue] = useState<DateRange | undefined>();
   return (
     <Group label="Range with min/max (3–7 nights)">
-      <DatePicker mode="range" min={3} max={7} selected={value} onChange={(next) => setValue(next)} footer="Select 3-7 nights" />
+      <AfterHydration>
+        <DatePicker mode="range" min={3} max={7} selected={value} onChange={(next) => setValue(next)} footer="Select 3-7 nights" />
+      </AfterHydration>
     </Group>
   );
 }
@@ -70,16 +79,23 @@ function DropdownExample() {
   const [value, setValue] = useState<Date | undefined>();
   return (
     <Group label="Month/year dropdowns">
-      <DatePicker
-        mode="single"
-        captionLayout="dropdown"
-        startMonth={new Date(2020, 0)}
-        endMonth={new Date(2030, 11)}
-        selected={value}
-        onChange={(next) => setValue(next)}
-      />
+      <AfterHydration>
+        <DatePicker
+          mode="single"
+          captionLayout="dropdown"
+          startMonth={new Date(2020, 0)}
+          endMonth={new Date(2030, 11)}
+          selected={value}
+          onChange={(next) => setValue(next)}
+        />
+      </AfterHydration>
     </Group>
   );
+}
+
+/** The calendars mark today and open on its month, so they render after hydration; pages are pre-rendered on another day. */
+function AfterHydration({children}: {children: ReactNode}) {
+  return useHydrated() ? children : null;
 }
 
 /** Page-load "today" for the presets demo. Module scope keeps it stable across re-renders. */
@@ -94,15 +110,17 @@ function DisabledFooterExample() {
   const maxDays = 5;
   return (
     <Group label="Disabled dates with usage limits">
-      <DatePicker
-        mode="multiple"
-        max={maxDays}
-        disabled={UNAVAILABLE}
-        fixedWeeks
-        selected={value}
-        onChange={(next) => setValue(next)}
-        footer={`${selectedCount}/${maxDays} days selected. Grayed dates are unavailable.`}
-      />
+      <AfterHydration>
+        <DatePicker
+          mode="multiple"
+          max={maxDays}
+          disabled={UNAVAILABLE}
+          fixedWeeks
+          selected={value}
+          onChange={(next) => setValue(next)}
+          footer={`${selectedCount}/${maxDays} days selected. Grayed dates are unavailable.`}
+        />
+      </AfterHydration>
     </Group>
   );
 }

@@ -9,6 +9,7 @@ import {Group} from "../components/showcase-layout";
 import type {Example} from "./registry";
 
 export const path = "direction";
+export const importPath = "direction-provider";
 export const title = "Direction";
 export const group = "providers";
 export const description = 'Layouts and icons mirror under dir="rtl".';
@@ -31,7 +32,7 @@ export function Showcase() {
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
-            <BreadcrumbLink href="#/">Home</BreadcrumbLink>
+            <BreadcrumbLink href="/">Home</BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>

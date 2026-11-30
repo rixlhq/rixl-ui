@@ -3,10 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
-    <title>@rixl/ui — Components</title>
+    <!--app-head-->
+    <script>
+      // Applies the saved theme and direction before the pre-rendered page paints; keys match src/hooks/use-theme.ts and use-direction.ts.
+      try {
+        var theme = localStorage.getItem("rixl-ui-playground-theme");
+        if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = theme;
+        if (localStorage.getItem("rixl-ui-playground-direction") === "rtl") document.documentElement.dir = "rtl";
+      } catch {}
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
