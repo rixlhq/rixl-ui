@@ -64,6 +64,17 @@ describe("useRoute", () => {
     expect(current).toBe("switch");
   });
 
+  it("redirects an old hash link opened on a page that is already loaded", () => {
+    act(() => root.render(<Probe />));
+    act(() => {
+      window.history.pushState(null, "", "/#/switch");
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    });
+    expect(window.location.pathname).toBe("/switch");
+    expect(window.location.hash).toBe("");
+    expect(current).toBe("switch");
+  });
+
   it("navigates same-origin docs links without a reload", () => {
     act(() => root.render(<Probe />));
     const click = new MouseEvent("click", {bubbles: true, cancelable: true, button: 0});

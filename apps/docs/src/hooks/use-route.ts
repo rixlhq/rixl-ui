@@ -57,8 +57,12 @@ export function useRoute(showcases: Showcase[], serverPathname?: string): Route 
   const pathname = useSyncExternalStore(subscribe, readPathname, () => serverPathname ?? readPathname());
 
   useEffect(() => {
-    const legacy = legacyHashPath(window.location.hash);
-    if (legacy) navigate(legacy, true);
+    const migrateLegacyHash = () => {
+      const legacy = legacyHashPath(window.location.hash);
+      if (legacy) navigate(legacy, true);
+    };
+    migrateLegacyHash();
+    window.addEventListener("hashchange", migrateLegacyHash);
 
     const onClick = (event: MouseEvent) => {
       const href = interceptedHref(event, showcases);
@@ -67,7 +71,10 @@ export function useRoute(showcases: Showcase[], serverPathname?: string): Route 
       if (href !== window.location.pathname) navigate(href);
     };
     document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("hashchange", migrateLegacyHash);
+      document.removeEventListener("click", onClick);
+    };
   }, [showcases]);
 
   return useMemo(() => resolveRoute(showcases, pathname), [showcases, pathname]);
