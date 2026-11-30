@@ -8,7 +8,6 @@ import {AppSidebar} from "./sidebar";
 import {useDirection} from "../hooks/use-direction";
 import {useTheme} from "../hooks/use-theme";
 import {legacyHashPath} from "../routing";
-import {NOT_FOUND_TITLE} from "../seo";
 import {findShowcase, showcases} from "../showcases/registry";
 
 export function DocsLayout() {
@@ -76,8 +75,6 @@ export function DocsLayout() {
 export function NotFound() {
   return (
     <div className="docs-page-heading">
-      <title>{NOT_FOUND_TITLE}</title>
-      <meta name="robots" content="noindex" />
       <h1 tabIndex={-1}>Page not found</h1>
       <p>
         There is no component at this address. <Link to="/">Browse all components</Link>.

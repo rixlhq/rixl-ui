@@ -12,7 +12,6 @@ import { Route as rootRouteImport } from "./routes/__root"
 import { Route as IndexRouteImport } from "./routes/index"
 import { Route as SplatRouteImport } from "./routes/$"
 import { Route as PathRouteImport } from "./routes/$path"
-import { Route as R404RouteImport } from "./routes/404"
 import { Route as LlmsDottxtRouteImport } from "./routes/llms[.]txt"
 import { Route as RobotsDottxtRouteImport } from "./routes/robots[.]txt"
 import { Route as SitemapDotxmlRouteImport } from "./routes/sitemap[.]xml"
@@ -30,11 +29,6 @@ const SplatRoute = SplatRouteImport.update({
 const PathRoute = PathRouteImport.update({
   id: "/$path",
   path: "/$path",
-  getParentRoute: () => rootRouteImport,
-} as any)
-const R404Route = R404RouteImport.update({
-  id: "/404",
-  path: "/404",
   getParentRoute: () => rootRouteImport,
 } as any)
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
@@ -57,7 +51,6 @@ export interface FileRoutesByFullPath {
   "/": typeof IndexRoute
   "/$": typeof SplatRoute
   "/$path": typeof PathRoute
-  "/404": typeof R404Route
   "/llms.txt": typeof LlmsDottxtRoute
   "/robots.txt": typeof RobotsDottxtRoute
   "/sitemap.xml": typeof SitemapDotxmlRoute
@@ -66,7 +59,6 @@ export interface FileRoutesByTo {
   "/": typeof IndexRoute
   "/$": typeof SplatRoute
   "/$path": typeof PathRoute
-  "/404": typeof R404Route
   "/llms.txt": typeof LlmsDottxtRoute
   "/robots.txt": typeof RobotsDottxtRoute
   "/sitemap.xml": typeof SitemapDotxmlRoute
@@ -76,7 +68,6 @@ export interface FileRoutesById {
   "/": typeof IndexRoute
   "/$": typeof SplatRoute
   "/$path": typeof PathRoute
-  "/404": typeof R404Route
   "/llms.txt": typeof LlmsDottxtRoute
   "/robots.txt": typeof RobotsDottxtRoute
   "/sitemap.xml": typeof SitemapDotxmlRoute
@@ -84,28 +75,14 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | "/"
-    | "/$"
-    | "/$path"
-    | "/404"
-    | "/llms.txt"
-    | "/robots.txt"
-    | "/sitemap.xml"
+    "/" | "/$" | "/$path" | "/llms.txt" | "/robots.txt" | "/sitemap.xml"
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | "/"
-    | "/$"
-    | "/$path"
-    | "/404"
-    | "/llms.txt"
-    | "/robots.txt"
-    | "/sitemap.xml"
+  to: "/" | "/$" | "/$path" | "/llms.txt" | "/robots.txt" | "/sitemap.xml"
   id:
     | "__root__"
     | "/"
     | "/$"
     | "/$path"
-    | "/404"
     | "/llms.txt"
     | "/robots.txt"
     | "/sitemap.xml"
@@ -115,7 +92,6 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SplatRoute: typeof SplatRoute
   PathRoute: typeof PathRoute
-  R404Route: typeof R404Route
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -142,13 +118,6 @@ declare module "@tanstack/react-router" {
       path: "/$path"
       fullPath: "/$path"
       preLoaderRoute: typeof PathRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    "/404": {
-      id: "/404"
-      path: "/404"
-      fullPath: "/404"
-      preLoaderRoute: typeof R404RouteImport
       parentRoute: typeof rootRouteImport
     }
     "/llms.txt": {
@@ -179,7 +148,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SplatRoute: SplatRoute,
   PathRoute: PathRoute,
-  R404Route: R404Route,
   LlmsDottxtRoute: LlmsDottxtRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
