@@ -1,3 +1,4 @@
+import {Link} from "@tanstack/react-router";
 import {Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator} from "@rixl/ui/breadcrumb";
 import {Button} from "@rixl/ui/button";
 import {Separator} from "@rixl/ui/separator";
@@ -5,7 +6,6 @@ import {SidebarTrigger} from "@rixl/ui/sidebar";
 import {Tabs, TabsList, TabsTrigger} from "@rixl/ui/tabs";
 import {ComponentSearch} from "./component-search";
 import type {Direction} from "../hooks/use-direction";
-import {showcaseHref} from "../hooks/use-route";
 import type {Theme} from "../hooks/use-theme";
 import type {Showcase} from "../showcases/registry";
 import {MonitorIcon, MoonIcon, SunIcon} from "./icons";
@@ -29,7 +29,7 @@ export function Header({theme, onThemeChange, direction, onDirectionChange, acti
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
-              {home ? <BreadcrumbPage>Components</BreadcrumbPage> : <BreadcrumbLink href={showcaseHref()}>Components</BreadcrumbLink>}
+              {home ? <BreadcrumbPage>Components</BreadcrumbPage> : <BreadcrumbLink render={<Link to="/" />}>Components</BreadcrumbLink>}
             </BreadcrumbItem>
             {active ? (
               <>

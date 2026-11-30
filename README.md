@@ -121,14 +121,15 @@ Configure these GitHub repository settings using credentials for the existing
 - Secret `CLOUDFLARE_API_TOKEN`: an API token authorized to deploy Workers in the account.
 - Secret `CLOUDFLARE_ACCOUNT_ID`: the Cloudflare account containing `ui`.
 
-The docs build pre-renders every page to static HTML (`apps/docs/scripts/prerender.ts`)
-and writes `robots.txt`, `sitemap.xml` and `llms.txt`, so crawlers that don't run
+The docs app is a TanStack Start app. `vp build` pre-renders every page to static HTML
+(the `prerender` settings in `apps/docs/vite.config.ts`) and the `robots.txt`,
+`sitemap.xml` and `llms.txt` server routes, so crawlers that don't run
 JavaScript see each page's content and metadata. Pages live at paths such as
 `/button`; old `/#/button` links redirect there. The site URL for canonical links
 and the sitemap is `SITE_URL` in `apps/docs/src/seo.ts`.
 
-The docs Wrangler config serves static files directly, with no Worker script.
-`/button` serves `button.html`, and unknown paths get `404.html` with status 404.
+The docs Wrangler config serves `dist/client` directly, with no Worker script.
+`/button` serves `button.html`, and unknown paths get `404.html` (the app shell) with status 404.
 Custom domains remain managed in Cloudflare. Disable any duplicate Cloudflare
 Git build for this project when using the GitHub Actions deployment.
 

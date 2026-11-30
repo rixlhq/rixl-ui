@@ -2,6 +2,7 @@ import {act} from "react";
 import {createRoot} from "react-dom/client";
 import {afterEach, beforeEach, describe, expect, it, vi} from "vite-plus/test";
 import {Detail} from "../detail";
+import {WithRouter} from "../../__tests__/render-docs";
 import type {Showcase} from "../../showcases/registry";
 
 function Demo() {
@@ -23,7 +24,13 @@ beforeEach(async () => {
   container = document.createElement("div");
   document.body.append(container);
   root = createRoot(container);
-  await act(async () => root.render(<Detail showcase={showcase} />));
+  await act(async () =>
+    root.render(
+      <WithRouter>
+        <Detail showcase={showcase} />
+      </WithRouter>
+    )
+  );
 });
 afterEach(async () => {
   await act(async () => root.unmount());

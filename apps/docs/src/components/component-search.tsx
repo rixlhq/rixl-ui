@@ -1,8 +1,9 @@
+import {Link} from "@tanstack/react-router";
 import {useEffect, useRef, useState} from "react";
 import {Button} from "@rixl/ui/button";
 import {InputGroup, InputGroupAddon, InputGroupInput} from "@rixl/ui/input-group";
 import {Popover, PopoverContent, PopoverTrigger} from "@rixl/ui/popover";
-import {matchesShowcase, showcaseHref} from "../hooks/use-route";
+import {matchesShowcase} from "../routing";
 import {byTitle, showcases} from "../showcases/registry";
 import {ArrowRightIcon, SearchIcon} from "./icons";
 
@@ -84,9 +85,10 @@ export function ComponentSearch() {
         <nav ref={resultsRef} aria-label="Component results" className="docs-search-results">
           {results.length ? (
             results.map((showcase) => (
-              <a
+              <Link
                 key={showcase.path}
-                href={showcaseHref(showcase.path)}
+                to="/$path"
+                params={{path: showcase.path}}
                 onKeyDown={(event) => {
                   if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
                   event.preventDefault();
@@ -104,7 +106,7 @@ export function ComponentSearch() {
               >
                 <span>{showcase.title}</span>
                 <ArrowRightIcon />
-              </a>
+              </Link>
             ))
           ) : (
             <output className="block p-4 text-sm text-rixl-fg-muted">No components found. Try a shorter search.</output>

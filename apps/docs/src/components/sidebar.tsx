@@ -1,3 +1,4 @@
+import {Link} from "@tanstack/react-router";
 import {memo, useMemo} from "react";
 import {Badge} from "@rixl/ui/badge";
 import {
@@ -14,7 +15,6 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from "@rixl/ui/sidebar";
-import {showcaseHref} from "../hooks/use-route";
 import {byTitle, type Showcase} from "../showcases/registry";
 
 /** `activePath` is the current showcase's path, `""` on the overview, or undefined on the 404 page. */
@@ -28,7 +28,7 @@ export const AppSidebar = memo(function AppSidebar({showcases, activePath}: {sho
   return (
     <Sidebar collapsible="offcanvas" aria-label="Components">
       <SidebarHeader className="docs-brand">
-        <a href={showcaseHref()} className="flex items-center justify-between gap-2 text-rixl-sidebar-fg">
+        <Link to="/" className="flex items-center justify-between gap-2 text-rixl-sidebar-fg">
           <div className="flex items-center gap-2.5">
             <span className="flex size-6 items-center justify-center rounded-sm bg-rixl-primary text-xs font-bold text-rixl-primary-fg">
               R
@@ -36,7 +36,7 @@ export const AppSidebar = memo(function AppSidebar({showcases, activePath}: {sho
             <span className="text-sm font-semibold tracking-tight">Rixl UI</span>
           </div>
           <Badge variant="secondary">{components.length}</Badge>
-        </a>
+        </Link>
       </SidebarHeader>
 
       <SidebarContent className="px-2 py-2">
@@ -47,8 +47,8 @@ export const AppSidebar = memo(function AppSidebar({showcases, activePath}: {sho
                 <SidebarMenuButton
                   isActive={activePath === ""}
                   render={
-                    <a
-                      href={showcaseHref()}
+                    <Link
+                      to="/"
                       aria-label="Overview"
                       aria-current={activePath === "" ? "page" : undefined}
                       onClick={() => setOpenMobile(false)}
@@ -85,8 +85,9 @@ function NavGroup({label, items, activePath, onNavigate}: {label: string; items:
               <SidebarMenuButton
                 isActive={s.path === activePath}
                 render={
-                  <a
-                    href={showcaseHref(s.path)}
+                  <Link
+                    to="/$path"
+                    params={{path: s.path}}
                     aria-label={s.title}
                     aria-current={s.path === activePath ? "page" : undefined}
                     onClick={onNavigate}

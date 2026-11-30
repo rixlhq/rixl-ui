@@ -1,34 +1,22 @@
 import {describe, expect, it} from "vite-plus/test";
 import uiPackage from "../../../../packages/ui/package.json";
 import {showcases} from "../showcases/registry";
-import {renderHead, renderLlms, renderRobots, renderSitemap, sitePages} from "../seo";
+import {pageHead, renderLlms, renderRobots, renderSitemap, sitePages} from "../seo";
 
 const pages = sitePages(showcases);
 const page = (pathname: string) => pages.find((p) => p.pathname === pathname)!;
 
-describe("pre-rendered page metadata", () => {
+describe("page metadata", () => {
   it("gives every component page its own title, description and canonical URL", () => {
-    const head = renderHead(page("/button"));
-    expect(head).toContain("<title>Button · Rixl UI</title>");
-    expect(head).toContain('<meta name="description" content="Trigger an action or navigate to another page." />');
-    expect(head).toContain('<link rel="canonical" href="https://ui.rixl.com/button" />');
-    expect(head).toContain('<meta property="og:url" content="https://ui.rixl.com/button" />');
+    const {meta, links} = pageHead(page("/button"));
+    expect(meta).toContainEqual({title: "Button · Rixl UI"});
+    expect(meta).toContainEqual({name: "description", content: "Trigger an action or navigate to another page."});
+    expect(meta).toContainEqual({property: "og:url", content: "https://ui.rixl.com/button"});
+    expect(links).toEqual([{rel: "canonical", href: "https://ui.rixl.com/button"}]);
   });
 
-  it("writes one page per showcase plus the overview and the 404 page", () => {
-    expect(pages.map((p) => p.pathname)).toEqual(["/", ...showcases.map((s) => `/${s.path}`), "/404"]);
-  });
-
-  it("marks the 404 page noindex without a canonical URL", () => {
-    const head = renderHead(page("/404"));
-    expect(head).toContain('<meta name="robots" content="noindex" />');
-    expect(head).not.toContain("canonical");
-  });
-
-  it("escapes markup in titles and descriptions", () => {
-    const head = renderHead({pathname: "/x", title: 'A & "B" <c>', description: "<script>", indexable: true});
-    expect(head).toContain("<title>A &amp; &quot;B&quot; &lt;c&gt;</title>");
-    expect(head).not.toContain("<script>");
+  it("lists the overview and one page per showcase", () => {
+    expect(pages.map((p) => p.pathname)).toEqual(["/", ...showcases.map((s) => `/${s.path}`)]);
   });
 });
 
@@ -37,7 +25,7 @@ describe("crawler files", () => {
     expect(renderRobots()).toBe("User-agent: *\nAllow: /\n\nSitemap: https://ui.rixl.com/sitemap.xml\n");
   });
 
-  it("lists every indexable page in the sitemap and leaves out the 404 page", () => {
+  it("lists the overview and every showcase in the sitemap", () => {
     const sitemap = renderSitemap(pages);
     expect(sitemap.match(/<loc>/g)).toHaveLength(showcases.length + 1);
     expect(sitemap).toContain("<loc>https://ui.rixl.com/dialog</loc>");

@@ -2,30 +2,23 @@
 
 ## Context
 
-Verified against source: the docs app is a client-only Vite+ React app (`createRoot` in `src/main.tsx`) deployed as Cloudflare static assets (`apps/docs/wrangler.jsonc`), with routing from `window.location.hash`. Showcase modules already export `path`, `title` and `description`. See proposal.md for scope.
+Verified against source: before this change the docs app was a client-only Vite+ React app (`createRoot` in `src/main.tsx`) deployed as Cloudflare static assets (`apps/docs/wrangler.jsonc`), with routing from `window.location.hash`. Showcase modules already export `path`, `title` and `description`. See proposal.md for scope.
 
 ## Decisions
 
-### Path routes with a hand-rolled router
+### TanStack Start file routes and prerender
 
-- **Chosen:** `useRoute` reads `location.pathname` through `useSyncExternalStore`, listens to `popstate`, and intercepts same-origin clicks on links to known docs pages to `pushState` instead of reloading. A `#/…` hash on load is replaced with its path. Unknown paths render a "Page not found" view.
-- **Alternatives considered:** TanStack Router or React Router add a dependency and route configuration for 36 flat pages that a registry lookup already describes. Keeping hash routes can't give pages distinct URLs, which is the defect.
-- **Dropped:** None.
-- **Evidence:** `apps/docs/src/hooks/use-route.ts`, `src/hooks/__tests__/use-route.test.tsx`.
-
-### Build-time pre-render with Vite SSR
-
-- **Chosen:** `vp build` builds the client; `vp build --ssr src/entry-server.tsx` builds a render module; `scripts/prerender.ts` fills the client `index.html`'s `<!--app-head-->` and `<!--app-html-->` placeholders with `renderToString` output for each page and writes the crawler files. `main.tsx` hydrates when the root has markup and falls back to `createRoot` under `vp dev`.
-- **Alternatives considered:** A prerender plugin or headless-browser snapshot adds a dependency and a browser to the build. Moving the docs to a framework (TanStack Start, Astro) is a rewrite. Static `<meta>` tags without rendered body text leave crawlers that skip JavaScript with no content.
-- **Dropped:** None.
-- **Evidence:** [Vite SSR guide, pre-rendering](https://vite.dev/guide/ssr.html#pre-rendering-ssg); `src/__tests__/prerender.browser.test.tsx`; measured `dist/` after `vpr docs:build`.
+- **Chosen:** The docs app becomes a TanStack Start app, set up like `rixlhq/docs` and `rixlhq/landing`. File routes `/` and `/$path` (its loader throws `notFound()` for an unknown path), with each page's tags in the route's `head()`. `robots[.]txt`, `sitemap[.]xml` and `llms[.]txt` are server routes. `tanstackStart({prerender, pages, spa})` pre-renders `/`, the crawler files and every showcase it reaches through the sidebar links (`crawlLinks`), and writes the content-free SPA shell (`maskPath: "/_shell"`) as `404.html`. `<Link>` handles in-app navigation. A `#/…` hash, on load or on `hashchange`, is replaced with its path.
+- **Alternatives considered:** A hand-rolled router plus a Vite SSR entry and a prerender script (the first version of this change) duplicates what the framework the other Rixl sites use already does, and adds a build step of its own.
+- **Dropped:** `entry-server.tsx`, `scripts/prerender.ts`, `index.html`, `main.tsx`, `use-route.ts` and `applyHead`.
+- **Evidence:** `apps/docs/vite.config.ts`, `src/routes/`; measured `dist/client` after `vpr docs:build`.
 
 ### Hydration-stable browser state
 
-- **Chosen:** Route, theme and direction hooks use `useSyncExternalStore`; their server snapshots are the pre-rendered path, the system theme and LTR, so the first client render matches the HTML and the saved values apply right after. An inline `<head>` script sets `data-theme` and `dir` from `localStorage` before paint to avoid a flash. Date-picker calendars render only after hydration (`useHydrated`), because they show today's month and the build ran on another day.
+- **Chosen:** Theme and direction hooks use `useSyncExternalStore`; their server snapshots are the system theme and LTR, so the first client render matches the HTML and the saved values apply right after. An inline `<head>` script sets `data-theme` and `dir` from `localStorage` before paint to avoid a flash. Date-picker calendars render only after hydration (`useHydrated`), because they show today's month and the build ran on another day. Titles sort with an explicit `"en"` collation (`byTitle`) and Progress examples that show a value pass `locale="en"`, so a browser in another locale renders the same text. Hydration leaves focus alone; a finished navigation moves focus to the new heading.
 - **Alternatives considered:** Reading `localStorage` in `useState` initialisers (the previous code) mismatches hydration whenever a preference is saved. Suppressing hydration warnings hides real mismatches. Pinning the calendars to a fixed date changes the demo.
 - **Dropped:** None.
-- **Evidence:** `src/hooks/use-theme.ts`, `use-direction.ts`, `use-hydrated.ts`; the prerender browser test hydrates every page, including a date-picker page rendered on an earlier day, and asserts no recoverable error.
+- **Evidence:** `src/hooks/use-theme.ts`, `use-direction.ts`, `use-hydrated.ts`; measured with Playwright against `wrangler dev`: all 36 sitemap pages hydrate in en-US, cs-CZ, de-DE and ar-EG with no console error and the pre-rendered `<h1>` kept, and `/date-picker` hydrates with the browser clock set to 2031-06-15.
 
 ### Cloudflare asset handling
 
@@ -38,7 +31,7 @@ Verified against source: the docs app is a client-only Vite+ React app (`createR
 
 - The site URL `https://ui.rixl.com` is a constant in `src/seo.ts`; a domain change needs that edit.
 - Each page's HTML carries the full sidebar and examples (about 165 KB uncompressed), which is the content crawlers need.
-- Showcases that read the clock or browser APIs during render must stay hydration-safe; the prerender browser test fails when one doesn't.
+- Showcases that read the clock, locale or browser APIs during render must stay hydration-safe. The tests render routes through a plain router without TanStack Start, so a hydration mismatch is caught by the Playwright check against the build, not by `vp test`.
 
 ## Migration Plan
 

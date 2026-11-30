@@ -1,5 +1,5 @@
 import {describe, expect, it} from "vite-plus/test";
-import {matchesShowcase} from "../use-route";
+import {matchesShowcase} from "../../routing";
 
 const button = {path: "button", title: "Button", description: "Trigger an action", Showcase: () => null, examples: []};
 describe("component discovery", () => {

@@ -132,3 +132,7 @@ export const showcases: Showcase[] = [
 export function byTitle(a: {title: string}, b: {title: string}): number {
   return a.title.localeCompare(b.title, "en");
 }
+
+export function findShowcase(path: string): Showcase | undefined {
+  return showcases.find((showcase) => showcase.path === path);
+}
