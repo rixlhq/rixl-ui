@@ -75,7 +75,7 @@ function OverflowExample() {
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink href="#/tabs">Workers &amp; Pages</BreadcrumbLink>
+              <BreadcrumbLink href="/tabs">Workers &amp; Pages</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>

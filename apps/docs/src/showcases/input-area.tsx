@@ -3,6 +3,7 @@ import type {Example} from "./registry";
 import {Group} from "../components/showcase-layout";
 
 export const path = "input-area";
+export const importPath = "input";
 export const title = "Input Area";
 export const description = "Enter and edit multiple lines of text.";
 export const notes =

@@ -2,7 +2,7 @@ import {useEffect, useRef, useState} from "react";
 import {Button} from "@rixl/ui/button";
 import {InputGroup, InputGroupAddon, InputGroupInput} from "@rixl/ui/input-group";
 import {Popover, PopoverContent, PopoverTrigger} from "@rixl/ui/popover";
-import {matchesShowcase} from "../hooks/use-hash-route";
+import {matchesShowcase, showcaseHref} from "../hooks/use-route";
 import {showcases} from "../showcases/registry";
 import {ArrowRightIcon, SearchIcon} from "./icons";
 
@@ -86,7 +86,7 @@ export function ComponentSearch() {
             results.map((showcase) => (
               <a
                 key={showcase.path}
-                href={`#/${showcase.path}`}
+                href={showcaseHref(showcase.path)}
                 onKeyDown={(event) => {
                   if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
                   event.preventDefault();

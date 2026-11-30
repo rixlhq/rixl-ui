@@ -1,5 +1,6 @@
 import {memo, useMemo} from "react";
 import {SidebarTrigger} from "@rixl/ui/sidebar";
+import {showcaseHref} from "../hooks/use-route";
 import type {Showcase} from "../showcases/registry";
 import {ArrowRightIcon} from "./icons";
 
@@ -26,7 +27,7 @@ export function HomeGrid({showcases}: {showcases: Showcase[]}) {
 const Cell = memo(function Cell({showcase}: {showcase: Showcase}) {
   return (
     <li className="docs-demo-cell">
-      <a href={`#/${showcase.path}`} className="docs-demo-caption">
+      <a href={showcaseHref(showcase.path)} className="docs-demo-caption">
         <span>{showcase.title}</span>
         <ArrowRightIcon />
       </a>

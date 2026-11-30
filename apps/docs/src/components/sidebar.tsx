@@ -14,8 +14,10 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from "@rixl/ui/sidebar";
+import {showcaseHref} from "../hooks/use-route";
 import type {Showcase} from "../showcases/registry";
 
+/** `activePath` is the current showcase's path, `""` on the overview, or undefined on the 404 page. */
 export const AppSidebar = memo(function AppSidebar({showcases, activePath}: {showcases: Showcase[]; activePath?: string}) {
   const {setOpenMobile} = useSidebar();
   const [components, providers] = useMemo(() => {
@@ -26,7 +28,7 @@ export const AppSidebar = memo(function AppSidebar({showcases, activePath}: {sho
   return (
     <Sidebar collapsible="offcanvas" aria-label="Components">
       <SidebarHeader className="docs-brand">
-        <a href="#/" className="flex items-center justify-between gap-2 text-rixl-sidebar-fg">
+        <a href={showcaseHref()} className="flex items-center justify-between gap-2 text-rixl-sidebar-fg">
           <div className="flex items-center gap-2.5">
             <span className="flex size-6 items-center justify-center rounded-sm bg-rixl-primary text-xs font-bold text-rixl-primary-fg">
               R
@@ -43,12 +45,12 @@ export const AppSidebar = memo(function AppSidebar({showcases, activePath}: {sho
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton
-                  isActive={!activePath}
+                  isActive={activePath === ""}
                   render={
                     <a
-                      href="#/"
+                      href={showcaseHref()}
                       aria-label="Overview"
-                      aria-current={!activePath ? "page" : undefined}
+                      aria-current={activePath === "" ? "page" : undefined}
                       onClick={() => setOpenMobile(false)}
                     />
                   }
@@ -84,7 +86,7 @@ function NavGroup({label, items, activePath, onNavigate}: {label: string; items:
                 isActive={s.path === activePath}
                 render={
                   <a
-                    href={`#/${s.path}`}
+                    href={showcaseHref(s.path)}
                     aria-label={s.title}
                     aria-current={s.path === activePath ? "page" : undefined}
                     onClick={onNavigate}

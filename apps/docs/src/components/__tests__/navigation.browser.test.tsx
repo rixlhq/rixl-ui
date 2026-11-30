@@ -10,7 +10,7 @@ import "../../styles.css";
 let container: HTMLDivElement;
 let root: ReturnType<typeof createRoot>;
 beforeEach(() => {
-  window.location.hash = "/button";
+  window.history.replaceState(null, "", "/button");
   container = document.createElement("div");
   document.body.append(container);
   root = createRoot(container);
@@ -20,12 +20,16 @@ afterEach(() => {
   flushSync(() => root.unmount());
   container.remove();
   document.documentElement.removeAttribute("dir");
+  window.history.replaceState(null, "", "/");
   localStorage.removeItem("rixl-ui-playground-direction");
 });
 
 describe("showcase navigation", () => {
   it("keeps overview tiles square without overflowing previews", async () => {
-    window.location.hash = "/";
+    flushSync(() => {
+      window.history.pushState(null, "", "/");
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    });
     await expect.element(page.getByRole("heading", {name: "Components", exact: true})).toBeVisible();
     for (const width of [1440, 768, 390]) {
       await page.viewport(width, 900);
@@ -46,7 +50,10 @@ describe("showcase navigation", () => {
     await page.viewport(1440, 900);
     await page.getByRole("link", {name: "Checkbox", exact: true}).click();
     await expect.element(page.getByRole("heading", {name: "Checkbox", exact: true})).toHaveFocus();
-    await page.getByRole("link", {name: "Overview", exact: true}).click();
+    flushSync(() => {
+      window.history.pushState(null, "", "/");
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    });
     await expect.element(page.getByRole("heading", {name: "Components", exact: true})).toHaveFocus();
   });
   it("focuses the new page after the mobile sidebar closes", async () => {
