@@ -31,11 +31,40 @@ Tailwind 4 preset shared across `dashboard`, `landing`, and `docs`.
 
 ## Usage
 
-```ts
-// app.css (or wherever Tailwind is imported)
+```css
+/* app.css (or wherever Tailwind is imported) */
 @import "tailwindcss";
 @import "@rixl/ui/preset.css";
+
+/* Your own `dark:` utilities follow the same class the preset reads. */
+@custom-variant dark (&:where(.dark, .dark *));
 ```
+
+Dark mode opts in with the `.dark` class on `<html>` or any ancestor of
+the components — the preset flips every token in a pair of selectors
+(`.dark`, and `.light` joining `:root`). Both blocks also declare
+`color-scheme`, so scrollbars, form-control interiors and autofill
+follow the theme. Add `.light` inside a dark section to force the light
+values back; the nearest ancestor class wins, so scopes nest in either
+direction. The preset never reads `prefers-color-scheme`: the app
+resolves a "system" setting itself and toggles the class. Caveats:
+
+- `.light` and `.dark` are reserved theme classes: don't use them on
+  elements for unrelated styling, or those elements silently re-theme
+  their subtree.
+- Dialog, Popover and Select portal to `<body>` (Base UI's
+  `FloatingPortal`), outside any scoped section, so they follow the
+  root theme rather than the section their trigger sits in. Toaster
+  does not portal — Sonner renders inline where `<Toaster />` is
+  mounted — so toasts follow the nearest themed ancestor of the mount
+  point.
+- An app's own `dark:` utilities still match inside a `.light` section
+  (they key off the `.dark` ancestor, not the nearest theme class), so
+  forced-light sections should be built from `--rixl-*` tokens, which
+  do re-resolve, rather than `dark:` overrides.
+- Token overrides redeclared unlayered at `:root` beat both theme blocks
+  in `@layer rixl-tokens` — in dark too. Redeclare the override under
+  `.dark` as well to keep it theme-aware.
 
 ```tsx
 import {Button} from "@rixl/ui/button";
@@ -101,9 +130,8 @@ condition automatically in `vite dev` — resolves each subpath to
 `packages/ui/src/**` for HMR. In `vite build` (production) the same
 imports fall through to `packages/ui/dist/**`.
 
-Toggle dark mode with the header button — that flips
-`document.documentElement.dataset.theme` so all `--rixl-*` tokens
-re-evaluate.
+Toggle dark mode with the header button — that flips the `.dark` /
+`.light` class on `<html>` so all `--rixl-*` tokens re-evaluate.
 
 ### Cloudflare deployment
 
@@ -191,5 +219,6 @@ Consumers override any token by redeclaring the variable:
 }
 ```
 
-Dark mode opts in with `data-theme="dark"` on any ancestor of the
-components — the preset flips every token in one selector.
+Dark mode opts in with the `.dark` class on any ancestor of the
+components — the preset flips every token in a pair of selectors
+(`.dark`, and `.light` joining `:root`).

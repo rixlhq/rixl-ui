@@ -51,7 +51,7 @@ async function renderDesktop(options?: {items?: number}) {
 }
 
 function setTheme(theme: "light" | "dark") {
-  document.documentElement.dataset.theme = theme;
+  document.documentElement.classList.add(theme);
 }
 
 function sidebarBorderToken() {
@@ -73,7 +73,7 @@ function container() {
 describe("Sidebar Browser Mode", () => {
   afterEach(() => {
     cleanup();
-    document.documentElement.removeAttribute("data-theme");
+    document.documentElement.classList.remove("light", "dark");
   });
 
   it.each(["light", "dark"] as const)("paints the desktop edge in --rixl-sidebar-border (%s)", async (theme) => {

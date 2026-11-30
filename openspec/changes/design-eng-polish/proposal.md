@@ -27,7 +27,7 @@ Several `@rixl/ui` components exhibited generic AI-generated UI tells ("hover ju
 ## Non-goals
 
 - Adding a runtime JavaScript spring animation dependency (such as `motion` / Framer Motion) to `@rixl/ui`; all component animations remain pure CSS transitions and keyframes driven by Base UI state attributes and `--rixl-*` tokens.
-- Changing consumer theme-switching strategies (`[data-theme="dark"]` remains opt-in at the root/ancestor level).
+- Changing consumer theme-switching strategies (the theme class remains opt-in at the root/ancestor level).
 - Modifying `Calendar` (react-day-picker) or `Toaster` (Sonner) upstream DOM structures beyond token wiring.
 
 ## Capabilities

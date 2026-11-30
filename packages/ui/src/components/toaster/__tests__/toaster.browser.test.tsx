@@ -8,7 +8,7 @@ const THEMES = ["light", "dark"] as const;
 
 // On <html>, where consumers usually put it; nested scopes are covered in src/styles/__tests__/theme-scope.browser.test.tsx.
 function renderToaster(theme: (typeof THEMES)[number], props: Parameters<typeof Toaster>[0] = {}) {
-  document.documentElement.setAttribute("data-theme", theme);
+  document.documentElement.classList.add(theme);
   return render(
     <div data-testid="theme-root" className="bg-rixl-bg h-96">
       <Toaster closeButton duration={Infinity} {...props} />
@@ -58,7 +58,7 @@ describe("Toaster Browser Mode", () => {
   afterEach(() => {
     toast.dismiss();
     cleanup();
-    document.documentElement.removeAttribute("data-theme");
+    document.documentElement.classList.remove("light", "dark");
   });
 
   for (const theme of THEMES) {
@@ -108,11 +108,32 @@ describe("Toaster Browser Mode", () => {
     });
   }
 
-  it("follows a data-theme change without remounting", async () => {
+  it("follows the theme of the section it is mounted in, not the root", async () => {
+    // Sonner renders its section inline at the mount point — no portal — so a Toaster inside a dark scope on a light page takes the dark tokens.
+    render(
+      <div className="dark">
+        <div data-testid="theme-root" className="bg-rixl-bg h-96">
+          <Toaster closeButton duration={Infinity} />
+        </div>
+      </div>
+    );
+    const style = getComputedStyle(await openToast("default"));
+    expect(style.backgroundColor).toBe(resolveColor("--rixl-surface"));
+    expect(style.color).toBe(resolveColor("--rixl-fg", "color"));
+    const probe = document.createElement("div");
+    probe.style.backgroundColor = "var(--rixl-surface)";
+    document.body.append(probe);
+    const rootSurface = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    expect(style.backgroundColor).not.toBe(rootSurface);
+  });
+
+  it("follows a theme class change without remounting", async () => {
     renderToaster("light");
     const element = await openToast("default");
     const light = getComputedStyle(element).backgroundColor;
-    document.documentElement.setAttribute("data-theme", "dark");
+    document.documentElement.classList.remove("light");
+    document.documentElement.classList.add("dark");
     expect(getComputedStyle(element).backgroundColor).not.toBe(light);
   });
 

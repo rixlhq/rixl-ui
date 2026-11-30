@@ -71,7 +71,7 @@ function tokenColor(token: string) {
 
 describe("Sidebar focus ring", () => {
   it.each(["light", "dark"] as const)("draws a 2px ring in --rixl-sidebar-ring on every focusable part (%s)", async (theme) => {
-    document.documentElement.dataset.theme = theme;
+    document.documentElement.classList.add(theme);
     await renderSidebar();
     const expectedColor = tokenColor("--rixl-sidebar-ring");
     for (const id of FOCUSABLES) {
@@ -82,6 +82,6 @@ describe("Sidebar focus ring", () => {
       await Promise.all(element.getAnimations().map((animation) => animation.finished));
       expect({id, ring: spreadRing(getComputedStyle(element).boxShadow)}).toEqual({id, ring: {color: expectedColor, width: 2}});
     }
-    delete document.documentElement.dataset.theme;
+    document.documentElement.classList.remove("light", "dark");
   });
 });

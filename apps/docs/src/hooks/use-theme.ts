@@ -28,12 +28,9 @@ export function useTheme(): [Theme, (next: Theme) => void] {
   useEffect(() => {
     const root = document.documentElement;
     const apply = () => {
-      if (theme === "system") {
-        const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
-        root.dataset.theme = prefersDark ? "dark" : "light";
-      } else {
-        root.dataset.theme = theme;
-      }
+      const resolved = theme === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+      root.classList.remove("light", "dark");
+      root.classList.add(resolved);
     };
     apply();
 

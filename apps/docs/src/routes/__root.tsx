@@ -10,7 +10,8 @@ if (legacy) location.replace("/" + legacy[1]);
 try {
   var theme = localStorage.getItem("rixl-ui-playground-theme");
   if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.dataset.theme = theme;
+  document.documentElement.classList.remove("light", "dark");
+  document.documentElement.classList.add(theme);
   if (localStorage.getItem("rixl-ui-playground-direction") === "rtl") document.documentElement.dir = "rtl";
 } catch {}`;
 
@@ -29,7 +30,7 @@ export const Route = createRootRoute({
 
 function RootDocument({children}: {children: ReactNode}) {
   return (
-    // The inline script sets data-theme and dir before React hydrates.
+    // The inline script sets the theme class and dir before React hydrates.
     <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
