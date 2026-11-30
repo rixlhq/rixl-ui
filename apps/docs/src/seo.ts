@@ -63,7 +63,7 @@ export function renderLlms(showcases: Showcase[]): string {
     "",
     `> ${HOME_DESCRIPTION}`,
     "",
-    'Install with `npm install @rixl/ui`, then `@import "@rixl/ui/preset.css";` once after `@import "tailwindcss";`.',
+    'Install with `npm install @rixl/ui @base-ui/react`, then `@import "@rixl/ui/preset.css";` once after `@import "tailwindcss";`.',
     "",
     "## Components",
     "",
