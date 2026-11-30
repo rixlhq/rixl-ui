@@ -7,6 +7,10 @@ describe("legacyHashPath", () => {
     expect(legacyHashPath("#/")).toBe("/");
   });
 
+  it("keeps the redirect on this site", () => {
+    expect(legacyHashPath("#//evil.example/x")).toBe("/evil.example/x");
+  });
+
   it("ignores in-page anchors", () => {
     expect(legacyHashPath("#docs-main")).toBeNull();
   });
