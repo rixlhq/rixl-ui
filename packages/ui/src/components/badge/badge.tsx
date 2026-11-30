@@ -13,7 +13,7 @@ import {feedbackTint, focusRing} from "../../lib/classes";
  * pass `render={<a href=".."/>}` for interactive badges).
  *
  * Class names swapped to `--rixl-*` tokens; dark:* variants dropped
- * (rixl handles dark via `[data-theme="dark"]`). The focus ring is the one
+ * (rixl handles dark via the `.dark` class). The focus ring is the one
  * every other interactive component draws.
  */
 const badgeVariants = cva(

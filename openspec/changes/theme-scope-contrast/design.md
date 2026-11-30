@@ -4,7 +4,7 @@
 
 Measured in Chromium (Vitest browser project, Tailwind 4 build of `preset.css`).
 
-**Nested scope.** A Button and a selected Card inside `<div data-theme="dark">` on a light page, against the same two under `<html data-theme="dark">`:
+**Nested scope.** A Button and a selected Card inside a dark-scoped `<div>` on a light page, against the same two under a dark-scoped `<html>`:
 
 | Property           | Nested before           | Under `<html>` dark (and nested after) |
 | ------------------ | ----------------------- | -------------------------------------- |
@@ -14,7 +14,7 @@ Measured in Chromium (Vitest browser project, Tailwind 4 build of `preset.css`).
 | Card text          | `oklch(0.2 0.01 265)`   | `oklch(0.96 0.003 264)`                |
 | Card border (ring) | `oklch(0.21 0 0 / 0.4)` | `oklch(0.83 0 0 / 0.5)`                |
 
-Cause: in a plain `@theme`, Tailwind emits `--color-rixl-surface: var(--rixl-surface)` on `:root`, and `bg-rixl-surface` reads `var(--color-rixl-surface)`. A custom property that holds a `var()` is substituted where it is declared, so every element inherits the `:root` result. `[data-theme="dark"]` below `:root` redeclares `--rixl-surface`, but the copy never sees it.
+Cause: in a plain `@theme`, Tailwind emits `--color-rixl-surface: var(--rixl-surface)` on `:root`, and `bg-rixl-surface` reads `var(--color-rixl-surface)`. A custom property that holds a `var()` is substituted where it is declared, so every element inherits the `:root` result. A dark-scope selector below `:root` redeclares `--rixl-surface`, but the copy never sees it.
 
 **Contrast.** axe `color-contrast` ratios before the change:
 
@@ -30,7 +30,7 @@ Only light fails. The only fill use of `--rixl-success` / `--rixl-warning` in `s
 | Decision                                                                                                                 | Why                                                                                                                                                                                                                                                                                                |
 | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Registrations that point at `--rixl-*` move to `@theme inline`; the sidebar duration and the animations stay in `@theme` | `inline` makes a utility emit `var(--rixl-surface)` instead of `var(--color-rixl-surface)`, so it resolves on the element. Keyframes and the literal sidebar duration do not read a token and gain nothing. Tailwind documents `@theme inline` for theme variables that reference other variables. |
-| `[data-theme="light"]` joins `:root` in declaring the light values                                                       | The preset had no light selector, so a light scope inside a dark page had nothing to restore the light values with.                                                                                                                                                                                |
+| `.light` joins `:root` in declaring the light values                                                                     | The preset had no light selector, so a light scope inside a dark page had nothing to restore the light values with.                                                                                                                                                                                |
 | Darken the light `--rixl-success` / `--rixl-warning` instead of adding `-text` tokens                                    | Every use is text next to a tint, and consumers use `text-rixl-success` for text too, so a separate text token would leave their existing classes failing. No fill uses the bright value. It costs no preset bytes (3.47 kB against a 3.5 kB limit).                                               |
 | Dark values equal the previous single values                                                                             | They already pass on dark (5.55 to 9.28), and the dark theme needs the lighter colour. The tokens now have a light and a dark value, as the token rules require.                                                                                                                                   |
 | Light values `oklch(0.48 0.12 145)` and `oklch(0.5 0.11 80)`                                                             | The lowest lightness that keeps 4.5:1 on the 15% badge tint with a margin and keeps the hue: a green and a dark amber.                                                                                                                                                                             |

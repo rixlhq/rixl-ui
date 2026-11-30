@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "@rixl/ui/preset.css";
 
+/* The app's own `dark:` utilities follow the same `.dark` class the preset reads. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
  * Tailwind v4 skips node_modules by default. In dev the docs app
  * consumes @rixl/ui from source (via the `development` export

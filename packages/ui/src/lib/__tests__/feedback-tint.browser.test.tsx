@@ -14,7 +14,7 @@ const TINT_TOLERANCE = 1;
 type Theme = (typeof THEMES)[number];
 
 async function renderFeedback(theme: Theme) {
-  document.documentElement.setAttribute("data-theme", theme);
+  document.documentElement.classList.add(theme);
   const view = render(
     <div data-testid="backdrop" className="bg-rixl-surface h-96 p-4">
       {(["destructive", "success", "warning"] as const).map((variant) => (
@@ -42,7 +42,7 @@ describe("feedback tints", () => {
   afterEach(() => {
     toast.dismiss();
     cleanup();
-    document.documentElement.removeAttribute("data-theme");
+    document.documentElement.classList.remove("light", "dark");
   });
 
   for (const theme of THEMES) {
@@ -66,7 +66,7 @@ describe("feedback tints", () => {
       });
 
       it("keeps a linked Badge's text at 4.5:1 while hovered", async () => {
-        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.classList.add(theme);
         const {getByTestId, getByText} = render(
           <div data-testid="backdrop" className="bg-rixl-surface p-4">
             <Badge variant="success" className="transition-none" render={<a href="#live">Live</a>} />

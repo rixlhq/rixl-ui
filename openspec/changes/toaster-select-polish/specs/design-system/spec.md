@@ -4,11 +4,11 @@
 
 ### Requirement: Toaster follows the rixl theme through tokens
 
-`Toaster` SHALL colour toasts from `--rixl-*` tokens, so toasts change with `[data-theme]` without a React re-render and without a `theme` prop.
+`Toaster` SHALL colour toasts from `--rixl-*` tokens, so toasts change with the `.dark` / `.light` theme classes without a React re-render and without a `theme` prop.
 
 #### Scenario: Light and dark default toast
 
-- **WHEN** a default toast is open under a light ancestor and the ancestor then gets `data-theme="dark"`
+- **WHEN** a default toast is open under a light ancestor and the ancestor then gains the `dark` class
 - **THEN** the toast background equals the resolved `--rixl-surface` in each theme and the two values differ
 
 ### Requirement: Toaster feedback types use feedback tokens

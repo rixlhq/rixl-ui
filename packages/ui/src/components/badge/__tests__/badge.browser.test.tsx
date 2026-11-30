@@ -32,7 +32,7 @@ async function focusRing(element: HTMLElement) {
 describe("Badge Browser Mode", () => {
   afterEach(() => {
     cleanup();
-    document.documentElement.removeAttribute("data-theme");
+    document.documentElement.classList.remove("light", "dark");
   });
 
   it("draws the outline variant's border in the border token colour", () => {
@@ -69,7 +69,7 @@ describe("Badge Browser Mode", () => {
 
   for (const theme of ["light", "dark"]) {
     it(`has no WCAG 2.2 AA violations across every variant in the ${theme} theme`, async () => {
-      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.classList.add(theme);
       render(
         <div className="flex flex-wrap gap-2 bg-rixl-bg p-4">
           <Badge>Default</Badge>

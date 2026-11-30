@@ -10,7 +10,7 @@ import {ControlField} from "../label/control-field";
  *
  * Ported from dashboard's shadcn Switch (Base UI Switch). Class names
  * swapped to `--rixl-*` tokens; `dark:*` variants dropped — rixl
- * re-evaluates every token under `[data-theme="dark"]`.
+ * re-evaluates every token under `.dark`.
  *
  * With a `label` the control renders inside a Base UI `Field`, whose label
  * encloses it; without one it is the bare control, which the app names with

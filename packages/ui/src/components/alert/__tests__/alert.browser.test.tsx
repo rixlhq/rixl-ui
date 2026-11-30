@@ -16,7 +16,7 @@ function renderLongTitle() {
 describe("Alert Browser Mode", () => {
   afterEach(() => {
     cleanup();
-    document.documentElement.removeAttribute("data-theme");
+    document.documentElement.classList.remove("light", "dark");
   });
 
   it("wraps a long title onto more than one line", () => {
@@ -46,7 +46,7 @@ describe("Alert Browser Mode", () => {
 
   for (const theme of ["light", "dark"]) {
     it(`has no WCAG 2.2 AA violations across every variant in the ${theme} theme`, async () => {
-      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.classList.add(theme);
       render(
         <div className="flex flex-col gap-4 bg-rixl-bg p-4">
           <Alert>

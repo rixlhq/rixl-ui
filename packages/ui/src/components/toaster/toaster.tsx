@@ -11,7 +11,7 @@ const FEEDBACK_BORDER_SHARE = "30%";
 const FEEDBACK_TEXT_SHARE = "55%";
 
 /**
- * Background, border and text for one feedback colour, all derived from tokens so they follow `[data-theme]`.
+ * Background, border and text for one feedback colour, all derived from tokens so they follow the `.dark` / `.light` theme classes.
  * The fill and border mix in srgb, the space a Tailwind alpha tint blends in, so they match Alert and
  * Badge; the text mixes in oklab, where a darker shade keeps the hue.
  */
@@ -80,7 +80,7 @@ function mergeClassNames(consumer: ToastClassNames = {}): ToastClassNames {
  * Re-exports sonner's Toaster and toast; consumers use
  * `<Toaster />` once at app root and call `toast()` anywhere.
  *
- * Colours come from tokens, so toasts follow `[data-theme="dark"]` without a
+ * Colours come from tokens, so toasts follow the `.dark` class without a
  * `theme` prop. Rich colours are on; pass `richColors={false}` for neutral
  * success, error and warning toasts. Sonner's own enter, exit and stack motion
  * is left as it ships.
