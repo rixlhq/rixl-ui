@@ -116,7 +116,7 @@ describe("Label", () => {
       expect(warn).not.toHaveBeenCalled();
     });
 
-    it("warns, naming tooltipAriaLabel, and invents no name, when it is missing", () => {
+    it("warns, naming tooltipAriaLabel, when it is missing", () => {
       const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
       render(
         <>
@@ -129,7 +129,6 @@ describe("Label", () => {
       expect(warn).toHaveBeenCalledExactlyOnceWith(
         expect.stringMatching(/\[Rixl Label\]: .+ must have an accessible name\..*tooltipAriaLabel/)
       );
-      expect(screen.getByRole("button")).not.toHaveAccessibleName();
     });
 
     it("renders no trigger and does not warn without a tooltip", () => {

@@ -50,7 +50,7 @@ describe("Tabs in RTL", () => {
   it("follows the active tab when it changes", async () => {
     renderTabs();
     await userEvent.click(page.getByRole("tab", {name: "Overview"}));
-    await expect.poll(() => Math.round(rect(indicator()).left - rect(tab("Overview")).left)).toBe(0);
+    await expect.poll(() => Math.abs(Math.round(rect(indicator()).left - rect(tab("Overview")).left))).toBe(0);
   });
 
   it("moves focus to the next tab with ArrowLeft", async () => {

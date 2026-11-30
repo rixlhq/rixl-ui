@@ -1,5 +1,5 @@
 import type {ReactElement} from "react";
-import {render, screen} from "@testing-library/react";
+import {cleanup, render, screen} from "@testing-library/react";
 import {afterEach, describe, expect, it, vi} from "vitest";
 import {InputGroup, InputGroupInput} from "../../input-group";
 import {RixlLocaleProvider} from "../../locale";
@@ -36,7 +36,10 @@ const fields: [string, (tooltipName?: string, labelTooltip?: string) => ReactEle
   ],
 ];
 
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
 
 describe.each(fields)("%s field chrome", (name, field) => {
   it("names the tooltip trigger from labelTooltipAriaLabel", () => {
