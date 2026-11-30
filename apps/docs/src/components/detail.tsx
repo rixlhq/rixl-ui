@@ -1,9 +1,9 @@
+import {Link} from "@tanstack/react-router";
 import {memo, useId, useRef, useState} from "react";
 import {Label} from "@rixl/ui/label";
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@rixl/ui/select";
 import {Switch} from "@rixl/ui/switch";
 import {Tabs, TabsList, TabsTrigger} from "@rixl/ui/tabs";
-import {showcaseHref} from "../hooks/use-route";
 import {byTitle, showcaseImport, showcases} from "../showcases/registry";
 import {CopyButton} from "./copy-button";
 import {CodePreview} from "./code-preview";
@@ -67,17 +67,17 @@ export const Detail = memo(function Detail({showcase}: {showcase: Showcase}) {
         ) : null}
         <nav aria-label="Adjacent components" className="docs-pagination">
           {previous ? (
-            <a href={showcaseHref(previous.path)}>
+            <Link to="/$path" params={{path: previous.path}}>
               <span>Previous</span>← {previous.title}
-            </a>
+            </Link>
           ) : (
             <span />
           )}
           {next ? (
-            <a href={showcaseHref(next.path)} className="text-right">
+            <Link to="/$path" params={{path: next.path}} className="text-right">
               <span>Next</span>
               {next.title} →
-            </a>
+            </Link>
           ) : null}
         </nav>
       </div>
@@ -94,7 +94,7 @@ export const Detail = memo(function Detail({showcase}: {showcase: Showcase}) {
             {example.title}
           </button>
         ))}
-        <a href={showcaseHref()}>← All components</a>
+        <Link to="/">← All components</Link>
       </aside>
     </div>
   );

@@ -3,19 +3,22 @@ import {createRoot} from "react-dom/client";
 import {afterEach, beforeEach, describe, expect, it} from "vite-plus/test";
 import {page, userEvent} from "vite-plus/test/browser";
 import axe from "axe-core";
-import {App} from "../../App";
+import {RouterProvider} from "@tanstack/react-router";
+import {loadDocsRouter} from "../../__tests__/render-docs";
 import {showcases} from "../../showcases/registry";
 import "../../styles.css";
 
 let container: HTMLDivElement;
 let root: ReturnType<typeof createRoot>;
-beforeEach(() => {
-  window.history.replaceState(null, "", "/button");
+async function mount(url: string) {
+  window.history.replaceState(null, "", url);
   container = document.createElement("div");
   document.body.append(container);
   root = createRoot(container);
-  flushSync(() => root.render(<App />));
-});
+  const router = await loadDocsRouter();
+  flushSync(() => root.render(<RouterProvider router={router} />));
+}
+beforeEach(() => mount("/button"));
 afterEach(() => {
   flushSync(() => root.unmount());
   container.remove();
@@ -135,6 +138,28 @@ describe("showcase navigation", () => {
     await expect.element(page.getByRole("heading", {name: "Sizes", exact: true})).toBeInViewport();
     await expect.poll(() => page.getByRole("region", {name: "Sizes", exact: true}).element().contains(document.activeElement)).toBe(true);
   });
+  it("redirects an old hash link opened on a page that is already loaded", async () => {
+    window.location.hash = "#/switch";
+    await expect.element(page.getByRole("heading", {name: "Switch", exact: true})).toBeVisible();
+    expect(window.location.pathname).toBe("/switch");
+    expect(window.location.hash).toBe("");
+  });
+  it("shows a noindex 404 page for an unknown path", async () => {
+    window.history.pushState(null, "", "/nope");
+    window.dispatchEvent(new PopStateEvent("popstate"));
+    await expect.element(page.getByRole("heading", {name: "Page not found", exact: true})).toBeVisible();
+    await expect.poll(() => document.title).toBe("Page not found · Rixl UI");
+    expect(document.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("noindex");
+    expect(document.querySelector("[aria-current='page']")).toBeNull();
+    expect(document.querySelector("header a[href='/']")?.textContent).toBe("Components");
+  });
+  it("keeps the head metadata in step with in-app navigation", async () => {
+    await page.viewport(1440, 900);
+    await page.getByRole("link", {name: "Dialog", exact: true}).click();
+    await expect.poll(() => document.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe("https://ui.rixl.com/dialog");
+    expect(document.title).toBe("Dialog · Rixl UI");
+    expect(document.querySelector('meta[property="og:url"]')?.getAttribute("content")).toBe("https://ui.rixl.com/dialog");
+  });
   it("lists the providers in their own sidebar group, apart from the components", async () => {
     await page.viewport(1280, 900);
     const groupLinks = (label: string) => {
@@ -145,6 +170,17 @@ describe("showcase navigation", () => {
     expect(groupLinks("Providers")).toEqual(["Direction", "Locale"]);
     expect(groupLinks("Components")).not.toContain("Direction");
     expect(groupLinks("Components")).not.toContain("Locale");
+  });
+});
+
+describe("legacy hash links", () => {
+  it("redirects an old hash link to the matching path on load", async () => {
+    flushSync(() => root.unmount());
+    container.remove();
+    await mount("/#/switch");
+    await expect.element(page.getByRole("heading", {name: "Switch", exact: true})).toBeVisible();
+    expect(window.location.pathname).toBe("/switch");
+    expect(window.location.hash).toBe("");
   });
 });
 

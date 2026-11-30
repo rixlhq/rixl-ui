@@ -2,13 +2,13 @@
 
 ## 1. Routing
 
-- [x] 1.1 Replace hash routes with path routes, legacy `#/` redirect, click interception and a 404 view. Evidence: `src/hooks/__tests__/use-route.test.tsx` and the updated `navigation.browser.test.tsx` pass.
+- [x] 1.1 Move the docs app to TanStack Start file routes with a legacy `#/` redirect and a 404 view. Evidence: `src/__tests__/routing.test.tsx` and `navigation.browser.test.tsx` (sidebar clicks, head tags after navigation, 404 noindex, `#/switch` on load and on `hashchange`) pass.
 
 ## 2. Pre-render and crawler files
 
-- [x] 2.1 Add the SSR entry, prerender script and hydration entry; make theme, direction and date-picker rendering hydration-stable. Evidence: `src/__tests__/prerender.browser.test.tsx` hydrates all 37 pages with no recoverable error, including a date-picker page rendered with the clock set to 2020-01-15; example code is in the static HTML (hidden until the Code tab is chosen) and markup is inserted with a replacer function so `$&` stays literal.
-- [x] 2.2 Generate per-page head tags (kept in sync by `applyHead` after client navigation), `robots.txt`, `sitemap.xml` and `llms.txt`. Evidence: `src/__tests__/seo.test.ts`; measured `dist/` after `vpr docs:build`: 37 HTML files plus the three crawler files.
-- [x] 2.3 Configure Cloudflare asset handling. Evidence: local `wrangler dev` on the build returned 200 for `/` and `/button`, 307 from `/button/` and `/button.html` to `/button`, 404 with the "Page not found" title for `/nope`, and 200 for `/robots.txt`, `/sitemap.xml` and `/llms.txt`; `vpr cf:deploy --dry-run` read 43 asset files.
+- [x] 2.1 Pre-render with `tanstackStart({prerender, pages, spa})`; make theme, direction, sorting, number formatting and date-picker rendering hydration-stable. Evidence: Playwright against `wrangler dev` hydrates all 36 sitemap pages in en-US, cs-CZ, de-DE and ar-EG with no console error and the pre-rendered `<h1>` kept, and `/date-picker` with the clock at 2031-06-15; `/button` HTML contains the example code in a `hidden` `<pre>`; `sort.test.ts` and `number-locale.browser.test.tsx` pass.
+- [x] 2.2 Per-page `head()` tags and the `robots.txt`, `sitemap.xml` and `llms.txt` server routes. Evidence: `src/__tests__/seo.test.ts`; measured `dist/client` after `vpr docs:build`: 37 HTML files (36 pages and `404.html`) plus the three crawler files, 36 sitemap URLs.
+- [x] 2.3 Configure Cloudflare asset handling. Evidence: local `wrangler dev` on the build returned 200 for `/` and `/button`, 307 from `/button/` and `/button.html` to `/button`, 404 with the "Page not found" title for `/nope`, and 200 for `/robots.txt`, `/sitemap.xml` and `/llms.txt`; `/_shell` returns 404.
 
 ## 3. Integration
 

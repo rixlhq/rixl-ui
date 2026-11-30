@@ -4,7 +4,7 @@ export default defineConfig({
   lint: {
     plugins: ["react", "react-perf", "typescript", "jsx-a11y"],
     jsPlugins: [{name: "vite-plus", specifier: "vite-plus/oxlint-plugin"}],
-    ignorePatterns: ["**/dist/**", "**/__tests__/**", "**/*.test.ts", "**/*.test.tsx"],
+    ignorePatterns: ["**/dist/**", "**/__tests__/**", "**/*.test.ts", "**/*.test.tsx", "**/routeTree.gen.ts"],
     rules: {
       "react/react-in-jsx-scope": "off",
       "typescript/no-explicit-any": "error",
@@ -39,6 +39,7 @@ export default defineConfig({
     ignorePatterns: [
       "**/dist/**",
       "**/node_modules/**",
+      "**/routeTree.gen.ts",
       "openapi.yaml",
       "packages/ui/CHANGELOG.md",
       "packages/ui/.release-please-manifest.json",
