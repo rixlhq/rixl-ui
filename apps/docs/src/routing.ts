@@ -2,10 +2,9 @@ import type {Showcase} from "./showcases/registry";
 
 /** Maps a link from the old hash router (`#/button`) to its path; `null` for anything else, such as `#docs-main`. */
 export function legacyHashPath(hash: string): string | null {
-  if (!hash.startsWith("#/")) return null;
-  // Leading slashes are dropped too: "#//evil.example" must not become the protocol-relative "//evil.example".
-  const path = hash.slice(2).replace(/^\/+|\/+$/g, "");
-  return path ? `/${path}` : "/";
+  // Only a page slug: anything else, such as "#//evil.example", could leave the site.
+  const slug = /^#\/([a-z0-9-]*)\/?$/.exec(hash)?.[1];
+  return slug === undefined ? null : `/${slug}`;
 }
 
 export function matchesShowcase(showcase: Showcase, query: string): boolean {

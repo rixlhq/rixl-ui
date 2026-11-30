@@ -8,7 +8,9 @@ describe("legacyHashPath", () => {
   });
 
   it("keeps the redirect on this site", () => {
-    expect(legacyHashPath("#//evil.example/x")).toBe("/evil.example/x");
+    expect(legacyHashPath("#//evil.example/x")).toBeNull();
+    expect(legacyHashPath("#/\\evil.example")).toBeNull();
+    expect(legacyHashPath("#/button/")).toBe("/button");
   });
 
   it("ignores in-page anchors", () => {
