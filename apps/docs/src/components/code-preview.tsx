@@ -1,7 +1,7 @@
 const codeTokens =
   /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`|<\/?[A-Za-z][\w.]*|\b(?:import|from|export|const|return|function|true|false|null)\b)/g;
 
-/** `hidden` keeps the source in the page, for crawlers and find-in-page, while the preview is showing. */
+/** `hidden` keeps the source in the page, for crawlers that do not run JavaScript, while the preview is showing. */
 export function CodePreview({code, hidden = false}: {code: string; hidden?: boolean}) {
   const parts = code.split(codeTokens);
   return (

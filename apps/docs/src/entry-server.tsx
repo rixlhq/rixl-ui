@@ -16,11 +16,16 @@ export function renderApp(pathname: string): string {
   );
 }
 
+/** Puts the head tags and app markup into the template literally; a string replacement would expand `$&` and similar patterns. */
+export function fillTemplate(template: string, head: string, html: string): string {
+  return template.replace("<!--app-head-->", () => head).replace("<!--app-html-->", () => html);
+}
+
 /** Every file the build adds to `dist/`, given the client build's `index.html`. */
 export function prerender(template: string): PrerenderedFile[] {
   const pages = sitePages(showcases).map((page) => ({
     file: page.pathname === "/" ? "index.html" : `${page.pathname.slice(1)}.html`,
-    contents: template.replace("<!--app-head-->", () => renderHead(page)).replace("<!--app-html-->", () => renderApp(page.pathname)),
+    contents: fillTemplate(template, renderHead(page), renderApp(page.pathname)),
   }));
   return [
     ...pages,

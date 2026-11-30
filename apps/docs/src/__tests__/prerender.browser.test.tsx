@@ -2,7 +2,7 @@ import {act} from "react";
 import {hydrateRoot} from "react-dom/client";
 import {afterAll, afterEach, beforeAll, describe, expect, it, vi} from "vite-plus/test";
 import {App} from "../App";
-import {prerender, renderApp} from "../entry-server";
+import {fillTemplate, prerender, renderApp} from "../entry-server";
 import {showcases} from "../showcases/registry";
 import "../styles.css";
 
@@ -57,9 +57,8 @@ describe("pre-rendered pages", () => {
   });
 
   it("inserts rendered markup literally, even when it contains replacement patterns", () => {
-    const [index] = prerender("<!--app-head--><!--app-html-->$&");
-    expect(index!.contents.endsWith("$&")).toBe(true);
-    expect(index!.contents).not.toContain("<!--app-html-->");
+    const filled = fillTemplate("<head><!--app-head--></head><div><!--app-html--></div>", "<title>$&</title>", "<pre>$$ $' $`</pre>");
+    expect(filled).toBe("<head><title>$&</title></head><div><pre>$$ $' $`</pre></div>");
   });
 
   it("keeps the head metadata in step with in-app navigation", async () => {
