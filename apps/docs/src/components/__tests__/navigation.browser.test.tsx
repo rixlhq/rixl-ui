@@ -50,10 +50,7 @@ describe("showcase navigation", () => {
     await page.viewport(1440, 900);
     await page.getByRole("link", {name: "Checkbox", exact: true}).click();
     await expect.element(page.getByRole("heading", {name: "Checkbox", exact: true})).toHaveFocus();
-    flushSync(() => {
-      window.history.pushState(null, "", "/");
-      window.dispatchEvent(new PopStateEvent("popstate"));
-    });
+    await page.getByRole("link", {name: "Overview", exact: true}).click();
     await expect.element(page.getByRole("heading", {name: "Components", exact: true})).toHaveFocus();
   });
   it("focuses the new page after the mobile sidebar closes", async () => {

@@ -34,6 +34,19 @@ describe("pre-rendered pages", () => {
     expect(await hydrate(pathname)).toEqual([]);
   });
 
+  it("leaves focus where the visitor put it before hydration", async () => {
+    window.history.replaceState(null, "", "/button");
+    container = document.createElement("div");
+    container.innerHTML = renderApp("/button");
+    document.body.append(container);
+    const link = container.querySelector<HTMLAnchorElement>("#docs-main a[href]")!;
+    link.focus();
+    const root = await act(async () => hydrateRoot(container!, <App />));
+    unmount = () => act(() => root.unmount());
+    expect(link.isConnected).toBe(true);
+    expect(document.activeElement).toBe(link);
+  });
+
   it("puts the component heading and description in the static HTML", () => {
     const html = renderApp("/dialog");
     expect(html).toContain('<h1 tabindex="-1">Dialog</h1>');
