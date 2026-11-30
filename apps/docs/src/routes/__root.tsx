@@ -3,8 +3,10 @@ import {createRootRoute, HeadContent, Scripts} from "@tanstack/react-router";
 import {DocsLayout, NotFound} from "../components/layout";
 import appCss from "../styles.css?url";
 
-// Applies the saved theme and direction before the page paints; keys match src/hooks/use-theme.ts and use-direction.ts.
-const restorePreferences = `try {
+// Before the page paints: loads the page an old `#/<path>` link points at, so React never hydrates the wrong page, then applies
+// the saved theme and direction (keys match src/hooks/use-theme.ts and use-direction.ts).
+const restorePreferences = `if (location.hash.indexOf("#/") === 0) location.replace("/" + location.hash.slice(2).replace(/\\/+$/, ""));
+try {
   var theme = localStorage.getItem("rixl-ui-playground-theme");
   if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   document.documentElement.dataset.theme = theme;
