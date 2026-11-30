@@ -10,7 +10,8 @@ export const description = "Show how far a task has progressed.";
 export function Showcase() {
   return (
     <div className="w-full max-w-64 space-y-3">
-      <Progress label="Uploading assets" value={64} />
+      {/* A fixed locale keeps the pre-rendered "64%" the same in every browser. */}
+      <Progress label="Uploading assets" value={64} locale="en" />
       <p className="text-xs text-rixl-fg-muted">16 of 25 files</p>
     </div>
   );
@@ -20,7 +21,7 @@ function LabelExample() {
   return (
     <Group label="Label and value">
       <div className="flex w-full max-w-sm flex-col gap-4">
-        <Progress label="Storage used" value={65} />
+        <Progress label="Storage used" value={65} locale="en" />
         <Progress label="API requests" value={75} customValue="750 / 1,000" />
         <Progress label="Progress" value={40} showValue={false} />
       </div>
@@ -85,7 +86,7 @@ export const examples: Example[] = [
     description:
       "label names the bar and shows above it with the value. showValue={false} hides the value; customValue replaces its text. Without a label, set aria-label or aria-labelledby: Progress warns in development otherwise.",
     render: LabelExample,
-    code: `<Progress label="Storage used" value={65} />
+    code: `<Progress label="Storage used" value={65} locale="en" />
 <Progress label="API requests" value={75} customValue="750 / 1,000" />
 <Progress label="Progress" value={40} showValue={false} />`,
   },
