@@ -153,6 +153,12 @@ describe("showcase navigation", () => {
     expect(document.querySelector("[aria-current='page']")).toBeNull();
     expect(document.querySelector("header a[href='/']")?.textContent).toBe("Components");
   });
+  it("shows the 404 page, not a component, for a path with extra segments", async () => {
+    window.history.pushState(null, "", "/button/extra");
+    window.dispatchEvent(new PopStateEvent("popstate"));
+    await expect.element(page.getByRole("heading", {name: "Page not found", exact: true})).toBeVisible();
+    expect(document.querySelector('link[rel="canonical"]')).toBeNull();
+  });
   it("keeps the head metadata in step with in-app navigation", async () => {
     await page.viewport(1440, 900);
     await page.getByRole("link", {name: "Dialog", exact: true}).click();

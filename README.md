@@ -129,7 +129,7 @@ JavaScript see each page's content and metadata. Pages live at paths such as
 and the sitemap is `SITE_URL` in `apps/docs/src/seo.ts`.
 
 The docs Wrangler config serves `dist/client` directly, with no Worker script.
-`/button` serves `button.html`, and unknown paths get `404.html` (the app shell) with status 404.
+`/button` serves `button.html`, and unknown paths get `404.html` (the pre-rendered "Page not found" view) with status 404.
 Custom domains remain managed in Cloudflare. Disable any duplicate Cloudflare
 Git build for this project when using the GitHub Actions deployment.
 

@@ -1,5 +1,5 @@
 import {useEffect, useRef} from "react";
-import {Link, Outlet, useLocation, useRouter, useRouterState} from "@tanstack/react-router";
+import {Link, Outlet, useLocation, useParams, useRouter, useRouterState} from "@tanstack/react-router";
 import {DirectionProvider} from "@rixl/ui/direction-provider";
 import {SidebarInset, SidebarProvider} from "@rixl/ui/sidebar";
 import {Toaster} from "@rixl/ui/toaster";
@@ -7,17 +7,17 @@ import {Header} from "./header";
 import {AppSidebar} from "./sidebar";
 import {useDirection} from "../hooks/use-direction";
 import {useTheme} from "../hooks/use-theme";
-import {legacyHashPath, resolveRoute} from "../routing";
+import {legacyHashPath} from "../routing";
 import {NOT_FOUND_TITLE} from "../seo";
-import {showcases} from "../showcases/registry";
+import {findShowcase, showcases} from "../showcases/registry";
 
 export function DocsLayout() {
   const [theme, setTheme] = useTheme();
   const [direction, setDirection] = useDirection();
   const router = useRouter();
-  const pathname = useLocation({select: (location) => location.pathname});
-  const route = resolveRoute(showcases, pathname);
-  const active = route.kind === "showcase" ? route.showcase : null;
+  const home = useLocation({select: (location) => location.pathname === "/"});
+  const path = useParams({strict: false, select: (params) => params.path});
+  const active = (path && findShowcase(path)) || null;
   const mainRef = useRef<HTMLElement>(null);
 
   // Hydration keeps the visitor's focus on the static page; only a finished navigation moves it to the new heading.
@@ -53,7 +53,7 @@ export function DocsLayout() {
         >
           Skip to content
         </a>
-        <AppSidebar showcases={showcases} activePath={route.kind === "home" ? "" : active?.path} />
+        <AppSidebar showcases={showcases} activePath={home ? "" : active?.path} />
         <SidebarInset>
           <Header
             theme={theme}
@@ -61,7 +61,7 @@ export function DocsLayout() {
             direction={direction}
             onDirectionChange={setDirection}
             active={active}
-            home={route.kind === "home"}
+            home={home}
           />
           <main ref={mainRef} id="docs-main" className="docs-main" tabIndex={-1}>
             <Outlet />
