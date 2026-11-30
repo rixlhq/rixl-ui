@@ -15,13 +15,13 @@ import {
   SidebarRail,
 } from "@rixl/ui/sidebar";
 import {showcaseHref} from "../hooks/use-route";
-import type {Showcase} from "../showcases/registry";
+import {byTitle, type Showcase} from "../showcases/registry";
 
 /** `activePath` is the current showcase's path, `""` on the overview, or undefined on the 404 page. */
 export const AppSidebar = memo(function AppSidebar({showcases, activePath}: {showcases: Showcase[]; activePath?: string}) {
   const {setOpenMobile} = useSidebar();
   const [components, providers] = useMemo(() => {
-    const sorted = [...showcases].sort((a, b) => a.title.localeCompare(b.title));
+    const sorted = [...showcases].sort(byTitle);
     return [sorted.filter((s) => !s.group), sorted.filter((s) => s.group === "providers")];
   }, [showcases]);
 

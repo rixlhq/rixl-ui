@@ -4,7 +4,7 @@ import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@ri
 import {Switch} from "@rixl/ui/switch";
 import {Tabs, TabsList, TabsTrigger} from "@rixl/ui/tabs";
 import {showcaseHref} from "../hooks/use-route";
-import {showcaseImport, showcases} from "../showcases/registry";
+import {byTitle, showcaseImport, showcases} from "../showcases/registry";
 import {CopyButton} from "./copy-button";
 import {CodePreview} from "./code-preview";
 import type {Control, ControlValue, Example, Showcase} from "../showcases/registry";
@@ -13,7 +13,7 @@ export const Detail = memo(function Detail({showcase}: {showcase: Showcase}) {
   const {examples} = showcase;
 
   const jumpTarget = useRef<HTMLElement>(null);
-  const sorted = [...showcases].sort((a, b) => a.title.localeCompare(b.title));
+  const sorted = [...showcases].sort(byTitle);
   const index = sorted.findIndex((item) => item.path === showcase.path);
   const previous = sorted[index - 1];
   const next = sorted[index + 1];
