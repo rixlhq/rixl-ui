@@ -32,5 +32,5 @@ Social preview images, structured data (JSON-LD), per-example deep links, and se
 ## Acceptance
 
 - `vpr docs:build` writes one HTML file per showcase plus `index.html`, `404.html`, `robots.txt`, `sitemap.xml` and `llms.txt`, and each page's HTML contains its heading and description without JavaScript.
-- Every pre-rendered page hydrates without a mismatch.
+- Every page in the sitemap hydrates without a mismatch.
 - `/#/button` ends on `/button`; in-app links navigate without a full reload.

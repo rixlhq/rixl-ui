@@ -7,7 +7,10 @@ const HOME_DESCRIPTION =
 
 export type Page = {pathname: string; title: string; description: string};
 
-export const NOT_FOUND_TITLE = `Page not found · ${SITE_NAME}`;
+/** The `head()` of every route that shows the "Page not found" view. */
+export function notFoundHead() {
+  return {meta: [{title: `Page not found · ${SITE_NAME}`}, {name: "robots", content: "noindex"}]};
+}
 
 export function homePage(): Page {
   return {pathname: "/", title: `Components · ${SITE_NAME}`, description: HOME_DESCRIPTION};

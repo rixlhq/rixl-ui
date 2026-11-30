@@ -1,13 +1,13 @@
 import {createFileRoute} from "@tanstack/react-router";
 import {Detail} from "../components/detail";
 import {NotFound} from "../components/layout";
-import {pageHead, showcasePage} from "../seo";
+import {notFoundHead, pageHead, showcasePage} from "../seo";
 import {findShowcase} from "../showcases/registry";
 
 export const Route = createFileRoute("/$path")({
   head: ({params}) => {
     const showcase = findShowcase(params.path);
-    return showcase ? pageHead(showcasePage(showcase)) : {};
+    return showcase ? pageHead(showcasePage(showcase)) : notFoundHead();
   },
   component: ShowcasePage,
 });

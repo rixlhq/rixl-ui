@@ -88,6 +88,7 @@ function NavGroup({label, items, activePath, onNavigate}: {label: string; items:
                   <Link
                     to="/$path"
                     params={{path: s.path}}
+                    activeOptions={{exact: true}}
                     aria-label={s.title}
                     aria-current={s.path === activePath ? "page" : undefined}
                     onClick={onNavigate}

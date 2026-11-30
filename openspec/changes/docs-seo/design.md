@@ -32,7 +32,7 @@ Verified against source: before this change the docs app was a client-only Vite+
 - The site URL `https://ui.rixl.com` is a constant in `src/seo.ts`; a domain change needs that edit.
 - Each page's HTML carries the full sidebar and examples (about 165 KB uncompressed), which is the content crawlers need.
 - Showcases that read the clock, locale or browser APIs during render must stay hydration-safe. The tests render routes through a plain router without TanStack Start, so `vp test` and CI don't catch a hydration mismatch; the Playwright check against the build recorded in tasks.md was run by hand and is not in the repo.
-- An unknown path is served `404.html`, which was rendered for `/404`; the client renders it for its own path, so React logs a recoverable mismatch (#418) and re-renders that page. The end state is right, and the page is not indexed.
+- An unknown path is served `404.html`, rendered for `/404` through the same `/$path` route, so `/nope` hydrates cleanly. Paths with more segments (`/button/extra`) render through `/$`, so React logs a recoverable mismatch (#418) and re-renders that page. On an unknown path the live head ends up with the not-found `<title>` and `noindex` twice, and one copy stays after navigating away in the app; crawlers fetch each URL fresh, so indexing is unaffected.
 
 ## Migration Plan
 
