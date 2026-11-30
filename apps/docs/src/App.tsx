@@ -20,10 +20,14 @@ export function App({location}: {location?: string}) {
   const active = route.kind === "showcase" ? route.showcase : null;
   const mainRef = useRef<HTMLElement>(null);
 
+  // Hydration keeps the visitor's scroll and focus on the static page; only later route changes reset them.
+  const shownRoute = useRef(route);
   useEffect(() => {
+    applyHead(routePage(route));
+    if (shownRoute.current === route) return;
+    shownRoute.current = route;
     window.scrollTo({top: 0});
     mainRef.current?.querySelector("h1")?.focus({preventScroll: true});
-    applyHead(routePage(route));
   }, [route]);
 
   return (
