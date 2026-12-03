@@ -30,8 +30,7 @@ export function Showcase() {
   );
 }
 
-function UncontrolledExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function UncontrolledExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Collapsible className="w-full max-w-sm">
       <CollapsibleTrigger render={<Button variant="outline">Toggle section</Button>} />
@@ -51,8 +50,7 @@ function UncontrolledExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function ControlledExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function ControlledExample(_props: {state: Record<string, ControlValue>}) {
   const [open, setOpen] = useState(false);
   return (
     <div className="grid gap-2">
@@ -96,8 +94,7 @@ const multipleItems = [
   {title: "Warranty", body: "Every order includes a two-year warranty."},
 ];
 
-function MultipleItemsExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function MultipleItemsExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <div className="grid gap-2">
       {multipleItems.map((item) => (
@@ -112,8 +109,7 @@ function MultipleItemsExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function AccordionExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function AccordionExample(_props: {state: Record<string, ControlValue>}) {
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
   return (
     <div className="grid gap-2">

@@ -19,13 +19,11 @@ function BasicExample(props: {state: Record<string, ControlValue>}) {
   return <Empty title="No media" description="Upload your first asset to see it here." size={size} />;
 }
 
-function WithActionExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function WithActionExample(_props: {state: Record<string, ControlValue>}) {
   return <Empty title="No projects" description="Create a project to organize your work." action={<Button>New project</Button>} />;
 }
 
-function WithCommandExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function WithCommandExample(_props: {state: Record<string, ControlValue>}) {
   return <Empty title="No apps yet" description="Create your first app from the terminal." commandLine="npm create rixl" />;
 }
 

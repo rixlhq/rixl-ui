@@ -11,13 +11,11 @@ export function Showcase() {
   return <CopyBlock title="API Key" text="sk_live_51H3xQ9kP2e0R8m" className="w-full max-w-md" />;
 }
 
-function ValueExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function ValueExample(_props: {state: Record<string, ControlValue>}) {
   return <CopyBlock title="API Key" text="sk_live_51H3xQ9kP2e0R8m" className="w-full max-w-md" />;
 }
 
-function CustomContentExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function CustomContentExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <CopyBlock title="Endpoint" text="https://api.rixl.com/v1/media" className="w-full max-w-md">
       <span className="p-2 font-mono text-sm whitespace-nowrap text-rixl-fg">https://api.rixl.com/v1/media</span>
@@ -25,8 +23,7 @@ function CustomContentExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function SizesExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function SizesExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <div className="flex w-full max-w-md flex-col gap-3">
       <CopyBlock text="sk_live_51H3xQ9kP2e0R8m" size="sm" />
@@ -36,18 +33,15 @@ function SizesExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function MaskedExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function MaskedExample(_props: {state: Record<string, ControlValue>}) {
   return <CopyBlock title="API Key" text="sk_live_51H3xQ9kP2e0R8m" masked className="w-full max-w-md" />;
 }
 
-function TextToCopyExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function TextToCopyExample(_props: {state: Record<string, ControlValue>}) {
   return <CopyBlock title="API Key" text="sk_live_***********" textToCopy="sk_live_51H3xQ9kP2e0R8m" className="w-full max-w-md" />;
 }
 
-function TooltipExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function TooltipExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <CopyBlock
       title="API Key"
@@ -58,8 +52,7 @@ function TooltipExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function LabelsExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function LabelsExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <CopyBlock
       title="API Key"

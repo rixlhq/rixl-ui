@@ -17,8 +17,7 @@ export function Showcase() {
   );
 }
 
-function BasicExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function BasicExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Toast types">
       <Button variant="outline" onClick={() => toast("Event has been created")}>
@@ -40,8 +39,7 @@ function BasicExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function WithActionExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function WithActionExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Button
       variant="outline"
@@ -58,8 +56,7 @@ function WithActionExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function PromiseExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function PromiseExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Button
       variant="outline"

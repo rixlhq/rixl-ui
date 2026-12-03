@@ -31,8 +31,7 @@ export function Showcase() {
   );
 }
 
-function BasicExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function BasicExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Table containerClassName="w-full max-w-2xl">
       <TableCaption>A list of recent workspace invoices.</TableCaption>

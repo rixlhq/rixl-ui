@@ -25,8 +25,7 @@ export function Showcase() {
   );
 }
 
-function WiredExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function WiredExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <div className="flex flex-col gap-1.5">
       <Label id="playground-email-label" htmlFor="playground-email">
@@ -43,8 +42,7 @@ function WiredExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function ChromeExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function ChromeExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <div className="flex flex-col gap-1.5">
       <Label
@@ -67,8 +65,7 @@ function ChromeExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function DisabledExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function DisabledExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <div className="flex flex-col gap-1.5">
       <Input
@@ -86,8 +83,7 @@ function DisabledExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function GroupDisabledExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function GroupDisabledExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <div data-disabled="true" className="group flex flex-col gap-1.5">
       <Label id="playground-group-label" htmlFor="playground-group">

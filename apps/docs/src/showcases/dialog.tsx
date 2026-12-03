@@ -45,8 +45,7 @@ export function Showcase() {
   );
 }
 
-function BasicExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function BasicExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Dialog>
       <DialogTrigger render={<Button variant="outline">Edit profile</Button>} />
@@ -68,8 +67,7 @@ function BasicExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function CloseButtonExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function CloseButtonExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Dialog>
       <DialogTrigger render={<Button variant="outline">Close button</Button>} />
@@ -93,8 +91,7 @@ function CloseButtonExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function CustomContentExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function CustomContentExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Dialog>
       <DialogTrigger render={<Button variant="outline">Notifications</Button>} />
@@ -141,8 +138,7 @@ function CustomContentExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function SizesExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function SizesExample(_props: {state: Record<string, ControlValue>}) {
   const labels = {sm: "Sm", base: "Base", lg: "Lg", xl: "Xl"} as const;
   return (
     <Group label="Sizes">

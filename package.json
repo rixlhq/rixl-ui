@@ -24,18 +24,18 @@
     "test:mutation": "vpr -F @rixl/ui test:mutation"
   },
   "devDependencies": {
-    "@fission-ai/openspec": "2.2.0",
+    "@fission-ai/openspec": "2.3.0",
     "lefthook": "^2.2.4",
     "typescript": "^7.0.2",
-    "vite-plus": "1.8.0"
+    "vite-plus": "1.9.0"
   },
   "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0"
   },
   "devEngines": {
     "packageManager": {
       "name": "bun",
-      "version": "1.4.4",
+      "version": "1.4.5",
       "onFail": "download"
     }
   }

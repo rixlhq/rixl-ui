@@ -19,8 +19,7 @@ export function Showcase() {
   );
 }
 
-function AddonsExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function AddonsExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Text addons">
       <InputGroup className="w-full max-w-sm">
@@ -35,8 +34,7 @@ function AddonsExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function ButtonExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function ButtonExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="With action">
       <InputGroup className="w-full max-w-sm">
@@ -56,8 +54,7 @@ function ButtonExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function SizesExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function SizesExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Sizes">
       <InputGroup size="xs" className="w-full max-w-sm">
@@ -88,8 +85,7 @@ function SizesExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function InvalidExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function InvalidExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Invalid">
       <InputGroup className="w-full max-w-sm">
@@ -100,8 +96,7 @@ function InvalidExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function IconExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function IconExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Icons">
       <InputGroup className="w-full max-w-sm">
@@ -120,8 +115,7 @@ function IconExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function FieldExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function FieldExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Built-in field">
       <InputGroup label="Website" description="Your public site address." className="w-full max-w-sm">
