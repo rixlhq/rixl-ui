@@ -21,8 +21,7 @@ export function Showcase() {
   );
 }
 
-function BasicExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function BasicExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Popover>
       <PopoverTrigger render={<Button variant="outline">Open popover</Button>} />
@@ -34,8 +33,7 @@ function BasicExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function SidesExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function SidesExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Sides">
       {(["top", "right", "bottom", "left"] as const).map((side) => (
@@ -51,8 +49,7 @@ function SidesExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function AlignmentsExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function AlignmentsExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Alignments">
       {(["start", "center", "end"] as const).map((align) => (
@@ -68,8 +65,7 @@ function AlignmentsExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function FormInsideExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function FormInsideExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Popover>
       <PopoverTrigger render={<Button variant="outline">Customize</Button>} />

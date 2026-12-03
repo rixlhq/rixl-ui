@@ -39,8 +39,7 @@ function LiveExample({state}: {state: Record<string, ControlValue>}) {
   );
 }
 
-function SizesExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function SizesExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Sizes">
       <Input size="xs" placeholder="Extra small" aria-label="Extra small" className="w-full max-w-sm" />
@@ -51,8 +50,7 @@ function SizesExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function FieldExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function FieldExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Built-in field">
       <Input label="Email" placeholder="you@example.com" description="We'll never share your address." className="w-full max-w-sm" />
@@ -61,8 +59,7 @@ function FieldExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function AccessibleNamesExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function AccessibleNamesExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Accessible names">
       <Input
@@ -77,8 +74,7 @@ function AccessibleNamesExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function ErrorExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function ErrorExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Error">
       <Input
@@ -92,8 +88,7 @@ function ErrorExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function StatesExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function StatesExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="States">
       <Input placeholder="Default" aria-label="Default" className="w-full max-w-sm" />
@@ -104,8 +99,7 @@ function StatesExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function TypesExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function TypesExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Types">
       <Input placeholder="Text" aria-label="Text" className="w-full max-w-sm" />

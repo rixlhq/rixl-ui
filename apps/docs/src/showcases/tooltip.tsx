@@ -17,8 +17,7 @@ export function Showcase() {
   );
 }
 
-function BasicExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function BasicExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Tooltip content="Add to library" render={<Button variant="outline" />}>
       Hover me
@@ -26,8 +25,7 @@ function BasicExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function ToolbarGroupExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function ToolbarGroupExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Hover across buttons — first tooltip animates in, adjacent ones open instantly">
       <TooltipProvider delay={250}>
@@ -41,8 +39,7 @@ function ToolbarGroupExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function SidesExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function SidesExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Sides">
       {(["top", "right", "bottom", "left"] as const).map((side) => (
@@ -54,8 +51,7 @@ function SidesExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function AlignmentsExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function AlignmentsExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Alignments (side=bottom)">
       {(["start", "center", "end"] as const).map((align) => (
@@ -67,8 +63,7 @@ function AlignmentsExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function IconTriggerExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function IconTriggerExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Icon button trigger">
       <Tooltip content="What is this?" render={<Button variant="outline" shape="square" size="sm" aria-label="Info" />}>

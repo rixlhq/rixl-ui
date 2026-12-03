@@ -41,8 +41,7 @@ export function Showcase() {
   );
 }
 
-function BasicExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function BasicExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Basic">
       <DropdownMenu>
@@ -61,8 +60,7 @@ function BasicExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function ShortcutsExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function ShortcutsExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Shortcuts & inset">
       <DropdownMenu>
@@ -94,8 +92,7 @@ function ShortcutsExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function CheckboxItemsExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function CheckboxItemsExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Checkbox items">
       <DropdownMenu>
@@ -110,8 +107,7 @@ function CheckboxItemsExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function RadioGroupExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function RadioGroupExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Radio group">
       <DropdownMenu>
@@ -128,8 +124,7 @@ function RadioGroupExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function SubmenuExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function SubmenuExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Submenu">
       <DropdownMenu>

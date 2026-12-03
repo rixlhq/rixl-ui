@@ -32,8 +32,7 @@ export function Showcase() {
   );
 }
 
-function SplitExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function SplitExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Split button — primary action plus related secondary actions">
       <Showcase />
@@ -41,8 +40,7 @@ function SplitExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function SecondaryExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function SecondaryExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Secondary — split buttons work with any variant">
       <ButtonGroup aria-label="Save">
@@ -66,8 +64,7 @@ function SecondaryExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function SizesExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function SizesExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Sizes — match the caret size to the action so the row stays level">
       <ButtonGroup aria-label="Deploy small">

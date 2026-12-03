@@ -40,8 +40,7 @@ export function Showcase() {
   );
 }
 
-function BasicExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function BasicExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Basic">
       <Breadcrumb>
@@ -63,8 +62,7 @@ function BasicExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function EllipsisExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function EllipsisExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="With ellipsis">
       <Breadcrumb>
@@ -90,8 +88,7 @@ function EllipsisExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function SizeExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function SizeExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <div className="flex flex-col gap-4">
       {(["sm", "base"] as const).map((size) => (
@@ -111,8 +108,7 @@ function SizeExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function IconExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function IconExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Breadcrumb>
       <BreadcrumbList>
@@ -130,8 +126,7 @@ function IconExample(props: {state: Record<string, ControlValue>}) {
   );
 }
 
-function LoadingExample(props: {state: Record<string, ControlValue>}) {
-  void props;
+function LoadingExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Breadcrumb>
       <BreadcrumbList>
