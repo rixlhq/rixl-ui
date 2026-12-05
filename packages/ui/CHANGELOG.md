@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.6.0](https://github.com/rixlhq/rixl-ui/compare/@rixl/ui-v0.5.0...@rixl/ui-v0.6.0) (2026-12-05)
+
+
+### ⚠ BREAKING CHANGES
+
+* **styles:** data-theme is removed with no alias. Replace data-theme="dark"/"light" with the .dark/.light classes on <html> or any subtree, and add @custom-variant dark (&:where(.dark, .dark *)); to the app CSS if you use dark: utilities. .light and .dark are now reserved theme classes.
+
+### Features
+
+* **styles:** opt into dark mode with the .dark class ([#84](https://github.com/rixlhq/rixl-ui/issues/84)) ([33646ed](https://github.com/rixlhq/rixl-ui/commit/33646eda63f5a4d1f3d83dfc1a40e67cd0ce1758))
+
 ## [0.5.0](https://github.com/rixlhq/rixl-ui/compare/@rixl/ui-v0.4.0...@rixl/ui-v0.5.0) (2026-11-30)
 
 
