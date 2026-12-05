@@ -38,7 +38,7 @@ jobs:
           restore-keys: stryker-
 
       - name: 🧬 Mutation testing
-        run: vpr test:mutation
+        run: vp exec stryker run
 
       - name: 💾 Save Stryker cache
         if: ${{ !cancelled() }}
