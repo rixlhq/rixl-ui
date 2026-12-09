@@ -234,7 +234,7 @@
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "input-otp": "^1.5.0",
-    "lucide-react": "^1.87.0",
+    "lucide-react": "^1.89.0",
     "react-day-picker": "^10.0.2",
     "sonner": "^2.0.8"
   },
@@ -257,7 +257,7 @@
     "axe-core": "^4.14.1",
     "fast-check": "^4.11.0",
     "happy-dom": "^21.0.4",
-    "knip": "^6.51.1",
+    "knip": "^6.54.0",
     "playwright": "^1.65.2",
     "publint": "^0.3.25",
     "react": "^19.3.1",
@@ -266,8 +266,8 @@
     "size-limit": "^14.3.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
-    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0",
-    "vite-plus": "1.9.0",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
+    "vite-plus": "1.10.0",
     "vitest": "5.1.2"
   },
   "peerDependencies": {
