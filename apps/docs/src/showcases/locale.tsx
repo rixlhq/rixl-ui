@@ -1,3 +1,4 @@
+import {useState} from "react";
 import {Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage} from "@rixl/ui/breadcrumb";
 import {CopyBlock} from "@rixl/ui/copy-block";
 import {Input} from "@rixl/ui/input";
@@ -69,6 +70,7 @@ function toLocale(value: ControlValue | undefined): Locale {
 }
 
 function Demo({locale}: {locale: Locale}) {
+  const [page, setPage] = useState(2);
   return (
     <RixlLocaleProvider translations={toRixlTranslations(messages[locale])}>
       <div className="flex w-full max-w-md flex-col gap-4">
@@ -81,7 +83,7 @@ function Demo({locale}: {locale: Locale}) {
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
-        <Pagination page={2} setPage={() => {}} perPage={10} totalCount={80} />
+        <Pagination page={page} setPage={setPage} perPage={10} totalCount={80} className="justify-center" />
       </div>
     </RixlLocaleProvider>
   );

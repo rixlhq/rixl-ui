@@ -19,8 +19,8 @@ Each numbered section is one owner commit. Start each behaviour change with its 
 
 ## 4. Pagination in narrow containers
 
-- [ ] 4.1 Reflow the information, page size and full controls while retaining target sizes. Verify `pagination-layout.browser.test.tsx` — “input and dropdown pagers keep all actions and selected page across 286px and wide hosts” including English, German, RTL and a page-size selector.
-- [ ] 4.2 Adjust the Pagination and Locale demos and narrow frame spacing. Verify `preview-bounds.browser.test.tsx` — “page controls stay inside their own tile and frame” at the four audit widths in both directions.
+- [x] 4.1 Reflow the information, page size and full controls while retaining target sizes. Verify `pagination-layout.browser.test.tsx` — “input and dropdown pagers keep all actions and selected page across 286px and wide hosts” including English, German, RTL and a page-size selector. Confirm the German range text updates with the selected page. Passed all eight Chromium scenarios. Both selectors kept page 5 through resizing, Tab then Enter advanced to 6 and changing page size restored focus. The selector assertion reads the value separately from the decorative arrow.
+- [x] 4.2 Adjust the Pagination and Locale demos and narrow frame spacing. Verify `preview-bounds.browser.test.tsx` — “page controls stay inside their own tile and frame” at the four audit widths in both directions. Passed the four widths in both directions and verified German result text after advancing to the last page. The demo now stores its page instead of ignoring navigation.
 
 ## 5. Calendar layout
 
@@ -34,7 +34,7 @@ Each numbered section is one owner commit. Start each behaviour change with its 
 
 ## 7. Remaining preview overflow
 
-- [ ] 7.1 Fit Tabs and Copy Block in their tiles while retaining local value scrolling. Extend `preview-bounds.browser.test.tsx` — “tabs and copy actions stay operable without crossing tile edges” in both directions at all audit widths.
+- [x] 7.1 Fit Tabs and Copy Block in their tiles while retaining local value scrolling. Extend `preview-bounds.browser.test.tsx` — “tabs and copy actions stay operable without crossing tile edges” in both directions at all audit widths. Shared adaptive preview padding from 4.2 fixed both tiles. The two direction cases passed at all four widths, including changing tabs, scrolling a long value locally and copying it through a mocked clipboard.
 
 ## 8. Split and lower priority actions
 

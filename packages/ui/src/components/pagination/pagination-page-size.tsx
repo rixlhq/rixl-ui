@@ -25,10 +25,12 @@ export const PaginationPageSize = forwardRef<HTMLButtonElement, PaginationPageSi
   const {labels} = usePaginationContext();
   return (
     <div data-slot="pagination-page-size" className="flex items-center gap-2 text-sm text-rixl-fg-muted">
-      <label htmlFor={triggerId}>{label ?? labels.pageSize}</label>
+      <label htmlFor={triggerId} className="wrap-anywhere">
+        {label ?? labels.pageSize}
+      </label>
       {/* Base UI keys items by string, so the number crosses the Select as text. */}
       <Select value={String(value)} onValueChange={(next) => onChange(Number(next))}>
-        <SelectTrigger ref={ref} id={triggerId} className={cn("w-20", className)} {...props}>
+        <SelectTrigger ref={ref} id={triggerId} className={cn("w-20 shrink-0", className)} {...props}>
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

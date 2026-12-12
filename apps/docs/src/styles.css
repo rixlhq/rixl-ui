@@ -175,7 +175,8 @@ body {
   align-items: center;
   justify-content: center;
   min-height: 0;
-  padding: 1.25rem 1.5rem;
+  /* Leave room for the full page controls before adding the usual tile inset. */
+  padding: 1.25rem clamp(0.5rem, (100% - 17rem) / 2, 1.5rem);
 }
 .docs-demo-content {
   width: 100%;
@@ -266,7 +267,8 @@ body {
 }
 .docs-example-stage {
   min-height: 12rem;
-  padding: 2.5rem;
+  /* A seven-column calendar with its own border and padding needs 17.375rem. */
+  padding: 2.5rem clamp(0.25rem, (100% - 17.375rem) / 2, 2.5rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -387,10 +389,10 @@ body {
     gap: 0;
   }
   .docs-demo-preview {
-    padding: 1.5rem;
+    padding-block: 1.5rem;
   }
   .docs-example-stage {
-    padding: 1.5rem;
+    padding: 1.5rem clamp(0.25rem, (100% - 17.375rem) / 2, 1.5rem);
   }
 }
 @media (max-width: 540px) {

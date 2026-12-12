@@ -21,7 +21,7 @@ export const PaginationControls = forwardRef<HTMLDivElement, PaginationControlsP
   const jumpTo = controls === "full" && totalPages !== undefined;
   const atFirst = page <= 1;
   return (
-    <div ref={ref} data-slot="pagination-controls" className="flex items-center gap-3" {...props}>
+    <div ref={ref} data-slot="pagination-controls" className="flex min-w-0 items-center gap-1" {...props}>
       {jumpTo && <PaginationNavButton target={1} setPage={setPage} Icon={ChevronsLeft} aria-label={labels.firstPage} disabled={atFirst} />}
       <PaginationNavButton target={page - 1} setPage={setPage} Icon={ChevronLeft} aria-label={labels.previousPage} disabled={atFirst} />
       {jumpTo &&

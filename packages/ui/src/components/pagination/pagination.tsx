@@ -43,7 +43,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>((props, ref) 
       ref={ref}
       data-slot="pagination"
       aria-label={labels.navigation}
-      className={cn("flex w-full flex-col items-center justify-end gap-6 md:flex-row", className)}
+      className={cn("flex w-full flex-wrap items-center justify-end gap-x-6 gap-y-3", className)}
       {...navProps}
     >
       <PaginationProvider normalized={normalized} setPage={setPage} labels={labels}>
