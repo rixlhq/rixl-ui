@@ -16,7 +16,7 @@ describe("Checkbox", () => {
   it("applies base classes by default", () => {
     render(<Checkbox />);
     const cls = screen.getByRole("checkbox").className;
-    expect(cls).toContain("border-rixl-border");
+    expect(cls).toContain("border-rixl-control-border");
     expect(cls).toContain("shadow-xs");
     expect(cls).toContain("size-4");
     expect(cls).toContain("rounded-xs");
@@ -33,8 +33,8 @@ describe("Checkbox", () => {
   it("applies focus-visible classes", () => {
     render(<Checkbox />);
     const cls = screen.getByRole("checkbox").className;
-    expect(cls).toContain("focus-visible:border-rixl-ring");
-    expect(cls).toContain("focus-visible:ring-rixl-ring/50");
+    expect(cls).toContain("focus-visible:outline-2");
+    expect(cls).toContain("focus-visible:outline-rixl-focus-ring");
   });
 
   it("applies aria-invalid classes", () => {
@@ -73,7 +73,7 @@ describe("Checkbox", () => {
   it("applies hover and press affordances (unchecked strengthens, checked deepens, active depresses)", () => {
     render(<Checkbox />);
     const cls = screen.getByRole("checkbox").className;
-    expect(cls).toContain("data-unchecked:not-data-disabled:hover:border-rixl-border-strong");
+    expect(cls).toContain("data-unchecked:not-data-disabled:hover:border-rixl-fg-muted");
     expect(cls).toContain("data-checked:not-data-disabled:hover:bg-rixl-primary-hover");
     expect(cls).toContain("active:scale-[var(--rixl-press-scale)]");
     expect(cls).toContain("motion-reduce:active:scale-100");

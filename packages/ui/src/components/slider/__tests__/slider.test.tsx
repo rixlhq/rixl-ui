@@ -116,9 +116,12 @@ describe("Slider", () => {
     expect(onValueChange).toHaveBeenCalledWith(31, expect.anything());
   });
 
-  it("dims the root when disabled", () => {
+  it("dims only the control when disabled", () => {
     const {container} = render(<Slider label="Volume" disabled />);
-    expect(container.firstElementChild?.className).toContain("data-disabled:opacity-50");
+    expect(container.firstElementChild?.className).not.toContain("data-disabled:opacity-50");
+    expect(part("control")).toHaveClass("data-disabled:opacity-50");
+    expect(part("thumb")).not.toHaveClass("data-disabled:opacity-50");
+    expect(part("label")).toHaveClass("data-disabled:text-rixl-fg-muted");
   });
 
   it("passes orientation to the root", () => {

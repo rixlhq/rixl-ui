@@ -23,12 +23,12 @@ function BasicExample() {
 
 function StatesExample() {
   return (
-    <Group label="States">
-      <div className="flex flex-col gap-2">
-        <Switch label="Locked / off" disabled />
-        <Switch label="Locked / on" disabled defaultChecked />
-      </div>
-    </Group>
+    <div className="flex flex-col gap-3">
+      <Switch label="Auto-play videos" />
+      <Switch label="Auto-play on mobile data" disabled />
+      <Switch label="Show captions" defaultChecked />
+      <Switch label="Filter explicit content" disabled defaultChecked />
+    </div>
   );
 }
 
@@ -55,8 +55,12 @@ export const examples: Example[] = [
     id: "states",
     title: "States",
     render: StatesExample,
-    code: `<Switch label="Locked / off" disabled />
-<Switch label="Locked / on" disabled defaultChecked />`,
+    code: `<div className="flex flex-col gap-3">
+  <Switch label="Auto-play videos" />
+  <Switch label="Auto-play on mobile data" disabled />
+  <Switch label="Show captions" defaultChecked />
+  <Switch label="Filter explicit content" disabled defaultChecked />
+</div>`,
   },
   {
     id: "label",

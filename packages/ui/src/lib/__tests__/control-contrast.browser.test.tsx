@@ -1,13 +1,18 @@
+import type {ReactNode} from "react";
 import {afterEach, describe, expect, it} from "vitest";
 import {userEvent} from "vitest/browser";
 import {cleanup, render} from "@testing-library/react";
+import {axeViolations} from "../../../test/a11y";
 import {edgeContrast} from "../../../test/contrast";
 import {Card} from "../../components/card";
+import {Checkbox} from "../../components/checkbox";
 import {Input, InputArea} from "../../components/input";
 import {InputGroup, InputGroupInput} from "../../components/input-group";
 import {InputOTP, InputOTPGroup, InputOTPSlot} from "../../components/input-otp";
+import {RadioGroup, RadioGroupItem} from "../../components/radio-group";
 import {Select, SelectTrigger, SelectValue} from "../../components/select";
 import {Separator} from "../../components/separator";
+import {Switch} from "../../components/switch";
 
 function Fields() {
   return (
@@ -88,5 +93,119 @@ describe.each(["light", "dark"])("%s field boundaries", (theme) => {
     expect(getComputedStyle(getByTestId("custom")).borderTopColor).toBe(custom);
     expect(getComputedStyle(getByTestId("line")).backgroundColor).toBe(line);
     expect(getComputedStyle(card).borderTopColor).toBe(border);
+  });
+});
+
+function Toggles() {
+  return (
+    <div className="grid gap-3">
+      <Checkbox label="Newsletter" data-testid="toggle" />
+      <RadioGroup legend="Delivery">
+        <RadioGroupItem label="Express" value="express" data-testid="toggle" />
+      </RadioGroup>
+      <Switch label="Alerts" data-testid="toggle" />
+    </div>
+  );
+}
+
+function ToggleStates() {
+  return (
+    <div className="grid gap-3">
+      <Checkbox label="Email" variant="error" data-testid="toggle" />
+      <Checkbox label="Updates" variant="error" defaultChecked data-testid="toggle" />
+      <Checkbox label="All" variant="error" indeterminate data-testid="toggle" />
+      <RadioGroup legend="Speed">
+        <RadioGroupItem label="Fast" value="fast" variant="error" data-testid="toggle" />
+      </RadioGroup>
+      <RadioGroup legend="Plan" defaultValue="pro">
+        <RadioGroupItem label="Pro" value="pro" variant="error" data-testid="toggle" />
+      </RadioGroup>
+      <Switch label="Notifications" data-testid="toggle" />
+      <Switch label="Sound" defaultChecked data-testid="toggle" />
+      <button type="button" className="text-rixl-danger">
+        Next
+      </button>
+    </div>
+  );
+}
+
+describe.each(["light", "dark"])("%s toggle contrast", (theme) => {
+  it("preserves consumer overrides for the selected border", () => {
+    const {getByTestId, getAllByTestId} = render(
+      <div className={theme}>
+        <span data-testid="custom" className="text-rixl-success" />
+        <Checkbox data-testid="item" label="Email" defaultChecked className="data-checked:border-rixl-success" />
+        <RadioGroup legend="Plan" defaultValue="free">
+          <RadioGroupItem data-testid="item" label="Free" value="free" className="data-checked:border-rixl-success" />
+        </RadioGroup>
+      </div>
+    );
+    for (const item of getAllByTestId("item")) {
+      expect(getComputedStyle(item).borderTopColor).toBe(getComputedStyle(getByTestId("custom")).color);
+    }
+  });
+
+  describe.each(["page", "card"])("on %s", (surface) => {
+    function renderToggles(children: ReactNode) {
+      return render(
+        <main className={theme}>
+          {surface === "page" ? (
+            <div className="bg-rixl-bg text-rixl-fg p-4" data-testid="host">
+              {children}
+            </div>
+          ) : (
+            <Card className="px-4" data-testid="host">
+              {children}
+            </Card>
+          )}
+        </main>
+      );
+    }
+
+    it("unchecked and off controls meet 3:1 at rest and hover", async () => {
+      const {getByTestId, getAllByTestId} = renderToggles(<Toggles />);
+      const host = getByTestId("host");
+      for (const toggle of getAllByTestId("toggle")) {
+        const edge = toggle.dataset.slot === "switch" ? "backgroundColor" : "borderTopColor";
+        const before = getComputedStyle(toggle)[edge];
+        expect(edgeContrast(toggle, host, edge), toggle.dataset.slot).toBeGreaterThanOrEqual(3);
+        await userEvent.hover(toggle);
+        await Promise.all(toggle.getAnimations().map((animation) => animation.finished));
+        expect(getComputedStyle(toggle)[edge]).not.toBe(before);
+        expect(edgeContrast(toggle, host, edge), toggle.dataset.slot).toBeGreaterThanOrEqual(3);
+      }
+    });
+
+    it("3:1 keyboard focus preserves checked, unchecked, mixed, on, off and error indicators", async () => {
+      const {getByTestId, getAllByTestId, getByText} = renderToggles(<ToggleStates />);
+      const host = getByTestId("host");
+      const toggles = getAllByTestId("toggle");
+      const next = getByText("Next");
+      const states = ["false", "true", "mixed", "false", "true", "false", "true"];
+      for (const [index, toggle] of toggles.entries()) {
+        const style = getComputedStyle(toggle);
+        const fill = style.backgroundColor;
+        await userEvent.tab();
+        expect(toggle).toHaveFocus();
+        expect(toggle).toHaveAttribute("aria-checked", states[index]);
+        expect(style.outlineStyle).toBe("solid");
+        expect(style.outlineWidth).toBe("2px");
+        expect(style.outlineOffset).toBe("2px");
+        expect(edgeContrast(toggle, host, "outlineColor")).toBeGreaterThanOrEqual(3);
+        expect(style.backgroundColor).toBe(fill);
+        if (toggle.dataset.slot !== "switch") {
+          expect(toggle).toHaveAttribute("aria-invalid", "true");
+          const danger = getComputedStyle(next).color;
+          expect(style.borderTopColor).toBe(danger);
+          await userEvent.hover(toggle);
+          await Promise.all(toggle.getAnimations().map((animation) => animation.finished));
+          expect(style.borderTopColor).toBe(danger);
+        }
+      }
+      await userEvent.tab();
+      expect(next).toHaveFocus();
+      for (const toggle of toggles) expect(getComputedStyle(toggle).outlineStyle).toBe("none");
+      expect(await axeViolations(document.body)).toEqual([]);
+    });
   });
 });

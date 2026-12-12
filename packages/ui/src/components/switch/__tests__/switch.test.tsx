@@ -26,21 +26,21 @@ describe("Switch", () => {
     render(<Switch />);
     const cls = screen.getByRole("switch").className;
     expect(cls).toContain("data-checked:bg-rixl-primary");
-    expect(cls).toContain("data-unchecked:bg-rixl-border");
+    expect(cls).toContain("data-unchecked:bg-rixl-control-border");
   });
 
   it("applies focus-visible classes", () => {
     render(<Switch />);
     const cls = screen.getByRole("switch").className;
-    expect(cls).toContain("focus-visible:border-rixl-ring");
-    expect(cls).toContain("focus-visible:ring-rixl-ring/50");
+    expect(cls).toContain("focus-visible:outline-2");
+    expect(cls).toContain("focus-visible:outline-rixl-focus-ring");
   });
 
   it("applies hover and press affordances for both states", () => {
     render(<Switch />);
     const cls = screen.getByRole("switch").className;
     expect(cls).toContain("data-checked:not-data-disabled:hover:bg-rixl-primary-hover");
-    expect(cls).toContain("data-unchecked:not-data-disabled:hover:bg-rixl-border-strong");
+    expect(cls).toContain("data-unchecked:not-data-disabled:hover:bg-rixl-fg-muted");
     expect(cls).toContain("active:scale-[var(--rixl-press-scale)]");
     expect(cls).toContain("motion-reduce:active:scale-100");
   });
@@ -51,6 +51,7 @@ describe("Switch", () => {
     expect(thumb).not.toBeNull();
     expect(thumb!.className).toContain("bg-rixl-surface");
     expect(thumb!.className).toContain("rounded-full");
+    expect(thumb!.className).toContain("shadow-sm");
   });
 
   it("mirrors the checked thumb translation under rtl", () => {

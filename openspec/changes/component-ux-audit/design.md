@@ -4,6 +4,27 @@
 
 Measured in Chromium against the locally built docs at base `a970d34`. The audit swept 35 showcase routes plus the overview at 320, 390, 768 and 1280 CSS pixels. It sampled light and dark themes and specific keyboard paths. It did not exercise every state in every combination. The numbers below are observations to reproduce, not automated test results for the proposed changes.
 
+## Audit index
+
+Use the checkboxes in [tasks.md](tasks.md) for implementation status and evidence. The original measurements are under Decisions below. Add new observations to their matching task, or add a scenario and task when the existing checks do not cover them.
+
+| What to look for                                                               | Tasks     |
+| ------------------------------------------------------------------------------ | --------- |
+| Faint field edges, missing focus on errors, active OTP digit                   | 1.1–1.3   |
+| Unclear checkbox, radio and switch states, dim labels and slider               | 2.1–2.2   |
+| Destructive button text fading on hover and press                              | 3.1       |
+| Pagination overlapping the next tile, narrow German page controls              | 4.1–4.2   |
+| Clipped calendar columns and second month, popup reachability                  | 5.1–5.2   |
+| Last code digits cut off, unnamed examples, invalid state missing on the input | 6.1–6.2   |
+| Tabs and Copy Block escaping previews                                          | 7.1       |
+| Split button seam and secondary versus outline hierarchy                       | 8.1       |
+| Loading button width and motion                                                | 9.1       |
+| Keyboard highlight versus selection in popups                                  | 10.1      |
+| No visible price range while adjusting Slider                                  | 11.1–11.2 |
+| Profile save has no visible result                                             | 12.1      |
+| Touch spacing, surface elevation and six complete examples                     | 13.1–15.1 |
+| Cross-component regression review, responsive bounds and reduced motion        | 16.1–16.2 |
+
 ## Goals / Non-Goals
 
 Preserve the neutral palette, compact 28/32/36/40px size scale at the default root size, 8px medium radius, existing motion and reduced-motion support. Keep component fixes independent of docs wrappers. The suggested numeric targets are project acceptance criteria, including disabled label readability. They do not constitute a general accessibility certification.

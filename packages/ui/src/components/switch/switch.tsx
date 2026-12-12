@@ -30,8 +30,8 @@ const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
       className={cn(
         toggleControl,
         "peer inline-flex h-[1.15rem] w-8 rounded-full border-transparent",
-        "data-checked:bg-rixl-primary data-unchecked:bg-rixl-border",
-        "data-checked:not-data-disabled:hover:bg-rixl-primary-hover data-unchecked:not-data-disabled:hover:bg-rixl-border-strong",
+        "data-checked:bg-rixl-primary data-unchecked:bg-rixl-control-border",
+        "data-checked:not-data-disabled:hover:bg-rixl-primary-hover data-unchecked:not-data-disabled:hover:bg-rixl-fg-muted",
         className
       )}
       {...props}
@@ -39,7 +39,7 @@ const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
         className={cn(
-          "bg-rixl-surface pointer-events-none block size-4 rounded-full ring-0 transition-transform duration-(--rixl-motion-fast) ease-out motion-reduce:transition-none data-checked:translate-x-[calc(100%-2px)] rtl:data-checked:-translate-x-[calc(100%-2px)] data-unchecked:translate-x-0"
+          "bg-rixl-surface pointer-events-none block size-4 rounded-full shadow-sm ring-0 transition-transform duration-(--rixl-motion-fast) ease-out motion-reduce:transition-none data-checked:translate-x-[calc(100%-2px)] rtl:data-checked:-translate-x-[calc(100%-2px)] data-unchecked:translate-x-0"
         )}
       />
     </SwitchPrimitive.Root>

@@ -49,12 +49,14 @@ const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox(
       className={cn(
         toggleControl,
         "peer inline-flex size-4 justify-center rounded-xs",
-        "data-unchecked:not-data-disabled:hover:border-rixl-border-strong",
+        "data-unchecked:not-data-disabled:hover:border-rixl-fg-muted",
         "data-checked:bg-rixl-primary data-checked:text-rixl-primary-fg data-checked:border-rixl-primary",
         "data-indeterminate:bg-rixl-primary data-indeterminate:text-rixl-primary-fg data-indeterminate:border-rixl-primary",
         "data-checked:not-data-disabled:hover:bg-rixl-primary-hover data-checked:not-data-disabled:hover:border-rixl-primary-hover",
         "data-indeterminate:not-data-disabled:hover:bg-rixl-primary-hover data-indeterminate:not-data-disabled:hover:border-rixl-primary-hover",
         invalidRing,
+        "aria-invalid:data-checked:border-rixl-danger aria-invalid:not-data-disabled:hover:data-unchecked:border-rixl-danger",
+        "aria-invalid:data-indeterminate:border-rixl-danger aria-invalid:not-data-disabled:hover:data-checked:border-rixl-danger aria-invalid:not-data-disabled:hover:data-indeterminate:border-rixl-danger",
         className
       )}
       {...props}

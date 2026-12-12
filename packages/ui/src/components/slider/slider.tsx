@@ -51,7 +51,7 @@ function SliderThumbs({count, getAriaLabel, className}: SliderThumbsProps) {
         "transition-[border-color,box-shadow,scale] duration-(--rixl-motion-fast) ease-out",
         "hover:border-rixl-border-strong",
         "focus-within:border-rixl-ring focus-within:ring-rixl-ring/50 focus-within:ring-[3px] focus-visible:outline-none",
-        "data-dragging:border-rixl-ring data-dragging:scale-[var(--rixl-press-scale)] motion-reduce:data-dragging:scale-100 data-disabled:pointer-events-none data-disabled:opacity-50",
+        "data-dragging:border-rixl-ring data-dragging:scale-[var(--rixl-press-scale)] motion-reduce:data-dragging:scale-100 data-disabled:pointer-events-none",
         className
       )}
     />
@@ -70,6 +70,7 @@ function SliderBody({size, thumbCount, getAriaLabel}: SliderBodyProps) {
         "relative flex grow touch-none items-center select-none",
         "data-[orientation=horizontal]:w-full",
         "data-[orientation=vertical]:h-full data-[orientation=vertical]:flex-col",
+        "data-disabled:opacity-50",
         sizeClasses.control
       )}
     >
@@ -123,13 +124,13 @@ function SliderBase<Value extends SliderValue>(
       className={cn(
         "relative flex w-full touch-none flex-col gap-2 select-none",
         "data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:w-auto data-[orientation=vertical]:items-center",
-        "data-disabled:pointer-events-none data-disabled:opacity-50",
+        "data-disabled:pointer-events-none",
         className
       )}
       {...props}
     >
       {label ? (
-        <SliderPrimitive.Label data-slot="slider-label" className="text-rixl-fg text-sm font-medium">
+        <SliderPrimitive.Label data-slot="slider-label" className="text-rixl-fg text-sm font-medium data-disabled:text-rixl-fg-muted">
           {label}
         </SliderPrimitive.Label>
       ) : null}

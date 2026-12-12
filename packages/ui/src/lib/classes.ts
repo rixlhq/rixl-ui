@@ -36,16 +36,16 @@ export const invalidRing = "aria-invalid:ring-rixl-danger/20 aria-invalid:border
 
 /**
  * Base of the small toggle controls (Checkbox, RadioGroupItem, Switch): a bordered, shadowed box with a
- * focus ring, press feedback and a disabled look. Base UI renders their roots as a `<span>`, so
+ * separate focus outline, press feedback and a disabled look. Base UI renders their roots as a `<span>`, so
  * `:enabled` and `:disabled` never match; the disabled state is read from `data-disabled`. Each control
  * adds its display, size, radius and checked colours; Switch replaces the border colour.
  */
 export const toggleControl = cn(
-  "shrink-0 items-center border border-rixl-border shadow-xs outline-none touch-manipulation",
-  "transition-[scale,box-shadow,border-color,background-color] duration-(--rixl-motion-fast) ease-out",
+  "shrink-0 items-center border border-rixl-control-border shadow-xs touch-manipulation",
+  "transition-[scale,border-color,background-color] duration-(--rixl-motion-fast) ease-out motion-reduce:transition-none",
   pressFeedback,
   "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:active:scale-100",
-  focusRing
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rixl-focus-ring"
 );
 
 /**

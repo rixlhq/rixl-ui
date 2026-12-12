@@ -67,8 +67,11 @@ const RadioGroupItem = forwardRef<HTMLElement, RadioGroupItemProps>(function Rad
       className={cn(
         toggleControl,
         "text-rixl-primary flex justify-center aspect-square size-4 rounded-full",
-        "data-unchecked:not-data-disabled:hover:border-rixl-border-strong data-checked:border-rixl-primary",
+        "data-unchecked:not-data-disabled:hover:border-rixl-fg-muted data-checked:border-rixl-primary",
+        // A disabled composite radio can still receive Tab focus. Dim its parts, leaving the outline opaque.
+        "data-disabled:focus-visible:opacity-100 data-disabled:focus-visible:not-aria-invalid:border-rixl-fg-muted data-disabled:focus-visible:[&_svg]:opacity-50",
         invalidRing,
+        "aria-invalid:data-checked:border-rixl-danger aria-invalid:not-data-disabled:hover:data-unchecked:border-rixl-danger",
         className
       )}
       {...props}

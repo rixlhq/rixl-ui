@@ -53,8 +53,9 @@ function UnlabelledExample() {
 
 function DisabledExample() {
   return (
-    <div className="w-full max-w-sm">
-      <Slider label="Volume" defaultValue={40} disabled />
+    <div className="flex w-full max-w-sm flex-col gap-4">
+      <Slider label="Speaker volume" defaultValue={40} />
+      <Slider label="Headphone volume" defaultValue={40} disabled />
     </div>
   );
 }
@@ -86,5 +87,13 @@ export const examples: Example[] = [
     render: UnlabelledExample,
     code: `<Slider defaultValue={50} getAriaLabel={() => "Brightness"} />`,
   },
-  {id: "disabled", title: "Disabled", render: DisabledExample, code: `<Slider label="Volume" defaultValue={40} disabled />`},
+  {
+    id: "disabled",
+    title: "Disabled",
+    render: DisabledExample,
+    code: `<div className="flex w-full max-w-sm flex-col gap-4">
+  <Slider label="Speaker volume" defaultValue={40} />
+  <Slider label="Headphone volume" defaultValue={40} disabled />
+</div>`,
+  },
 ];
