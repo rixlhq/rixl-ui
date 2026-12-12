@@ -81,3 +81,78 @@ describe("ButtonGroup Browser Mode", () => {
     expect(await axeViolations(document.body)).toEqual([]);
   });
 });
+
+describe.each([
+  ["light", "ltr"],
+  ["light", "rtl"],
+  ["dark", "ltr"],
+  ["dark", "rtl"],
+])("split actions in %s %s", (theme, dir) => {
+  afterEach(() => {
+    cleanup();
+    document.documentElement.classList.remove(theme);
+    document.documentElement.removeAttribute("dir");
+  });
+
+  it("opens the menu from the keyboard and restores focus to the trigger", async () => {
+    document.documentElement.classList.add(theme);
+    document.documentElement.dir = dir;
+    render(<TestSplitButton />);
+    const trigger = page.getByTestId("split-trigger");
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect.element(trigger).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    await expect.element(page.getByTestId("split-content")).toBeVisible();
+    await userEvent.keyboard("{Escape}");
+    await expect.element(trigger).toHaveFocus();
+  });
+
+  it.each(["primary", "secondary"] as const)("each %s segment focuses and presses independently across one divider", async (variant) => {
+    document.documentElement.classList.add(theme);
+    let saves = 0;
+    let menus = 0;
+    const more = (
+      <Button variant={variant} onClick={() => menus++}>
+        More
+      </Button>
+    );
+    const {getByRole} = render(
+      <div dir={dir} className="p-4">
+        <ButtonGroup aria-label="Save options">
+          <Button variant={variant} onClick={() => saves++}>
+            Save
+          </Button>
+          {variant === "primary" ? more : <span className="inline-flex">{more}</span>}
+        </ButtonGroup>
+      </div>
+    );
+    const save = getByRole("button", {name: "Save"});
+    const menu = getByRole("button", {name: "More"});
+    const seam = () => menu.getBoundingClientRect()[dir === "ltr" ? "left" : "right"];
+    const start = seam();
+    const end = () => save.getBoundingClientRect()[dir === "ltr" ? "right" : "left"];
+    expect(end()).toBe(start);
+    expect(getComputedStyle(menu).borderStartStartRadius).toBe("0px");
+    expect(getComputedStyle(save).borderInlineEndWidth).toBe("0px");
+    expect(getComputedStyle(save).borderStartEndRadius).toBe("0px");
+    expect(getComputedStyle(menu).borderInlineStartWidth).toBe("1px");
+    expect(getComputedStyle(menu).borderInlineStartColor).not.toBe(getComputedStyle(menu).backgroundColor);
+    expect(getComputedStyle(menu).borderInlineStartColor).not.toBe("rgba(0, 0, 0, 0)");
+    for (const segment of [save, menu]) {
+      await userEvent.tab();
+      expect(segment).toHaveFocus();
+      expect(segment.matches(":focus-visible")).toBe(true);
+      await userEvent.keyboard("[Space>]");
+      try {
+        expect(segment.matches(":active")).toBe(true);
+        expect(seam()).toBe(start);
+        expect(end()).toBe(start);
+        expect(getComputedStyle(menu).borderInlineStartWidth).toBe("1px");
+      } finally {
+        await userEvent.keyboard("[/Space]");
+      }
+      expect([saves, menus]).toEqual([1, segment === save ? 0 : 1]);
+    }
+  });
+});

@@ -44,12 +44,14 @@ const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(({className, ch
       // anchor groups keep the correct outer corners. The one-level descendant
       // selectors support wrapped triggers (e.g. a tooltip around a Button).
       "[&>*:not(:first-child):is(button,a)]:rounded-s-none",
-      "[&>*:is(button,a):has(~_:is(button,a))]:rounded-e-none",
+      "[&>*:not(:last-child):is(button,a)]:rounded-e-none",
       "[&>*:not(:first-child)>:is(button,a)]:rounded-s-none",
       "[&>*:not(:last-child)>:is(button,a)]:rounded-e-none",
-      // Overlap borders/rings by 1px so adjacent buttons share a single seam
-      // instead of doubling up. Logical utility supports RTL.
-      "[&>*:not(:first-child)]:-ms-px",
+      // Only outlined neighbours need to overlap. Filled segments share one
+      // leading rule tinted by their own foreground in either direction.
+      "[&>*:not(:first-child):not([data-button-filled]):not(:has(>[data-button-filled]))]:-ms-px",
+      "[&>*:not(:first-child)[data-button-filled]]:border-s [&>*:not(:first-child)[data-button-filled]]:border-s-current/30",
+      "[&>*:not(:first-child)>[data-button-filled]]:border-s [&>*:not(:first-child)>[data-button-filled]]:border-s-current/30",
       className
     )}
     {...props}

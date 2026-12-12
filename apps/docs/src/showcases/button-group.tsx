@@ -8,7 +8,7 @@ export const path = "button-group";
 export const title = "Button Group";
 export const description = "Join a primary action and a dropdown trigger into a single split button.";
 export const notes =
-  "Layout wrapper only: children keep their own variant and size while the group flattens the inner corners and overlaps borders into one seam. Pressing one segment never moves the seam — children hold full scale and the press reads as a colour change on that segment alone. Give the group an aria-label and the caret trigger its own. Grouping independent buttons needs roaming-focus semantics this group does not provide.";
+  "Children keep their own variant and size. Filled buttons share a single divider and outlined buttons overlap their borders. Pressing one segment never moves the seam — children hold full scale and the press reads as a colour change on that segment alone. Give the group an aria-label and the caret trigger its own. Grouping independent buttons needs roaming-focus semantics this group does not provide.";
 
 export function Showcase() {
   return (

@@ -39,7 +39,7 @@ describe("Button", () => {
   it("styles secondary-destructive as danger text on the secondary surface", () => {
     render(<Button variant="secondary-destructive">Remove</Button>);
     const cls = screen.getByRole("button").className;
-    expect(cls).toContain("text-rixl-danger");
+    expect(cls).toContain("text-rixl-danger-on-secondary");
     expect(cls).toContain("bg-rixl-secondary");
     expect(cls).not.toContain("bg-rixl-danger");
   });

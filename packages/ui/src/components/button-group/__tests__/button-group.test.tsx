@@ -44,7 +44,7 @@ describe("ButtonGroup", () => {
       </ButtonGroup>
     );
     const cls = screen.getByTestId("group").className;
-    expect(cls).toContain("[&>*:not(:first-child)]:-ms-px");
+    expect(cls).toContain("[&>*:not(:first-child):not([data-button-filled]):not(:has(>[data-button-filled]))]:-ms-px");
     expect(cls).toContain("rounded-s-none");
     expect(cls).toContain("rounded-e-none");
   });

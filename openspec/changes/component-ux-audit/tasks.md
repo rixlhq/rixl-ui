@@ -15,7 +15,7 @@ Each numbered section is one owner commit. Start each behaviour change with its 
 
 ## 3. Button contrast
 
-- [ ] 3.1 Adjust secondary destructive colours and show the state comparison. Verify `button-contrast.browser.test.tsx` — “secondary destructive text meets 4.5:1 at rest, hover and hold” in both themes with unrounded ratios. Rerun `vp test --run feedback-tint` in the UI package to guard shared colours.
+- [x] 3.1 Adjust secondary destructive colours and show the state comparison. Verify `button-contrast.browser.test.tsx` — “secondary destructive text meets 4.5:1 at rest, hover and hold” in both themes with unrounded ratios. Rerun `vp test --run feedback-tint` in the UI package to guard shared colours. Using the existing active danger token on the pressed dark secondary fill measured 4.44:1. Check the dedicated foreground against all three fills. Passed both Chromium contrast cases using the dedicated `--rixl-danger-on-secondary` token and the full feedback tint suite.
 
 ## 4. Pagination in narrow containers
 
@@ -38,11 +38,11 @@ Each numbered section is one owner commit. Start each behaviour change with its 
 
 ## 8. Split and lower priority actions
 
-- [ ] 8.1 Add a single stable divider to filled split actions and document the distinction between secondary and outline. Verify `button-group.browser.test.tsx` — “each segment focuses and presses independently across one divider” in both themes and directions, including a wrapped trigger. Check the Buttons showcase for distinct secondary fill and outline border.
+- [x] 8.1 Add a single stable divider to filled split actions and document the distinction between secondary and outline. Verify `button-group.browser.test.tsx` — “each segment focuses and presses independently across one divider” in both themes and directions, including a wrapped trigger. The wrapped trigger also left an 8px inner radius on the preceding button at baseline. Check both corners, touching edges and a real menu opened from the keyboard in each theme and direction. Check the Buttons showcase for distinct secondary fill and outline border. Chromium passed the four primary and secondary split cases in both directions. The Buttons preview explains when to use fill or outline. The split action and wrapped trigger retained independent focus, press and click behaviour.
 
 ## 9. Loading buttons
 
-- [ ] 9.1 Keep width stable for unchanged labels with and without a standard icon. Show the transition in the demo. Verify `button-loading.browser.test.tsx` — “loading preserves width, sibling position and name while blocking repeat activation” across sizes and reduced motion.
+- [x] 9.1 Keep width stable for unchanged labels with and without a standard icon. Show the transition in the demo. Verify `button-loading.browser.test.tsx` — “loading preserves width, sibling position and name while blocking repeat activation” across sizes and reduced motion. Chromium passed the loading matrix across four sizes, with and without a standard leading icon, including emulated reduced motion, busy state, accessible name and unchanged layout. The demo has a live Loading control. A direct SVG lost 16px in the first implementation. Include direct SVG and trailing hint children in the geometry checks. The xs spinner also moved its sibling by 2px when replacing a plain SVG. Check both plain and sized leading icons.
 
 ## 10. Popup navigation
 
