@@ -1,0 +1,76 @@
+# Tasks
+
+Each numbered section is one owner commit. Start each behaviour change with its failing test. The names below identify tests to add or extend, not tests already passing. Use colocated UI test folders, shared checks in `packages/ui/src/lib/__tests__` and docs checks in `apps/docs/src/components/__tests__`. Follow the repository checks and review for every group. Record passing evidence on each item before checking it. Leave blocked work unchecked with a reason.
+
+## 1. Field boundaries and keyboard focus
+
+- [ ] 1.1 Add scoped control and focus tokens and document overrides. Verify `control-contrast.browser.test.tsx` — “fields meet 3:1 at rest and hover on page and card without recolouring separators” in both themes, including nested scopes and consumer overrides.
+- [ ] 1.2 Separate focus from invalid styling on Input, InputArea, Select, InputGroup and OTP. Update affected class tests and error examples. Verify `field-focus.browser.test.tsx` — “tabbing shows a 3:1 focus cue independent of error borders, normal fill and associated messages” and “focus follows the active invalid digit”. Include axe with the select open.
+- [ ] 1.3 Check earlier `one-control-surface` expectations against the new scenarios. Record which class assertions changed and confirm unchanged size, read-only and override tests with `cd packages/ui && vp test --run`.
+
+## 2. Toggles and disabled labels
+
+- [ ] 2.1 Apply the boundary and focus tokens to Checkbox, RadioGroupItem and Switch. Verify `control-contrast.browser.test.tsx` — “unchecked and off controls meet 3:1 at rest and hover” and “3:1 keyboard focus preserves checked, unchecked, mixed, on, off and error indicators where supported” on page and card in both themes.
+- [ ] 2.2 Separate disabled label contrast from the dimmed control, including Slider. Update state examples. Verify `disabled-labels.browser.test.tsx` — “disabled labels meet 4.5:1 while toggles and sliders stay visibly disabled and inert” in both themes including group disabling.
+
+## 3. Button contrast
+
+- [ ] 3.1 Adjust secondary destructive colours and show the state comparison. Verify `button-contrast.browser.test.tsx` — “secondary destructive text meets 4.5:1 at rest, hover and hold” in both themes with unrounded ratios. Rerun `vp test --run feedback-tint` in the UI package to guard shared colours.
+
+## 4. Pagination in narrow containers
+
+- [ ] 4.1 Reflow the information, page size and full controls while retaining target sizes. Verify `pagination-layout.browser.test.tsx` — “input and dropdown pagers keep all actions and selected page across 286px and wide hosts” including English, German, RTL and a page-size selector.
+- [ ] 4.2 Adjust the Pagination and Locale demos and narrow frame spacing. Verify `preview-bounds.browser.test.tsx` — “page controls stay inside their own tile and frame” at the four audit widths in both directions.
+
+## 5. Calendar layout
+
+- [ ] 5.1 Stack complete months when two cannot fit. Extend `date-picker-layout.browser.test.tsx` — “keeps range and keyboard navigation across 286px, 367px and 640px hosts” and “all days are reachable in a 252px inner popover” with fixed dates, RTL, short height and axe.
+- [ ] 5.2 Fit the single, range and preset examples by adjusting layout and padding. Verify `preview-bounds.browser.test.tsx` — “inline calendars fit the frame and calendar popovers fit the viewport with every column and both navigation actions reachable” including the 320px and 768px reproductions.
+
+## 6. Verification code entry
+
+- [ ] 6.1 Let slots shrink and tighten group gaps. Verify `input-otp-layout.browser.test.tsx` — “four, six and eight digits fit 238px and entry preserves code order” by typing and pasting in both directions, checking the active slot and last digit.
+- [ ] 6.2 Name every OTP input in the demos and copied snippets. Mark the named input itself aria-invalid in the invalid demo and snippet, retaining the visual slot feedback. Verify `otp-examples.browser.test.tsx` — “OTP inputs expose meaningful names and the correct validity with a visible final slot” with axe. Inspect every OTP Code tab for the matching accessible name and input validity.
+
+## 7. Remaining preview overflow
+
+- [ ] 7.1 Fit Tabs and Copy Block in their tiles while retaining local value scrolling. Extend `preview-bounds.browser.test.tsx` — “tabs and copy actions stay operable without crossing tile edges” in both directions at all audit widths.
+
+## 8. Split and lower priority actions
+
+- [ ] 8.1 Add a single stable divider to filled split actions and document the distinction between secondary and outline. Verify `button-group.browser.test.tsx` — “each segment focuses and presses independently across one divider” in both themes and directions, including a wrapped trigger. Check the Buttons showcase for distinct secondary fill and outline border.
+
+## 9. Loading buttons
+
+- [ ] 9.1 Keep width stable for unchanged labels with and without a standard icon. Show the transition in the demo. Verify `button-loading.browser.test.tsx` — “loading preserves width, sibling position and name while blocking repeat activation” across sizes and reduced motion.
+
+## 10. Popup navigation
+
+- [ ] 10.1 Make highlighted Select and DropdownMenu rows distinct from selected rows. Verify `popup-focus.browser.test.tsx` — “arrow navigation shows a 3:1 cue, retains selection and returns focus on Escape” with axe, both themes, disabled options and keyboard-opened examples.
+
+## 11. Slider values
+
+- [ ] 11.1 Add optional value display. Verify `slider.browser.test.tsx` — “single and range readouts follow drag, keys and controlled changes without renaming thumbs” including the off default, locale and number formatting.
+- [ ] 11.2 Update the Price example and matching snippet. Verify `number-locale.browser.test.tsx` in `apps/docs/src/__tests__` — “both formatted prices update independently”. Run `vp pack && vpr budget` in the UI package.
+
+## 12. Profile demo
+
+- [ ] 12.1 Wire local save, status, cancel and dismissal on both profile previews and update matching code. Verify `profile-demo.browser.test.tsx` — “save confirms, restores focus and persists locally while cancel and Escape discard edits” with axe on the open dialog.
+
+## 13. Patterns and touch guidance
+
+- [ ] 13.1 Add keyboard discovery of Patterns plus account settings and notification preferences. Verify `patterns.browser.test.tsx` — “desktop and mobile keyboard navigation focuses the destination after navigation closes and preserves component discovery” and “patterns support correction, save and labelled toggles”.
+- [ ] 13.2 Show comfortable touch spacing and scoped control tokens. Verify `patterns.browser.test.tsx` — “comfortable toggle rows, menu trigger and items have disjoint 44px high or larger targets while compact sizes remain unchanged”. Click the padded area of each row.
+
+## 14. Dialog patterns
+
+- [ ] 14.1 Add create-project and destructive confirmation examples with deterministic outcomes. Verify `patterns.browser.test.tsx` — “create, cancel and confirm affect only local fixtures and restore focus” with axe. Document and inspect card borders, field edges, popup elevation and inset dialog shadow together in both themes.
+
+## 15. Data patterns
+
+- [ ] 15.1 Add the filtered, paginated table and request states. Verify `patterns.browser.test.tsx` — “filter and page through results, then exercise loading, empty, error and retry” with deterministic data and reachable actions at 320px.
+
+## 16. Integration check
+
+- [ ] 16.1 Run `vpr ci` at the root and `vpx openspec validate component-ux-audit --strict`. Check active deltas for conflicting requirements before archive, especially `redesign-docs-showcase` and `one-control-surface`.
+- [ ] 16.2 Compare the built overview, affected detail pages and six patterns at 320, 390, 768 and 1280px in both themes and directions. Record viewport, fixture state and screenshots for visual regression review. Check inline controls against their frames, open overlays against the viewport and their own scrollable surfaces, focus return, hierarchy and reduced motion. Record any remaining exceptions on this task.
