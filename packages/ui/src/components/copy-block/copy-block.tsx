@@ -36,13 +36,20 @@ export type CopyBlockProps = Omit<ComponentProps<"div">, "title"> & {
   labels?: Partial<CopyBlockLabels>;
 };
 
+function useRevealState(masked: boolean, text?: string, copyValue?: string) {
+  const [reveal, setReveal] = useState<{text?: string; copyValue?: string} | null>(null);
+  // Reset before paint, including when a parent reuses the row for a different value.
+  if (reveal && (!masked || reveal.text !== text || reveal.copyValue !== copyValue)) setReveal(null);
+  return {revealed: reveal !== null, toggleReveal: () => setReveal(reveal ? null : {text, copyValue})};
+}
+
 export const CopyBlock = forwardRef<HTMLDivElement, CopyBlockProps>(
   ({title, text, textToCopy, masked = false, size = "lg", tooltip, labels, className, children, ...props}, ref) => {
     const copyValue = textToCopy ?? text;
     const {state, handleCopy} = useCopyState(copyValue);
     const t = useTranslations("copyBlock", DEFAULT_COPY_BLOCK_LABELS, labels);
     const titleId = useId();
-    const [revealed, setRevealed] = useState(false);
+    const {revealed, toggleReveal} = useRevealState(masked, text, copyValue);
     const copied = state === "copied";
     const {surface, text: textSize, button} = SIZES[size];
     const describedBy = title ? titleId : undefined;
@@ -64,7 +71,7 @@ export const CopyBlock = forwardRef<HTMLDivElement, CopyBlockProps>(
             size={button}
             label={revealed ? t.hideAction : t.revealAction}
             describedBy={describedBy}
-            onToggle={() => setRevealed((value) => !value)}
+            onToggle={toggleReveal}
           />
         )}
         <CopyButton

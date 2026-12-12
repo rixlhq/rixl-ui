@@ -66,6 +66,21 @@ describe("CopyBlock size", () => {
 });
 
 describe("CopyBlock masked", () => {
+  it("requires a new reveal when the display, copy value or masking mode changes", () => {
+    const {rerender} = render(<CopyBlock text="one" textToCopy="first" masked />);
+    const reveal = () => fireEvent.click(screen.getByRole("button", {name: "Reveal value"}));
+    reveal();
+    rerender(<CopyBlock text="two" textToCopy="first" masked />);
+    expect(screen.queryByText("two")).toBeNull();
+    reveal();
+    rerender(<CopyBlock text="two" textToCopy="second" masked />);
+    expect(screen.queryByText("two")).toBeNull();
+    reveal();
+    rerender(<CopyBlock text="two" textToCopy="second" />);
+    rerender(<CopyBlock text="two" textToCopy="second" masked />);
+    expect(screen.queryByText("two")).toBeNull();
+  });
+
   it("hides the text and offers a reveal button", () => {
     render(<CopyBlock text="secret" masked />);
     expect(screen.queryByText("secret")).toBeNull();

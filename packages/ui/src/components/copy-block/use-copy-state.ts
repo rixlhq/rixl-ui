@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState} from "react";
+import {useLayoutEffect, useRef, useState} from "react";
 import {copyToClipboard} from "../../lib/clipboard";
 
 const COPY_FEEDBACK_MS = 1500;
@@ -15,10 +15,12 @@ export function useCopyState(value?: string) {
     setPrevValue(value);
     setState("idle");
   }
-  useEffect(() => {
-    pending.current = false;
-    request.current += 1;
-    if (timer.current) clearTimeout(timer.current);
+  useLayoutEffect(() => {
+    return () => {
+      pending.current = false;
+      request.current += 1;
+      if (timer.current) clearTimeout(timer.current);
+    };
   }, [value]);
   const handleCopy = async () => {
     if (!value || pending.current) return;

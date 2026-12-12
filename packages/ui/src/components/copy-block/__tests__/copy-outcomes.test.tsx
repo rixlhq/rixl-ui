@@ -3,6 +3,21 @@ import {describe, expect, it, vi} from "vitest";
 import {CopyBlock} from "../copy-block";
 
 describe("CopyBlock outcomes", () => {
+  it("discards pending feedback when unmounted before clipboard confirmation", async () => {
+    vi.useFakeTimers();
+    try {
+      vi.stubGlobal("navigator", {...navigator, clipboard: {writeText: vi.fn().mockResolvedValue(undefined)}});
+      const {unmount} = render(<CopyBlock text="abc" />);
+      await act(async () => {
+        screen.getByRole("button").click();
+        unmount();
+      });
+      expect(vi.getTimerCount()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("waits for clipboard confirmation", async () => {
     let finish: (() => void) | undefined;
     const pending = new Promise<void>((resolve) => {
