@@ -68,3 +68,17 @@ The showcase SHALL offer a discoverable Patterns section with six local, repeata
 - **WHEN** a visitor uses the documented comfortable layout for preferences and an action menu
 - **THEN** labelled toggle rows, menu items and their trigger each provide at least 44 CSS pixels of target height without overlapping adjacent actions
 - **AND** the default compact examples retain their original control sizes
+
+### Requirement: Stable overview interactions
+
+The overview SHALL keep the activated control and neighbouring tiles in place as example content changes. The date trigger SHALL display a centered down chevron. The search popup SHALL hold its horizontal position through trigger press and release.
+
+#### Scenario: Switch panels or open search
+
+- **WHEN** a visitor changes tabs with differently sized panels or opens Search components
+- **THEN** the tab strip and surrounding tiles stay in place and the opening search surface does not follow the trigger press animation sideways
+
+#### Scenario: Date trigger before and after selection
+
+- **WHEN** a visitor opens Pick a date, selects a day and returns to the overview trigger in either reading direction
+- **THEN** a decorative SVG chevron remains vertically centered beside the trigger label

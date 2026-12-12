@@ -116,3 +116,22 @@ Slider SHALL optionally show the current formatted value or both range endpoints
 - **WHEN** display is enabled and the user drags, uses the keyboard or receives a new controlled value
 - **THEN** the visible values reflect the current numbers, locale and format without changing the accessible names of the thumbs
 - **AND** omitting the option keeps the existing presentation
+
+### Requirement: Stable controls through interaction
+
+Joined buttons SHALL retain the two outer rounded ends and one interior seam while pressed and while their menu is open. Popover and Select SHALL keep the popup anchored to the resting trigger geometry through a press and release. As a narrow exception to the pending `design-eng-polish` press-scale requirement, Buttons acting as these position references MAY use colour or shadow feedback instead of scaling. Ordinary Buttons and interactive Cards SHALL retain their existing press behaviour.
+
+#### Scenario: Open from a moving control
+
+- **WHEN** the user presses and releases the trigger in either reading direction
+- **THEN** the anchored surface has no lateral drift caused by the trigger press effect, and a split trigger keeps its outer corners
+- **AND** intentional popup transitions and reduced-motion support remain intact
+
+### Requirement: Compact copy and paging controls
+
+Copy Block SHALL reserve usable space for its value and keep available actions reachable in narrow hosts. Pagination SHALL visually group navigation with aligned controls and a readable summary while retaining its public composition API.
+
+#### Scenario: Narrow host with translated content
+
+- **WHEN** a long copy value or localized page summary appears in a narrow preview
+- **THEN** the copy text can scroll locally without displacing actions and the pager can reflow without clipping or separating the navigation controls

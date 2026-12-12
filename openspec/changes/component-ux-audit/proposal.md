@@ -11,6 +11,7 @@ In the Chromium showcase audit, tabbing to an invalid field left its border, fil
 - Distinguish split actions, stabilize loading buttons, clarify menu highlights and offer visible Slider values.
 - Keep compact geometry. Document a comfortable touch layout and how pages, cards, controls, floating surfaces and dialogs layer together.
 - Give OTP examples accessible names, finish the profile save interaction and add six realistic patterns for regression checks.
+- Refine split-button press states, date trigger iconography, tight Copy Block and Pagination layouts, overview stability and popup anchoring during interaction.
 
 ## Capabilities
 
