@@ -1,0 +1,118 @@
+/* Import after the preset. TabsList drives its non-interactive Pearl indicator. */
+@property --rixl-sweep {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --rixl-forward {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --rixl-reverse {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes rixl-forward {
+  to {
+    --rixl-forward: 1turn;
+  }
+}
+@keyframes rixl-reverse {
+  to {
+    --rixl-reverse: 1turn;
+  }
+}
+
+.rixl-cw,
+.rixl-ccw {
+  display: none;
+}
+
+@supports (backdrop-filter: blur(1px)) and (width: abs(-1px)) {
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (not (prefers-reduced-transparency: reduce)) and (forced-colors: none) {
+    :is(.rixl-glass, .rixl-clear, [data-slot="tabs-list"]):is([data-rim="glow"], [data-rim="sweep"]):not([data-opaque], [data-opaque] *) {
+      --rixl-turn: 0deg;
+      --rixl-target: 0deg;
+
+      &::after,
+      &[data-slot="tabs-list"] > .rixl-glass::after {
+        /* Project two opposing reflections onto a rectangle or capsule. */
+        --ray: calc(270deg + var(--rixl-turn) + var(--rixl-sweep));
+        --dx: cos(var(--ray));
+        --dy: sin(var(--ray));
+        --reach: max(abs(var(--dx)), abs(var(--dy)), 0.84);
+        --x: calc(49% * var(--dx) / var(--reach));
+        --y: calc(49% * var(--dy) / var(--reach));
+        --rixl-sweep: var(--rixl-target);
+        mask-image:
+          radial-gradient(ellipse 24% 31%, white 6%, #fffc 26%, #fff4 63%, transparent),
+          radial-gradient(ellipse 24% 28%, #fff9, #fff5 32%, transparent 94%);
+        mask-size: 200% 200%;
+        mask-repeat: no-repeat;
+        mask-position:
+          calc(50% - var(--x)) calc(50% - var(--y)),
+          calc(50% + var(--x)) calc(50% + var(--y));
+        transition:
+          --rixl-sweep 540ms cubic-bezier(0.24, 0.58, 0.21, 1),
+          opacity 210ms;
+      }
+
+      &[data-rim="glow"]::after,
+      &[data-rim="glow"][data-slot="tabs-list"] > .rixl-glass::after {
+        transition:
+          mask-position 105ms ease-out,
+          opacity 170ms;
+      }
+
+      &:is(.rixl-glass, .rixl-clear):hover,
+      &[data-slot="tabs-list"]:has(> [data-active]:hover) {
+        &[data-rim="sweep"] {
+          --rixl-target: 112deg;
+        }
+        &::after,
+        &[data-slot="tabs-list"] > .rixl-glass::after {
+          opacity: 0.8;
+        }
+      }
+
+      /* Two hover regions drive opposite clocks. Both pause in the gap around the ray. */
+      &[data-rim="glow"]:hover:has(> .rixl-cw, > [data-active] > .rixl-cw) {
+        animation:
+          rixl-forward 820ms linear infinite paused,
+          rixl-reverse 820ms linear infinite paused;
+        --rixl-turn: calc(var(--rixl-forward) - var(--rixl-reverse));
+
+        &:has(> .rixl-cw:hover, > [data-active] > .rixl-cw:hover) {
+          animation-play-state: running, paused;
+        }
+        &:has(> .rixl-ccw:hover, > [data-active] > .rixl-ccw:hover) {
+          animation-play-state: paused, running;
+        }
+        & > :is(.rixl-cw, .rixl-ccw),
+        & > [data-active] > :is(.rixl-cw, .rixl-ccw) {
+          --sign: 1;
+          --ray: calc(270deg + var(--rixl-turn));
+          --near: calc(var(--ray) + var(--sign) * 7deg);
+          --side: calc(var(--ray) + var(--sign) * 90deg);
+          --far: calc(var(--ray) + var(--sign) * 181deg);
+          display: block;
+          position: absolute;
+          /* Changing layout makes hover hit-testing follow the rotating clip even at rest. */
+          inset: calc(1px + 1px * cos(var(--ray))) calc(1px + 1px * sin(var(--ray)));
+          border-radius: inherit;
+          clip-path: polygon(
+            calc(50% + 3px * cos(var(--side))) calc(50% + 3px * sin(var(--side))),
+            calc(50% + 112% * cos(var(--near))) calc(50% + 112% * sin(var(--near))),
+            calc(50% + 112% * cos(var(--side))) calc(50% + 112% * sin(var(--side))),
+            calc(50% + 112% * cos(var(--far))) calc(50% + 112% * sin(var(--far)))
+          );
+          &.rixl-ccw {
+            --sign: -1;
+          }
+        }
+      }
+    }
+  }
+}

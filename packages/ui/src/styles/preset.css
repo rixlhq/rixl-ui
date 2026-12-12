@@ -468,12 +468,12 @@
 }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   @media not ((prefers-reduced-transparency: reduce) or (forced-colors: active)) {
-    .rixl-glass:where(:not([data-opaque])) {
+    .rixl-glass:where(:not([data-opaque], [data-opaque] *)) {
       background: var(--rixl-fill);
       -webkit-backdrop-filter: var(--rixl-filter);
       backdrop-filter: var(--rixl-filter);
     }
-    .rixl-clear:where(:not([data-opaque]))::before {
+    .rixl-clear:where(:not([data-opaque], [data-opaque] *))::before {
       /* Sample the full rectangle before the parent clips its rounded corners. */
       --r: var(--rixl-corner);
       --blur: blur(clamp(3px, calc(var(--r) * 0.35), 7px));
@@ -491,7 +491,7 @@
         radial-gradient(circle farthest-side at top right, var(--far)) bottom left / var(--quarter),
         radial-gradient(circle farthest-side at top left, var(--far)) bottom right / var(--quarter);
     }
-    :is(.rixl-clear, .rixl-glass):where(:not([data-opaque]))::after {
+    :is(.rixl-clear, .rixl-glass):where(:not([data-opaque], [data-opaque] *))::after {
       --rixl-stroke: 1px;
       border: 0;
       box-shadow: inset 0 0 calc(1.65 * var(--rixl-stroke)) calc(0.5 * var(--rixl-stroke)) white;
@@ -500,7 +500,7 @@
         radial-gradient(54% 40% at top, white 9%, #fffb 45%, transparent),
         radial-gradient(49% 44% at bottom, #fffa 12%, #fff6 51%, transparent);
     }
-    .rixl-clear:where(:not([data-opaque]))::after {
+    .rixl-clear:where(:not([data-opaque], [data-opaque] *))::after {
       --rixl-stroke: clamp(2px, calc(var(--rixl-corner) / 5), 4px);
       opacity: 0.48;
     }
