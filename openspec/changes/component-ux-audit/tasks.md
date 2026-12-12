@@ -55,7 +55,7 @@ Each numbered section is one owner commit. Start each behaviour change with its 
 
 ## 12. Profile demo
 
-- [ ] 12.1 Wire local save, status, cancel and dismissal on both profile previews and update matching code. Verify `profile-demo.browser.test.tsx` — “save confirms, restores focus and persists locally while cancel and Escape discard edits” with axe on the open dialog.
+- [x] 12.1 Wire local save, status, cancel and dismissal on both profile previews and update matching code. Verify `profile-demo.browser.test.tsx` — “save confirms, restores focus and persists locally while cancel and Escape discard edits” with axe on the open dialog. Four Chromium cases passed, including Enter, outside press, restored focus, saved values, axe and code copying. The Basic example originally lacked a Code tab.
 
 ## 13. Patterns and touch guidance
 
