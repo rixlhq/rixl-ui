@@ -42,6 +42,7 @@ function TestSplitButton({wrapped = false}: {wrapped?: boolean}) {
   );
   return (
     <div className="p-8">
+      <span data-testid="pill" className="rounded-full" />
       <ButtonGroup aria-label="Deploy">
         <Button variant="primary">Deploy</Button>
         {wrapped ? <span className="inline-flex">{menu}</span> : menu}
@@ -181,7 +182,8 @@ describe.each([false, true])("split button wrapper %s", (wrapped) => {
       return {corners: [inlineStart(deploy), inlineEnd(deploy), inlineStart(button), inlineEnd(button)], gap: trailing - leading};
     };
 
-    const joined = {corners: ["10px", "0px", "0px", "10px"], gap: 0};
+    const cap = getComputedStyle(page.getByTestId("pill").element()).borderStartStartRadius;
+    const joined = {corners: [cap, "0px", "0px", cap], gap: 0};
     expect(geometry()).toEqual(joined);
     // Opening the menu can move focus before the pointer command returns.
     // Sample the pressed frame synchronously, before the trigger handles it.

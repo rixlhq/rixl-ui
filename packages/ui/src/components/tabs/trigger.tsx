@@ -22,9 +22,9 @@ const triggerVariants = cva(
   {
     variants: {
       variant: {
-        segmented: "rounded-md",
+        segmented: "rounded-full",
         underline: "rounded-sm",
-        ghost: "rounded-md",
+        ghost: "rounded-full",
       },
       // A floor, not a fixed height: a trigger may stack an icon, a label and a
       // description, and a hard height would let that content spill out of the

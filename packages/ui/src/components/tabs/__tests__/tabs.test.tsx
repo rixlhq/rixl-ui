@@ -80,8 +80,9 @@ describe("Tabs", () => {
 
     it("carries the active fill, so triggers do not", () => {
       render(<Basic />);
-      expect(indicator()!.className).toContain("bg-rixl-surface-raised");
-      expect(screen.getByTestId("tab-account").className).not.toContain("bg-rixl-surface-raised");
+      expect(indicator()).toHaveAttribute("data-surface", "pearl");
+      expect(indicator()).toHaveClass("rixl-glass", "rounded-full");
+      expect(screen.getByTestId("tab-account")).not.toHaveClass("rixl-glass");
     });
 
     // The pill and its container are only a couple of percent apart in
@@ -140,7 +141,7 @@ describe("Tabs", () => {
     it("wraps segmented tabs in a muted container", () => {
       render(<Basic />);
       expect(list().className).toContain("bg-rixl-surface-muted");
-      expect(list().className).toContain("rounded-lg");
+      expect(list().className).toContain("rounded-full");
     });
 
     it("rules the underline variant instead of filling it", () => {
@@ -159,7 +160,7 @@ describe("Tabs", () => {
 
     it("passes the variant from the root to both list and indicator", () => {
       render(<Basic variant="ghost" />);
-      expect(indicator()!.className).toContain("shadow-xs");
+      expect(indicator()).toHaveClass("rixl-glass", "shadow-none");
     });
   });
 
@@ -374,6 +375,6 @@ describe("Tabs", () => {
     );
     const cls = screen.getByTestId("tab-account").className;
     expect(cls).toContain("max-w-xs");
-    expect(cls).toContain("rounded-md");
+    expect(cls).toContain("rounded-full");
   });
 });

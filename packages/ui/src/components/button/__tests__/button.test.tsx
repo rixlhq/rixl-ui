@@ -71,17 +71,17 @@ describe("Button", () => {
     expect(btn.className).toContain("bg-rixl-primary");
   });
 
-  it("lets a consumer radius replace the medium radius", () => {
-    render(<Button className="rounded-full">Pill</Button>);
+  it("lets a consumer radius replace the pill", () => {
+    render(<Button className="rounded-md">Edit</Button>);
     const cls = screen.getByRole("button").className;
-    expect(cls).toContain("rounded-full");
-    expect(cls).not.toMatch(/(?<![:\w-])rounded-md(?![\w-])/);
+    expect(cls).toContain("rounded-md");
+    expect(cls).not.toContain("rounded-full");
   });
 
-  it("is rounded with the medium radius at every size", () => {
+  it("uses a pill for actions at every size", () => {
     for (const size of ["xs", "sm", "base", "lg"] as const) {
       const {unmount} = render(<Button size={size}>Save</Button>);
-      expect(screen.getByRole("button").className).toMatch(/(?<![:\w-])rounded-md(?![\w-])/);
+      expect(screen.getByRole("button")).toHaveClass("rounded-full");
       unmount();
     }
   });
@@ -258,6 +258,7 @@ describe("Button", () => {
         const {unmount} = render(<Button shape="square" size={size} aria-label="Search" />);
         const cls = screen.getByRole("button").className;
         expect(cls).toContain(box);
+        expect(cls).toContain("rounded-md");
         expect(cls).toContain("p-0");
         expect(cls).not.toMatch(/(?<![:\w-])px-\d/);
         unmount();

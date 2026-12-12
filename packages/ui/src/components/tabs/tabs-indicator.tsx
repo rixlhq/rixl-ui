@@ -18,9 +18,10 @@ const indicatorVariants = cva(
         // The border carries most of the separation: the pill and its container
         // are only a few percent apart in lightness, so colour alone does not
         // read as raised.
-        segmented: "bg-rixl-surface-raised border-rixl-border shadow-sm rounded-md border",
+        segmented:
+          "rixl-glass [--rixl-pearl:var(--rixl-surface-raised)] [--rixl-pearl-solid:var(--rixl-surface-raised)] border-rixl-border shadow-sm rounded-full border",
         underline: "border-rixl-primary border-b-2",
-        ghost: "bg-rixl-surface-raised border-rixl-border shadow-xs rounded-md border",
+        ghost: "rixl-glass shadow-none rounded-full",
       },
     },
     defaultVariants: {variant: "segmented"},
@@ -29,5 +30,12 @@ const indicatorVariants = cva(
 
 export function TabsIndicator() {
   const {variant} = useContext(TabsStyleContext);
-  return <TabsPrimitive.Indicator data-slot="tabs-indicator" renderBeforeHydration className={indicatorVariants({variant})} />;
+  return (
+    <TabsPrimitive.Indicator
+      data-slot="tabs-indicator"
+      data-surface={variant === "underline" ? undefined : "pearl"}
+      renderBeforeHydration
+      className={indicatorVariants({variant})}
+    />
+  );
 }

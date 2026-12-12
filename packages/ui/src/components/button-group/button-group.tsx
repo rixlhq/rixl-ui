@@ -47,6 +47,8 @@ const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(({className, ch
       "[&>:is(button,a):nth-last-child(n+2_of_:is(button,a,:has(>button,>a)))]:rounded-e-none",
       "[&>:nth-child(n+2_of_:is(button,a,:has(>button,>a)))>:is(button,a)]:rounded-s-none",
       "[&>:nth-last-child(n+2_of_:is(button,a,:has(>button,>a)))>:is(button,a)]:rounded-e-none",
+      // Give split actions matching end caps even when the menu trigger is square.
+      "[&>:is(button,a)]:rounded-full [&>*>:is(button,a)]:rounded-full",
       // Only outlined neighbours need to overlap. Filled segments share one
       // leading rule tinted by their own foreground in either direction.
       "[&>:nth-child(n+2_of_:is(button,a,:has(>button,>a))):not([data-button-filled]):not(:has(>[data-button-filled]))]:-ms-px",
