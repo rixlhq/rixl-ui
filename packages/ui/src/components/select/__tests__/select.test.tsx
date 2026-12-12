@@ -57,8 +57,8 @@ describe("Select", () => {
   it("applies hover, press, and open-state affordances to the trigger", () => {
     render(<Basic />);
     const cls = screen.getByTestId("trigger").className;
-    expect(cls).toContain("active:scale-[var(--rixl-press-scale)]");
-    expect(cls).toContain("motion-reduce:active:scale-100");
+    expect(cls).not.toContain("active:scale-");
+    expect(cls).toContain("active:bg-rixl-surface-muted");
     expect(cls).toContain("data-[popup-open]:border-rixl-fg-muted");
   });
 

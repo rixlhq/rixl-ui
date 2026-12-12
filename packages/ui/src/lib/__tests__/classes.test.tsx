@@ -105,16 +105,6 @@ describe("pressFeedback", () => {
     ["Switch", () => <Switch data-testid="el" />],
     ["Button", () => <Button data-testid="el">Save</Button>],
     [
-      "SelectTrigger",
-      () => (
-        <Select>
-          <SelectTrigger aria-label="Fruit" data-testid="el">
-            <SelectValue />
-          </SelectTrigger>
-        </Select>
-      ),
-    ],
-    [
       "TabsTrigger",
       () => (
         <Tabs defaultValue="a">

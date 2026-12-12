@@ -56,7 +56,7 @@ export function ComponentSearch() {
           if (!navigated.current) return triggerRef.current;
           return document.querySelector<HTMLElement>("#docs-main h1") ?? true;
         }}
-        className="docs-search-popup p-0 transition-none"
+        className="docs-search-popup p-0 transition-opacity data-starting-style:scale-100 data-ending-style:scale-100"
       >
         <div className="p-3 border-b border-rixl-border">
           <InputGroup>

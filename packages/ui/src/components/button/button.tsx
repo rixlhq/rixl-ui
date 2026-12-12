@@ -43,7 +43,9 @@ const buttonVariants = cva(
     "outline-none",
     focusRing,
     invalidRing,
-    pressable
+    pressable,
+    // Positioners measure the trigger during activation. Keep the anchor still while its colour and shadow change.
+    "data-[slot=popover-trigger]:active:scale-100 data-[slot=dropdown-menu-trigger]:active:scale-100"
   ),
   {
     variants: {
