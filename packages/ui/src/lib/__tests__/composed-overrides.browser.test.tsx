@@ -128,7 +128,7 @@ describe("a radius or shadow one component sets over its base", () => {
     });
   });
 
-  it("shares Input border motion without scaling the Select anchor", () => {
+  it("limits Select transitions to the border with Input timing", () => {
     render(
       <>
         <Input aria-label="Name" data-testid="plain" />

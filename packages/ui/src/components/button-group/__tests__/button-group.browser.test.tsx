@@ -193,8 +193,21 @@ describe.each([false, true])("split button wrapper %s", (wrapped) => {
       },
       {capture: true, once: true}
     );
-    await trigger.click();
+    const held: ReturnType<typeof geometry>[] = [];
+    let frame = 0;
+    function sample() {
+      if (button.matches(':active[aria-expanded="true"]')) held.push(geometry());
+      frame = requestAnimationFrame(sample);
+    }
+    sample();
+    try {
+      await trigger.click({delay: 200});
+    } finally {
+      cancelAnimationFrame(frame);
+    }
     expect(pressed).toEqual({active: true, ...joined});
+    expect(held.length).toBeGreaterThan(0);
+    for (const snapshot of held) expect(snapshot).toEqual(joined);
     await expect.element(page.getByTestId("split-content")).toBeVisible();
     expect(geometry()).toEqual(joined);
     await userEvent.keyboard("{Escape}");
