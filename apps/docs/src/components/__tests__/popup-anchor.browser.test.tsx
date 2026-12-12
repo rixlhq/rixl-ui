@@ -50,8 +50,8 @@ for (const direction of ["ltr", "rtl"]) {
     function sample() {
       widths.push(button.getBoundingClientRect().width);
       const panel = document.querySelector(popup);
-      // Measure the unscaled positioner separately from the popup's own entrance.
-      if (panel && Number(getComputedStyle(panel).opacity) > 0) {
+      // Base UI sets opacity on the parent until positioning completes. Include every painted frame.
+      if (panel?.checkVisibility({checkOpacity: true, checkVisibilityCSS: true})) {
         const surface = popup === ".docs-search-popup" ? panel : panel.parentElement!;
         positions.push(surface.getBoundingClientRect().left);
       }
