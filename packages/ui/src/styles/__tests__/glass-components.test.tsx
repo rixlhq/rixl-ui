@@ -53,6 +53,20 @@ describe("component glass", () => {
     }
   });
 
+  it("keeps nested content mounted while changing the rim", () => {
+    const frame = (rim: "static" | "glow") => (
+      <Button variant="ghost" className="rixl-clear" rim={rim}>
+        <span>Cover</span>
+        <Badge rim={rim}>Selected</Badge>
+      </Button>
+    );
+    const {getByText, rerender} = render(frame("static"));
+    const selected = getByText("Selected");
+    rerender(frame("glow"));
+    expect(getByText("Selected")).toBe(selected);
+    expect(selected.querySelector(".rixl-cw")).not.toBeNull();
+  });
+
   it("keeps static, sweep, and hand-authored Glow markup intact", () => {
     const {getByText} = render(
       <>

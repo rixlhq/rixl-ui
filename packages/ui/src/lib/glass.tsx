@@ -30,7 +30,8 @@ export function glassClass(glass: GlassProps["glass"], rim?: GlassRim) {
 }
 
 export function withGlassLayers(children: ReactNode, rim?: GlassRim) {
-  if (rim !== "glow") return children;
+  // Keep the same fragment depth so changing the rim never remounts nested controls.
+  if (children == null && rim !== "glow") return children;
   return (
     <>
       {children}
