@@ -4,6 +4,7 @@ import {cva, type VariantProps} from "class-variance-authority";
 import {LoaderCircle} from "lucide-react";
 import {cn} from "../../lib/cn";
 import {focusRing, invalidRing, pressable} from "../../lib/classes";
+import {glassAttributes, glassClass, withGlassLayers, type GlassProps} from "../../lib/glass";
 import {Tooltip} from "../tooltip";
 
 /**
@@ -82,17 +83,18 @@ type ButtonSize = NonNullable<VariantProps<typeof buttonVariants>["size"]>;
 type ButtonShape = NonNullable<VariantProps<typeof buttonVariants>["shape"]>;
 
 // `title` is a tooltip here, never the native attribute, so the native string type is replaced.
-export type ButtonProps = Omit<ButtonPrimitive.Props, "title"> & {
-  variant?: ButtonVariant | null;
-  size?: ButtonSize | null;
-  /** `square` and `circle` are fixed-size boxes for icon-only buttons; give them an accessible name. */
-  shape?: ButtonShape | null;
-  /** An icon component or a node, rendered before the children. The spinner takes its place while `loading`. */
-  icon?: ComponentType<{className?: string}> | ReactNode;
-  loading?: boolean;
-  /** Shown as a tooltip. A string or number also names a button that has no children, `aria-label` or `aria-labelledby`. */
-  title?: ReactNode;
-};
+export type ButtonProps = Omit<ButtonPrimitive.Props, "title"> &
+  GlassProps & {
+    variant?: ButtonVariant | null;
+    size?: ButtonSize | null;
+    /** `square` and `circle` are fixed-size boxes for icon-only buttons; give them an accessible name. */
+    shape?: ButtonShape | null;
+    /** An icon component or a node, rendered before the children. The spinner takes its place while `loading`. */
+    icon?: ComponentType<{className?: string}> | ReactNode;
+    loading?: boolean;
+    /** Shown as a tooltip. A string or number also names a button that has no children, `aria-label` or `aria-labelledby`. */
+    title?: ReactNode;
+  };
 
 type ButtonIcon = ButtonProps["icon"];
 
@@ -156,31 +158,40 @@ function filledAttribute(variant: ButtonVariant) {
 }
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({className, variant, size, shape, icon, loading, title, disabled, nativeButton, render, children, ...props}, ref) => {
+  ({className, variant, size, shape, icon, loading, title, disabled, nativeButton, render, children, glass, rim, ...props}, ref) => {
     // When rendered as a non-<button> element (e.g. render={<Link/>}), tell Base UI so it drops native button semantics.
     const isNativeButton = nativeButton ?? nativeElement(render);
     // Falling back to `primary` keeps a bare <Button> styled.
     const resolved: ButtonVariant = variant ?? "primary";
+    const surface = glass ?? (resolved === "secondary" ? "pearl" : undefined);
+    const busy = loading || undefined;
+    const inert = disabled || loading;
     const button = (
       <ButtonPrimitive
         ref={ref}
         data-slot="button"
         data-button-filled={filledAttribute(resolved)}
-        data-loading={loading || undefined}
-        aria-busy={loading || undefined}
-        disabled={disabled || loading}
+        {...glassAttributes(surface, rim)}
+        data-loading={busy}
+        aria-busy={busy}
+        disabled={inert}
         nativeButton={isNativeButton}
         render={render}
-        className={cn(buttonVariants({variant: resolved, size, shape}), loading && !icon && loadingOverlay, className)}
+        className={cn(
+          buttonVariants({variant: resolved, size, shape}),
+          glassClass(surface, rim),
+          loading && !icon && loadingOverlay,
+          className
+        )}
         aria-label={titleAsName(title, children, props["aria-labelledby"])}
         {...props}
       >
-        {buttonContent(icon, children, loading)}
+        {withGlassLayers(buttonContent(icon, children, loading), rim)}
       </ButtonPrimitive>
     );
     if (!title) return button;
     return (
-      <ButtonTooltip title={title} inert={Boolean(disabled || loading)}>
+      <ButtonTooltip title={title} inert={Boolean(inert)}>
         {button}
       </ButtonTooltip>
     );

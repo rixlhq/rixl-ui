@@ -1,6 +1,7 @@
 import {afterEach, expect, it, vi} from "vitest";
 import {cdp, userEvent} from "vitest/browser";
 import {cleanup, render} from "@testing-library/react";
+import {Badge} from "../../components/badge";
 import {Button} from "../../components/button";
 import {Tabs, TabsList, TabsTrigger} from "../../components/tabs";
 
@@ -59,6 +60,33 @@ it("sweeps the rim once through a press and preserves the active tab's hit area"
   const indicator = document.querySelector("[data-slot=tabs-indicator]")!;
   await expect.poll(() => getComputedStyle(indicator, "::after").getPropertyValue("--rixl-sweep")).toBe("112deg");
   expect(rim.getPropertyValue("--rixl-sweep")).toBe("0deg");
+});
+
+it("steers the active tab and a linked badge with automatic regions", async () => {
+  const {getByRole} = render(
+    <>
+      <Badge render={<a href="#clip" />} rim="glow">
+        Clip
+      </Badge>
+      <Tabs defaultValue="recent" rim="glow">
+        <TabsList aria-label="Library">
+          <TabsTrigger value="recent">Recent</TabsTrigger>
+          <TabsTrigger value="saved">Saved</TabsTrigger>
+        </TabsList>
+      </Tabs>
+    </>
+  );
+  const link = getByRole("link");
+  await userEvent.hover(link);
+  expect(getComputedStyle(link).animationName).toContain("rixl-forward");
+  await userEvent.tab();
+  expect(link).toHaveFocus();
+  const saved = getByRole("tab", {name: "Saved"});
+  await userEvent.click(saved);
+  expect(saved.getAttribute("aria-selected")).toBe("true");
+  expect(getComputedStyle(getByRole("tablist")).animationName).toContain("rixl-forward");
+  await userEvent.keyboard("{ArrowLeft}");
+  await expect.poll(() => getByRole("tab", {name: "Recent"})).toHaveFocus();
 });
 
 it("keeps opaque controls, frames and tab indicators still and solid", async () => {

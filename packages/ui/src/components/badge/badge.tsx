@@ -3,6 +3,7 @@ import {mergeProps} from "@base-ui/react/merge-props";
 import {useRender} from "@base-ui/react/use-render";
 import {cva, type VariantProps} from "class-variance-authority";
 import {cn} from "../../lib/cn";
+import {glassAttributes, glassClass, withGlassLayers, type GlassProps} from "../../lib/glass";
 import {feedbackTint, focusRing} from "../../lib/classes";
 
 /**
@@ -40,10 +41,17 @@ const badgeVariants = cva(
   }
 );
 
-const Badge = forwardRef<HTMLSpanElement, BadgeProps>(({className, variant = "default", render, ...props}, ref) =>
+const Badge = forwardRef<HTMLSpanElement, BadgeProps>(({className, variant = "default", render, glass, rim, children, ...props}, ref) =>
   useRender({
     defaultTagName: "span",
-    props: mergeProps<"span">({className: cn(badgeVariants({variant}), className)}, props),
+    props: mergeProps<"span">(
+      {
+        className: cn(badgeVariants({variant}), glassClass(glass, rim), className),
+        ...glassAttributes(glass, rim),
+        children: withGlassLayers(children, rim),
+      },
+      props
+    ),
     ref,
     render,
     state: {slot: "badge", variant},
@@ -52,4 +60,4 @@ const Badge = forwardRef<HTMLSpanElement, BadgeProps>(({className, variant = "de
 Badge.displayName = "Badge";
 
 export {Badge, badgeVariants};
-export type BadgeProps = useRender.ComponentProps<"span"> & VariantProps<typeof badgeVariants>;
+export type BadgeProps = useRender.ComponentProps<"span"> & VariantProps<typeof badgeVariants> & GlassProps;

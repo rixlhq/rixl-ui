@@ -405,6 +405,7 @@
 /* Leave positioning to utilities, including absolute media controls. */
 @layer components {
   .rixl-glass,
+  .rixl-rim,
   .rixl-clear {
     position: relative;
     isolation: isolate;
@@ -443,19 +444,35 @@
   --rixl-fill: var(--rixl-pearl);
   color: var(--rixl-pearl-ink);
 }
+.rixl-cw,
+.rixl-ccw {
+  display: none;
+}
+/* A gradient switches instantly. Fading the background color would flash transparent on press. */
+.rixl-glass[data-surface="pearl"][data-button-filled] {
+  transition-property: scale, box-shadow, border-color, color;
+}
+.rixl-glass[data-surface="pearl"][data-button-filled]:where(:hover:not(:disabled, [data-disabled])) {
+  --rixl-solid: var(--rixl-secondary-hover);
+  --rixl-fill: var(--rixl-solid);
+}
+.rixl-glass[data-surface="pearl"][data-button-filled]:is(:active, [aria-pressed="true"], [data-pressed]) {
+  --rixl-solid: var(--rixl-secondary-active);
+  --rixl-fill: var(--rixl-solid);
+}
 .rixl-glass:focus-visible {
   outline: 2px solid var(--rixl-fg);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px var(--rixl-surface);
 }
 .rixl-clear::before,
-:is(.rixl-clear, .rixl-glass)::after {
+:is(.rixl-clear, .rixl-glass, .rixl-rim)::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
-:is(.rixl-clear, .rixl-glass)::after {
+:is(.rixl-clear, .rixl-glass, .rixl-rim)::after {
   border-radius: inherit;
 }
 .rixl-clear::before,
@@ -491,7 +508,7 @@
         radial-gradient(circle farthest-side at top right, var(--far)) bottom left / var(--quarter),
         radial-gradient(circle farthest-side at top left, var(--far)) bottom right / var(--quarter);
     }
-    :is(.rixl-clear, .rixl-glass):where(:not([data-opaque], [data-opaque] *))::after {
+    :is(.rixl-clear, .rixl-glass, .rixl-rim):where(:not([data-opaque], [data-opaque] *))::after {
       --rixl-stroke: 1px;
       border: 0;
       box-shadow: inset 0 0 calc(1.65 * var(--rixl-stroke)) calc(0.5 * var(--rixl-stroke)) white;
