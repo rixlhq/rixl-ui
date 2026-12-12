@@ -78,17 +78,6 @@ describe("focusRing", () => {
     ["Switch", () => <Switch data-testid="el" />],
     ["Badge", () => <Badge data-testid="el">New</Badge>],
     ["Button", () => <Button data-testid="el">Save</Button>],
-    ["Input", () => <Input aria-label="Name" data-testid="el" />],
-    [
-      "SelectTrigger",
-      () => (
-        <Select>
-          <SelectTrigger aria-label="Fruit" data-testid="el">
-            <SelectValue />
-          </SelectTrigger>
-        </Select>
-      ),
-    ],
     [
       "CollapsibleDefaultTrigger",
       () => (
@@ -213,7 +202,6 @@ describe("invalidRing", () => {
     ["Checkbox", () => <Checkbox data-testid="el" />],
     ["RadioGroupItem", radio],
     ["Button", () => <Button data-testid="el">Save</Button>],
-    ["Input", () => <Input aria-label="Name" data-testid="el" />],
   ])("%s carries it", (_name, ui) => {
     render(ui());
     expect(hasEvery(screen.getByTestId("el"), invalidRing)).toBe(true);

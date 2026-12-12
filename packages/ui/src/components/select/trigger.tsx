@@ -12,10 +12,10 @@ export const selectTriggerVariants = cva(
     "data-[placeholder]:text-rixl-fg-muted [&_svg:not([class*='text-'])]:text-rixl-fg-muted",
     "items-center justify-between gap-2 whitespace-nowrap select-none touch-manipulation",
     // Adds `scale` to the control surface's transition, which already sets the duration and easing.
-    "transition-[scale,color,box-shadow,border-color]",
+    "transition-[scale,border-color]",
     pressFeedback,
     // Opening the popup keeps the hover emphasis on the border.
-    "data-[popup-open]:border-rixl-border-strong",
+    "data-[popup-open]:border-rixl-fg-muted data-[popup-open]:aria-invalid:border-rixl-danger",
     "*:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
   ),

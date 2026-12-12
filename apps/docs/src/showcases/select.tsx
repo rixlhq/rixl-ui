@@ -164,7 +164,7 @@ export const examples: Example[] = [
   {
     id: "error",
     title: "Error",
-    description: "error replaces the description and marks the trigger invalid.",
+    description: "Tab to the trigger and open the list. The red border stays visible while the message replaces the description.",
     render: ErrorExample,
     code: `<Select label="Favourite fruit" error="Please make a selection.">
   <SelectTrigger>

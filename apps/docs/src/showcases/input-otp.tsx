@@ -7,7 +7,7 @@ export const path = "input-otp";
 export const title = "Input OTP";
 export const description = "Enter a verification code one digit at a time.";
 export const notes =
-  "Slots share Input's control surface (border, hover, invalid) and join into one bar; the active slot takes the focus ring. Set aria-invalid on the slots to show the invalid state.";
+  "Slots share a border and the active digit has an inset focus outline. Mark the input aria-invalid for assistive technology and each slot aria-invalid for the visible error border.";
 
 export function Showcase() {
   return (
@@ -211,7 +211,7 @@ export const examples: Example[] = [
   {
     id: "invalid",
     title: "Invalid",
-    description: "aria-invalid on each slot shows the same danger state as Input.",
+    description: "The red edges mark the invalid code. The inner outline follows the digit you are editing.",
     render: InvalidExample,
     code: `<InputOTP maxLength={3}>
   <InputOTPGroup>

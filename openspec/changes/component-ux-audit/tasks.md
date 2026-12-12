@@ -4,9 +4,9 @@ Each numbered section is one owner commit. Start each behaviour change with its 
 
 ## 1. Field boundaries and keyboard focus
 
-- [ ] 1.1 Add scoped control and focus tokens and document overrides. Verify `control-contrast.browser.test.tsx` — “fields meet 3:1 at rest and hover on page and card without recolouring separators” in both themes, including nested scopes and consumer overrides.
-- [ ] 1.2 Separate focus from invalid styling on Input, InputArea, Select, InputGroup and OTP. Update affected class tests and error examples. Verify `field-focus.browser.test.tsx` — “tabbing shows a 3:1 focus cue independent of error borders, normal fill and associated messages” and “focus follows the active invalid digit”. Include axe with the select open.
-- [ ] 1.3 Check earlier `one-control-surface` expectations against the new scenarios. Record which class assertions changed and confirm unchanged size, read-only and override tests with `cd packages/ui && vp test --run`.
+- [x] 1.1 Add scoped control and focus tokens and document overrides. Verify `control-contrast.browser.test.tsx` — “fields meet 3:1 at rest and hover on page and card without recolouring separators” in both themes, including nested scopes and consumer overrides. Passed all 6 control-contrast cases in Chromium, including the scoped token and consumer class overrides. See README for theme overrides.
+- [x] 1.2 Separate focus from invalid styling on Input, InputArea, Select, InputGroup and OTP. Update affected class tests and error examples. Verify `field-focus.browser.test.tsx` — “tabbing shows a 3:1 focus cue independent of error borders, normal fill and associated messages” and “focus follows the active invalid digit”. Include axe with the select open. Passed all 8 field-focus cases in Chromium including axe with Select open. The built Input preview showed no running border or shadow transitions on keyboard focus and no changes to field geometry.
+- [x] 1.3 Check earlier `one-control-surface` expectations against the new scenarios. Record which class assertions changed and confirm unchanged size, read-only and override tests with `cd packages/ui && vp test --run`. Changed the shared border, hover, shadow and error assertions. Field focus uses a separate outline, including on the group wrapper and active digit. The unchanged size, read-only presentation and consumer override checks passed in the full UI run with `vp test --run --maxWorkers=2` (1,466 tests).
 
 ## 2. Toggles and disabled labels
 

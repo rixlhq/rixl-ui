@@ -76,6 +76,11 @@
     --rixl-success: oklch(0.48 0.12 145);
     --rixl-warning: oklch(0.5 0.11 80);
 
+    /* A recessed field edge, separate from rules and the focus ring on buttons. */
+    --rixl-control-border: oklch(0.64 0.014 260);
+    --rixl-control-shadow: inset 0 1px 2px oklch(0.2 0.01 265 / 0.055), 0 1px 0 oklch(1 0 0 / 0.8);
+    --rixl-focus-ring: oklch(0.43 0.055 253);
+
     /* ── Focus ring ───────────────────────────────────────── */
     --rixl-ring: oklch(0.21 0 0 / 0.4);
 
@@ -162,6 +167,10 @@
     --rixl-success: oklch(0.65 0.16 145);
     --rixl-warning: oklch(0.78 0.16 80);
 
+    --rixl-control-border: oklch(0.56 0.015 260);
+    --rixl-control-shadow: inset 0 1px 2px oklch(0 0 0 / 0.24), 0 1px 0 oklch(1 0 0 / 0.06);
+    --rixl-focus-ring: oklch(0.82 0.05 253);
+
     --rixl-ring: oklch(0.83 0 0 / 0.5);
 
     --rixl-sidebar: oklch(0.17 0.01 265);
@@ -217,6 +226,8 @@
   --color-rixl-success: var(--rixl-success);
   --color-rixl-warning: var(--rixl-warning);
 
+  --color-rixl-control-border: var(--rixl-control-border);
+  --color-rixl-focus-ring: var(--rixl-focus-ring);
   --color-rixl-ring: var(--rixl-ring);
 
   --color-rixl-sidebar: var(--rixl-sidebar);

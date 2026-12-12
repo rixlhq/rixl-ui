@@ -211,6 +211,28 @@ Tokens live in `src/styles/preset.css`. Two layers:
    drawer curve are read as `duration-(--rixl-motion-fast)` and
    `ease-(--rixl-ease-drawer)`.
 
+### Field appearance
+
+Input, InputArea, InputGroup, SelectTrigger and InputOTP slots use
+`--rixl-control-border` at rest and `--rixl-control-shadow` for a shallow
+inset edge. The keyboard outline uses `--rixl-focus-ring`. It sits outside
+the field and inside the active code slot. The danger border stays visible
+when focus moves.
+
+Override these tokens on a form to leave separators, cards and button rings
+alone. Check the field edge and focus outline against the surrounding page
+or card in both themes for at least 3:1 contrast.
+
+```css
+.preferences {
+  --rixl-control-border: var(--rixl-fg-muted);
+  --rixl-focus-ring: var(--rixl-primary);
+  --rixl-control-shadow: 0 0 transparent;
+}
+```
+
+### Theme overrides
+
 Consumers override any token by redeclaring the variable:
 
 ```css

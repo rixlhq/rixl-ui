@@ -36,7 +36,17 @@ export function contrastRatio(text: Element, surface: Element, backdrop: Element
     getComputedStyle(surface).backgroundColor,
     getComputedStyle(text).color,
   ]);
-  const [lighter, darker] = [luminance(surfaceRgb), luminance(textRgb)].sort((a, b) => b - a);
+  return ratio(surfaceRgb, textRgb);
+}
+
+/** An opaque host behind a transparent field, with the border or focus outline painted over it. */
+export function edgeContrast(control: Element, host: Element, edge: "borderTopColor" | "outlineColor"): number {
+  const background = getComputedStyle(host).backgroundColor;
+  return ratio(pixel([background]), pixel([background, getComputedStyle(control)[edge]]));
+}
+
+function ratio(a: Rgb, b: Rgb): number {
+  const [lighter, darker] = [luminance(a), luminance(b)].sort((a, b) => b - a);
   return (lighter + 0.05) / (darker + 0.05);
 }
 

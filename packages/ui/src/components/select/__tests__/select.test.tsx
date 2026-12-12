@@ -48,10 +48,10 @@ describe("Select", () => {
   it("applies base classes to the trigger", () => {
     render(<Basic />);
     const cls = screen.getByTestId("trigger").className;
-    expect(cls).toContain("border-rixl-border");
+    expect(cls).toContain("border-rixl-control-border");
     expect(cls).toContain("rounded-md");
-    expect(cls).toContain("shadow-xs");
-    expect(cls).toContain("focus-visible:border-rixl-ring");
+    expect(cls).toContain("shadow-(--rixl-control-shadow)");
+    expect(cls).toContain("focus-visible:outline-rixl-focus-ring");
   });
 
   it("applies hover, press, and open-state affordances to the trigger", () => {
@@ -59,7 +59,7 @@ describe("Select", () => {
     const cls = screen.getByTestId("trigger").className;
     expect(cls).toContain("active:scale-[var(--rixl-press-scale)]");
     expect(cls).toContain("motion-reduce:active:scale-100");
-    expect(cls).toContain("data-[popup-open]:border-rixl-border-strong");
+    expect(cls).toContain("data-[popup-open]:border-rixl-fg-muted");
   });
 
   it("rotates the chevron when the popup is open", () => {
@@ -98,9 +98,9 @@ describe("Select", () => {
   it("shares Input's control surface: hover, invalid and disabled states", () => {
     render(<Basic />);
     const cls = screen.getByTestId("trigger").className;
-    expect(cls).toContain("hover:border-rixl-border-strong");
+    expect(cls).toContain("hover:border-rixl-fg-muted");
     expect(cls).toContain("aria-invalid:border-rixl-danger");
-    expect(cls).toContain("aria-invalid:bg-rixl-danger/10");
+    expect(cls).not.toContain("aria-invalid:bg-");
     expect(cls).toContain("disabled:opacity-50");
   });
 

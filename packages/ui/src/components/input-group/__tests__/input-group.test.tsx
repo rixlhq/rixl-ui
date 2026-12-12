@@ -33,9 +33,9 @@ describe("InputGroup", () => {
       </InputGroup>
     );
     const cls = screen.getByTestId("group").className;
-    expect(cls).toContain("border-rixl-border");
+    expect(cls).toContain("border-rixl-control-border");
     expect(cls).toContain("rounded-md");
-    expect(cls).toContain("shadow-xs");
+    expect(cls).toContain("shadow-(--rixl-control-shadow)");
     expect(cls).toContain("items-center");
   });
 
@@ -66,16 +66,16 @@ describe("InputGroup", () => {
     expect(screen.getByRole("group")).toBe(screen.getByTestId("group"));
   });
 
-  it("shows the 3px focus ring only for keyboard focus on the input", () => {
+  it("shows the focus outline only for keyboard focus on the input", () => {
     render(
       <InputGroup data-testid="group">
         <InputGroupInput placeholder="Search" />
       </InputGroup>
     );
     const cls = screen.getByTestId("group").className;
-    expect(cls).toContain("has-[[data-slot=input-group-input]:focus-visible]:ring-[3px]");
-    expect(cls).toContain("has-[[data-slot=input-group-input]:focus-visible]:border-rixl-ring");
-    expect(cls).not.toContain("focus-within:ring");
+    expect(cls).toContain("has-[[data-slot=input-group-input]:focus-visible]:outline-2");
+    expect(cls).toContain("has-[[data-slot=input-group-input]:focus-visible]:outline-rixl-focus-ring");
+    expect(cls).not.toContain("focus-within:outline");
   });
 
   it("mirrors the input's invalid state onto the group chrome", () => {
@@ -86,7 +86,7 @@ describe("InputGroup", () => {
     );
     const cls = screen.getByTestId("group").className;
     expect(cls).toContain("has-[[data-slot=input-group-input][aria-invalid=true]]:border-rixl-danger");
-    expect(cls).toContain("has-[[data-slot=input-group-input][aria-invalid=true]]:ring-[3px]");
+    expect(cls).not.toContain("[aria-invalid=true]]:ring-");
   });
 
   it("dims the group when the inner input is disabled", () => {
@@ -106,7 +106,7 @@ describe("InputGroup", () => {
     );
     const cls = screen.getByTestId("group").className;
     expect(cls).toContain("max-w-sm");
-    expect(cls).toContain("border-rixl-border");
+    expect(cls).toContain("border-rixl-control-border");
   });
 
   it("forwards the ref to the group <div>", () => {
@@ -127,7 +127,6 @@ describe("InputGroup", () => {
             <InputGroupInput placeholder="Search" />
           </InputGroup>
         );
-        // whole tokens: the file: variant also carries h-7
         const classes = screen.getByTestId("group").classList;
         const present = Object.values(heights).filter((h) => classes.contains(h));
         unmount();
@@ -149,7 +148,7 @@ describe("InputGroupInput", () => {
     expect(el).toHaveAttribute("data-slot", "input-group-input");
   });
 
-  it("adjoins the group: borderless, inset by its own padding, full-height, flexible, and without its own invalid ring", () => {
+  it("adjoins the group: borderless, inset by its own padding, full-height, flexible, and without a second keyboard outline", () => {
     render(
       <InputGroup>
         <InputGroupInput placeholder="Search" />
@@ -161,7 +160,7 @@ describe("InputGroupInput", () => {
     expect(cls).toContain("shadow-none");
     expect(cls).toContain("flex-1");
     expect(cls).toContain("h-full");
-    expect(cls).toContain("aria-invalid:ring-0");
+    expect(cls).toContain("focus-visible:outline-0");
     expect(cls).not.toContain("px-3");
     expect(cls).not.toContain("h-9");
   });

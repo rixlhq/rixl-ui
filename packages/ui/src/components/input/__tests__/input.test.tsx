@@ -24,32 +24,32 @@ describe("Input", () => {
   it("applies base classes by default", () => {
     render(<Input placeholder="Email" />);
     const cls = screen.getByPlaceholderText("Email").className;
-    expect(cls).toContain("border-rixl-border");
+    expect(cls).toContain("border-rixl-control-border");
     expect(cls).toContain("rounded-md");
-    expect(cls).toContain("shadow-xs");
+    expect(cls).toContain("shadow-(--rixl-control-shadow)");
     expect(cls).toContain("placeholder:text-rixl-fg-muted");
   });
 
   it("applies focus-visible classes", () => {
     render(<Input placeholder="Email" />);
     const cls = screen.getByPlaceholderText("Email").className;
-    expect(cls).toContain("focus-visible:border-rixl-ring");
-    expect(cls).toContain("focus-visible:ring-rixl-ring/50");
+    expect(cls).toContain("focus-visible:outline-rixl-focus-ring");
+    expect(cls).toContain("focus-visible:outline-offset-2");
   });
 
   it("applies aria-invalid classes", () => {
     render(<Input aria-invalid placeholder="Email" />);
     const cls = screen.getByPlaceholderText("Email").className;
     expect(cls).toContain("aria-invalid:border-rixl-danger");
-    expect(cls).toContain("aria-invalid:ring-rixl-danger/20");
-    expect(cls).toContain("aria-invalid:bg-rixl-danger/10");
+    expect(cls).not.toContain("aria-invalid:ring-");
+    expect(cls).not.toContain("aria-invalid:bg-");
   });
 
   it("forwards additional className without dropping base classes", () => {
     render(<Input placeholder="Email" className="w-64" />);
     const cls = screen.getByPlaceholderText("Email").className;
     expect(cls).toContain("w-64");
-    expect(cls).toContain("border-rixl-border");
+    expect(cls).toContain("border-rixl-control-border");
   });
 
   it("passes native attributes through", () => {
@@ -69,7 +69,7 @@ describe("Input", () => {
   it("applies hover and read-only state classes", () => {
     render(<Input placeholder="Email" readOnly />);
     const cls = screen.getByPlaceholderText("Email").className;
-    expect(cls).toContain("hover:border-rixl-border-strong");
+    expect(cls).toContain("hover:border-rixl-fg-muted");
     expect(cls).toContain("read-only:bg-rixl-surface-muted");
   });
 
