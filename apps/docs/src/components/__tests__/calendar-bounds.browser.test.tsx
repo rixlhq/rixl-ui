@@ -84,6 +84,9 @@ async function checkPopover(trigger: Locator, monthCount: number, hasPresets: bo
   const popup = page.getByRole("dialog");
   const finalMonth = popup.getByRole("grid").last();
   await expect.element(finalMonth).toBeVisible();
+  // Wait for opening styles and initial focus before scrolling away from the first month.
+  await expect.element(popup).not.toHaveAttribute("data-starting-style");
+  await expect.poll(() => popup.element().contains(document.activeElement)).toBe(true);
   await Promise.all(
     popup
       .element()
