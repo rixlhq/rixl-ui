@@ -63,6 +63,23 @@ export const examples: Example[] = [
 <Badge variant="outline">Outline</Badge>`,
   },
   {
+    id: "glass-rim",
+    title: "Glass rim",
+    description: "Use Pearl on a plain background or Original over footage. Import @rixl/ui/glass-motion.css after the preset.",
+    render: () => (
+      <Group>
+        <Badge glass="pearl" rim="glow">
+          4K
+        </Badge>
+        <Badge glass="pearl" rim="sweep">
+          Dolby Vision
+        </Badge>
+      </Group>
+    ),
+    code: `<Badge glass="pearl" rim="glow">4K</Badge>
+<Badge glass="pearl" rim="sweep">Dolby Vision</Badge>`,
+  },
+  {
     id: "link",
     title: "As a link",
     render: AsLinkExample,
