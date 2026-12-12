@@ -45,7 +45,7 @@ export function ControlField({
     </FieldLabelContent>
   );
   return (
-    <Root data-slot="control-field" disabled={disabled} className="inline-flex">
+    <Root data-slot="control-field" disabled={disabled} className={cn("inline-flex min-h-6", !controlFirst && !inGroup && "pe-2")}>
       <Field.Label className={cn(fieldLabel, "group cursor-pointer data-disabled:cursor-not-allowed")}>
         {controlFirst ? children : text}
         {controlFirst ? text : children}

@@ -56,7 +56,12 @@ function setTheme(theme: "light" | "dark") {
 }
 
 function sidebarBorderToken() {
-  return getComputedStyle(document.documentElement).getPropertyValue("--rixl-sidebar-border").trim();
+  const reference = document.createElement("span");
+  reference.style.color = "var(--rixl-sidebar-border)";
+  document.body.append(reference);
+  const color = getComputedStyle(reference).color;
+  reference.remove();
+  return color;
 }
 
 function nav() {
