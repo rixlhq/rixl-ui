@@ -211,6 +211,7 @@
       "import": "./dist/toaster.js"
     },
     "./preset.css": "./src/styles/preset.css",
+    "./glass-motion.css": "./src/styles/glass-motion.css",
     "./package.json": "./package.json"
   },
   "publishConfig": {

@@ -4,5 +4,6 @@
     "name": "Tailwind preset (src/styles/preset.css)",
     "path": "src/styles/preset.css",
     "limit": "3.5 kB"
-  }
+  },
+  {"name": "Optional glass motion", "path": "src/styles/glass-motion.css", "limit": "1.6 kB"}
 ]
