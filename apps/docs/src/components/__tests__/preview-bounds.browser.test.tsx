@@ -63,7 +63,8 @@ it.for(["ltr", "rtl"])("page controls stay inside their own tile and frame (%s)"
     await expect.element(page.getByRole("heading", {name: route.name, level: 1})).toBeVisible();
     expect(document.documentElement.dir).toBe(direction);
 
-    for (const width of [320, 390, 768, 1280]) {
+    // 305px simulates a 320px viewport with a classic scrollbar.
+    for (const width of [305, 320, 390, 768, 1280]) {
       await page.viewport(width, 900);
       const pagers = document.querySelectorAll("[data-slot='pagination']");
       expect(pagers).toHaveLength(route.pagers);
@@ -72,6 +73,8 @@ it.for(["ltr", "rtl"])("page controls stay inside their own tile and frame (%s)"
         const locale = page.getByRole("link", {name: "Locale", exact: true}).last().element().closest(".docs-demo-cell")!;
         const field = locale.querySelector("input")!.getBoundingClientRect();
         const tile = locale.getBoundingClientRect();
+        const caption = locale.querySelector(".docs-demo-caption")!.getBoundingClientRect();
+        expect(locale.querySelector("label")!.getBoundingClientRect().top - caption.bottom).toBeGreaterThanOrEqual(8);
         expect(field.left).toBeGreaterThanOrEqual(tile.left);
         expect(field.right).toBeLessThanOrEqual(tile.right);
       }

@@ -93,7 +93,7 @@ export function Showcase() {
   const [page, setPage] = useState(2);
   return (
     <RixlLocaleProvider translations={toRixlTranslations(messages.de)}>
-      <div className="flex w-full max-w-sm flex-col gap-6">
+      <div className="flex w-full max-w-sm flex-col gap-3 sm:gap-6">
         <Input label="Anzeigename" required={false} placeholder="Ada" />
         <Pagination page={page} setPage={setPage} perPage={10} totalCount={80} className="justify-center" />
       </div>
