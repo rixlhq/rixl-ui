@@ -12,6 +12,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
+  SidebarRail,
   SidebarTrigger,
 } from "../index";
 
@@ -84,6 +85,32 @@ describe("Sidebar Browser Mode", () => {
     const edge = style.borderInlineEndColor;
     expect(edge).toBe(sidebarBorderToken());
     expect(edge).not.toBe(style.color);
+  });
+
+  it.each(["ltr", "rtl"])("slides the desktop panel out of keyboard navigation in %s", async (dir) => {
+    await page.viewport(1280, 800);
+    render(
+      <div dir={dir}>
+        <SidebarProvider defaultOpen>
+          <Sidebar aria-label="Navigation">
+            <button type="button">Projects</button>
+            <SidebarRail aria-label="Rail" />
+          </Sidebar>
+          <SidebarTrigger aria-label="Toggle" />
+        </SidebarProvider>
+      </div>
+    );
+    const panel = container();
+    const trigger = page.getByRole("button", {name: "Toggle"});
+    const projects = page.getByRole("button", {name: "Projects"}).element();
+    const rail = page.getByRole("button", {name: "Rail"});
+    await trigger.click();
+    await expect.poll(() => getComputedStyle(projects).visibility).toBe("hidden");
+    expect(getComputedStyle(panel).transitionProperty).toContain("translate");
+    expect(panel.getBoundingClientRect()[dir === "ltr" ? "right" : "left"]).toBeCloseTo(dir === "ltr" ? 0 : window.innerWidth);
+    await rail.click();
+    await expect.poll(() => getComputedStyle(panel).translate).toBe("none");
+    expect(projects).toBeVisible();
   });
 
   it("resolves the edge token differently per theme", async () => {
