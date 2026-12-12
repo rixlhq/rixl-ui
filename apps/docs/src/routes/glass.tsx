@@ -3,6 +3,7 @@ import {createFileRoute} from "@tanstack/react-router";
 import {Badge} from "@rixl/ui/badge";
 import {Button} from "@rixl/ui/button";
 import {CopyBlock} from "@rixl/ui/copy-block";
+import {Tabs, TabsList, TabsTrigger} from "@rixl/ui/tabs";
 import {Switch} from "@rixl/ui/switch";
 import {Artwork, Guide, Usage} from "../components/guide";
 import {guidePage, pageHead} from "../seo";
@@ -23,24 +24,69 @@ const frames = [
 
 type Frame = (typeof frames)[number];
 
-function Cover({frame, opaque, onPlay}: {frame: Frame; opaque?: boolean; onPlay: () => void}) {
+type Material = {"data-rim": string; "data-surface": string; "data-contrast"?: boolean};
+
+function Glow({rim}: {rim: string}) {
+  if (rim !== "glow") return null;
   return (
     <>
-      <Artwork name={frame.name.toLowerCase()} alt={frame.alt} />
-      <Badge className="rixl-glass absolute start-4 top-4 border-0 px-3 py-1 font-mono" data-surface="original" data-opaque={opaque}>
-        00:18
-      </Badge>
-      <Button className="rixl-glass absolute bottom-4 start-4 h-11 px-5" data-surface="original" data-opaque={opaque} onClick={onPlay}>
-        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-          <path d="M3 2.8a1 1 0 0 1 1.5-.86l9 5.2a1 1 0 0 1 0 1.72l-9 5.2a1 1 0 0 1-1.5-.86Z" />
-        </svg>
-        Play reel
-      </Button>
+      <span className="rixl-cw" aria-hidden="true" />
+      <span className="rixl-ccw" aria-hidden="true" />
     </>
   );
 }
 
-function Frames({selected, opaque, onSelect}: {selected: Frame; opaque?: boolean; onSelect: (frame: Frame) => void}) {
+function Options({
+  label,
+  choices,
+  value,
+  onChange,
+  rim,
+}: {
+  label: string;
+  choices: string[];
+  value: string;
+  onChange: (value: string) => void;
+  rim: string;
+}) {
+  return (
+    <Tabs size="sm" value={value} onValueChange={onChange} className="flex-row items-center">
+      <span className="hidden text-sm font-medium text-rixl-fg-muted sm:inline">{label}</span>
+      <TabsList aria-label={label} data-rim={rim}>
+        {choices.map((choice) => (
+          <TabsTrigger key={choice} value={choice.toLowerCase()}>
+            {choice}
+            <Glow rim={rim} />
+          </TabsTrigger>
+        ))}
+      </TabsList>
+    </Tabs>
+  );
+}
+
+function Cover({frame, material, onPlay}: {frame: Frame; material: Material; onPlay: () => void}) {
+  const rim = material["data-rim"];
+  return (
+    <div className="rixl-clear aspect-[3/2] w-full sm:aspect-[5/2]" data-rim={rim}>
+      <Artwork name={frame.name.toLowerCase()} alt={frame.alt} />
+      <Glow rim={rim} />
+      <Badge className="rixl-glass absolute start-4 top-4 border-0 px-3 py-1 font-mono" {...material}>
+        00:18
+        <Glow rim={rim} />
+      </Badge>
+      <Button className="rixl-glass absolute bottom-4 start-4 h-11 px-5" {...material} onClick={onPlay}>
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M3 2.8a1 1 0 0 1 1.5-.86l9 5.2a1 1 0 0 1 0 1.72l-9 5.2a1 1 0 0 1-1.5-.86Z" />
+        </svg>
+        Play reel
+        <Glow rim={rim} />
+      </Button>
+    </div>
+  );
+}
+
+function Frames({selected, material, onSelect}: {selected: Frame; material: Material; onSelect: (frame: Frame) => void}) {
+  const rim = material["data-rim"];
   return (
     <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-6">
       {frames.map((frame) => {
@@ -52,21 +98,21 @@ function Frames({selected, opaque, onSelect}: {selected: Frame; opaque?: boolean
             size={null}
             aria-pressed={active}
             aria-label={frame.name}
-            data-opaque={opaque}
-            className={`relative aspect-[3/2] h-auto w-full overflow-hidden rounded-lg p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rixl-focus-ring ${active ? "rixl-clear" : ""}`}
+            data-rim={active ? rim : undefined}
+            className={`relative aspect-[3/2] h-auto w-full overflow-hidden rounded-md p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rixl-focus-ring ${active ? "rixl-clear [--rixl-corner:var(--rixl-radius-md)]" : ""}`}
             onClick={() => onSelect(frame)}
           >
             <Artwork name={frame.name.toLowerCase()} alt="" thumbnail />
             {active && (
-              <span
-                className="rixl-glass absolute end-1.5 top-1.5 grid size-6 place-items-center"
-                data-surface="original"
-                data-opaque={opaque}
-              >
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                  <path d="m3 8 3 3 7-7" />
-                </svg>
-              </span>
+              <>
+                <Glow rim={rim} />
+                <span className="rixl-glass absolute start-1.5 top-1.5 grid size-6 place-items-center" {...material}>
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                    <path d="m3 8 3 3 7-7" />
+                  </svg>
+                  <Glow rim={rim} />
+                </span>
+              </>
             )}
           </Button>
         );
@@ -83,21 +129,29 @@ function Glass() {
   const [frame, setFrame] = useState(frames[0]);
   const [view, setView] = useState<"cover" | "reel" | "error">("cover");
   const [opaque, setOpaque] = useState(false);
+  const [contrast, setContrast] = useState(false);
+  const [surface, setSurface] = useState("original");
+  const [rim, setRim] = useState("static");
+  const canTint = !opaque && surface === "original";
+  const material = {"data-surface": surface, "data-rim": rim, "data-contrast": (canTint && contrast) || undefined};
   function selectCover(next: Frame) {
     setFrame(next);
     setView("cover");
   }
-  const solid = opaque || undefined;
   return (
-    <Guide
-      title="Glass"
-      description="Change the cover to see how controls read against different light and color."
-      actions={<Switch label="Opaque" checked={opaque} onCheckedChange={setOpaque} />}
-    >
-      <div className="relative aspect-[3/2] w-full sm:aspect-video overflow-hidden rounded-xl bg-rixl-surface-inverse">
+    <Guide title="Glass" description="Compare controls on the same frame, from deep shadows to bright snow.">
+      <div data-opaque={opaque || undefined}>
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <Options label="Surface" choices={["Original", "Pearl"]} value={surface} onChange={setSurface} rim={rim} />
+          <Options label="Rim" choices={["Static", "Glow", "Sweep"]} value={rim} onChange={setRim} rim={rim} />
+          <div className="flex items-center gap-4">
+            <Switch label="Contrast" checked={canTint && contrast} disabled={!canTint} onCheckedChange={setContrast} />
+            <Switch label="Opaque" checked={opaque} onCheckedChange={setOpaque} />
+          </div>
+        </div>
         {view === "reel" ? (
           <video
-            className="size-full"
+            className="aspect-video w-full rounded-xl bg-black"
             aria-label="Silent reel of the six cover scenes"
             src="/return/glass-reel.mp4"
             ref={focusReel}
@@ -108,42 +162,61 @@ function Glass() {
             onError={() => setView("error")}
           />
         ) : (
-          <Cover frame={frame} opaque={solid} onPlay={() => setView("reel")} />
+          <Cover frame={frame} material={material} onPlay={() => setView("reel")} />
         )}
-      </div>
-      {view === "error" && (
-        <p role="alert" className="mt-3 text-sm text-rixl-danger">
-          The reel could not load. Try playing it again.
-        </p>
-      )}
-      <Frames selected={frame} opaque={solid} onSelect={selectCover} />
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-rixl-fg-muted">
-          Cover · <strong className="text-rixl-fg">{frame.name}</strong>
-        </p>
-        <Button className="rixl-glass" data-surface="pearl" data-opaque={solid} onClick={() => selectCover(frames[0])}>
-          Reset cover
-        </Button>
+        {view === "error" && (
+          <p role="alert" className="mt-3 text-sm text-rixl-danger">
+            The reel could not load. Try playing it again.
+          </p>
+        )}
+        <Frames selected={frame} material={material} onSelect={selectCover} />
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-rixl-fg-muted">
+            Cover · <strong className="text-rixl-fg">{frame.name}</strong>
+          </p>
+          <Button className="rixl-glass" data-surface="pearl" data-rim={rim} onClick={() => selectCover(frames[0])}>
+            Reset cover
+            <Glow rim={rim} />
+          </Button>
+        </div>
       </div>
       <Usage title="Original">
-        <p>Place controls and duration badges over photos or video. The dark tint keeps white labels legible on bright frames.</p>
+        <p>
+          Import the preset after Tailwind. Use the transparent 40 px filter over media. On bright or changing footage, add{" "}
+          <code>data-contrast</code> for a dark tint behind white text and icons.
+        </p>
         <CopyBlock text={'<Button className="rixl-glass" data-surface="original">Play</Button>'} />
       </Usage>
       <Usage title="Pearl">
-        <p>Use Pearl on quiet surfaces, as in the reset button and selected tabs. Its text color follows the surrounding theme.</p>
+        <p>The reset button and selected tabs use a 22 px blur and a neutral fill. Both fill and ink follow the surrounding theme.</p>
         <CopyBlock text={'<Button className="rixl-glass" data-surface="pearl">Reset cover</Button>'} />
       </Usage>
       <Usage title="Clear">
         <p>
-          Frame only the selected image. The white rim and blur fade toward a sharp center. Pair the frame with a checkmark and expose
-          selection through aria-pressed.
+          Apply Clear to the selected frame. Keep the photo rectangular inside it. The frame clips the corners and scales the inward fade
+          and rim with <code>--rixl-corner</code>.
         </p>
         <CopyBlock
-          text={'<Button variant="ghost" size={null} className="rixl-clear overflow-hidden rounded-lg p-0" aria-pressed>{cover}</Button>'}
+          text={'<Button variant="ghost" size={null} className="rixl-clear [--rixl-corner:10px] p-0" aria-pressed>{cover}</Button>'}
+        />
+      </Usage>
+      <Usage title="Rim motion">
+        <p>Static uses the preset’s vertical white reflection. For motion, import the optional stylesheet after the preset.</p>
+        <CopyBlock text={'@import "@rixl/ui/glass-motion.css";'} />
+        <p>Sweep moves the light across the rim once on hover. Glow follows the pointer around the edge using two CSS hover regions.</p>
+        <CopyBlock text={'<Badge className="rixl-glass" data-rim="sweep">Live</Badge>'} />
+        <CopyBlock
+          text={
+            '<Button className="rixl-glass" data-rim="glow">\n  Play\n  <span className="rixl-cw" aria-hidden="true" />\n  <span className="rixl-ccw" aria-hidden="true" />\n</Button>'
+          }
         />
         <p>
-          Import the preset after Tailwind. Glass respects reduced transparency automatically. Set <code>data-opaque</code> on a material to
-          preview its solid fallback.
+          For tabs, set <code>data-rim</code> on TabsList and put Glow’s spans inside each TabsTrigger. Motion requires a fine pointer and
+          respects reduced motion.
+        </p>
+        <p>
+          Set <code>data-opaque</code> on a material or its container for solid controls and selection edges. Reduced transparency and
+          forced colors apply this automatically.
         </p>
       </Usage>
     </Guide>

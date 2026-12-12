@@ -65,9 +65,37 @@ describe("showcase navigation", () => {
     expect(art.element().closest(".dark")).not.toBeNull();
   });
 
+  it("compares the same cover across surfaces and rim modes without requesting video", async () => {
+    await page.viewport(1280, 900);
+    await page.getByRole("link", {name: "Glass", exact: true}).click();
+    const play = page.getByRole("button", {name: "Play reel"});
+    expect(play.element().closest(".rixl-clear")).not.toBeNull();
+    const check = page.getByRole("button", {name: "Swell"}).element().querySelector(".rixl-glass")!;
+    const time = page.getByText("00:18", {exact: true}).element();
+    const controls = [play.element(), check, time];
+    for (const item of controls) {
+      expect(getComputedStyle(item).backgroundColor).toBe("rgba(0, 0, 0, 0)");
+      expect(getComputedStyle(item, "::after").transitionDuration).toBe("0s");
+    }
+    await page.getByRole("switch", {name: "Contrast"}).click();
+    for (const item of controls) {
+      await expect.poll(() => getComputedStyle(item).backgroundColor).toBe("rgba(0, 0, 0, 0.56)");
+    }
+    await page.getByRole("tab", {name: "Pearl", exact: true}).click();
+    expect(getComputedStyle(play.element()).backdropFilter).toContain("blur(22px)");
+    await page.getByRole("tab", {name: "Glow"}).click();
+    await userEvent.hover(play, {position: {x: 12, y: 20}});
+    await expect.poll(() => getComputedStyle(play.element()).animationName).toContain("rixl-forward");
+    await page.getByRole("tab", {name: "Sweep"}).click();
+    await userEvent.hover(play);
+    await expect.poll(() => getComputedStyle(play.element(), "::after").getPropertyValue("--rixl-sweep")).toBe("112deg");
+    expect(document.querySelector("video")).toBeNull();
+  });
+
   it("selects a Clear frame, previews opaque glass and loads the reel only on request", async () => {
     await page.viewport(1280, 900);
     await page.getByRole("link", {name: "Glass", exact: true}).click();
+    await page.getByRole("tab", {name: "Glow"}).click();
     const night = page.getByRole("button", {name: "Night", exact: true});
     await night.click();
     await expect.element(night).toHaveAttribute("aria-pressed", "true");
@@ -76,7 +104,8 @@ describe("showcase navigation", () => {
     const play = page.getByRole("button", {name: "Play reel"});
     expect(getComputedStyle(play.element()).backdropFilter).toBe("none");
     expect(document.querySelector("video")).toBeNull();
-    await play.click();
+    await page.getByRole("switch", {name: "Opaque"}).click();
+    await play.click({position: {x: 14, y: 21}});
     await expect.poll(() => document.querySelector("video")?.getAttribute("src")).toBe("/return/glass-reel.mp4");
     await expect.poll(() => document.activeElement?.tagName).toBe("VIDEO");
     await expect.poll(() => document.querySelector("video")?.currentTime).toBeGreaterThan(0);
