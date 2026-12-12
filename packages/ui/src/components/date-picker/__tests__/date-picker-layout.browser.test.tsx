@@ -4,7 +4,8 @@ import {page, userEvent} from "vitest/browser";
 import {render, cleanup} from "@testing-library/react";
 import {de, el, fi, ru} from "react-day-picker/locale";
 import {axeViolations} from "../../../../test/a11y";
-import {DatePicker} from "../date-picker";
+import {DirectionProvider} from "../../direction-provider";
+import {DatePicker, type DateRange} from "../date-picker";
 import {Popover, PopoverContent, PopoverTrigger} from "../../popover/popover";
 import {Card, CardContent} from "../../card";
 import {Dialog, DialogContent, DialogTitle, DialogTrigger} from "../../dialog/dialog";
@@ -97,6 +98,123 @@ function longestMonth(locale: Locale): Date {
 function calendarRoot(): Element {
   return document.querySelector('[data-slot="calendar"]')!;
 }
+
+function expectCalendarWithin(container: Element, monthCount: number): void {
+  const root = calendarRoot();
+  const host = container.getBoundingClientRect();
+  expect(page.getByRole("grid").elements()).toHaveLength(monthCount);
+  expect(root.querySelectorAll(".rdp-weekday")).toHaveLength(7 * monthCount);
+  const span = gridSpan(root);
+  expect(span.left).toBeGreaterThanOrEqual(host.left - TOLERANCE);
+  expect(span.right).toBeLessThanOrEqual(host.right + TOLERANCE);
+  expectCaptionInside(root);
+}
+
+describe("DatePicker in constrained hosts (Browser Mode)", () => {
+  afterEach(cleanup);
+
+  it.each(["ltr", "rtl"] as const)("keeps range and keyboard navigation across 286px, 367px and 640px hosts in %s", async (direction) => {
+    function Harness({width}: {width: number}) {
+      const [range, setRange] = useState<DateRange>();
+      return (
+        <DirectionProvider direction={direction}>
+          <div dir={direction} style={{width}} data-testid="calendar-host">
+            <DatePicker
+              mode="range"
+              min={1}
+              numberOfMonths={2}
+              defaultMonth={SEPTEMBER_2026}
+              today={SEPTEMBER_2026}
+              selected={range}
+              onChange={setRange}
+              captionLayout="dropdown"
+              startMonth={START_MONTH}
+              endMonth={END_MONTH}
+            />
+          </div>
+        </DirectionProvider>
+      );
+    }
+
+    await page.viewport(WIDE_VIEWPORT.width, WIDE_VIEWPORT.height);
+    const {rerender} = render(<Harness width={286} />);
+    const host = page.getByTestId("calendar-host").element();
+    const september = page.getByRole("grid", {name: "September 2026"});
+    const october = page.getByRole("grid", {name: "October 2026"});
+    await expect.element(october).toBeVisible();
+    expectCalendarWithin(host, 2);
+    expect(september.element().getBoundingClientRect().bottom).toBeLessThan(october.element().getBoundingClientRect().top);
+    expect(page.getByRole("combobox").elements()).toHaveLength(4);
+
+    const from = september.getByRole("button", {name: /^30,/});
+    const to = october.getByRole("button", {name: /^1,/});
+    await from.click();
+    await userEvent.keyboard(direction === "rtl" ? "{ArrowLeft}" : "{ArrowRight}");
+    await expect.element(to).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    await expect.element(from).toHaveAttribute("data-range-start", "true");
+    await expect.element(to).toHaveAttribute("data-range-end", "true");
+
+    rerender(<Harness width={367} />);
+    expectCalendarWithin(host, 2);
+    expect(september.element().getBoundingClientRect().bottom).toBeLessThan(october.element().getBoundingClientRect().top);
+    await expect.element(to).toHaveFocus();
+
+    rerender(<Harness width={640} />);
+    expectCalendarWithin(host, 2);
+    const first = september.element().getBoundingClientRect();
+    const second = october.element().getBoundingClientRect();
+    const [leftmost, rightmost] = direction === "rtl" ? [second, first] : [first, second];
+    expect(first.top).toBe(second.top);
+    expect(leftmost.right).toBeLessThan(rightmost.left);
+    await expect.element(to).toHaveFocus();
+    await expect.element(from).toHaveAttribute("data-range-start", "true");
+    await expect.element(to).toHaveAttribute("data-range-end", "true");
+    expect(await axeViolations(host)).toEqual([]);
+  });
+
+  it.each([
+    {direction: "ltr", months: 1, lastDate: /^30, .*September/},
+    {direction: "rtl", months: 1, lastDate: /^30, .*September/},
+    {direction: "ltr", months: 2, lastDate: /^31,/},
+    {direction: "rtl", months: 2, lastDate: /^31,/},
+  ] as const)(
+    "all days are reachable in a 252px inner popover with $months month(s) in $direction",
+    async ({direction, months, lastDate}) => {
+      await page.viewport(900, 240);
+      render(
+        <DirectionProvider direction={direction}>
+          <div dir={direction}>
+            <Popover>
+              <PopoverTrigger>Pick a date</PopoverTrigger>
+              <PopoverContent dir={direction} className="w-[254px] p-0">
+                <DatePicker mode="single" numberOfMonths={months} defaultMonth={SEPTEMBER_2026} today={SEPTEMBER_2026} />
+              </PopoverContent>
+            </Popover>
+          </div>
+        </DirectionProvider>
+      );
+      const trigger = page.getByRole("button", {name: "Pick a date"});
+      await trigger.click();
+      const popup = page.getByRole("dialog");
+      await expect.element(popup).toBeVisible();
+      await vi.waitFor(() => {
+        expect(popup.element().clientWidth).toBe(252);
+        expectCalendarWithin(popup.element(), months);
+      });
+      expect(popup.element().scrollHeight).toBeGreaterThan(popup.element().clientHeight);
+
+      const last = page.getByRole("grid").last().getByRole("button", {name: lastDate});
+      await last.click();
+      await expect.element(last).toBeInViewport();
+      await expect.element(last).toHaveFocus();
+      expect(popup.element().scrollTop).toBeGreaterThan(0);
+      expect(await axeViolations(document.body)).toEqual([]);
+      await userEvent.keyboard("{Escape}");
+      await expect.element(trigger).toHaveFocus();
+    }
+  );
+});
 
 describe("DatePicker caption layout (Browser Mode)", () => {
   afterEach(() => {

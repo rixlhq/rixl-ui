@@ -24,8 +24,8 @@ Each numbered section is one owner commit. Start each behaviour change with its 
 
 ## 5. Calendar layout
 
-- [ ] 5.1 Stack complete months when two cannot fit. Extend `date-picker-layout.browser.test.tsx` — “keeps range and keyboard navigation across 286px, 367px and 640px hosts” and “all days are reachable in a 252px inner popover” with fixed dates, RTL, short height and axe.
-- [ ] 5.2 Fit the single, range and preset examples by adjusting layout and padding. Verify `preview-bounds.browser.test.tsx` — “inline calendars fit the frame and calendar popovers fit the viewport with every column and both navigation actions reachable” including the 320px and 768px reproductions.
+- [x] 5.1 Stack complete months when two cannot fit. Extend `date-picker-layout.browser.test.tsx` — “keeps range and keyboard navigation across 286px, 367px and 640px hosts” and “all days are reachable in a 252px inner popover” with fixed dates, RTL, short height and axe. All 137 DatePicker tests passed in the scoped run. At baseline a two-month calendar exceeded a 286px panel by about 247px. Complete months now stack, with mirrored keyboard navigation through DirectionProvider.
+- [x] 5.2 Fit the single, range and preset examples by adjusting layout and padding. Verify `calendar-bounds.browser.test.tsx` — “inline calendars fit the frame and calendar popovers fit the viewport with every column and both navigation actions reachable” including the 320px and 768px reproductions. All eight Chromium viewport and direction cases passed, including the last day, presets and restored trigger focus after dismissal. The 320px case also checked the two-month popup with axe.
 
 ## 6. Verification code entry
 

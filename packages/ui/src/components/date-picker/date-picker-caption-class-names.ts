@@ -24,10 +24,18 @@ const STATIC_PART =
 
 export function captionClassNames(defaultClassNames: CalendarClassNames, captionLayout: CaptionLayout) {
   return {
-    root: cn("w-fit", defaultClassNames.root),
-    months: cn("relative flex flex-col gap-4 md:flex-row", defaultClassNames.months),
+    root: cn("w-fit max-w-full", defaultClassNames.root),
+    // Give the grid an ideal width so auto-fit can count complete month columns after max-width clamps it to the host.
+    months: cn(
+      "relative grid max-w-full grid-cols-[repeat(auto-fit,var(--month-width))] justify-center [--month-gap:--spacing(4)] gap-(--month-gap)",
+      "w-[calc(var(--month-count)*(var(--month-width)+var(--month-gap))-var(--month-gap))]",
+      defaultClassNames.months
+    ),
     month: cn("flex w-full flex-col gap-2", defaultClassNames.month),
-    nav: cn("pointer-events-none absolute inset-x-0 top-0 flex h-(--cell-size) items-center justify-between", defaultClassNames.nav),
+    nav: cn(
+      "pointer-events-none absolute inset-x-0 top-0 col-span-full flex h-(--cell-size) items-center justify-between",
+      defaultClassNames.nav
+    ),
     button_previous: cn(buttonVariants({variant: "ghost"}), NAV_BUTTON, defaultClassNames.button_previous),
     button_next: cn(buttonVariants({variant: "ghost"}), NAV_BUTTON, defaultClassNames.button_next),
     month_caption: cn(CAPTION_ROW, defaultClassNames.month_caption),
