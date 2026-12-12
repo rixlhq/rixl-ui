@@ -48,6 +48,12 @@ export const toggleControl = cn(
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rixl-focus-ring"
 );
 
+/** Keep unselected marks readable on tinted rows and cards. */
+export const selectionControl = cn(
+  toggleControl,
+  "bg-rixl-surface data-unchecked:not-data-disabled:hover:bg-rixl-surface-muted data-unchecked:not-data-disabled:hover:border-rixl-fg-muted"
+);
+
 /**
  * The tint of a feedback colour (Alert, Badge): a 10% fill, a 30% border and the colour itself as text,
  * which `--rixl-success`, `--rixl-warning` and `--rixl-danger` are tuned to keep at 4.5:1 on that fill.
@@ -84,7 +90,8 @@ export const popupSurface = cn(
 export const menuItem = cn(
   "data-highlighted:bg-rixl-surface-muted data-highlighted:text-rixl-fg",
   "data-highlighted:outline-2 data-highlighted:-outline-offset-2 data-highlighted:outline-solid data-highlighted:outline-rixl-focus-ring",
-  "relative flex cursor-default items-center gap-2 min-h-8 rounded-md py-1.5 text-sm outline-hidden select-none",
+  "data-checked:font-medium data-selected:font-medium",
+  "relative flex cursor-default items-center gap-2 min-h-9 rounded-md py-1.5 text-sm outline-hidden select-none",
   "data-disabled:pointer-events-none data-disabled:opacity-50",
   // Base UI lets the keyboard highlight unavailable options. Dim the text without fading their outline.
   "data-disabled:data-highlighted:opacity-100 data-disabled:data-highlighted:text-rixl-fg-muted",
