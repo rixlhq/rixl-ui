@@ -90,7 +90,15 @@ function Demo({locale}: {locale: Locale}) {
 }
 
 export function Showcase() {
-  return <Demo locale="de" />;
+  const [page, setPage] = useState(2);
+  return (
+    <RixlLocaleProvider translations={toRixlTranslations(messages.de)}>
+      <div className="flex w-full max-w-sm flex-col gap-6">
+        <Input label="Anzeigename" required={false} placeholder="Ada" />
+        <Pagination page={page} setPage={setPage} perPage={10} totalCount={80} className="justify-center" />
+      </div>
+    </RixlLocaleProvider>
+  );
 }
 
 function SwitchExample({state}: {state: Record<string, ControlValue>}) {

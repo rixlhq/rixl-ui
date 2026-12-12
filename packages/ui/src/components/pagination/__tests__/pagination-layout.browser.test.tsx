@@ -92,6 +92,7 @@ it.for(scenarios)(
     const pageSize = pager.getByRole("combobox", {name: locale.pageSize});
     const selector = pager.getByRole(pageSelector === "input" ? "textbox" : "combobox", {name: locale.pageNumber});
     const info = pager.getByText(locale.showing);
+    const controls = pager.element().querySelector('[data-slot="pagination-controls"]')!;
     const selectedPage = () => {
       const control = selector.element();
       return control instanceof HTMLInputElement ? control.value : control.querySelector('[data-slot="select-value"]')?.textContent;
@@ -127,9 +128,23 @@ it.for(scenarios)(
       const {width, height} = button.element().getBoundingClientRect();
       expect(width).toBeGreaterThanOrEqual(44);
       expect(height).toBeGreaterThanOrEqual(44);
+      expect(button.element().className).toContain("shadow-none");
+      expect(button.element().className).toContain("border-0");
+    }
+    const iconWidth = (button: typeof first) => button.element().querySelector("svg")!.getBoundingClientRect().width;
+    expect(iconWidth(previous)).toBeGreaterThan(iconWidth(first));
+    expect(iconWidth(next)).toBeGreaterThan(iconWidth(last));
+    expect(getComputedStyle(controls).overflow).not.toBe("hidden");
+    if (pageSelector === "input") {
+      expect(selector.element().className).toContain("tabular-nums");
+      expect(selector.element().className).toContain("text-center");
     }
 
     await expect.element(selector).toHaveFocus();
+    rerender(fixture(254));
+    expectWithinPager(pager.element(), visible);
+    await expect.element(pager.getByText("/ 8")).toBeVisible();
+    expect(selector.element().getBoundingClientRect().width).toBeGreaterThanOrEqual(44);
     rerender(fixture(wide));
     await expect.element(info).toBeVisible();
     await expect.element(selector).toHaveFocus();
@@ -146,6 +161,7 @@ it.for(scenarios)(
     await expect.element(next).toBeEnabled();
     await userEvent.keyboard("{Tab}");
     await expect.element(next).toHaveFocus();
+    expect(getComputedStyle(next.element()).boxShadow).not.toBe("none");
     await userEvent.keyboard("{Enter}");
     await expect.poll(selectedPage).toBe("6");
 

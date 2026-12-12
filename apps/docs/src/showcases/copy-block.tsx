@@ -8,7 +8,7 @@ export const notes =
   "Follows Kumo's ClipboardText. text is shown and copied; textToCopy copies something else. size is sm, base or lg (default lg). masked shows bullets until the reveal button is pressed (labels.revealAction, labels.hideAction); children stay hidden too, and copying still works while masked. The button is named by labels.copyAction (default Copy to clipboard), not by the title; the visible title describes it, so several blocks stay tell-apart-able. labels.copied (default Copied) is announced to screen readers after a copy. There is no tooltip unless you pass tooltip={{text, copiedText, side}}: it shows on hover, then swaps to copiedText after a copy. Strings you leave out come from RixlLocaleProvider (@rixl/ui/locale), then English. CopyBlock shows no pending or error text; the icon morphs to a check on success.";
 
 export function Showcase() {
-  return <CopyBlock title="API Key" text="sk_live_51H3xQ9kP2e0R8m" className="w-full max-w-md" />;
+  return <CopyBlock title="API Key" text="example_api_key_51H3xQ9kP2e0R8mD4c7N2a8V6s1" className="w-full max-w-md" />;
 }
 
 function ValueExample(_props: {state: Record<string, ControlValue>}) {

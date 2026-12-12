@@ -54,6 +54,25 @@ describe("Pagination Browser Mode", () => {
     await expect.element(page.getByRole("textbox", {name: "Page number"})).toHaveValue("3");
   });
 
+  it("replaces the selected page in one keystroke and only requests it once on Enter then Tab", async () => {
+    const seen: number[] = [];
+    render(<Demo onPage={(next) => seen.push(next)} />);
+    const input = page.getByRole("textbox", {name: "Page number"});
+    await input.click();
+    await userEvent.keyboard("5{Enter}{Tab}");
+    expect(seen).toEqual([5]);
+    await expect.element(page.getByRole("button", {name: "Go to next page"})).toHaveFocus();
+  });
+
+  it("keeps keyboard focus inside the pager when the activated jump becomes disabled", async () => {
+    render(<Demo />);
+    const last = page.getByRole("button", {name: "Go to last page"});
+    last.element().focus();
+    await userEvent.keyboard("{Enter}");
+    await expect.element(last).toBeDisabled();
+    expect(page.getByRole("navigation").element()).toContainElement(document.activeElement);
+  });
+
   it("changes the page size through the Select", async () => {
     const sizes: number[] = [];
     render(<Demo onSize={(size) => sizes.push(size)} />);

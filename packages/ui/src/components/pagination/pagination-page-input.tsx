@@ -26,11 +26,11 @@ export const PaginationPageInput = forwardRef<HTMLInputElement, PaginationPageIn
       }
       const target = Math.min(Math.max(1, parsed), totalPages);
       setDraft(String(target));
-      setPage(target);
+      if (target !== page) setPage(target);
     };
 
     const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-      if (event.key === "Enter") commit((event.target as HTMLInputElement).value);
+      if (event.key === "Enter") commit(event.currentTarget.value);
       else if (event.key === "Escape") resetDraft();
       onKeyDown?.(event);
     };
@@ -40,7 +40,7 @@ export const PaginationPageInput = forwardRef<HTMLInputElement, PaginationPageIn
         ref={ref}
         data-slot="pagination-page-input"
         inputMode="numeric"
-        className={cn("w-16", className)}
+        className={cn("h-11 w-16 min-w-11 bg-rixl-surface px-1 text-center font-medium tabular-nums", className)}
         value={value}
         onChange={(event) => {
           setDraft(event.target.value);

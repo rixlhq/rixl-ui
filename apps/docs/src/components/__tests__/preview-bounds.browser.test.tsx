@@ -42,6 +42,12 @@ function expectPagerWithinPreview(pager: Element) {
   }
 }
 
+function relativeRect(element: Element, ancestor: Element) {
+  const rect = element.getBoundingClientRect();
+  const bounds = ancestor.getBoundingClientRect();
+  return {left: rect.left - bounds.left, top: rect.top - bounds.top, width: rect.width, height: rect.height};
+}
+
 it.for(["ltr", "rtl"])("page controls stay inside their own tile and frame (%s)", async (direction) => {
   localStorage.setItem("rixl-ui-playground-direction", direction);
   const router = await loadDocsRouter();
@@ -94,6 +100,7 @@ it.for(["ltr", "rtl"])("tabs and copy actions stay operable without crossing til
   const copy = document.querySelector<HTMLElement>('.docs-demo-cell [data-slot="copy-block"]')!;
   const action = copy.querySelector<HTMLButtonElement>('[data-slot="copy-block-button"]')!;
   const scroller = copy.querySelector("p")!.parentElement!;
+  const title = copy.querySelector<HTMLElement>("[id]")!;
   for (const width of [320, 390, 768, 1280]) {
     await page.viewport(width, 900);
     for (const item of [tabs.element(), copy, action]) {
@@ -102,13 +109,27 @@ it.for(["ltr", "rtl"])("tabs and copy actions stay operable without crossing til
       expect(rect.left, item.getAttribute("data-slot") ?? "").toBeGreaterThanOrEqual(tile.left);
       expect(rect.right, item.getAttribute("data-slot") ?? "").toBeLessThanOrEqual(tile.right);
     }
+    const titleRect = title.getBoundingClientRect();
+    const valueRect = scroller.getBoundingClientRect();
+    const actionRect = action.getBoundingClientRect();
+    const copyRect = copy.getBoundingClientRect();
+    const actionInset = copyRect.right - actionRect.right;
+    expect(Math.abs(titleRect.top + titleRect.height / 2 - valueRect.top - valueRect.height / 2)).toBeLessThanOrEqual(4);
+    expect(Math.abs(actionRect.top + actionRect.height / 2 - valueRect.top - valueRect.height / 2)).toBeLessThanOrEqual(4);
     expect(action).toBeEnabled();
     write.mockClear();
     await userEvent.click(action);
     await expect.poll(() => write.mock.calls[0]?.[0]).toBe(scroller.textContent);
+    const afterCopy = action.getBoundingClientRect();
+    expect(afterCopy.width).toBe(actionRect.width);
+    expect(afterCopy.height).toBe(actionRect.height);
+    expect(copy.getBoundingClientRect().right - afterCopy.right).toBe(actionInset);
+    expect(
+      Math.abs(afterCopy.top + afterCopy.height / 2 - scroller.getBoundingClientRect().top - scroller.getBoundingClientRect().height / 2)
+    ).toBeLessThanOrEqual(4);
     if (width === 320) {
       expect(scroller.scrollWidth).toBeGreaterThan(scroller.clientWidth);
-      scroller.focus();
+      await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
       expect(scroller).toHaveFocus();
       await userEvent.keyboard(direction === "rtl" ? "{ArrowLeft}" : "{ArrowRight}");
       await expect.poll(() => Math.abs(scroller.scrollLeft)).toBeGreaterThan(0);
@@ -116,5 +137,32 @@ it.for(["ltr", "rtl"])("tabs and copy actions stay operable without crossing til
     await tabs.getByRole("tab", {name: "Settings"}).click();
     await expect.element(page.getByText("Manage your workspace preferences.")).toBeVisible();
     await tabs.getByRole("tab", {name: "Overview"}).click();
+  }
+
+  await router.navigate({to: "/$path", params: {path: "copy-block"}});
+  await expect.element(page.getByRole("heading", {name: "Copy Block", level: 1})).toBeVisible();
+  const masked = document.querySelector<HTMLElement>('#example-labels [data-slot="copy-block"]')!;
+  const maskedValue = masked.querySelector("p")!.parentElement!;
+  const reveal = masked.querySelector<HTMLButtonElement>('[data-slot="copy-block-reveal-button"]')!;
+  const maskedCopy = masked.querySelector<HTMLButtonElement>('[data-slot="copy-block-button"]')!;
+  expect(reveal.getAttribute("aria-label")).toBe("Wert anzeigen");
+  for (const width of [320, 1280]) {
+    await page.viewport(width, 900);
+    const controls = [maskedValue, reveal, maskedCopy];
+    const before = controls.map((control) => relativeRect(control, masked));
+    const valueCenter = maskedValue.getBoundingClientRect().top + maskedValue.getBoundingClientRect().height / 2;
+    for (const control of controls.slice(1)) {
+      const rect = control.getBoundingClientRect();
+      expect(rect.width).toBe(rect.height);
+      expect(Math.abs(rect.top + rect.height / 2 - valueCenter)).toBeLessThanOrEqual(4);
+    }
+    await userEvent.click(reveal);
+    expect(maskedValue.textContent).toBe("sk_live_51H3xQ9kP2e0R8m");
+    expect(controls.map((control) => relativeRect(control, masked))).toEqual(before);
+    await userEvent.click(reveal);
+    expect(maskedValue.textContent).toBe("••••••••");
+    await userEvent.click(maskedCopy);
+    await expect.poll(() => write.mock.calls.at(-1)?.[0]).toBe("sk_live_51H3xQ9kP2e0R8m");
+    expect(controls.map((control) => relativeRect(control, masked))).toEqual(before);
   }
 });

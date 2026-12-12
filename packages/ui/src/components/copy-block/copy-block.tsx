@@ -51,7 +51,7 @@ export const CopyBlock = forwardRef<HTMLDivElement, CopyBlockProps>(
         ref={ref}
         data-slot="copy-block"
         data-copied={copied || undefined}
-        className={cn("flex min-w-0 items-center rounded-lg bg-rixl-bg", surface, className)}
+        className={cn("flex min-w-0 items-center rounded-lg border border-rixl-border bg-rixl-surface", surface, className)}
         {...props}
       >
         <CopyBlockTitle id={titleId}>{title}</CopyBlockTitle>

@@ -1,5 +1,6 @@
-import {forwardRef, type ComponentProps} from "react";
-import {ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight} from "lucide-react";
+import {forwardRef, useId, type ComponentProps} from "react";
+import {ChevronFirst, ChevronLast, ChevronLeft, ChevronRight} from "lucide-react";
+import {cn} from "../../lib/cn";
 import {PaginationNavButton} from "./pagination-nav-button";
 import {PaginationPageInput} from "./pagination-page-input";
 import {PaginationPageSelect} from "./pagination-page-select";
@@ -12,34 +13,49 @@ export type PaginationControlsProps = Omit<ComponentProps<"div">, "children"> & 
   pageSelector?: "input" | "dropdown";
 };
 
+function PageSelector({totalPages, dropdown}: {totalPages: number; dropdown: boolean}) {
+  const id = useId();
+  const {labels} = usePaginationContext();
+  return (
+    <div className="@container flex w-24 min-w-0 items-center justify-center gap-1.5">
+      {dropdown ? (
+        <PaginationPageSelect totalPages={totalPages} describedBy={id} />
+      ) : (
+        <PaginationPageInput aria-label={labels.pageNumber} aria-describedby={id} onFocus={(event) => event.currentTarget.select()} />
+      )}
+      {/* Give the field the full remaining width before shrinking a navigation target. */}
+      <span
+        id={id}
+        className={cn("shrink-0 whitespace-nowrap text-rixl-fg-muted", totalPages < 10 ? "@max-[4.25rem]:hidden" : "@max-[5.5rem]:hidden")}
+      >
+        / {totalPages}
+      </span>
+    </div>
+  );
+}
+
 export const PaginationControls = forwardRef<HTMLDivElement, PaginationControlsProps>(function PaginationControls(
-  {controls = "full", pageSelector = "input", ...props},
+  {controls = "full", pageSelector = "input", className, ...props},
   ref
 ) {
   const {page, totalPages, hasNextPage, setPage, labels} = usePaginationContext();
-  // Without a total, users can only step: first, last and the page selector would need pages that are not known.
   const jumpTo = controls === "full" && totalPages !== undefined;
-  const atFirst = page <= 1;
+  const backward = {setPage, disabled: page <= 1};
+  const forward = {setPage, disabled: !hasNextPage};
+  const jump = "text-rixl-fg-muted";
+  const step = "[&_svg:not([class*='size-'])]:size-5";
   return (
-    <div ref={ref} data-slot="pagination-controls" className="flex min-w-0 items-center gap-1" {...props}>
-      {jumpTo && <PaginationNavButton target={1} setPage={setPage} Icon={ChevronsLeft} aria-label={labels.firstPage} disabled={atFirst} />}
-      <PaginationNavButton target={page - 1} setPage={setPage} Icon={ChevronLeft} aria-label={labels.previousPage} disabled={atFirst} />
-      {jumpTo &&
-        (pageSelector === "dropdown" ? (
-          <PaginationPageSelect totalPages={totalPages} />
-        ) : (
-          <PaginationPageInput aria-label={labels.pageNumber} />
-        ))}
-      <PaginationNavButton target={page + 1} setPage={setPage} Icon={ChevronRight} aria-label={labels.nextPage} disabled={!hasNextPage} />
-      {jumpTo && (
-        <PaginationNavButton
-          target={totalPages}
-          setPage={setPage}
-          Icon={ChevronsRight}
-          aria-label={labels.lastPage}
-          disabled={!hasNextPage}
-        />
-      )}
+    <div
+      ref={ref}
+      data-slot="pagination-controls"
+      className={cn("flex min-w-0 items-center rounded-lg bg-rixl-surface-muted p-1 text-sm tabular-nums", className)}
+      {...props}
+    >
+      {jumpTo && <PaginationNavButton target={1} Icon={ChevronFirst} aria-label={labels.firstPage} {...backward} className={jump} />}
+      <PaginationNavButton target={page - 1} Icon={ChevronLeft} aria-label={labels.previousPage} {...backward} className={step} />
+      {jumpTo && <PageSelector totalPages={totalPages} dropdown={pageSelector === "dropdown"} />}
+      <PaginationNavButton target={page + 1} Icon={ChevronRight} aria-label={labels.nextPage} {...forward} className={step} />
+      {jumpTo && <PaginationNavButton target={totalPages} Icon={ChevronLast} aria-label={labels.lastPage} {...forward} className={jump} />}
     </div>
   );
 });

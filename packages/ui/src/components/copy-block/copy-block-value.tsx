@@ -17,7 +17,7 @@ type CopyBlockValueProps = {
 export function CopyBlockValue({text, children, textSize, masked}: CopyBlockValueProps) {
   const line = "whitespace-nowrap font-mono text-rixl-fg-muted";
   return (
-    <div className="min-w-0 flex-1 overflow-x-auto">
+    <div className="min-w-0 flex-1 overflow-x-auto [scrollbar-color:var(--rixl-border-strong)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-rixl-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rixl-focus-ring">
       {masked ? (
         <p aria-hidden="true" className={cn(line, textSize)}>
           {MASK}
@@ -33,7 +33,7 @@ export function CopyBlockValue({text, children, textSize, masked}: CopyBlockValu
 export function CopyBlockTitle({id, children}: {id: string; children?: string}) {
   if (!children) return null;
   return (
-    <span id={id} className="shrink-0 text-xs font-medium text-rixl-fg-muted">
+    <span id={id} className="min-w-0 max-w-24 shrink truncate text-xs font-medium text-rixl-fg-muted">
       {children}:
     </span>
   );
