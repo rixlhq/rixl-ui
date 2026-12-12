@@ -85,7 +85,7 @@ it("comfortable toggle rows, menu trigger and items have disjoint 44px targets",
     await userEvent.click(row, {position: {x: 6, y: 6}});
     await expect.element(toggle).not.toHaveAttribute("aria-checked", before!);
   }
-  expect(switches.first().element().getBoundingClientRect().width).toBe(32);
+  expect(switches.first().element().getBoundingClientRect()).toMatchObject({width: 36, height: 20});
   expect(trigger.element()).toHaveAccessibleName("Delivery schedule Every Monday");
   await trigger.click();
   const menu = page.getByRole("menu");
