@@ -23,6 +23,7 @@ export function CopyBlockValue({titleId, text, children, textSize, masked}: Copy
   return (
     <div
       ref={ref}
+      dir={masked || children != null ? undefined : "auto"}
       role={scrollable ? "group" : undefined}
       aria-labelledby={scrollable ? titleId : undefined}
       tabIndex={scrollable ? 0 : -1}

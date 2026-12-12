@@ -44,6 +44,16 @@ describe("CopyBlock Browser Mode", () => {
     await expect.poll(() => area.tabIndex).toBe(-1);
   });
 
+  it("shows the start of a right-to-left value inside a left-to-right row", async () => {
+    const {getByRole} = render(<CopyBlock dir="ltr" className="w-60" title="Name" text={"مرحبا ".repeat(24)} />);
+    const area = getByRole("group", {name: "Name:"});
+    expect(getComputedStyle(area).direction).toBe("rtl");
+    expect(area.scrollLeft).toBe(0);
+    area.focus();
+    await userEvent.keyboard("{ArrowLeft}");
+    await expect.poll(() => area.scrollLeft).toBeLessThan(0);
+  });
+
   it("only adds the scroll stop while a long value is revealed", async () => {
     const {getByRole} = render(<CopyBlock className="w-60" title="Token" text={"example_".repeat(12)} masked />);
     const reveal = getByRole("button", {name: "Reveal value"});

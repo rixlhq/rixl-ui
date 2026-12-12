@@ -184,3 +184,8 @@ Copy Block SHALL keep its title, value and available actions on a single row in 
 - **WHEN** an unmasked value overflows, including custom content with a link
 - **THEN** Tab reaches the scroll area before its content and actions, and arrow keys scroll only the value
 - **AND** fitting and masked values introduce no extra tab stop
+
+#### Scenario: Plain text in a different direction
+
+- **WHEN** a long plain text value starts with a strong character in the opposite direction to the page
+- **THEN** the value shows its beginning first and scrolls in its own reading direction while the row and custom content retain the page direction
