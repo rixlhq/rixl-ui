@@ -59,16 +59,16 @@ Each numbered section is one owner commit. Start each behaviour change with its 
 
 ## 13. Patterns and touch guidance
 
-- [ ] 13.1 Add keyboard discovery of Patterns plus account settings and notification preferences. Verify `patterns.browser.test.tsx` — “desktop and mobile keyboard navigation focuses the destination after navigation closes and preserves component discovery” and “patterns support correction, save and labelled toggles”.
-- [ ] 13.2 Show comfortable touch spacing and scoped control tokens. Verify `patterns.browser.test.tsx` — “comfortable toggle rows, menu trigger and items have disjoint 44px high or larger targets while compact sizes remain unchanged”. Click the padded area of each row.
+- [x] 13.1 Add keyboard discovery of Patterns plus account settings and notification preferences. Verify `patterns.browser.test.tsx` — “desktop and mobile keyboard navigation focuses the destination after navigation closes and preserves component discovery” and “patterns support correction, save and labelled toggles”. The new /patterns route is linked beside Overview. The combined pattern and SEO run passed all 18 tests, including keyboard navigation from the mobile sheet and desktop sidebar, component search, correction and save.
+- [x] 13.2 Show comfortable touch spacing and scoped control tokens. Verify `patterns.browser.test.tsx` — “comfortable toggle rows, menu trigger and items have disjoint 44px high or larger targets while compact sizes remain unchanged”. Click the padded area of each row. Tested the edges of both 48px labels, 32px compact switches and 44px menu targets at 320px. Wait for the opening transition to finish before measuring the menu items. The form scopes the control border separately from the card. The fixed trigger name hid the chosen day. Include the current schedule in its accessible name and mark the selected menu radio item.
 
 ## 14. Dialog patterns
 
-- [ ] 14.1 Add create-project and destructive confirmation examples with deterministic outcomes. Verify `patterns.browser.test.tsx` — “create, cancel and confirm affect only local fixtures and restore focus” with axe. Document and inspect card borders, field edges, popup elevation and inset dialog shadow together in both themes.
+- [x] 14.1 Add create-project and destructive confirmation examples with deterministic outcomes. Verify `patterns.browser.test.tsx` — “create, cancel and confirm affect only local fixtures and restore focus” with axe. Document and inspect card borders, field edges, popup elevation and inset dialog shadow together in both themes. Four dialog-patterns.browser.test.tsx cases passed at 320px in both themes with axe, explicit confirmation, cancellation, reset and restored focus. Compared the built cards, stronger form edges, floating menu and wider inset dialogs. On phones the creation dialog fills the screen and the removal alert stays inset. All 48 overlay checks fit and returned focus.
 
 ## 15. Data patterns
 
-- [ ] 15.1 Add the filtered, paginated table and request states. Verify `patterns.browser.test.tsx` — “filter and page through results, then exercise loading, empty, error and retry” with deterministic data and reachable actions at 320px.
+- [x] 15.1 Add the filtered, paginated table and request states. Verify `patterns.browser.test.tsx` — “filter and page through results, then exercise loading, empty, error and retry” with deterministic data and reachable actions at 320px. Four data-patterns.browser.test.tsx cases passed, including filtering and page reset, narrow controls, loading completion, empty, error, retry, focus and axe. The empty state is the default. Complete and Retry both return Website refresh locally. Chromium dropped focus to the body when the last Next button became disabled. Keep focus in the pager on reaching either end.
 
 ## 16. Integration check
 

@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from "./routes/index"
 import { Route as SplatRouteImport } from "./routes/$"
 import { Route as PathRouteImport } from "./routes/$path"
 import { Route as LlmsDottxtRouteImport } from "./routes/llms[.]txt"
+import { Route as PatternsRouteImport } from "./routes/patterns"
 import { Route as RobotsDottxtRouteImport } from "./routes/robots[.]txt"
 import { Route as SitemapDotxmlRouteImport } from "./routes/sitemap[.]xml"
 
@@ -36,6 +37,11 @@ const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
   path: "/llms.txt",
   getParentRoute: () => rootRouteImport,
 } as any)
+const PatternsRoute = PatternsRouteImport.update({
+  id: "/patterns",
+  path: "/patterns",
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   id: "/robots.txt",
   path: "/robots.txt",
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   "/$": typeof SplatRoute
   "/$path": typeof PathRoute
   "/llms.txt": typeof LlmsDottxtRoute
+  "/patterns": typeof PatternsRoute
   "/robots.txt": typeof RobotsDottxtRoute
   "/sitemap.xml": typeof SitemapDotxmlRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   "/$": typeof SplatRoute
   "/$path": typeof PathRoute
   "/llms.txt": typeof LlmsDottxtRoute
+  "/patterns": typeof PatternsRoute
   "/robots.txt": typeof RobotsDottxtRoute
   "/sitemap.xml": typeof SitemapDotxmlRoute
 }
@@ -69,21 +77,36 @@ export interface FileRoutesById {
   "/$": typeof SplatRoute
   "/$path": typeof PathRoute
   "/llms.txt": typeof LlmsDottxtRoute
+  "/patterns": typeof PatternsRoute
   "/robots.txt": typeof RobotsDottxtRoute
   "/sitemap.xml": typeof SitemapDotxmlRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    "/" | "/$" | "/$path" | "/llms.txt" | "/robots.txt" | "/sitemap.xml"
+    | "/"
+    | "/$"
+    | "/$path"
+    | "/llms.txt"
+    | "/patterns"
+    | "/robots.txt"
+    | "/sitemap.xml"
   fileRoutesByTo: FileRoutesByTo
-  to: "/" | "/$" | "/$path" | "/llms.txt" | "/robots.txt" | "/sitemap.xml"
+  to:
+    | "/"
+    | "/$"
+    | "/$path"
+    | "/llms.txt"
+    | "/patterns"
+    | "/robots.txt"
+    | "/sitemap.xml"
   id:
     | "__root__"
     | "/"
     | "/$"
     | "/$path"
     | "/llms.txt"
+    | "/patterns"
     | "/robots.txt"
     | "/sitemap.xml"
   fileRoutesById: FileRoutesById
@@ -93,6 +116,7 @@ export interface RootRouteChildren {
   SplatRoute: typeof SplatRoute
   PathRoute: typeof PathRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
+  PatternsRoute: typeof PatternsRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
@@ -127,6 +151,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
+    "/patterns": {
+      id: "/patterns"
+      path: "/patterns"
+      fullPath: "/patterns"
+      preLoaderRoute: typeof PatternsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     "/robots.txt": {
       id: "/robots.txt"
       path: "/robots.txt"
@@ -149,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   SplatRoute: SplatRoute,
   PathRoute: PathRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
+  PatternsRoute: PatternsRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
 }

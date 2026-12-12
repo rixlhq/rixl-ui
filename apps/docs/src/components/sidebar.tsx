@@ -58,6 +58,20 @@ export const AppSidebar = memo(function AppSidebar({showcases, activePath}: {sho
                   Overview
                 </SidebarMenuButton>
               </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  isActive={activePath === "patterns"}
+                  render={
+                    <Link
+                      to="/patterns"
+                      aria-current={activePath === "patterns" ? "page" : undefined}
+                      onClick={() => setOpenMobile(false)}
+                    />
+                  }
+                >
+                  Patterns
+                </SidebarMenuButton>
+              </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>

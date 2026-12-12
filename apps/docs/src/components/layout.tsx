@@ -14,9 +14,10 @@ export function DocsLayout() {
   const [theme, setTheme] = useTheme();
   const [direction, setDirection] = useDirection();
   const router = useRouter();
-  const home = useLocation({select: (location) => location.pathname === "/"});
+  const pathname = useLocation({select: (location) => location.pathname});
+  const home = pathname === "/";
   const path = useParams({strict: false, select: (params) => params.path});
-  const active = (path && findShowcase(path)) || null;
+  const active = pathname === "/patterns" ? {path: "patterns", title: "Patterns"} : (path && findShowcase(path)) || null;
   const mainRef = useRef<HTMLElement>(null);
 
   // Hydration keeps the visitor's focus on the static page; only a finished navigation moves it to the new heading.
