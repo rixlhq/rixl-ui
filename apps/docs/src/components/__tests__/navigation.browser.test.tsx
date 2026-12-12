@@ -25,6 +25,7 @@ afterEach(() => {
   document.documentElement.removeAttribute("dir");
   window.history.replaceState(null, "", "/");
   localStorage.removeItem("rixl-ui-playground-direction");
+  localStorage.removeItem("rixl-ui-playground-theme");
 });
 
 describe("showcase navigation", () => {
@@ -35,6 +36,11 @@ describe("showcase navigation", () => {
     await page.viewport(320, 740);
     await expect.poll(() => document.querySelector("[data-slot=sidebar-container]")).toBeNull();
     const main = document.querySelector("main#docs-main")!;
+    expect(main.scrollWidth).toBeLessThanOrEqual(main.clientWidth);
+    expect(await axeViolations(main)).toEqual([]);
+    await page.getByRole("tab", {name: "Dark theme"}).click();
+    await page.getByRole("button", {name: "RTL layout"}).click();
+    await expect.poll(() => document.documentElement.dir).toBe("rtl");
     expect(main.scrollWidth).toBeLessThanOrEqual(main.clientWidth);
     expect(await axeViolations(main)).toEqual([]);
   });
@@ -73,6 +79,7 @@ describe("showcase navigation", () => {
     await play.click();
     await expect.poll(() => document.querySelector("video")?.getAttribute("src")).toBe("/return/glass-reel.mp4");
     await expect.poll(() => document.activeElement?.tagName).toBe("VIDEO");
+    await expect.poll(() => document.querySelector("video")?.currentTime).toBeGreaterThan(0);
     await page.getByRole("button", {name: "Reset cover"}).click();
     expect(document.querySelector("video")).toBeNull();
     await expect.element(page.getByRole("button", {name: "Swell"})).toHaveAttribute("aria-pressed", "true");
@@ -84,6 +91,11 @@ describe("showcase navigation", () => {
       window.dispatchEvent(new PopStateEvent("popstate"));
     });
     await expect.element(page.getByRole("heading", {name: "Components", exact: true})).toBeVisible();
+    const guides = page.getByRole("navigation", {name: "Design guides"});
+    await expect.element(guides).toBeVisible();
+    for (const name of ["Colors", "Glass", "Typography"]) {
+      await expect.element(guides.getByRole("link", {name})).toHaveAttribute("href", `/${name.toLowerCase()}`);
+    }
     for (const width of [1440, 768, 390]) {
       await page.viewport(width, 900);
       const cells = [...document.querySelectorAll<HTMLElement>(".docs-demo-cell")];
