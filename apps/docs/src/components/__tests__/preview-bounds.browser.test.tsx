@@ -171,8 +171,10 @@ it.for(["ltr", "rtl"])("tabs and copy actions stay operable without crossing til
       expect(scroller.scrollWidth).toBeGreaterThan(scroller.clientWidth);
       await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
       expect(scroller).toHaveFocus();
-      await userEvent.keyboard(direction === "rtl" ? "{ArrowLeft}" : "{ArrowRight}");
-      await expect.poll(() => Math.abs(scroller.scrollLeft)).toBeGreaterThan(0);
+      expect(getComputedStyle(scroller).direction).toBe("ltr");
+      expect(scroller.scrollLeft).toBe(0);
+      await userEvent.keyboard("{ArrowRight}");
+      await expect.poll(() => scroller.scrollLeft).toBeGreaterThan(0);
     }
     await tabs.getByRole("tab", {name: "Settings"}).click();
     await expect.element(page.getByText("Manage your workspace preferences.")).toBeVisible();
@@ -197,12 +199,12 @@ it.for(["ltr", "rtl"])("tabs and copy actions stay operable without crossing til
       expect(Math.abs(rect.top + rect.height / 2 - valueCenter)).toBeLessThanOrEqual(4);
     }
     await userEvent.click(reveal);
-    expect(maskedValue.textContent).toBe("sk_live_51H3xQ9kP2e0R8m");
+    expect(maskedValue.textContent).toBe("example_api_key_12345678");
     expect(controls.map((control) => relativeRect(control, masked))).toEqual(before);
     await userEvent.click(reveal);
     expect(maskedValue.textContent).toBe("••••••••");
     await userEvent.click(maskedCopy);
-    await expect.poll(() => write.mock.calls.at(-1)?.[0]).toBe("sk_live_51H3xQ9kP2e0R8m");
+    await expect.poll(() => write.mock.calls.at(-1)?.[0]).toBe("example_api_key_12345678");
     expect(controls.map((control) => relativeRect(control, masked))).toEqual(before);
   }
 });

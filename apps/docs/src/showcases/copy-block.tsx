@@ -12,7 +12,7 @@ export function Showcase() {
 }
 
 function ValueExample(_props: {state: Record<string, ControlValue>}) {
-  return <CopyBlock title="API Key" text="sk_live_51H3xQ9kP2e0R8m" className="w-full max-w-md" />;
+  return <CopyBlock title="API Key" text="example_api_key_12345678" className="w-full max-w-md" />;
 }
 
 function CustomContentExample(_props: {state: Record<string, ControlValue>}) {
@@ -26,26 +26,26 @@ function CustomContentExample(_props: {state: Record<string, ControlValue>}) {
 function SizesExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <div className="flex w-full max-w-md flex-col gap-3">
-      <CopyBlock text="sk_live_51H3xQ9kP2e0R8m" size="sm" />
-      <CopyBlock text="sk_live_51H3xQ9kP2e0R8m" size="base" />
-      <CopyBlock text="sk_live_51H3xQ9kP2e0R8m" size="lg" />
+      <CopyBlock text="example_api_key_12345678" size="sm" />
+      <CopyBlock text="example_api_key_12345678" size="base" />
+      <CopyBlock text="example_api_key_12345678" size="lg" />
     </div>
   );
 }
 
 function MaskedExample(_props: {state: Record<string, ControlValue>}) {
-  return <CopyBlock title="API Key" text="sk_live_51H3xQ9kP2e0R8m" masked className="w-full max-w-md" />;
+  return <CopyBlock title="API Key" text="example_api_key_12345678" masked className="w-full max-w-md" />;
 }
 
 function TextToCopyExample(_props: {state: Record<string, ControlValue>}) {
-  return <CopyBlock title="API Key" text="sk_live_***********" textToCopy="sk_live_51H3xQ9kP2e0R8m" className="w-full max-w-md" />;
+  return <CopyBlock title="API Key" text="example_api_key_********" textToCopy="example_api_key_12345678" className="w-full max-w-md" />;
 }
 
 function TooltipExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <CopyBlock
       title="API Key"
-      text="sk_live_51H3xQ9kP2e0R8m"
+      text="example_api_key_12345678"
       tooltip={{text: "Copy", copiedText: "Copied!", side: "top"}}
       className="w-full max-w-md"
     />
@@ -56,7 +56,7 @@ function LabelsExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <CopyBlock
       title="API Key"
-      text="sk_live_51H3xQ9kP2e0R8m"
+      text="example_api_key_12345678"
       masked
       labels={{
         copyAction: "In die Zwischenablage kopieren",
@@ -75,30 +75,30 @@ export const examples: Example[] = [
     title: "Value copy",
     description: "Click to copy — CopyIcon morphs into CheckIcon.",
     render: ValueExample,
-    code: `<CopyBlock title="API Key" text="sk_live_51H3xQ9kP2e0R8m" />`,
+    code: `<CopyBlock title="API Key" text="example_api_key_12345678" />`,
   },
   {
     id: "text-to-copy",
     title: "Copy other text",
     description: "textToCopy replaces what is copied; text stays what is shown.",
     render: TextToCopyExample,
-    code: `<CopyBlock title="API Key" text="sk_live_***********" textToCopy="sk_live_51H3xQ9kP2e0R8m" />`,
+    code: `<CopyBlock title="API Key" text="example_api_key_********" textToCopy="example_api_key_12345678" />`,
   },
   {
     id: "masked",
     title: "Masked",
     description: "Bullets until the eye button is pressed; the copy button still copies the value.",
     render: MaskedExample,
-    code: `<CopyBlock title="API Key" text="sk_live_51H3xQ9kP2e0R8m" masked />`,
+    code: `<CopyBlock title="API Key" text="example_api_key_12345678" masked />`,
   },
   {
     id: "sizes",
     title: "Sizes",
     description: "sm, base and lg (default).",
     render: SizesExample,
-    code: `<CopyBlock text="sk_live_51H3xQ9kP2e0R8m" size="sm" />
-<CopyBlock text="sk_live_51H3xQ9kP2e0R8m" size="base" />
-<CopyBlock text="sk_live_51H3xQ9kP2e0R8m" size="lg" />`,
+    code: `<CopyBlock text="example_api_key_12345678" size="sm" />
+<CopyBlock text="example_api_key_12345678" size="base" />
+<CopyBlock text="example_api_key_12345678" size="lg" />`,
   },
   {
     id: "custom",
@@ -116,7 +116,7 @@ export const examples: Example[] = [
     render: TooltipExample,
     code: `<CopyBlock
   title="API Key"
-  text="sk_live_51H3xQ9kP2e0R8m"
+  text="example_api_key_12345678"
   tooltip={{text: "Copy", copiedText: "Copied!", side: "top"}}
 />`,
   },
@@ -127,7 +127,7 @@ export const examples: Example[] = [
     render: LabelsExample,
     code: `<CopyBlock
   title="API Key"
-  text="sk_live_51H3xQ9kP2e0R8m"
+  text="example_api_key_12345678"
   masked
   labels={{copyAction: "In die Zwischenablage kopieren", copied: "Kopiert!", revealAction: "Wert anzeigen", hideAction: "Wert verbergen"}}
 />`,

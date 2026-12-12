@@ -74,7 +74,7 @@ function Demo({locale}: {locale: Locale}) {
   return (
     <RixlLocaleProvider translations={toRixlTranslations(messages[locale])}>
       <div className="flex w-full max-w-md flex-col gap-4">
-        <CopyBlock title="Token" text="sk_live_51H3xQ9kP2e0R8m" />
+        <CopyBlock title="Token" text="example_api_key_12345678" />
         <Input label="Display name" required={false} placeholder="Ada" />
         <Breadcrumb>
           <BreadcrumbList>
@@ -109,7 +109,7 @@ function InstanceExample() {
   return (
     <RixlLocaleProvider translations={toRixlTranslations(messages.de)}>
       <Group label="Provider: German; these instances: labels">
-        <CopyBlock title="Token" text="sk_live_51H3xQ9kP2e0R8m" labels={{copied: "Fertig!"}} className="w-full max-w-md" />
+        <CopyBlock title="Token" text="example_api_key_12345678" labels={{copied: "Fertig!"}} className="w-full max-w-md" />
         <Input label="Display name" required={false} labels={{optional: "(wenn du magst)"}} className="w-full max-w-md" />
         <Breadcrumb aria-label="Pfad">
           <BreadcrumbList>
