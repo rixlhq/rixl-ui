@@ -29,8 +29,8 @@ Each numbered section is one owner commit. Start each behaviour change with its 
 
 ## 6. Verification code entry
 
-- [ ] 6.1 Let slots shrink and tighten group gaps. Verify `input-otp-layout.browser.test.tsx` — “four, six and eight digits fit 238px and entry preserves code order” by typing and pasting in both directions, checking the active slot and last digit.
-- [ ] 6.2 Name every OTP input in the demos and copied snippets. Mark the named input itself aria-invalid in the invalid demo and snippet, retaining the visual slot feedback. Verify `otp-examples.browser.test.tsx` — “OTP inputs expose meaningful names and the correct validity with a visible final slot” with axe. Inspect every OTP Code tab for the matching accessible name and input validity.
+- [x] 6.1 Let slots shrink and tighten group gaps. Verify `input-otp-layout.browser.test.tsx` — “four, six and eight digits fit 238px and entry preserves code order” by typing and pasting in both directions, checking the active slot and last digit. Passed all six keyboard and native paste cases at 238px in Chromium, including the last digit. The upstream transparent input may reserve extra space for password managers. The visible slots stay inside the host.
+- [x] 6.2 Name every OTP input in the demos and copied snippets. Mark the named input itself aria-invalid in the invalid demo and snippet, retaining the visual slot feedback. Verify `otp-examples.browser.test.tsx` — “OTP inputs expose meaningful names and the correct validity with a visible final slot” with axe. Check inactive invalid slots against the danger token as well as the active digit. Inspect every OTP Code tab for the matching accessible name and input validity. Passed six docs browser cases. Eight detail inputs had names, including the invalid input. Checked all six Code tabs, including the previously incomplete Lengths snippet, with mocked clipboard writes.
 
 ## 7. Remaining preview overflow
 
