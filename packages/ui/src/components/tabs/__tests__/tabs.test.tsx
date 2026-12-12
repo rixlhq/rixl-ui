@@ -314,6 +314,25 @@ describe("Tabs", () => {
       });
     });
 
+    it("clears overflow and drag affordances when scrolling is disabled", () => {
+      const tabs = (scrollable: boolean) => (
+        <Tabs defaultValue="a">
+          <TabsList scrollable={scrollable}>
+            <TabsTrigger value="a">Account</TabsTrigger>
+          </TabsList>
+        </Tabs>
+      );
+      const {rerender} = render(tabs(true));
+      const row = list();
+      Object.defineProperty(row, "scrollWidth", {value: 300, configurable: true});
+      Object.defineProperty(row, "clientWidth", {value: 100, configurable: true});
+      fireEvent.scroll(row);
+      expect(row).toHaveAttribute("data-overflowing");
+      rerender(tabs(false));
+      expect(row).not.toHaveAttribute("data-overflowing");
+      expect(row).not.toHaveClass("cursor-grab");
+    });
+
     it("updates scroll bounds on scroll events", () => {
       render(<Basic />);
       const listEl = document.querySelector("[data-slot='tabs-list']") as HTMLElement;

@@ -26,5 +26,5 @@ export function useOverflowDetect(enabled: boolean) {
     };
   }, [enabled]);
 
-  return {ref, ...state};
+  return {ref, ...(enabled ? state : INITIAL_OVERFLOW)};
 }
