@@ -22,26 +22,29 @@ function CaretIcon() {
   );
 }
 
-function TestSplitButton() {
+function TestSplitButton({wrapped = false}: {wrapped?: boolean}) {
+  const menu = (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        data-testid="split-trigger"
+        render={
+          <Button variant="primary" shape="square" aria-label="More deploy options">
+            <CaretIcon />
+          </Button>
+        }
+      />
+      <DropdownMenuContent data-testid="split-content">
+        <DropdownMenuItem>Deploy to staging</DropdownMenuItem>
+        <DropdownMenuItem>Deploy and tail logs</DropdownMenuItem>
+        <DropdownMenuItem>Schedule deploy…</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
   return (
     <div className="p-8">
       <ButtonGroup aria-label="Deploy">
         <Button variant="primary">Deploy</Button>
-        <DropdownMenu>
-          <DropdownMenuTrigger
-            data-testid="split-trigger"
-            render={
-              <Button variant="primary" shape="square" aria-label="More deploy options">
-                <CaretIcon />
-              </Button>
-            }
-          />
-          <DropdownMenuContent data-testid="split-content">
-            <DropdownMenuItem>Deploy to staging</DropdownMenuItem>
-            <DropdownMenuItem>Deploy and tail logs</DropdownMenuItem>
-            <DropdownMenuItem>Schedule deploy…</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        {wrapped ? <span className="inline-flex">{menu}</span> : menu}
       </ButtonGroup>
     </div>
   );
@@ -154,5 +157,44 @@ describe.each([
       }
       expect([saves, menus]).toEqual([1, segment === save ? 0 : 1]);
     }
+  });
+});
+
+describe.each([false, true])("split button wrapper %s", (wrapped) => {
+  afterEach(() => {
+    cleanup();
+    document.documentElement.removeAttribute("dir");
+  });
+
+  it.each(["ltr", "rtl"] as const)("keeps corners and the shared seam through press and menu open in %s", async (dir) => {
+    document.documentElement.dir = dir;
+    render(<TestSplitButton wrapped={wrapped} />);
+    const group = page.getByRole("group", {name: "Deploy"});
+    const deploy = group.getByRole("button", {name: "Deploy"}).element();
+    const trigger = group.getByRole("button", {name: "More deploy options"});
+    const button = trigger.element();
+    const inlineStart = (element: Element) => getComputedStyle(element).borderStartStartRadius;
+    const inlineEnd = (element: Element) => getComputedStyle(element).borderStartEndRadius;
+    const expectJoinedCorners = () => {
+      expect(inlineStart(deploy)).toBe("8px");
+      expect(inlineEnd(deploy)).toBe("0px");
+      expect(inlineStart(button)).toBe("0px");
+      expect(inlineEnd(button)).toBe("8px");
+      const leading = deploy.getBoundingClientRect()[dir === "ltr" ? "right" : "left"];
+      const trailing = button.getBoundingClientRect()[dir === "ltr" ? "left" : "right"];
+      expect(trailing).toBe(leading);
+    };
+
+    expectJoinedCorners();
+    await userEvent.pointer({target: button, keys: "[MouseLeft>]"});
+    expect(button.matches(":active")).toBe(true);
+    expectJoinedCorners();
+    await userEvent.pointer({target: button, keys: "[/MouseLeft]"});
+    await expect.element(page.getByTestId("split-content")).toBeVisible();
+    expectJoinedCorners();
+    await userEvent.keyboard("{Escape}");
+    await expect.element(trigger).toHaveFocus();
+    await expect.element(trigger).toHaveAttribute("aria-expanded", "false");
+    expectJoinedCorners();
   });
 });
