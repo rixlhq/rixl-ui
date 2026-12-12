@@ -55,7 +55,7 @@ export const CopyBlock = forwardRef<HTMLDivElement, CopyBlockProps>(
         {...props}
       >
         <CopyBlockTitle id={titleId}>{title}</CopyBlockTitle>
-        <CopyBlockValue text={text} textSize={textSize} masked={masked && !revealed}>
+        <CopyBlockValue titleId={describedBy} text={text} textSize={textSize} masked={masked && !revealed}>
           {children}
         </CopyBlockValue>
         {masked && (

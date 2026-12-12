@@ -135,3 +135,9 @@ Copy Block SHALL keep its title, value and available actions on a single row in 
 
 - **WHEN** a long copy value or localized page summary appears in a narrow preview
 - **THEN** the copy text can scroll locally without displacing actions and the pager can reflow without clipping or separating the navigation controls
+
+#### Scenario: Keyboard access to a long value
+
+- **WHEN** an unmasked value overflows, including custom content with a link
+- **THEN** Tab reaches the scroll area before its content and actions, and arrow keys scroll only the value
+- **AND** fitting and masked values introduce no extra tab stop
