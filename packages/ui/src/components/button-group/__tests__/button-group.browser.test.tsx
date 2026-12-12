@@ -181,7 +181,7 @@ describe.each([false, true])("split button wrapper %s", (wrapped) => {
       return {corners: [inlineStart(deploy), inlineEnd(deploy), inlineStart(button), inlineEnd(button)], gap: trailing - leading};
     };
 
-    const joined = {corners: ["8px", "0px", "0px", "8px"], gap: 0};
+    const joined = {corners: ["10px", "0px", "0px", "10px"], gap: 0};
     expect(geometry()).toEqual(joined);
     // Opening the menu can move focus before the pointer command returns.
     // Sample the pressed frame synchronously, before the trigger handles it.
