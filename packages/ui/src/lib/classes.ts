@@ -77,13 +77,13 @@ export const popupSurface = cn(
 );
 
 /**
- * A selectable row in a menu or listbox: highlight on `data-highlighted` (keyboard and pointer, not
- * `:focus`), dimmed and inert when disabled, and svg children sized and kept from shrinking. No
- * transition on the highlight, so fast hover or arrow keys leave no fading trail. Each row adds its
- * own horizontal padding.
+ * A row in a menu or listbox. The inset outline follows `data-highlighted` and stays inside the
+ * scrollable popup. It moves immediately with keyboard and pointer navigation and is independent
+ * of the selection mark. Each row adds its own horizontal padding.
  */
 export const menuItem = cn(
   "data-highlighted:bg-rixl-surface-muted data-highlighted:text-rixl-fg",
+  "data-highlighted:outline-2 data-highlighted:-outline-offset-2 data-highlighted:outline-solid data-highlighted:outline-rixl-focus-ring",
   "relative flex cursor-default items-center gap-2 rounded-sm py-1.5 text-sm outline-hidden select-none",
   "data-disabled:pointer-events-none data-disabled:opacity-50",
   "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"

@@ -346,11 +346,15 @@ describe("popupSurface", () => {
 });
 
 describe("menuItem", () => {
-  it("highlights on data-highlighted and dims when disabled", () => {
+  it("draws an inset focus cue on data-highlighted and dims when disabled", () => {
     expect(tokens(menuItem)).toEqual(
       expect.arrayContaining([
         "data-highlighted:bg-rixl-surface-muted",
         "data-highlighted:text-rixl-fg",
+        "data-highlighted:outline-2",
+        "data-highlighted:-outline-offset-2",
+        "data-highlighted:outline-solid",
+        "data-highlighted:outline-rixl-focus-ring",
         "data-disabled:pointer-events-none",
         "data-disabled:opacity-50",
       ])

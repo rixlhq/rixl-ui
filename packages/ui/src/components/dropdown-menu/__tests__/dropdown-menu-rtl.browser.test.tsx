@@ -65,7 +65,9 @@ describe("DropdownMenu in RTL", () => {
   it("opens the sub-menu with ArrowLeft and closes it with ArrowRight", async () => {
     renderMenu();
     await userEvent.click(page.getByRole("button", {name: "Options"}));
-    page.getByRole("menuitem", {name: "More"}).element().focus();
+    const submenu = page.getByRole("menuitem", {name: "More"});
+    await expect.element(submenu).toBeVisible();
+    submenu.element().focus();
     await userEvent.keyboard("{ArrowLeft}");
     await expect.element(page.getByRole("menuitem", {name: "Nested"})).toBeVisible();
     await userEvent.keyboard("{ArrowRight}");

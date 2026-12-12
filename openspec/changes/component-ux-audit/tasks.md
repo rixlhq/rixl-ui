@@ -46,7 +46,7 @@ Each numbered section is one owner commit. Start each behaviour change with its 
 
 ## 10. Popup navigation
 
-- [ ] 10.1 Make highlighted Select and DropdownMenu rows distinct from selected rows. Verify `popup-focus.browser.test.tsx` — “arrow navigation shows a 3:1 cue, retains selection and returns focus on Escape” with axe, both themes, disabled options and keyboard-opened examples.
+- [x] 10.1 Make highlighted Select and DropdownMenu rows distinct from selected rows. Verify `popup-focus.browser.test.tsx` — “arrow navigation shows a 3:1 cue, retains selection and returns focus on Escape” with axe, both themes, disabled options and keyboard-opened examples. All 28 focused Chromium tests passed, including six highlight cases and the RTL submenu. Wait for the submenu trigger before focusing it. Base UI can retain option nodes after closing, so verify aria-expanded and focus return.
 
 ## 11. Slider values
 

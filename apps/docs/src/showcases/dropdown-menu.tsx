@@ -22,7 +22,7 @@ export const path = "dropdown-menu";
 export const title = "Dropdown Menu";
 export const description = "Present a menu of actions from a button.";
 export const notes =
-  "Popup menu of actions anchored to a trigger. Base UI Menu; rows highlight on keyboard + pointer, submenus, checkbox/radio items, shortcuts, and an animated panel.";
+  "Rows highlight as you move with the arrow keys or pointer. Checkbox and radio items keep their selection marks as you browse the menu.";
 
 export function Showcase() {
   return (
@@ -113,7 +113,7 @@ function RadioGroupExample(_props: {state: Record<string, ControlValue>}) {
       <DropdownMenu>
         <DropdownMenuTrigger render={<Button variant="outline">Sort</Button>} />
         <DropdownMenuContent>
-          <DropdownMenuRadioGroup>
+          <DropdownMenuRadioGroup defaultValue="recent">
             <DropdownMenuRadioItem value="recent">Most recent</DropdownMenuRadioItem>
             <DropdownMenuRadioItem value="name">Name (A–Z)</DropdownMenuRadioItem>
             <DropdownMenuRadioItem value="size">Largest first</DropdownMenuRadioItem>
@@ -152,6 +152,12 @@ export const examples: Example[] = [
   {id: "basic", title: "Basic", render: BasicExample},
   {id: "shortcuts", title: "Shortcuts & inset", render: ShortcutsExample},
   {id: "checkbox", title: "Checkbox items", render: CheckboxItemsExample},
-  {id: "radio", title: "Radio group", render: RadioGroupExample},
+  {
+    id: "radio",
+    title: "Radio group",
+    description:
+      "Tab to Sort and press Arrow Down to open the menu. Press Arrow Down again to outline Name while the dot stays on Most recent. Press Escape to keep Most recent selected.",
+    render: RadioGroupExample,
+  },
   {id: "submenu", title: "Submenu", render: SubmenuExample},
 ];
