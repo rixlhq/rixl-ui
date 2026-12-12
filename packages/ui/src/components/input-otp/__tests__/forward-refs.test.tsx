@@ -2,7 +2,16 @@ import {describeForwardRefs} from "../../../../test/forward-ref";
 import {InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot} from "../input-otp";
 
 describeForwardRefs([
-  {name: "InputOTP", component: InputOTP, element: (ref) => <InputOTP ref={ref} maxLength={4} />, slot: "input-otp"},
+  {
+    name: "InputOTP",
+    component: InputOTP,
+    element: (ref) => (
+      <InputOTP ref={ref} maxLength={1}>
+        <InputOTPSlot index={0} />
+      </InputOTP>
+    ),
+    slot: "input-otp",
+  },
   {
     name: "InputOTPGroup",
     component: InputOTPGroup,

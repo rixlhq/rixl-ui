@@ -92,7 +92,7 @@ describe("Pagination Browser Mode", () => {
     last.element().focus();
     await userEvent.keyboard("{Enter}");
     await expect.element(last).toBeDisabled();
-    expect(page.getByRole("navigation").element()).toContainElement(document.activeElement);
+    expect(page.getByRole("navigation").element().contains(document.activeElement)).toBe(true);
   });
 
   it("changes the page size through the Select", async () => {

@@ -14,7 +14,8 @@ function TestShell({children}: {children: ReactNode}) {
 }
 
 export async function loadDocsRouter() {
-  rootRoute.update({shellComponent: TestShell});
+  const options = {component: rootRoute.options.component, shellComponent: TestShell} satisfies Parameters<typeof createRootRoute>[0];
+  rootRoute.update(options);
   const router = createRouter({routeTree});
   await router.load();
   return router;

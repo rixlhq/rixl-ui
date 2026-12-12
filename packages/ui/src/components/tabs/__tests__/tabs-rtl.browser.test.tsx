@@ -13,8 +13,8 @@ afterEach(() => {
 function renderTabs(variant?: "segmented" | "underline" | "ghost") {
   renderRtl(
     <div className="p-8">
-      <Tabs defaultValue="b">
-        <TabsList variant={variant}>
+      <Tabs defaultValue="b" variant={variant}>
+        <TabsList>
           <TabsTrigger value="a">Overview</TabsTrigger>
           <TabsTrigger value="b">Metrics</TabsTrigger>
           <TabsTrigger value="c">Settings</TabsTrigger>
