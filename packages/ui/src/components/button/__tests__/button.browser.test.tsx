@@ -33,6 +33,32 @@ describe("Button title in the browser", () => {
     await expect.element(page.getByRole("button", {name: "Search"})).toBeVisible();
   });
 
+  it("keeps every variant stationary throughout hover", async () => {
+    const variants = ["primary", "outline", "ghost", "secondary", "destructive", "secondary-destructive"] as const;
+    render(
+      <div className="grid gap-2 p-4">
+        {variants.map((variant) => (
+          <Button key={variant} variant={variant}>
+            {variant}
+          </Button>
+        ))}
+      </div>
+    );
+    for (const variant of variants) {
+      const button = page.getByRole("button", {name: variant, exact: true});
+      const element = button.element();
+      const rest = element.getBoundingClientRect().toJSON();
+      await button.hover();
+      expect(element.matches(":hover")).toBe(true);
+      const animations = element.getAnimations();
+      for (const animation of animations) {
+        if (animation instanceof CSSTransition) expect(animation.transitionProperty).toMatch(/color|shadow/);
+      }
+      await Promise.all(animations.map((animation) => animation.finished));
+      expect(element.getBoundingClientRect().toJSON()).toEqual(rest);
+    }
+  });
+
   it("opens the tooltip of a disabled button through its wrapper", async () => {
     render(
       <div className="p-12">

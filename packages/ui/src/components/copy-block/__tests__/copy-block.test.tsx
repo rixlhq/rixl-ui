@@ -32,9 +32,9 @@ describe("CopyBlock", () => {
     });
     expect(writeText).toHaveBeenCalledWith("sk_live_123");
     expect(btn).toHaveAttribute("data-copied", "true");
-    expect(document.querySelector("[data-slot='copy-icon']")?.getAttribute("class")).toContain("blur-[2px]");
+    expect(document.querySelector("[data-slot='copy-icon']")).toHaveClass("opacity-0", "scale-75");
     expect(document.querySelector("[data-slot='check-icon']")?.getAttribute("class")).toContain("opacity-100");
-    expect(document.querySelector("[data-slot='check-icon']")?.getAttribute("class")).toContain("blur-0");
+    expect(document.querySelector("[data-slot='check-icon']")).toHaveClass("transition-[scale,opacity]", "motion-reduce:transition-none");
     act(() => {
       vi.advanceTimersByTime(1500);
     });
