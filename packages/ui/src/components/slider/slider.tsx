@@ -49,7 +49,7 @@ function SliderThumbs({count, getAriaLabel, className}: SliderThumbsProps) {
         // dragging. Base UI positions it with inset and the `translate` property, so
         // the separate `scale` property can ease on press without lagging it.
         // The nested range input takes focus, so ring on focus-within.
-        "border-rixl-border bg-rixl-surface block shrink-0 rounded-full border shadow-xs",
+        "border-rixl-control-border bg-rixl-surface block shrink-0 rounded-full border shadow-xs",
         "transition-[border-color,box-shadow,scale] duration-(--rixl-motion-fast) ease-out",
         "hover:border-rixl-border-strong",
         "focus-within:border-rixl-ring focus-within:ring-rixl-ring/50 focus-within:ring-[3px] focus-visible:outline-none",

@@ -90,8 +90,8 @@ describe("Tabs", () => {
     it("borders the pill rather than relying on fill alone", () => {
       render(<Basic />);
       const cls = indicator()!.className;
-      expect(cls).toContain("border-rixl-border");
-      expect(cls).toContain("shadow-sm");
+      expect(cls).toContain("border-rixl-border-strong");
+      expect(cls).not.toContain("shadow-sm");
     });
 
     it("is positioned from the measured tab box rather than a fixed offset", () => {
@@ -160,7 +160,8 @@ describe("Tabs", () => {
 
     it("passes the variant from the root to both list and indicator", () => {
       render(<Basic variant="ghost" />);
-      expect(indicator()).toHaveClass("rixl-glass", "shadow-none");
+      expect(indicator()).toHaveClass("rixl-glass");
+      expect(indicator()).not.toHaveClass("border");
     });
   });
 

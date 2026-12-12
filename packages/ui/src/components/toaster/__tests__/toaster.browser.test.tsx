@@ -38,9 +38,9 @@ function resolveColor(token: string, property: "backgroundColor" | "color" | "bo
   return value;
 }
 
-function resolveRadius(token: string) {
+function pillRadius() {
   const probe = document.createElement("div");
-  probe.style.borderTopLeftRadius = `var(${token})`;
+  probe.className = "rounded-full";
   document.querySelector("[data-testid=theme-root]")!.append(probe);
   const value = getComputedStyle(probe).borderTopLeftRadius;
   probe.remove();
@@ -149,7 +149,7 @@ describe("Toaster Browser Mode", () => {
     await expect.poll(() => document.querySelector("[data-button]")).not.toBeNull();
     const style = getComputedStyle(document.querySelector("[data-button]")!);
     expect(style.height).toBe("32px");
-    expect(style.borderTopLeftRadius).toBe(resolveRadius("--rixl-radius-md"));
+    expect(style.borderTopLeftRadius).toBe(pillRadius());
     expect(style.backgroundColor).toBe(resolveColor("--rixl-primary"));
     expect(style.color).toBe(resolveColor("--rixl-primary-fg", "color"));
   });

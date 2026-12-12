@@ -53,7 +53,7 @@ describe("DropdownMenu", () => {
     await act(async () => {});
     const cls = screen.getByTestId("content").className;
     expect(cls).toContain("bg-rixl-surface");
-    expect(cls).toContain("rounded-md");
+    expect(cls).toContain("rounded-lg");
     expect(cls).toContain("border-rixl-border");
     expect(cls).toContain("shadow-md");
     expect(cls).toContain("min-w-[8rem]");

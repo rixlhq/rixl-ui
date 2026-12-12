@@ -51,6 +51,7 @@ describe("Select", () => {
     expect(cls).toContain("border-rixl-control-border");
     expect(cls).toContain("rounded-md");
     expect(cls).toContain("shadow-(--rixl-control-shadow)");
+    expect(cls).toContain("focus-within:border-rixl-ring");
     expect(cls).toContain("focus-visible:outline-rixl-focus-ring");
   });
 

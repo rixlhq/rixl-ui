@@ -57,7 +57,7 @@ describe("Table", () => {
   it("applies row hover token", () => {
     render(<Basic />);
     const row = document.querySelectorAll("[data-slot='table-row']")[1];
-    expect(row.className).toContain("hover:bg-rixl-surface-muted/50");
+    expect(row.className).toContain("hover:bg-rixl-surface-muted/75");
   });
 
   it("forwards an additional className on the table", () => {

@@ -45,7 +45,7 @@ const AlertTitle = forwardRef<HTMLDivElement, AlertTitleProps>(({className, ...p
   <div
     ref={ref}
     data-slot="alert-title"
-    className={cn("col-start-2 min-h-4 min-w-0 text-sm font-medium tracking-tight wrap-anywhere", className)}
+    className={cn("col-start-2 min-h-4 min-w-0 text-sm font-semibold tracking-tight wrap-anywhere", className)}
     {...props}
   />
 ));

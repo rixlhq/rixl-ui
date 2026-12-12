@@ -17,7 +17,7 @@ export type TableProps = ComponentProps<"table"> & {containerClassName?: string}
  */
 export const Table = forwardRef<HTMLTableElement, TableProps>(({className, containerClassName, ...props}, ref) => (
   <div data-slot="table-container" className={cn("relative w-full overflow-x-auto", containerClassName)}>
-    <table ref={ref} data-slot="table" className={cn("w-full caption-bottom text-sm", className)} {...props} />
+    <table ref={ref} data-slot="table" className={cn("w-full caption-bottom text-sm tabular-nums", className)} {...props} />
   </div>
 ));
 Table.displayName = "Table";

@@ -9,7 +9,7 @@ export const controlSurface = cn(
   "placeholder:text-rixl-fg-muted selection:bg-rixl-primary selection:text-rixl-primary-fg",
   "border-rixl-control-border flex w-full min-w-0 rounded-md border bg-transparent shadow-(--rixl-control-shadow)",
   "transition-[border-color] duration-(--rixl-motion-fast) ease-out motion-reduce:transition-none",
-  "hover:border-rixl-fg-muted",
+  "hover:border-rixl-fg-muted focus-within:border-rixl-ring",
   "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
   // Focus lands immediately, even while the border is changing or showing an error.
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rixl-focus-ring",
