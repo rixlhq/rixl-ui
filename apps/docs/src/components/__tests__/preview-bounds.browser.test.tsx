@@ -25,6 +25,12 @@ afterEach(() => {
   localStorage.removeItem("rixl-ui-playground-direction");
 });
 
+async function resizePreview(width: number) {
+  await page.viewport(width, 900);
+  // The desktop sidebar mounts on the media query change, after the viewport resizes.
+  await expect.poll(() => !!document.querySelector(".docs-shell > [data-slot='sidebar']")).toBe(width >= 768);
+}
+
 function expectPagerWithinPreview(pager: Element) {
   const preview = pager.closest(".docs-demo-cell, .docs-example-frame");
   expect(preview).not.toBeNull();
@@ -65,7 +71,7 @@ it.for(["ltr", "rtl"])("page controls stay inside their own tile and frame (%s)"
 
     // 305px simulates a 320px viewport with a classic scrollbar.
     for (const width of [305, 320, 390, 768, 1280]) {
-      await page.viewport(width, 900);
+      await resizePreview(width);
       const pagers = document.querySelectorAll("[data-slot='pagination']");
       expect(pagers).toHaveLength(route.pagers);
       for (const pager of pagers) expectPagerWithinPreview(pager);
@@ -80,6 +86,37 @@ it.for(["ltr", "rtl"])("page controls stay inside their own tile and frame (%s)"
       }
     }
   }
+});
+
+it.for(["ltr", "rtl"])("wraps long implementation notes inside the reading column (%s)", async (direction) => {
+  localStorage.setItem("rixl-ui-playground-direction", direction);
+  await page.viewport(305, 900);
+  const router = await loadDocsRouter();
+  await router.navigate({to: "/$path", params: {path: "card"}});
+  flushSync(() => root.render(<RouterProvider router={router} />));
+  await expect.element(page.getByRole("heading", {name: "Implementation notes"})).toBeVisible();
+  const notes = document.querySelector(".docs-notes p")!;
+  expect(notes.scrollWidth).toBeLessThanOrEqual(notes.clientWidth);
+});
+
+it.for(["ltr", "rtl"])("keeps the longest import on one line through feedback (%s)", async (direction) => {
+  localStorage.setItem("rixl-ui-playground-direction", direction);
+  const write = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue(undefined);
+  await page.viewport(320, 900);
+  const router = await loadDocsRouter();
+  await router.navigate({to: "/$path", params: {path: "direction"}});
+  flushSync(() => root.render(<RouterProvider router={router} />));
+  const copy = page.getByRole("button", {name: "Copy import path"});
+  await expect.element(copy).toBeVisible();
+  await document.fonts.ready;
+  const code = document.querySelector(".docs-import code")!;
+  const before = code.getBoundingClientRect();
+  expect(before.height).toBeLessThanOrEqual(parseFloat(getComputedStyle(code).lineHeight) + 1);
+  expect(code.scrollWidth).toBeLessThanOrEqual(code.clientWidth);
+  await copy.click();
+  await expect.poll(() => write.mock.calls[0]?.[0]).toBe("@rixl/ui/direction-provider");
+  expect(code.getBoundingClientRect().width).toBe(before.width);
+  expect(code.getBoundingClientRect().height).toBe(before.height);
 });
 
 it("updates the German preview when navigating to a different page", async () => {
@@ -105,7 +142,7 @@ it.for(["ltr", "rtl"])("tabs and copy actions stay operable without crossing til
   const scroller = copy.querySelector("p")!.parentElement!;
   const title = copy.querySelector<HTMLElement>("[id]")!;
   for (const width of [320, 390, 768, 1280]) {
-    await page.viewport(width, 900);
+    await resizePreview(width);
     for (const item of [tabs.element(), copy, action]) {
       const tile = item.closest(".docs-demo-cell")!.getBoundingClientRect();
       const rect = item.getBoundingClientRect();
@@ -150,7 +187,7 @@ it.for(["ltr", "rtl"])("tabs and copy actions stay operable without crossing til
   const maskedCopy = masked.querySelector<HTMLButtonElement>('[data-slot="copy-block-button"]')!;
   expect(reveal.getAttribute("aria-label")).toBe("Wert anzeigen");
   for (const width of [320, 1280]) {
-    await page.viewport(width, 900);
+    await resizePreview(width);
     const controls = [maskedValue, reveal, maskedCopy];
     const before = controls.map((control) => relativeRect(control, masked));
     const valueCenter = maskedValue.getBoundingClientRect().top + maskedValue.getBoundingClientRect().height / 2;

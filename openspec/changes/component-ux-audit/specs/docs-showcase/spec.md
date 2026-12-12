@@ -69,6 +69,20 @@ The showcase SHALL offer a discoverable Patterns section with six local, repeata
 - **THEN** labelled toggle rows, menu items and their trigger each provide at least 44 CSS pixels of target height without overlapping adjacent actions
 - **AND** the default compact examples retain their original control sizes
 
+### Requirement: Self-contained documentation examples
+
+Detail pages SHALL wrap long implementation notes within the reading column. The fallback-only Avatar example SHALL demonstrate missing photos without a failed network request.
+
+#### Scenario: Inspect examples on a narrow screen
+
+- **WHEN** a visitor reads the Card notes or opens the Avatar fallback at a 305px content viewport
+- **THEN** the notes fit the page in both directions and the initials appear without fetching a missing photo
+
+#### Scenario: Copy a package path on a phone
+
+- **WHEN** a visitor copies a subpath on a 320px screen
+- **THEN** the path stays on one line through feedback and the button retains a descriptive accessible name
+
 ### Requirement: Stable overview interactions
 
 The overview SHALL keep the activated control and neighbouring tiles in place as example content changes. The date trigger SHALL display a centered down chevron. The search popup SHALL hold its horizontal position through trigger press and release.
