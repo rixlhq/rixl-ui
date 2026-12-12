@@ -175,26 +175,31 @@ describe.each([false, true])("split button wrapper %s", (wrapped) => {
     const button = trigger.element();
     const inlineStart = (element: Element) => getComputedStyle(element).borderStartStartRadius;
     const inlineEnd = (element: Element) => getComputedStyle(element).borderStartEndRadius;
-    const expectJoinedCorners = () => {
-      expect(inlineStart(deploy)).toBe("8px");
-      expect(inlineEnd(deploy)).toBe("0px");
-      expect(inlineStart(button)).toBe("0px");
-      expect(inlineEnd(button)).toBe("8px");
+    const geometry = () => {
       const leading = deploy.getBoundingClientRect()[dir === "ltr" ? "right" : "left"];
       const trailing = button.getBoundingClientRect()[dir === "ltr" ? "left" : "right"];
-      expect(trailing).toBe(leading);
+      return {corners: [inlineStart(deploy), inlineEnd(deploy), inlineStart(button), inlineEnd(button)], gap: trailing - leading};
     };
 
-    expectJoinedCorners();
-    await userEvent.pointer({target: button, keys: "[MouseLeft>]"});
-    expect(button.matches(":active")).toBe(true);
-    expectJoinedCorners();
-    await userEvent.pointer({target: button, keys: "[/MouseLeft]"});
+    const joined = {corners: ["8px", "0px", "0px", "8px"], gap: 0};
+    expect(geometry()).toEqual(joined);
+    // Opening the menu can move focus before the pointer command returns.
+    // Sample the pressed frame synchronously, before the trigger handles it.
+    let pressed;
+    button.addEventListener(
+      "pointerdown",
+      () => {
+        pressed = {active: button.matches(":active"), ...geometry()};
+      },
+      {capture: true, once: true}
+    );
+    await trigger.click();
+    expect(pressed).toEqual({active: true, ...joined});
     await expect.element(page.getByTestId("split-content")).toBeVisible();
-    expectJoinedCorners();
+    expect(geometry()).toEqual(joined);
     await userEvent.keyboard("{Escape}");
     await expect.element(trigger).toHaveFocus();
     await expect.element(trigger).toHaveAttribute("aria-expanded", "false");
-    expectJoinedCorners();
+    expect(geometry()).toEqual(joined);
   });
 });
