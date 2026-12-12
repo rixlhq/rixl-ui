@@ -1,5 +1,8 @@
 @import "tailwindcss";
 @import "@rixl/ui/preset.css";
+@import "@fontsource-variable/instrument-sans/wght.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
 
 /* The app's own `dark:` utilities follow the same `.dark` class the preset reads. */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -33,16 +36,7 @@ body {
    * shifts the centered content sideways by the scrollbar width.
    */
   scrollbar-gutter: stable;
-  font-family:
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    Segoe UI,
-    Roboto,
-    Helvetica,
-    Arial,
-    sans-serif;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  font-family: var(--font-sans);
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -127,7 +121,7 @@ body {
   margin-bottom: 1.75rem;
 }
 .docs-page-heading h1 {
-  font-size: 2rem;
+  font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 600;
   letter-spacing: -0.045em;
   line-height: 1.2;
@@ -158,6 +152,7 @@ body {
 }
 .docs-demo-cell {
   aspect-ratio: 1;
+  background: var(--rixl-surface);
   min-width: 0;
   min-height: 0;
   display: grid;
@@ -461,7 +456,7 @@ body {
 
 .docs-shell > [data-slot="sidebar"] [data-slot="sidebar-menu-button"] {
   height: 2rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 @media (hover: hover) and (pointer: fine) {
   .docs-demo-caption:hover > span {

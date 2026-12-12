@@ -7,6 +7,7 @@ import {Header} from "./header";
 import {AppSidebar} from "./sidebar";
 import {useDirection} from "../hooks/use-direction";
 import {useTheme} from "../hooks/use-theme";
+import {guides} from "../seo";
 import {legacyHashPath} from "../routing";
 import {findShowcase, showcases} from "../showcases/registry";
 
@@ -17,7 +18,7 @@ export function DocsLayout() {
   const pathname = useLocation({select: (location) => location.pathname});
   const home = pathname === "/";
   const path = useParams({strict: false, select: (params) => params.path});
-  const active = pathname === "/patterns" ? {path: "patterns", title: "Patterns"} : (path && findShowcase(path)) || null;
+  const active = guides.find((guide) => pathname === `/${guide.path}`) ?? ((path && findShowcase(path)) || null);
   const mainRef = useRef<HTMLElement>(null);
 
   // Hydration keeps the visitor's focus on the static page; only a finished navigation moves it to the new heading.

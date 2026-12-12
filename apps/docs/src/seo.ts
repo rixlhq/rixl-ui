@@ -20,14 +20,28 @@ export function showcasePage(showcase: Showcase): Page {
   return {pathname: `/${showcase.path}`, title: `${showcase.title} · ${SITE_NAME}`, description: showcase.description ?? HOME_DESCRIPTION};
 }
 
-export const patternsPage: Page = {
-  pathname: "/patterns",
-  title: "Patterns · Rixl UI",
-  description: "Interactive examples of forms, preferences, dialogs and data views built with Rixl UI.",
-};
+export const guides = [
+  {
+    path: "patterns",
+    title: "Patterns",
+    description: "Interactive examples of forms, preferences, dialogs and data views built with Rixl UI.",
+  },
+  {
+    path: "colors",
+    title: "Colors",
+    description: "Compare Flare artwork and neutral interface colors in light and dark themes. Copy Rixl color tokens.",
+  },
+  {path: "glass", title: "Glass", description: "Test Original over media, Pearl on plain surfaces and Clear around selected frames."},
+  {path: "typography", title: "Typography", description: "Try Instrument Sans and IBM Plex Mono at Rixl interface sizes."},
+] as const;
+
+export function guidePage(path: (typeof guides)[number]["path"]): Page {
+  const guide = guides.find((item) => item.path === path)!;
+  return {pathname: `/${path}`, title: `${guide.title} · ${SITE_NAME}`, description: guide.description};
+}
 
 export function sitePages(showcases: Showcase[]): Page[] {
-  return [homePage(), patternsPage, ...showcases.map(showcasePage)];
+  return [homePage(), ...guides.map(({path}) => guidePage(path)), ...showcases.map(showcasePage)];
 }
 
 /** A route's `head()`: title, description, canonical URL and Open Graph tags. */
@@ -69,6 +83,10 @@ export function renderLlms(showcases: Showcase[]): string {
     `> ${HOME_DESCRIPTION}`,
     "",
     'Install with `npm install @rixl/ui @base-ui/react`, then `@import "@rixl/ui/preset.css";` once after `@import "tailwindcss";`.',
+    "",
+    "## Guides",
+    "",
+    ...guides.map(({path, title, description}) => `- [${title}](${SITE_URL}/${path}) ${description}`),
     "",
     "## Components",
     "",

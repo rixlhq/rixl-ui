@@ -4,10 +4,10 @@ import {Card} from "@rixl/ui/card";
 import {ProjectTable, RequestStates} from "../patterns/data";
 import {CreateProject, RemoveProject} from "../patterns/dialogs";
 import {AccountSettings, Notifications} from "../patterns/settings";
-import {pageHead, patternsPage} from "../seo";
+import {guidePage, pageHead} from "../seo";
 
 export const Route = createFileRoute("/patterns")({
-  head: () => pageHead(patternsPage),
+  head: () => pageHead(guidePage("patterns")),
   component: Patterns,
 });
 
