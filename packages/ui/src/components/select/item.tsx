@@ -12,9 +12,8 @@ export const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(function S
       ref={ref}
       data-slot="select-item"
       className={cn(
-        // Selected rows get a touch more weight on top of the checkmark.
         menuItem,
-        "data-selected:font-medium [&_svg:not([class*='text-'])]:text-rixl-fg-muted w-full pe-8 ps-2 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+        "[&_svg:not([class*='text-'])]:text-rixl-fg-muted w-full pe-8 ps-2 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
         className
       )}
       {...props}

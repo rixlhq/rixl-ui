@@ -2,7 +2,7 @@ import {forwardRef, useContext, type ReactNode} from "react";
 import {Checkbox as CheckboxPrimitive} from "@base-ui/react/checkbox";
 import {Check, Minus} from "lucide-react";
 import {cn} from "../../lib/cn";
-import {indicatorPop, invalidRing, toggleControl} from "../../lib/classes";
+import {indicatorPop, invalidRing, selectionControl} from "../../lib/classes";
 import {useWarnUnnamedControl} from "../../lib/warn-missing-name";
 import {ControlField} from "../label/control-field";
 import {InCheckboxGroup} from "./checkbox-group-context";
@@ -47,9 +47,8 @@ const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox(
       aria-invalid={variant === "error" ? true : undefined}
       data-slot="checkbox"
       className={cn(
-        toggleControl,
+        selectionControl,
         "peer inline-flex size-4 justify-center rounded-xs",
-        "data-unchecked:not-data-disabled:hover:border-rixl-fg-muted",
         "data-checked:bg-rixl-primary data-checked:text-rixl-primary-fg data-checked:border-rixl-primary",
         "data-indeterminate:bg-rixl-primary data-indeterminate:text-rixl-primary-fg data-indeterminate:border-rixl-primary",
         "data-checked:not-data-disabled:hover:bg-rixl-primary-hover data-checked:not-data-disabled:hover:border-rixl-primary-hover",

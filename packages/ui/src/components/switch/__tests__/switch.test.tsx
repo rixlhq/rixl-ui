@@ -18,8 +18,8 @@ describe("Switch", () => {
     const cls = screen.getByRole("switch").className;
     expect(cls).toContain("rounded-full");
     expect(cls).toContain("shadow-xs");
-    expect(cls).toContain("h-[1.15rem]");
-    expect(cls).toContain("w-8");
+    expect(cls).toContain("h-5");
+    expect(cls).toContain("w-9");
   });
 
   it("applies data-state variant classes", () => {
@@ -57,8 +57,8 @@ describe("Switch", () => {
   it("mirrors the checked thumb translation under rtl", () => {
     const {container} = render(<Switch />);
     const cls = container.querySelector("[data-slot='switch-thumb']")!.className;
-    expect(cls).toContain("data-checked:translate-x-[calc(100%-2px)]");
-    expect(cls).toContain("rtl:data-checked:-translate-x-[calc(100%-2px)]");
+    expect(cls).toContain("data-checked:translate-x-full");
+    expect(cls).toContain("rtl:data-checked:-translate-x-full");
   });
 
   it("forwards additional className without dropping base classes", () => {

@@ -105,6 +105,8 @@ describe.each(["light", "dark"])("%s popup focus", (theme) => {
     await expect.element(selected).toHaveFocus();
     await expect.element(trigger).toHaveAttribute("aria-expanded", "true");
     expectFocusCue(selected.element(), popup.element());
+    expect(selected.element().clientHeight).toBeGreaterThanOrEqual(36);
+    expect(Number(getComputedStyle(selected.element()).fontWeight)).toBeGreaterThanOrEqual(500);
 
     await userEvent.keyboard("{ArrowDown}");
     await expect.element(next).toHaveFocus();

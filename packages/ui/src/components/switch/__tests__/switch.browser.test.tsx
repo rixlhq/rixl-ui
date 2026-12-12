@@ -14,28 +14,20 @@ describe("Switch Browser Mode", () => {
     cleanup();
   });
 
-  it.each(["ltr", "rtl"] as const)("keeps the checked thumb inside the track in %s", (dir) => {
-    const {container} = render(
-      <div dir={dir}>
-        <Switch defaultChecked aria-label="Notifications" />
-      </div>
-    );
-
-    const {track, thumb} = thumbAndTrack(container);
-    expect(thumb.left).toBeGreaterThanOrEqual(track.left);
-    expect(thumb.right).toBeLessThanOrEqual(track.right);
-  });
-
-  it.each(["ltr", "rtl"] as const)("keeps the unchecked thumb inside the track in %s", (dir) => {
-    const {container} = render(
-      <div dir={dir}>
-        <Switch aria-label="Notifications" />
-      </div>
-    );
-
-    const {track, thumb} = thumbAndTrack(container);
-    expect(thumb.left).toBeGreaterThanOrEqual(track.left);
-    expect(thumb.right).toBeLessThanOrEqual(track.right);
+  it.each(["ltr", "rtl"] as const)("insets the thumb evenly at both ends in %s", (dir) => {
+    for (const checked of [false, true]) {
+      const {container, unmount} = render(
+        <div dir={dir}>
+          <Switch defaultChecked={checked} aria-label="Notifications" />
+        </div>
+      );
+      const {track, thumb} = thumbAndTrack(container);
+      const right = checked === (dir === "ltr");
+      expect(thumb.top - track.top).toBeCloseTo(2);
+      expect(track.bottom - thumb.bottom).toBeCloseTo(2);
+      expect(right ? track.right - thumb.right : thumb.left - track.left).toBeCloseTo(2);
+      unmount();
+    }
   });
 
   it("has no WCAG 2.2 AA violations", async () => {
