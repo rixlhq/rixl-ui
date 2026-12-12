@@ -2,6 +2,7 @@ import {forwardRef, useContext} from "react";
 import {Tabs as TabsPrimitive} from "@base-ui/react/tabs";
 import {cva} from "class-variance-authority";
 import {cn} from "../../lib/cn";
+import {withGlassLayers} from "../../lib/glass";
 import {focusRingBorderless, pressable} from "../../lib/classes";
 
 import {getScrollBehavior} from "./get-scroll-behavior";
@@ -38,7 +39,7 @@ const triggerVariants = cva(
 export type TabsTriggerProps = TabsPrimitive.Tab.Props;
 
 export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(function TabsTrigger({className, onClick, ...props}, ref) {
-  const {variant, size} = useContext(TabsStyleContext);
+  const {variant, size, rim} = useContext(TabsStyleContext);
   return (
     <TabsPrimitive.Tab
       ref={ref}
@@ -54,7 +55,9 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(funct
       }}
       className={cn(triggerVariants({variant, size}), className)}
       {...props}
-    />
+    >
+      {withGlassLayers(props.children, rim)}
+    </TabsPrimitive.Tab>
   );
 });
 TabsTrigger.displayName = "TabsTrigger";

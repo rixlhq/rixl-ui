@@ -22,6 +22,18 @@ The preset SHALL provide Original and Pearl glass surfaces and a Clear selection
 - **THEN** the highlight responds to hover without interrupting clicks
 - **AND** reduced motion, reduced transparency and opaque controls suppress movement
 
+#### Scenario: Component glass
+
+- **WHEN** a neutral secondary Button renders
+- **THEN** it uses Pearl by default and keeps its pressed, disabled, focus and split group behavior
+- **AND** destructive variants retain their danger colors
+
+#### Scenario: Automatic Glow regions
+
+- **WHEN** a consumer requests a Glow rim on Button, Badge or Tabs
+- **THEN** the component adds two hidden steering regions alongside the existing children
+- **AND** Static, Sweep and manual CSS usage preserve the consumer's markup
+
 #### Scenario: Reduced transparency
 
 - **WHEN** the browser requests reduced transparency

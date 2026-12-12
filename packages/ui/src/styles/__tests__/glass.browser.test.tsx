@@ -1,5 +1,5 @@
 import {afterEach, expect, it} from "vitest";
-import {cdp} from "vitest/browser";
+import {cdp, userEvent} from "vitest/browser";
 import {cleanup, render} from "@testing-library/react";
 import {axeViolations} from "../../../test/a11y";
 import {Button} from "../../components/button";
@@ -30,6 +30,33 @@ it("uses the closest theme for Pearl, keeping Original white over media", () => 
   expect(getComputedStyle(pearl).backdropFilter).toContain("blur(22px)");
   expect(getComputedStyle(original).color).toBe("rgb(255, 255, 255)");
   expect(getComputedStyle(original).backdropFilter).toContain("blur(40px)");
+});
+
+it.each(["light", "dark"])("keeps Pearl focus, square corners and pressed feedback in %s", async (theme) => {
+  const {getByRole} = render(
+    <div className={theme}>
+      <Button variant="secondary" shape="square" title="Save" icon={<svg aria-hidden="true" />} />
+      <Button variant="secondary" disabled>
+        Disabled
+      </Button>
+    </div>
+  );
+  const button = getByRole("button", {name: "Save"});
+  const style = getComputedStyle(button);
+  expect(style.backdropFilter).toContain("blur(22px)");
+  expect(style.backgroundImage).toContain("linear-gradient");
+  expect(style.borderRadius).toBe("10px");
+  expect(getComputedStyle(getByRole("button", {name: "Disabled"})).opacity).toBe("0.5");
+  await userEvent.tab();
+  expect(button).toHaveFocus();
+  expect(style.outlineStyle).toBe("solid");
+  await userEvent.keyboard("[Space>]");
+  try {
+    await expect.poll(() => style.backgroundImage).toBe("none");
+    await expect.poll(() => style.backgroundColor).toMatch(/^rgb\(/);
+  } finally {
+    await userEvent.keyboard("[/Space]");
+  }
 });
 
 it("leaves the footage untinted until contrast is requested", async () => {
