@@ -32,11 +32,25 @@ it("uses the closest theme for Pearl, keeping Original white over media", () => 
   expect(getComputedStyle(original).backdropFilter).toContain("blur(40px)");
 });
 
+it("leaves the footage untinted until contrast is requested", async () => {
+  const {original} = scene();
+  expect(getComputedStyle(original).backgroundColor).toBe("rgba(0, 0, 0, 0)");
+  original.toggleAttribute("data-contrast", true);
+  await expect.poll(() => getComputedStyle(original).backgroundColor).toBe("rgba(0, 0, 0, 0.56)");
+  expect(getComputedStyle(original).backdropFilter).toContain("blur(40px)");
+});
+
 it("feathers Clear inward without obstructing positioned controls", () => {
   const {frame, original} = scene();
+  expect(getComputedStyle(frame).filter).toBe("opacity(1)");
   const edge = getComputedStyle(frame, "::before");
   expect(edge.maskImage).toContain("linear-gradient");
+  expect(edge.maskImage).toContain("radial-gradient");
+  expect(edge.borderTopLeftRadius).toBe("0px");
+  const largeBlur = edge.backdropFilter;
+  frame.style.setProperty("--rixl-corner", "10px");
   expect(edge.backdropFilter).toContain("blur");
+  expect(edge.backdropFilter).not.toBe(largeBlur);
   expect(getComputedStyle(frame, "::after").pointerEvents).toBe("none");
   expect(getComputedStyle(original).position).toBe("absolute");
   const {x, y} = original.getBoundingClientRect();
