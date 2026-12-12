@@ -1,4 +1,4 @@
-import {useEffect, useLayoutEffect, useRef, useState} from "react";
+import {useLayoutEffect, useRef, useState} from "react";
 import {getNextOverflowState, type OverflowState} from "./get-next-overflow-state";
 
 const INITIAL_OVERFLOW: OverflowState = {isOverflowing: false, canScrollStart: false, canScrollEnd: false};
@@ -8,12 +8,6 @@ export function useOverflowDetect(enabled: boolean) {
   const [state, setState] = useState<OverflowState>(INITIAL_OVERFLOW);
 
   useLayoutEffect(() => {
-    if (!enabled || !ref.current) return;
-    const el = ref.current;
-    setState((prev) => getNextOverflowState(el, prev));
-  }, [enabled]);
-
-  useEffect(() => {
     if (!enabled || !ref.current) return;
     const el = ref.current;
     const check = () => setState((prev) => getNextOverflowState(el, prev));

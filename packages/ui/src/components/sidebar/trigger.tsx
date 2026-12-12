@@ -1,6 +1,6 @@
 import * as React from "react";
 import {cn} from "../../lib/cn";
-import {PanelLeftIcon, PanelLeftOpenIcon, PanelRightIcon, PanelRightOpenIcon} from "lucide-react";
+import {PanelLeftIcon} from "lucide-react";
 
 import {Button} from "../button";
 import {useWarnMissingName} from "../../lib/warn-missing-name";
@@ -10,41 +10,28 @@ export const SidebarTrigger = React.forwardRef<HTMLButtonElement, SidebarTrigger
   {className, onClick, ...props},
   ref
 ) {
-  const {toggleSidebar, open, isMobile} = useSidebar();
+  const {toggleSidebar, open, openMobile, isMobile} = useSidebar();
   useWarnUnnamedSidebarButton("SidebarTrigger", props);
-  const [isHovered, setIsHovered] = React.useState(false);
 
   return (
     <Button
       ref={ref}
       data-slot="sidebar-trigger"
+      aria-expanded={isMobile ? openMobile : open}
       variant="ghost"
       shape="square"
       className={cn("size-8", className)}
       onClick={(event) => {
         onClick?.(event);
-        toggleSidebar();
+        if (!event.defaultPrevented) toggleSidebar();
       }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
       {...props}
     >
-      <SidebarTriggerIcon isMobile={isMobile} isHovered={isHovered} isOpened={open} />
+      <PanelLeftIcon className="rtl:-scale-x-100" />
     </Button>
   );
 });
 SidebarTrigger.displayName = "SidebarTrigger";
-
-interface SidebarTriggerIconProps {
-  isMobile: boolean;
-  isOpened: boolean;
-  isHovered: boolean;
-}
-
-function SidebarTriggerIcon({isMobile, isHovered, isOpened}: SidebarTriggerIconProps) {
-  if (isMobile) return <PanelLeftIcon />;
-  return isOpened ? isHovered ? <PanelRightOpenIcon /> : <PanelRightIcon /> : isHovered ? <PanelLeftOpenIcon /> : <PanelLeftIcon />;
-}
 
 export const SidebarRail = React.forwardRef<HTMLButtonElement, SidebarRailProps>(function SidebarRail({className, ...props}, ref) {
   const {toggleSidebar} = useSidebar();

@@ -104,7 +104,12 @@ describe("Sidebar Browser Mode", () => {
     const trigger = page.getByRole("button", {name: "Toggle"});
     const projects = page.getByRole("button", {name: "Projects"}).element();
     const rail = page.getByRole("button", {name: "Rail"});
+    const icon = trigger.element().querySelector("svg");
+    await trigger.hover();
+    expect(trigger.element().querySelector("svg")).toBe(icon);
+    await expect.element(trigger).toHaveAttribute("aria-expanded", "true");
     await trigger.click();
+    await expect.element(trigger).toHaveAttribute("aria-expanded", "false");
     await expect.poll(() => getComputedStyle(projects).visibility).toBe("hidden");
     expect(getComputedStyle(panel).transitionProperty).toContain("translate");
     expect(panel.getBoundingClientRect()[dir === "ltr" ? "right" : "left"]).toBeCloseTo(dir === "ltr" ? 0 : window.innerWidth);
