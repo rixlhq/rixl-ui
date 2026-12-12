@@ -10,6 +10,18 @@ The preset SHALL provide Original and Pearl glass surfaces and a Clear selection
 - **THEN** it draws a pale pill with dark ink
 - **AND** Original uses white ink over media in either scope
 
+#### Scenario: Transparent controls
+
+- **WHEN** Original renders on a photo
+- **THEN** it filters the photo through a transparent fill
+- **AND** `data-contrast` opts into a dark tint for bright footage
+
+#### Scenario: Optional motion
+
+- **WHEN** the consumer loads glass motion and requests Glow or Sweep
+- **THEN** the highlight responds to hover without interrupting clicks
+- **AND** reduced motion, reduced transparency and opaque controls suppress movement
+
 #### Scenario: Reduced transparency
 
 - **WHEN** the browser requests reduced transparency
