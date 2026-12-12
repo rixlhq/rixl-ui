@@ -82,6 +82,6 @@ describe("Sidebar slots", () => {
     await renderEverything();
     const padding = (id: string) => getComputedStyle(page.getByTestId(id).element()).paddingInlineEnd;
     expect(padding("with-action")).toBe("32px");
-    expect(padding("without-action")).toBe("8px");
+    expect(padding("without-action")).toBe("12px");
   });
 });

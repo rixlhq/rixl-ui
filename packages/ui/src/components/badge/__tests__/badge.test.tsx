@@ -8,6 +8,7 @@ describe("Badge", () => {
     render(<Badge>New</Badge>);
     const el = screen.getByText("New");
     expect(el.tagName).toBe("SPAN");
+    expect(el).toHaveClass("rounded-full", "tabular-nums");
   });
 
   it("applies the default variant classes", () => {

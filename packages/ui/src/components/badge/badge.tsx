@@ -18,7 +18,7 @@ import {feedbackTint, focusRing} from "../../lib/classes";
  */
 const badgeVariants = cva(
   cn(
-    "inline-flex items-center justify-center rounded-md border border-rixl-border px-2 py-0.5 text-xs font-semibold w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none",
+    "inline-flex items-center justify-center rounded-full tabular-nums border border-rixl-border px-2 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none",
     "outline-none aria-invalid:focus-visible:ring-0",
     focusRing,
     "transition-[color,background-color,border-color,box-shadow] duration-(--rixl-motion-fast) ease-out"
@@ -26,9 +26,9 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "border-transparent bg-rixl-primary text-rixl-primary-fg shadow-sm [a&]:hover:bg-rixl-primary-hover",
+        default: "border-transparent bg-rixl-primary text-rixl-primary-fg [a&]:hover:bg-rixl-primary-hover",
         secondary: "border-transparent bg-rixl-secondary text-rixl-secondary-fg [a&]:hover:bg-rixl-secondary-hover",
-        destructive: "border-transparent bg-rixl-danger text-rixl-danger-fg shadow-sm [a&]:hover:bg-rixl-danger-hover",
+        destructive: "border-transparent bg-rixl-danger text-rixl-danger-fg [a&]:hover:bg-rixl-danger-hover",
         success: cn(feedbackTint.success, "[a&]:hover:bg-rixl-success/20"),
         warning: cn(feedbackTint.warning, "[a&]:hover:bg-rixl-warning/20"),
         outline: "text-rixl-fg [a&]:hover:bg-rixl-surface-muted [a&]:hover:text-rixl-fg",

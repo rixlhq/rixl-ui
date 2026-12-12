@@ -21,7 +21,7 @@ SidebarMenuItem.displayName = "SidebarMenuItem";
 
 export const sidebarMenuButtonVariants = cva(
   cn(
-    "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-start text-sm outline-hidden",
+    "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-full px-3 py-2 text-start text-sm outline-hidden",
     focusRingSidebar,
     "transition-[scale,background-color,color,box-shadow] duration-(--rixl-motion-fast) ease-out",
     "hover:bg-rixl-sidebar-accent hover:text-rixl-sidebar-accent-fg",
@@ -29,7 +29,7 @@ export const sidebarMenuButtonVariants = cva(
     "active:bg-rixl-sidebar-accent active:text-rixl-sidebar-accent-fg",
     "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
     "group-has-data-[slot=sidebar-menu-action]/menu-item:pe-8",
-    "data-active:bg-rixl-sidebar-accent data-active:font-medium data-active:text-rixl-sidebar-accent-fg",
+    "data-active:font-semibold data-active:text-rixl-sidebar-accent-fg",
     "data-popup-open:hover:bg-rixl-sidebar-accent data-popup-open:hover:text-rixl-sidebar-accent-fg",
     "group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2!",
     "[&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0"
@@ -63,9 +63,9 @@ export const SidebarMenuButton = React.forwardRef<HTMLButtonElement, SidebarMenu
   const button = useRender({
     defaultTagName: "button",
     ref,
-    props: mergeProps<"button">({className: cn(sidebarMenuButtonVariants({variant, size}), className)}, props),
+    props: mergeProps<"button">({className: cn(sidebarMenuButtonVariants({variant, size}), isActive && "rixl-glass", className)}, props),
     render,
-    state: {slot: "sidebar-menu-button", size, active: isActive},
+    state: {slot: "sidebar-menu-button", size, active: isActive, surface: isActive ? "pearl" : undefined},
   });
 
   if (!tooltip) {

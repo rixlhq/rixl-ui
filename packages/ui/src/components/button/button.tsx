@@ -37,7 +37,7 @@ const variantClasses = {
 
 const buttonVariants = cva(
   cn(
-    "inline-flex items-center cursor-pointer justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium select-none touch-manipulation",
+    "inline-flex items-center cursor-pointer justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold select-none touch-manipulation",
     "disabled:pointer-events-none disabled:opacity-50",
     "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0",
     "outline-none",
@@ -60,8 +60,8 @@ const buttonVariants = cva(
       },
       shape: {
         base: "",
-        square: "p-0 has-[>svg]:p-0",
-        circle: "rounded-full p-0 has-[>svg]:p-0",
+        square: "rounded-md p-0 has-[>svg]:p-0",
+        circle: "p-0 has-[>svg]:p-0",
       },
     },
     compoundVariants: [
