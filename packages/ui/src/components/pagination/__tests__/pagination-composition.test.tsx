@@ -54,6 +54,17 @@ describe("Pagination composition", () => {
     expect(setPage).not.toHaveBeenCalled();
   });
 
+  it("allows IME confirmation before committing the page", () => {
+    const setPage = vi.fn();
+    render(<Pagination page={2} setPage={setPage} perPage={10} totalCount={50} />);
+    const input = screen.getByRole("textbox");
+    fireEvent.change(input, {target: {value: "4"}});
+    fireEvent.keyDown(input, {key: "Enter", isComposing: true});
+    expect(setPage).not.toHaveBeenCalled();
+    fireEvent.keyDown(input, {key: "Enter"});
+    expect(setPage).toHaveBeenCalledWith(4);
+  });
+
   it("commits a page draft on blur", () => {
     const setPage = vi.fn();
     render(

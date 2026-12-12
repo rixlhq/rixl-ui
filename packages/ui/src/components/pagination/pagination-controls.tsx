@@ -17,7 +17,7 @@ function PageSelector({totalPages, dropdown}: {totalPages: number; dropdown: boo
   const id = useId();
   const {labels} = usePaginationContext();
   return (
-    <div className="@container flex w-24 min-w-0 items-center justify-center gap-1.5">
+    <div className={cn("@container flex min-w-0 items-center justify-center gap-1.5", totalPages >= 1000 ? "w-36" : "w-24")}>
       {dropdown ? (
         <PaginationPageSelect totalPages={totalPages} describedBy={id} />
       ) : (
@@ -26,7 +26,11 @@ function PageSelector({totalPages, dropdown}: {totalPages: number; dropdown: boo
       {/* Give the field the full remaining width before shrinking a navigation target. */}
       <span
         id={id}
-        className={cn("shrink-0 whitespace-nowrap text-rixl-fg-muted", totalPages < 10 ? "@max-[4.25rem]:hidden" : "@max-[5.5rem]:hidden")}
+        className={cn(
+          "min-w-0 truncate text-rixl-fg-muted",
+          totalPages < 10 ? "@max-[4.25rem]:hidden" : "@max-[5.5rem]:hidden",
+          totalPages >= 1000 && "@max-[8rem]:hidden"
+        )}
       >
         / {totalPages}
       </span>

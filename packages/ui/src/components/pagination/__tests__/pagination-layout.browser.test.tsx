@@ -73,6 +73,27 @@ afterEach(() => {
   resetDirection();
 });
 
+it("keeps a large page count clear of the next button and preserves the field on resize", () => {
+  const fixture = (width: number) => (
+    <div style={{width}}>
+      <Pagination page={4096} perPage={10} totalCount={100000} setPage={() => {}} />
+    </div>
+  );
+  const {getByRole, getByText, rerender} = render(fixture(wide));
+  const count = getByText("/ 10000");
+  const field = getByRole("textbox");
+  expect(count.scrollWidth).toBeLessThanOrEqual(count.clientWidth);
+  expect(count.getBoundingClientRect().right).toBeLessThanOrEqual(
+    getByRole("button", {name: "Go to next page"}).getBoundingClientRect().left
+  );
+  field.focus();
+  rerender(fixture(254));
+  expect(count).not.toBeVisible();
+  expect(field).toHaveFocus();
+  expect(field).toHaveAccessibleDescription("/ 10000");
+  expect(field.scrollWidth).toBeLessThanOrEqual(field.clientWidth);
+});
+
 it.for(scenarios)(
   "$pageSelector pagers keep all actions and selected page across 286px and wide hosts ($locale.lang, $direction)",
   async ({pageSelector, direction, locale}) => {
