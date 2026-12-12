@@ -3,8 +3,8 @@
 ## 1. Shared UI
 
 - [x] 1.1 Add theme tokens and glass classes. Verify with `glass.browser.test.tsx` in Chromium. All three passed.
-- [ ] 1.2 Refresh controls and navigation. Verify with `vpr ci:ui` including coverage, pack and budget.
+- [x] 1.2 Refresh controls and navigation. `vpr ci:ui` passed 1,550 tests, pack, budget and publint. JS measured 52.13 kB and the preset 2.93 kB Brotli.
 
 ## 2. Showcase
 
-- [ ] 2.1 Add Colors and Glass, typography and media examples. Verify with `vpr ci:docs` including prerendering.
+- [x] 2.1 Add Colors and Glass, typography and media examples. `vpr ci:docs` passed tests and prerendered all three guides.

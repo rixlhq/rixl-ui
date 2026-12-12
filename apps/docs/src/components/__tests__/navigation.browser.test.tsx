@@ -28,6 +28,56 @@ afterEach(() => {
 });
 
 describe("showcase navigation", () => {
+  it.each(["Colors", "Glass", "Typography"])("opens %s from the sidebar and fits a phone", async (name) => {
+    await page.viewport(1280, 900);
+    await page.getByRole("link", {name, exact: true}).click();
+    await expect.element(page.getByRole("heading", {name, level: 1})).toHaveFocus();
+    await page.viewport(320, 740);
+    await expect.poll(() => document.querySelector("[data-slot=sidebar-container]")).toBeNull();
+    const main = document.querySelector("main#docs-main")!;
+    expect(main.scrollWidth).toBeLessThanOrEqual(main.clientWidth);
+    expect(await axeViolations(main)).toEqual([]);
+  });
+
+  it("replaces every specimen with the typed sample and restores defaults when cleared", async () => {
+    await page.viewport(1280, 900);
+    await page.getByRole("link", {name: "Typography", exact: true}).click();
+    const sample = page.getByRole("textbox", {name: "Sample text"});
+    await sample.fill("Morning light");
+    expect(document.querySelectorAll("dd")).toHaveLength(5);
+    for (const item of document.querySelectorAll("dd")) expect(item.textContent).toBe("Morning light");
+    await sample.fill("");
+    await expect.element(page.getByText("In motion", {exact: true})).toBeVisible();
+  });
+
+  it("switches the Flare artwork and the scoped neutral tokens together", async () => {
+    await page.viewport(1280, 900);
+    await page.getByRole("link", {name: "Colors", exact: true}).click();
+    await page.getByRole("tab", {name: "Dark", exact: true}).click();
+    const art = page.getByRole("img", {name: "Flare on black"});
+    await expect.element(art).toBeVisible();
+    expect(art.element().closest(".dark")).not.toBeNull();
+  });
+
+  it("selects a Clear frame, previews opaque glass and loads the reel only on request", async () => {
+    await page.viewport(1280, 900);
+    await page.getByRole("link", {name: "Glass", exact: true}).click();
+    const night = page.getByRole("button", {name: "Night", exact: true});
+    await night.click();
+    await expect.element(night).toHaveAttribute("aria-pressed", "true");
+    expect(night.element().classList.contains("rixl-clear")).toBe(true);
+    await page.getByRole("switch", {name: "Opaque"}).click();
+    const play = page.getByRole("button", {name: "Play reel"});
+    expect(getComputedStyle(play.element()).backdropFilter).toBe("none");
+    expect(document.querySelector("video")).toBeNull();
+    await play.click();
+    await expect.poll(() => document.querySelector("video")?.getAttribute("src")).toBe("/return/glass-reel.mp4");
+    await expect.poll(() => document.activeElement?.tagName).toBe("VIDEO");
+    await page.getByRole("button", {name: "Reset cover"}).click();
+    expect(document.querySelector("video")).toBeNull();
+    await expect.element(page.getByRole("button", {name: "Swell"})).toHaveAttribute("aria-pressed", "true");
+  });
+
   it("keeps overview tiles square without overflowing previews", async () => {
     flushSync(() => {
       window.history.pushState(null, "", "/");

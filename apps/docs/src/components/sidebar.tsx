@@ -15,6 +15,7 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from "@rixl/ui/sidebar";
+import {guides} from "../seo";
 import {byTitle, type Showcase} from "../showcases/registry";
 
 /** `activePath` is the current showcase's path, `""` on the overview, or undefined on the 404 page. */
@@ -58,20 +59,18 @@ export const AppSidebar = memo(function AppSidebar({showcases, activePath}: {sho
                   Overview
                 </SidebarMenuButton>
               </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  isActive={activePath === "patterns"}
-                  render={
-                    <Link
-                      to="/patterns"
-                      aria-current={activePath === "patterns" ? "page" : undefined}
-                      onClick={() => setOpenMobile(false)}
-                    />
-                  }
-                >
-                  Patterns
-                </SidebarMenuButton>
-              </SidebarMenuItem>
+              {guides.map(({path, title}) => (
+                <SidebarMenuItem key={path}>
+                  <SidebarMenuButton
+                    isActive={activePath === path}
+                    render={
+                      <Link to={`/${path}`} aria-current={activePath === path ? "page" : undefined} onClick={() => setOpenMobile(false)} />
+                    }
+                  >
+                    {title}
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>

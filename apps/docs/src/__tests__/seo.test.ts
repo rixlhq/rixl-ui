@@ -15,8 +15,15 @@ describe("page metadata", () => {
     expect(links).toEqual([{rel: "canonical", href: "https://ui.rixl.com/button"}]);
   });
 
-  it("lists the overview, Patterns and one page per showcase", () => {
-    expect(pages.map((p) => p.pathname)).toEqual(["/", "/patterns", ...showcases.map((s) => `/${s.path}`)]);
+  it("lists the overview, guides and one page per showcase", () => {
+    expect(pages.map((p) => p.pathname)).toEqual([
+      "/",
+      "/patterns",
+      "/colors",
+      "/glass",
+      "/typography",
+      ...showcases.map((s) => `/${s.path}`),
+    ]);
   });
 });
 
@@ -25,9 +32,9 @@ describe("crawler files", () => {
     expect(renderRobots()).toBe("User-agent: *\nAllow: /\n\nSitemap: https://ui.rixl.com/sitemap.xml\n");
   });
 
-  it("lists the overview, Patterns and every showcase in the sitemap", () => {
+  it("lists the overview, guides and every showcase in the sitemap", () => {
     const sitemap = renderSitemap(pages);
-    expect(sitemap.match(/<loc>/g)).toHaveLength(showcases.length + 2);
+    expect(sitemap.match(/<loc>/g)).toHaveLength(showcases.length + 5);
     expect(sitemap).toContain("<loc>https://ui.rixl.com/dialog</loc>");
     expect(sitemap).not.toContain("404");
   });

@@ -12,10 +12,13 @@ import { Route as rootRouteImport } from "./routes/__root"
 import { Route as IndexRouteImport } from "./routes/index"
 import { Route as SplatRouteImport } from "./routes/$"
 import { Route as PathRouteImport } from "./routes/$path"
+import { Route as ColorsRouteImport } from "./routes/colors"
+import { Route as GlassRouteImport } from "./routes/glass"
 import { Route as LlmsDottxtRouteImport } from "./routes/llms[.]txt"
 import { Route as PatternsRouteImport } from "./routes/patterns"
 import { Route as RobotsDottxtRouteImport } from "./routes/robots[.]txt"
 import { Route as SitemapDotxmlRouteImport } from "./routes/sitemap[.]xml"
+import { Route as TypographyRouteImport } from "./routes/typography"
 
 const IndexRoute = IndexRouteImport.update({
   id: "/",
@@ -30,6 +33,16 @@ const SplatRoute = SplatRouteImport.update({
 const PathRoute = PathRouteImport.update({
   id: "/$path",
   path: "/$path",
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ColorsRoute = ColorsRouteImport.update({
+  id: "/colors",
+  path: "/colors",
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GlassRoute = GlassRouteImport.update({
+  id: "/glass",
+  path: "/glass",
   getParentRoute: () => rootRouteImport,
 } as any)
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
@@ -52,34 +65,48 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: "/sitemap.xml",
   getParentRoute: () => rootRouteImport,
 } as any)
+const TypographyRoute = TypographyRouteImport.update({
+  id: "/typography",
+  path: "/typography",
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   "/": typeof IndexRoute
   "/$": typeof SplatRoute
   "/$path": typeof PathRoute
+  "/colors": typeof ColorsRoute
+  "/glass": typeof GlassRoute
   "/llms.txt": typeof LlmsDottxtRoute
   "/patterns": typeof PatternsRoute
   "/robots.txt": typeof RobotsDottxtRoute
   "/sitemap.xml": typeof SitemapDotxmlRoute
+  "/typography": typeof TypographyRoute
 }
 export interface FileRoutesByTo {
   "/": typeof IndexRoute
   "/$": typeof SplatRoute
   "/$path": typeof PathRoute
+  "/colors": typeof ColorsRoute
+  "/glass": typeof GlassRoute
   "/llms.txt": typeof LlmsDottxtRoute
   "/patterns": typeof PatternsRoute
   "/robots.txt": typeof RobotsDottxtRoute
   "/sitemap.xml": typeof SitemapDotxmlRoute
+  "/typography": typeof TypographyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   "/": typeof IndexRoute
   "/$": typeof SplatRoute
   "/$path": typeof PathRoute
+  "/colors": typeof ColorsRoute
+  "/glass": typeof GlassRoute
   "/llms.txt": typeof LlmsDottxtRoute
   "/patterns": typeof PatternsRoute
   "/robots.txt": typeof RobotsDottxtRoute
   "/sitemap.xml": typeof SitemapDotxmlRoute
+  "/typography": typeof TypographyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -87,38 +114,50 @@ export interface FileRouteTypes {
     | "/"
     | "/$"
     | "/$path"
+    | "/colors"
+    | "/glass"
     | "/llms.txt"
     | "/patterns"
     | "/robots.txt"
     | "/sitemap.xml"
+    | "/typography"
   fileRoutesByTo: FileRoutesByTo
   to:
     | "/"
     | "/$"
     | "/$path"
+    | "/colors"
+    | "/glass"
     | "/llms.txt"
     | "/patterns"
     | "/robots.txt"
     | "/sitemap.xml"
+    | "/typography"
   id:
     | "__root__"
     | "/"
     | "/$"
     | "/$path"
+    | "/colors"
+    | "/glass"
     | "/llms.txt"
     | "/patterns"
     | "/robots.txt"
     | "/sitemap.xml"
+    | "/typography"
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SplatRoute: typeof SplatRoute
   PathRoute: typeof PathRoute
+  ColorsRoute: typeof ColorsRoute
+  GlassRoute: typeof GlassRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   PatternsRoute: typeof PatternsRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TypographyRoute: typeof TypographyRoute
 }
 
 declare module "@tanstack/react-router" {
@@ -142,6 +181,20 @@ declare module "@tanstack/react-router" {
       path: "/$path"
       fullPath: "/$path"
       preLoaderRoute: typeof PathRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    "/colors": {
+      id: "/colors"
+      path: "/colors"
+      fullPath: "/colors"
+      preLoaderRoute: typeof ColorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    "/glass": {
+      id: "/glass"
+      path: "/glass"
+      fullPath: "/glass"
+      preLoaderRoute: typeof GlassRouteImport
       parentRoute: typeof rootRouteImport
     }
     "/llms.txt": {
@@ -172,6 +225,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    "/typography": {
+      id: "/typography"
+      path: "/typography"
+      fullPath: "/typography"
+      preLoaderRoute: typeof TypographyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -179,10 +239,13 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SplatRoute: SplatRoute,
   PathRoute: PathRoute,
+  ColorsRoute: ColorsRoute,
+  GlassRoute: GlassRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   PatternsRoute: PatternsRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TypographyRoute: TypographyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
