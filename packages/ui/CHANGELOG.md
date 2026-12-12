@@ -1,5 +1,46 @@
 # Changelog
 
+## [0.6.0](https://github.com/rixlhq/rixl-ui/compare/@rixl/ui-v0.5.0...@rixl/ui-v0.6.0) (2026-12-12)
+
+
+### ⚠ BREAKING CHANGES
+
+* **styles:** data-theme is removed with no alias. Replace data-theme="dark"/"light" with the .dark/.light classes on <html> or any subtree, and add @custom-variant dark (&:where(.dark, .dark *)); to the app CSS if you use dark: utilities. .light and .dark are now reserved theme classes.
+
+### Features
+
+* **slider:** show optional localized values ([11ea27c](https://github.com/rixlhq/rixl-ui/commit/11ea27ceb458f3f4c162467f32b4411b9e9de774))
+* **styles:** opt into dark mode with the .dark class ([#84](https://github.com/rixlhq/rixl-ui/issues/84)) ([33646ed](https://github.com/rixlhq/rixl-ui/commit/33646eda63f5a4d1f3d83dfc1a40e67cd0ce1758))
+
+
+### Bug Fixes
+
+* **button-group:** preserve split corners when the menu opens ([9a5e469](https://github.com/rixlhq/rixl-ui/commit/9a5e4694cd2efbc3214e778291e189411b2e7400))
+* **button:** stabilize loading, split actions and destructive contrast ([ac79cf3](https://github.com/rixlhq/rixl-ui/commit/ac79cf360060d5faba5e5154bffa8367a26eb2f2))
+* **controls:** separate toggle focus from state and disabled labels ([2bbd4cc](https://github.com/rixlhq/rixl-ui/commit/2bbd4cc3712f0e10e5814027eb40630350c28d54))
+* **copy-block:** make long values keyboard scrollable in either direction ([7584cbc](https://github.com/rixlhq/rixl-ui/commit/7584cbc36e5006c4e60cafe646a221b061415722))
+* **copy-block:** reset revealed values and cancel obsolete feedback ([c520ece](https://github.com/rixlhq/rixl-ui/commit/c520ece9bfe45a19202b9463ea6e3c5b7f04b1ca))
+* **copy-block:** show the start of plain values across writing directions ([8ac0e2e](https://github.com/rixlhq/rixl-ui/commit/8ac0e2e2afcab8a1b258991d5e0e646f3a23c912))
+* **date-picker:** stack whole months in narrow containers ([f0ee36e](https://github.com/rixlhq/rixl-ui/commit/f0ee36eed6b97a974de3eea0aba2d33884efd728))
+* **fields:** keep keyboard focus distinct from validation ([0541b96](https://github.com/rixlhq/rixl-ui/commit/0541b96e9a3a10d7df1dcd9fa585d3c6979f958f))
+* **input-otp:** fit and name verification code fields ([75a6456](https://github.com/rixlhq/rixl-ui/commit/75a6456152db7c77d1c9430a6d734f67acacff5b))
+* **pagination:** group page jumps into a muted control cluster ([926fc2c](https://github.com/rixlhq/rixl-ui/commit/926fc2cbf452f7e64a3baf25e053835a6532e20f))
+* **pagination:** isolate page entry from form submission and repeated requests ([81e1ec1](https://github.com/rixlhq/rixl-ui/commit/81e1ec14a6c6f1e32ac39e89ff9a8e6760b72383))
+* **pagination:** reflow controls in narrow previews ([13a2bf4](https://github.com/rixlhq/rixl-ui/commit/13a2bf42aa0cf80f3e0a8dad4866319d31e6c8cf))
+* **popover:** keep popup anchors stationary through press and release ([1717640](https://github.com/rixlhq/rixl-ui/commit/1717640a0f219a0e9a2110889c602c0fc36af124))
+* **popup:** separate keyboard highlight from selection ([04e1469](https://github.com/rixlhq/rixl-ui/commit/04e146938ca1ba6387533f36ab672b9be5d4e7fb))
+* **sidebar:** preserve uncontrolled toggling with change listeners ([52cbaee](https://github.com/rixlhq/rixl-ui/commit/52cbaeea75900585c3cff1d1d03ee5edba13afb9))
+* **sidebar:** slide offcanvas panels with translate and hide collapsed links from Tab ([17053e3](https://github.com/rixlhq/rixl-ui/commit/17053e3d3b5d909a0a24e87d165441ccc2e0c53c))
+* **tabs:** clear overflow state when scrolling is disabled ([5fdf1d7](https://github.com/rixlhq/rixl-ui/commit/5fdf1d75b91c7bcdb600d47b941821e98ec90b59))
+* **ui:** contain overview previews and preserve popup focus contrast ([9d34802](https://github.com/rixlhq/rixl-ui/commit/9d3480285d34b5a9379a3685a8fe54a894f19b62))
+
+
+### Performance Improvements
+
+* **controls:** crossfade copy feedback and guard stationary button hover ([24c9c10](https://github.com/rixlhq/rixl-ui/commit/24c9c1097735f22bee9304923f980795d0679c97))
+* **progress:** animate the normalized fill without resizing the track contents ([e3e42f5](https://github.com/rixlhq/rixl-ui/commit/e3e42f5a3dc8a3708eecdca9db6d1f67cccda201))
+* **ui:** keep sidebar icons stable and measure overflow once on mount ([cade991](https://github.com/rixlhq/rixl-ui/commit/cade991971813d54e764b28fb8ce767e9cb6e86b))
+
 ## [0.5.0](https://github.com/rixlhq/rixl-ui/compare/@rixl/ui-v0.4.0...@rixl/ui-v0.5.0) (2026-11-30)
 
 
