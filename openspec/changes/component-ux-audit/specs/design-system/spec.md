@@ -1,5 +1,29 @@
 ## ADDED Requirements
 
+### Requirement: Pagination handles deferred page changes
+
+The page field SHALL commit each edited draft once and keep the surrounding form independent.
+
+#### Scenario: Navigate from a form with a slow page response
+
+- **WHEN** a user confirms a page with Enter and tabs out before the parent updates
+- **THEN** Pagination requests the page once and the surrounding form stays unsubmitted
+- **AND** Enter during IME composition leaves the draft alone
+
+### Requirement: Motion preserves control placement and limits rendering work
+
+Buttons SHALL stay stationary on hover. Determinate Progress and the offcanvas desktop Sidebar panel SHALL animate with transforms. Copy feedback SHALL use opacity and scale. Reduced motion SHALL suppress spatial transitions.
+
+#### Scenario: Hover a button and update progress
+
+- **WHEN** a pointer enters or leaves a button while progress changes
+- **THEN** its bounds remain fixed and the progress fill grows from inline start without animating layout
+
+#### Scenario: Collapse the sidebar with reduced motion
+
+- **WHEN** reduced motion is enabled and the desktop sidebar collapses
+- **THEN** both the sidebar and its reserved space settle immediately
+
 ### Requirement: Controls remain distinct from decorative lines
 
 In both preset themes, enabled editable fields, select triggers, OTP groups, unchecked checkboxes and radios and off switches SHALL have a visible boundary with at least 3:1 contrast against the surrounding page or card surface at rest and on hover. Consumers SHALL be able to tune that boundary independently of separators.
