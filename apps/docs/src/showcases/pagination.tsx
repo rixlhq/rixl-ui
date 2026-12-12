@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {Pagination, PaginationControls, PaginationInfo, PaginationPageSize, PaginationSeparator} from "@rixl/ui/pagination";
+import {Pagination, PaginationControls, PaginationInfo, PaginationPageSize} from "@rixl/ui/pagination";
 import type {Example} from "./registry";
 
 export const path = "pagination";
@@ -10,7 +10,7 @@ export const notes =
 
 export function Showcase() {
   const [page, setPage] = useState(2);
-  return <Pagination page={page} setPage={setPage} perPage={10} totalCount={80} />;
+  return <Pagination page={page} setPage={setPage} perPage={10} totalCount={80} className="justify-center" />;
 }
 
 function FullExample() {
@@ -39,7 +39,6 @@ function PageSizeExample() {
   return (
     <Pagination page={page} setPage={setPage} perPage={perPage} totalCount={500}>
       <PaginationInfo />
-      <PaginationSeparator />
       <PaginationPageSize
         value={perPage}
         onChange={(size) => {
@@ -98,7 +97,12 @@ export const examples: Example[] = [
     render: UnknownTotalExample,
   },
   {id: "empty", title: "Empty results", description: "One empty page with every button disabled.", render: EmptyExample},
-  {id: "page-size", title: "Page-size selector", render: PageSizeExample},
+  {
+    id: "page-size",
+    title: "Page-size selector",
+    description: "The results summary, page-size selector and navigation wrap to fit the panel.",
+    render: PageSizeExample,
+  },
   {id: "dropdown", title: "Page dropdown", render: DropdownExample},
   {id: "labels", title: "Labels and text", description: "labels names the controls; text sets the info.", render: LabelsExample},
 ];

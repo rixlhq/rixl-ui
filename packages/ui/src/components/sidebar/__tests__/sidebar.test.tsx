@@ -71,6 +71,20 @@ function Outside() {
 }
 
 describe("Sidebar", () => {
+  it("still toggles when an uncontrolled provider reports changes", () => {
+    const changes: boolean[] = [];
+    render(
+      <SidebarProvider onOpenChange={(open) => changes.push(open)}>
+        <SidebarTrigger aria-label="Toggle" />
+      </SidebarProvider>
+    );
+    const toggle = screen.getByRole("button");
+    act(() => toggle.click());
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    act(() => toggle.click());
+    expect(changes).toEqual([false, true]);
+  });
+
   it("sets data-slot markers on the shell", () => {
     render(<Shell />);
     expect(document.querySelector("[data-slot='sidebar']")).toHaveAttribute("data-slot", "sidebar");

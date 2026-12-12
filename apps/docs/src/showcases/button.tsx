@@ -1,5 +1,5 @@
 import {Button} from "@rixl/ui/button";
-import type {Example} from "./registry";
+import type {ControlValue, Example} from "./registry";
 import {Group} from "../components/showcase-layout";
 
 export const path = "button";
@@ -27,12 +27,12 @@ export function Showcase() {
 function PressExample() {
   return (
     <div className="space-y-6">
-      <Group label="Press — every variant depresses and drops its shadow">
+      <Group label="Press and hold to compare fills">
         <Button>Primary</Button>
         <Button variant="secondary">Secondary</Button>
         <Button variant="outline">Outline</Button>
         <Button variant="destructive">Destructive</Button>
-        <Button variant="secondary-destructive">Secondary destructive</Button>
+        <Button variant="secondary-destructive">Remove</Button>
         <Button variant="ghost">Ghost</Button>
       </Group>
 
@@ -136,17 +136,16 @@ function TitleExample() {
   );
 }
 
-function StatesExample() {
+function StatesExample({state}: {state: Record<string, ControlValue>}) {
+  const loading = Boolean(state.loading);
   return (
     <div className="space-y-6">
-      <Group label="Loading — disables clicks, sets aria-busy, and renders an inline spinner">
-        <Button loading>Saving</Button>
-        <Button variant="secondary" loading>
-          Processing
+      <Group label="Toggle loading to compare the button widths">
+        <Button loading={loading}>Save changes</Button>
+        <Button variant="secondary" icon={PlusIcon} loading={loading}>
+          Create
         </Button>
-        <Button variant="outline" loading>
-          Syncing
-        </Button>
+        <Button variant="outline">Cancel</Button>
       </Group>
       <Group label="Disabled">
         <Button disabled>Disabled</Button>
@@ -190,7 +189,7 @@ export const examples: Example[] = [
   {
     id: "variants",
     title: "Variants",
-    description: "All six variants side by side.",
+    description: "Secondary uses a soft fill for a supporting action. Outline keeps the page colour and draws a border.",
     render: VariantGridExample,
     code: `<Button>Primary</Button>
 <Button variant="secondary">Secondary</Button>
@@ -202,7 +201,7 @@ export const examples: Example[] = [
   {
     id: "press",
     title: "Press & motion",
-    description: "Press feedback is a scale plus a shadow collapse, driven by one shared token.",
+    description: "Hover, then hold Remove. Its red text stays distinct as the secondary fill darkens or lightens.",
     render: PressExample,
     code: `/* preset.css — shared by every pressable component */
 --rixl-press-scale: 0.97;
@@ -252,7 +251,11 @@ duration-(--rixl-motion-fast) ease-out`,
     id: "states",
     title: "States",
     render: StatesExample,
-    code: `<Button disabled>Disabled</Button>
+    controls: [{name: "loading", label: "Loading", type: "boolean", defaultValue: true}],
+    code: `<Button loading={loading}>Save changes</Button>
+<Button variant="secondary" icon={PlusIcon} loading={loading}>Create</Button>
+<Button variant="outline">Cancel</Button>
+<Button disabled>Disabled</Button>
 <Button variant="destructive" disabled>
   Delete
 </Button>`,

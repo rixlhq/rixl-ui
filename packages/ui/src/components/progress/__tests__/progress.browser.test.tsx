@@ -59,6 +59,23 @@ describe("Progress Browser Mode", () => {
     }
   });
 
+  it.each(["ltr", "rtl"])("scales the normalized value from inline start without resizing the layout (%s)", async (dir) => {
+    const fixture = (value: number) => <Progress dir={dir} min={10} max={50} value={value} aria-label="Upload" className="w-48" />;
+    const {container, rerender} = render(fixture(20));
+    const fill = container.querySelector<HTMLElement>("[data-slot='progress-indicator']")!;
+    const {track, indicator, style} = measure(container);
+    const start = dir === "ltr" ? "left" : "right";
+    expect(indicator.width).toBeCloseTo(track.width / 4);
+    expect(indicator[start]).toBeCloseTo(track[start]);
+    expect(fill.offsetWidth).toBe(track.width);
+    expect(style.transitionProperty).toBe("scale");
+    rerender(fixture(40));
+    await Promise.all(fill.getAnimations().map((animation) => animation.finished));
+    const updated = measure(container).indicator;
+    expect(updated.width).toBeCloseTo(track.width * 0.75);
+    expect(updated[start]).toBeCloseTo(track[start]);
+  });
+
   it("keeps a complete bar full width and still", () => {
     const {container} = render(<Progress value={100} aria-label="Upload" className="w-48" />);
 

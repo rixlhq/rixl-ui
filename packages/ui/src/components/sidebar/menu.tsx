@@ -37,9 +37,8 @@ export const sidebarMenuButtonVariants = cva(
   {
     variants: {
       variant: {
-        default: "hover:bg-rixl-sidebar-accent hover:text-rixl-sidebar-accent-fg",
-        outline:
-          "bg-rixl-bg shadow-[0_0_0_1px_var(--rixl-sidebar-border)] hover:bg-rixl-sidebar-accent hover:text-rixl-sidebar-accent-fg hover:shadow-[0_0_0_1px_var(--rixl-sidebar-accent)]",
+        default: "",
+        outline: "bg-rixl-bg shadow-[0_0_0_1px_var(--rixl-sidebar-border)] hover:shadow-[0_0_0_1px_var(--rixl-sidebar-accent)]",
       },
       size: {
         default: "h-8 text-sm",

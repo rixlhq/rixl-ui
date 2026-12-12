@@ -181,7 +181,8 @@ export const examples: Example[] = [
   {
     id: "error",
     title: "Error",
-    description: "A string error always shows; an object shows while the native validity matches.",
+    description:
+      "Tab into the field to see the outline around the red border. A string error stays visible. A matching validity error clears when corrected.",
     render: ErrorExample,
     code: `<Input label="Email" placeholder="you@example.com" defaultValue="not-an-email" error="Enter a valid email." />`,
   },

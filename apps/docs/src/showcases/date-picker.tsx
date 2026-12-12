@@ -3,6 +3,7 @@ import {DatePicker, type DateRange} from "@rixl/ui/date-picker";
 import {Button} from "@rixl/ui/button";
 import {Popover, PopoverContent, PopoverTrigger} from "@rixl/ui/popover";
 import type {Example} from "./registry";
+import {CaretDownIcon} from "../components/icons";
 import {Group} from "../components/showcase-layout";
 import {useHydrated} from "../hooks/use-hydrated";
 
@@ -10,7 +11,10 @@ export const path = "date-picker";
 export const title = "Date Picker";
 export const description = "Choose a date, several dates, or a date range.";
 export const notes =
-  "Calendar grid with single, multiple, and range modes. Number of months, disabled matchers, min/max, dropdown captions, and footers stay on the grid; popover behaviour is consumer composition (trigger Button + Popover + DatePicker). On its own the calendar draws a surface (border, background, shadow, 12px padding); inside a `Popover`, `Card` or `Dialog` it draws neither and the container supplies both, so give the popover `className=\"w-auto p-3\"` as in Kumo. Cells are 36px, so one month fits a default `PopoverContent` (`w-72 p-4`). Previous and next flank the caption, and the month select truncates a name that does not fit, so every `captionLayout` stays inside the grid. The API follows Kumo: `mode` is required, the selection is `selected` and `onChange`, and every other prop goes to react-day-picker. Multi-month views hide outside days unless `showOutsideDays` is set. Localize it with a react-day-picker locale (`import {fr} from 'react-day-picker/locale'`, then `locale={fr}`): month and weekday names, navigation and day-button labels all follow it, and the `labels` prop overrides one string.";
+  'Calendar grid with single, multiple and range modes. The grid owns the number of months, disabled matchers, min/max, dropdown captions and footers. One standard month needs 252px for its seven 36px columns. When multiple months cannot fit side by side, they stack. A standalone calendar draws its own surface with 12px padding. Inside a `Popover`, `Card` or `Dialog`, the container supplies both. Compose a popover with a trigger button and give its content `className="w-auto p-2 sm:p-3"` to leave room at narrow widths. With limited height, scroll the popover to reach the remaining days. Previous and next flank the caption, and the month select truncates names to stay inside the grid. Set `mode` and control selection with `selected` and `onChange`. Other props go to react-day-picker. Multi-month views hide outside days unless you set `showOutsideDays`. Set `locale={fr}` with `fr` from `react-day-picker/locale` to localize month and weekday names, navigation and day-button labels. Use `labels` to override individual labels.';
+
+const inlineCalendar = "px-1 sm:px-3";
+const calendarPopover = "w-auto p-2 sm:p-3";
 
 export function Showcase() {
   const [value, setValue] = useState<Date | undefined>();
@@ -18,13 +22,15 @@ export function Showcase() {
     <Popover>
       <PopoverTrigger
         render={
-          <Button variant="outline">
-            {value ? value.toLocaleDateString(undefined, {month: "short", day: "numeric", year: "numeric"}) : "Pick a date"}
-            <span aria-hidden="true">⌄</span>
+          <Button variant="outline" className="w-40 justify-between tabular-nums">
+            <span className="truncate">
+              {value ? value.toLocaleDateString(undefined, {month: "short", day: "numeric", year: "numeric"}) : "Pick a date"}
+            </span>
+            <CaretDownIcon />
           </Button>
         }
       />
-      <PopoverContent className="w-auto p-3">
+      <PopoverContent className={calendarPopover}>
         <DatePicker mode="single" selected={value} onChange={setValue} />
       </PopoverContent>
     </Popover>
@@ -36,7 +42,7 @@ function SingleExample() {
   return (
     <Group label="Single date">
       <AfterHydration>
-        <DatePicker mode="single" selected={value} onChange={setValue} />
+        <DatePicker mode="single" className={inlineCalendar} selected={value} onChange={setValue} />
       </AfterHydration>
     </Group>
   );
@@ -47,7 +53,7 @@ function MultipleExample() {
   return (
     <Group label="Multiple dates (max 5)">
       <AfterHydration>
-        <DatePicker mode="multiple" max={5} selected={value} onChange={setValue} />
+        <DatePicker mode="multiple" className={inlineCalendar} max={5} selected={value} onChange={setValue} />
       </AfterHydration>
     </Group>
   );
@@ -58,7 +64,7 @@ function RangeExample() {
   return (
     <Group label="Date range">
       <AfterHydration>
-        <DatePicker mode="range" numberOfMonths={2} selected={value} onChange={setValue} />
+        <DatePicker mode="range" className={inlineCalendar} numberOfMonths={2} selected={value} onChange={setValue} />
       </AfterHydration>
     </Group>
   );
@@ -69,7 +75,15 @@ function MinMaxExample() {
   return (
     <Group label="Range with min/max (3–7 nights)">
       <AfterHydration>
-        <DatePicker mode="range" min={3} max={7} selected={value} onChange={(next) => setValue(next)} footer="Select 3-7 nights" />
+        <DatePicker
+          mode="range"
+          className={inlineCalendar}
+          min={3}
+          max={7}
+          selected={value}
+          onChange={(next) => setValue(next)}
+          footer="Select 3-7 nights"
+        />
       </AfterHydration>
     </Group>
   );
@@ -82,6 +96,7 @@ function DropdownExample() {
       <AfterHydration>
         <DatePicker
           mode="single"
+          className={inlineCalendar}
           captionLayout="dropdown"
           startMonth={new Date(2020, 0)}
           endMonth={new Date(2030, 11)}
@@ -113,6 +128,7 @@ function DisabledFooterExample() {
       <AfterHydration>
         <DatePicker
           mode="multiple"
+          className={inlineCalendar}
           max={maxDays}
           disabled={UNAVAILABLE}
           fixedWeeks
@@ -138,7 +154,7 @@ function WithPopoverExample() {
     <Group label="Single in a popover">
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger render={<Button variant="outline">{date ? date.toLocaleDateString() : "Pick a date"}</Button>} />
-        <PopoverContent className="w-auto p-3">
+        <PopoverContent className={calendarPopover}>
           <DatePicker
             mode="single"
             selected={date}
@@ -159,7 +175,7 @@ function RangePopoverExample() {
     <Group label="Range in a popover (two months)">
       <Popover>
         <PopoverTrigger render={<Button variant="outline">{formatRangeLabel(range, "Select dates")}</Button>} />
-        <PopoverContent className="w-auto p-3">
+        <PopoverContent className={calendarPopover}>
           <DatePicker mode="range" numberOfMonths={2} selected={range} onChange={setRange} />
         </PopoverContent>
       </Popover>
@@ -205,7 +221,7 @@ function PresetsExample() {
         {/* align="start": the trigger label changes width with the range, and a centered popover would recenter a few px on every preset click. */}
         <PopoverContent align="start" className="w-auto p-0">
           <div className="flex flex-col sm:flex-row">
-            <div className="flex flex-row flex-wrap gap-1 border-b border-rixl-border p-2 sm:flex-col sm:border-e sm:border-b-0">
+            <div className="flex flex-wrap gap-1 border-b border-rixl-border p-2 sm:shrink-0 sm:flex-col sm:border-e sm:border-b-0">
               {PRESETS.map((preset) => (
                 <button
                   key={preset.label}
@@ -221,7 +237,7 @@ function PresetsExample() {
                 </button>
               ))}
             </div>
-            <div className="p-3">
+            <div className="min-w-0 p-2 sm:p-3">
               <DatePicker mode="range" numberOfMonths={2} selected={range} onChange={setRange} month={month} onMonthChange={setMonth} />
             </div>
           </div>

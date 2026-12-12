@@ -36,16 +36,16 @@ export const invalidRing = "aria-invalid:ring-rixl-danger/20 aria-invalid:border
 
 /**
  * Base of the small toggle controls (Checkbox, RadioGroupItem, Switch): a bordered, shadowed box with a
- * focus ring, press feedback and a disabled look. Base UI renders their roots as a `<span>`, so
+ * separate focus outline, press feedback and a disabled look. Base UI renders their roots as a `<span>`, so
  * `:enabled` and `:disabled` never match; the disabled state is read from `data-disabled`. Each control
  * adds its display, size, radius and checked colours; Switch replaces the border colour.
  */
 export const toggleControl = cn(
-  "shrink-0 items-center border border-rixl-border shadow-xs outline-none touch-manipulation",
-  "transition-[scale,box-shadow,border-color,background-color] duration-(--rixl-motion-fast) ease-out",
+  "shrink-0 items-center border border-rixl-control-border shadow-xs touch-manipulation",
+  "transition-[scale,border-color,background-color] duration-(--rixl-motion-fast) ease-out motion-reduce:transition-none",
   pressFeedback,
   "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:active:scale-100",
-  focusRing
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rixl-focus-ring"
 );
 
 /**
@@ -77,15 +77,17 @@ export const popupSurface = cn(
 );
 
 /**
- * A selectable row in a menu or listbox: highlight on `data-highlighted` (keyboard and pointer, not
- * `:focus`), dimmed and inert when disabled, and svg children sized and kept from shrinking. No
- * transition on the highlight, so fast hover or arrow keys leave no fading trail. Each row adds its
- * own horizontal padding.
+ * A row in a menu or listbox. The inset outline follows `data-highlighted` and stays inside the
+ * scrollable popup. It moves immediately with keyboard and pointer navigation and is independent
+ * of the selection mark. Each row adds its own horizontal padding.
  */
 export const menuItem = cn(
   "data-highlighted:bg-rixl-surface-muted data-highlighted:text-rixl-fg",
+  "data-highlighted:outline-2 data-highlighted:-outline-offset-2 data-highlighted:outline-solid data-highlighted:outline-rixl-focus-ring",
   "relative flex cursor-default items-center gap-2 rounded-sm py-1.5 text-sm outline-hidden select-none",
   "data-disabled:pointer-events-none data-disabled:opacity-50",
+  // Base UI lets the keyboard highlight unavailable options. Dim the text without fading their outline.
+  "data-disabled:data-highlighted:opacity-100 data-disabled:data-highlighted:text-rixl-fg-muted",
   "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
 );
 

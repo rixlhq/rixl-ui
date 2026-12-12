@@ -90,7 +90,7 @@ describe("Pagination", () => {
     render(<Pagination page={1} setPage={noop} perPage={10} totalCount={50} className="max-w-md" />);
     const nav = screen.getByRole("navigation");
     expect(nav.className).toContain("max-w-md");
-    expect(nav.className).toContain("justify-end");
+    expect(nav.className).toContain("justify-center");
   });
 
   it("forwards extra props to the nav element", () => {

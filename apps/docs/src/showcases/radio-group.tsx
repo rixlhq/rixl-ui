@@ -1,6 +1,5 @@
 import {RadioGroup, RadioGroupItem} from "@rixl/ui/radio-group";
 import type {Example} from "./registry";
-import {Group} from "../components/showcase-layout";
 
 export const path = "radio-group";
 export const title = "Radio Group";
@@ -45,13 +44,11 @@ function ChromeExample() {
 
 function DisabledOptionsExample() {
   return (
-    <Group label="Disabled options">
-      <RadioGroup defaultValue="pro" name="plan" legend="Plan">
-        <RadioGroupItem value="free" label="Free" />
-        <RadioGroupItem value="pro" label="Pro" />
-        <RadioGroupItem value="enterprise" label="Enterprise (contact sales)" disabled />
-      </RadioGroup>
-    </Group>
+    <RadioGroup defaultValue="pro" name="plan" legend="Plan">
+      <RadioGroupItem value="free" label="Free" />
+      <RadioGroupItem value="pro" label="Pro" />
+      <RadioGroupItem value="enterprise" label="Enterprise (contact sales)" disabled />
+    </RadioGroup>
   );
 }
 
@@ -76,5 +73,14 @@ export const examples: Example[] = [
   <RadioGroupItem value="card" label="Credit card" variant="error" />
 </RadioGroup>`,
   },
-  {id: "disabled-options", title: "Disabled options", render: DisabledOptionsExample},
+  {
+    id: "disabled-options",
+    title: "Disabled options",
+    render: DisabledOptionsExample,
+    code: `<RadioGroup defaultValue="pro" name="plan" legend="Plan">
+  <RadioGroupItem value="free" label="Free" />
+  <RadioGroupItem value="pro" label="Pro" />
+  <RadioGroupItem value="enterprise" label="Enterprise (contact sales)" disabled />
+</RadioGroup>`,
+  },
 ];

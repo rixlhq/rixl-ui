@@ -127,12 +127,12 @@ describe("RadioGroupItem label", () => {
     expect(warn).not.toHaveBeenCalled();
   });
 
-  it("dims the label text of a disabled item", () => {
+  it("mutes the label text of a disabled item", () => {
     render(
       <RadioGroup aria-label="Plan">
         <RadioGroupItem value="a" label="A" disabled />
       </RadioGroup>
     );
-    expect(screen.getByText("A").className).toContain("group-data-disabled:opacity-50");
+    expect(screen.getByText("A").className).toContain("group-data-disabled:text-rixl-fg-muted");
   });
 });

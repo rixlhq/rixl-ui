@@ -52,10 +52,12 @@ function WithImageExample() {
 
 function FallbackOnlyExample() {
   return (
-    <Group label="Fallback only (missing / broken image)">
+    <Group label="Fallback only">
       <Avatar>
-        <AvatarImage src="/does-not-exist.png" alt="Alex" />
-        <AvatarFallback>AL</AvatarFallback>
+        <AvatarFallback>
+          <span aria-hidden="true">AL</span>
+          <span className="sr-only">Alex</span>
+        </AvatarFallback>
       </Avatar>
       <Avatar>
         <AvatarFallback>

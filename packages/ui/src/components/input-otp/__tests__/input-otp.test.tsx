@@ -37,8 +37,8 @@ describe("InputOTP", () => {
   it("applies base classes and tabular-nums to a slot", () => {
     render(<Basic />);
     const cls = screen.getByTestId("s0").className;
-    expect(cls).toContain("border-rixl-border");
-    expect(cls).toContain("shadow-xs");
+    expect(cls).toContain("border-rixl-control-border");
+    expect(cls).toContain("shadow-(--rixl-control-shadow)");
     expect(cls).toContain("tabular-nums");
     expect(cls).toContain("h-9");
     expect(cls).toContain("w-9");
@@ -47,15 +47,15 @@ describe("InputOTP", () => {
   it("applies active-state classes to a slot", () => {
     render(<Basic />);
     const cls = screen.getByTestId("s0").className;
-    expect(cls).toContain("data-[active=true]:border-rixl-ring");
-    expect(cls).toContain("data-[active=true]:ring-rixl-ring/50");
+    expect(cls).toContain("data-[active=true]:outline-2");
+    expect(cls).toContain("data-[active=true]:outline-rixl-focus-ring");
   });
 
   it("applies aria-invalid classes to a slot", () => {
     render(<Basic />);
     const cls = screen.getByTestId("s0").className;
     expect(cls).toContain("aria-invalid:border-rixl-danger");
-    expect(cls).toContain("data-[active=true]:aria-invalid:border-rixl-danger");
+    expect(cls).not.toContain("data-[active=true]:border-");
   });
 
   it("renders the group wrapper with data-slot='input-otp-group'", () => {
@@ -96,15 +96,15 @@ describe("InputOTP", () => {
     const cls = screen.getByTestId("s0").className;
     expect(cls).toContain("h-12");
     expect(cls).toContain("w-12");
-    expect(cls).toContain("border-rixl-border");
+    expect(cls).toContain("border-rixl-control-border");
   });
 
-  it("shares Input's control surface: hover and the invalid background", () => {
+  it("shares Input's control surface: hover and a border-only error", () => {
     render(<Basic />);
     const cls = screen.getByTestId("s0").className;
-    expect(cls).toContain("hover:border-rixl-border-strong");
-    expect(cls).toContain("aria-invalid:bg-rixl-danger/10");
-    expect(cls).toContain("aria-invalid:ring-rixl-danger/20");
+    expect(cls).toContain("hover:border-rixl-fg-muted");
+    expect(cls).not.toContain("aria-invalid:bg-");
+    expect(cls).not.toContain("aria-invalid:ring-");
   });
 
   it("keeps the slot at its own size, not the surface's full width", () => {

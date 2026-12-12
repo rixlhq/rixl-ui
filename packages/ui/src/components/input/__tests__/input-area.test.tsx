@@ -18,9 +18,9 @@ describe("InputArea", () => {
   it("applies the shared control surface and grows with its content", () => {
     render(<InputArea placeholder="Message" />);
     const cls = screen.getByPlaceholderText("Message").className;
-    expect(cls).toContain("border-rixl-border");
+    expect(cls).toContain("border-rixl-control-border");
     expect(cls).toContain("rounded-md");
-    expect(cls).toContain("shadow-xs");
+    expect(cls).toContain("shadow-(--rixl-control-shadow)");
     expect(cls).toContain("placeholder:text-rixl-fg-muted");
     expect(cls).toContain("field-sizing-content");
   });
@@ -28,12 +28,12 @@ describe("InputArea", () => {
   it("applies focus-visible, hover, read-only and invalid classes", () => {
     render(<InputArea placeholder="Message" />);
     const cls = screen.getByPlaceholderText("Message").className;
-    expect(cls).toContain("focus-visible:border-rixl-ring");
-    expect(cls).toContain("focus-visible:ring-rixl-ring/50");
-    expect(cls).toContain("hover:border-rixl-border-strong");
+    expect(cls).toContain("focus-visible:outline-rixl-focus-ring");
+    expect(cls).toContain("focus-visible:outline-offset-2");
+    expect(cls).toContain("hover:border-rixl-fg-muted");
     expect(cls).toContain("read-only:bg-rixl-surface-muted");
     expect(cls).toContain("aria-invalid:border-rixl-danger");
-    expect(cls).toContain("aria-invalid:ring-rixl-danger/20");
+    expect(cls).not.toContain("aria-invalid:ring-");
   });
 
   it("lets a consumer className win over the default minimum height", () => {

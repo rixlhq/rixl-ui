@@ -40,16 +40,18 @@ const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(({className, ch
       // alone (the wrapped selector covers tooltip-wrapped buttons).
       "[&>:is(button,a)]:active:scale-100",
       "[&>*>:is(button,a)]:active:scale-100",
-      // Join by child position rather than element type so mixed Button and
-      // anchor groups keep the correct outer corners. The one-level descendant
-      // selectors support wrapped triggers (e.g. a tooltip around a Button).
-      "[&>*:not(:first-child):is(button,a)]:rounded-s-none",
-      "[&>*:is(button,a):has(~_:is(button,a))]:rounded-e-none",
-      "[&>*:not(:first-child)>:is(button,a)]:rounded-s-none",
-      "[&>*:not(:last-child)>:is(button,a)]:rounded-e-none",
-      // Overlap borders/rings by 1px so adjacent buttons share a single seam
-      // instead of doubling up. Logical utility supports RTL.
-      "[&>*:not(:first-child)]:-ms-px",
+      // Count only group segments, ignoring helper nodes from primitives such
+      // as Base UI's focus guards. One-level wrappers support tooltip-wrapped
+      // controls without treating empty helper spans as segments.
+      "[&>:is(button,a):nth-child(n+2_of_:is(button,a,:has(>button,>a)))]:rounded-s-none",
+      "[&>:is(button,a):nth-last-child(n+2_of_:is(button,a,:has(>button,>a)))]:rounded-e-none",
+      "[&>:nth-child(n+2_of_:is(button,a,:has(>button,>a)))>:is(button,a)]:rounded-s-none",
+      "[&>:nth-last-child(n+2_of_:is(button,a,:has(>button,>a)))>:is(button,a)]:rounded-e-none",
+      // Only outlined neighbours need to overlap. Filled segments share one
+      // leading rule tinted by their own foreground in either direction.
+      "[&>:nth-child(n+2_of_:is(button,a,:has(>button,>a))):not([data-button-filled]):not(:has(>[data-button-filled]))]:-ms-px",
+      "[&>[data-button-filled]:nth-child(n+2_of_:is(button,a,:has(>button,>a)))]:border-s [&>[data-button-filled]:nth-child(n+2_of_:is(button,a,:has(>button,>a)))]:border-s-current/30",
+      "[&>:nth-child(n+2_of_:is(button,a,:has(>button,>a)))>[data-button-filled]]:border-s [&>:nth-child(n+2_of_:is(button,a,:has(>button,>a)))>[data-button-filled]]:border-s-current/30",
       className
     )}
     {...props}

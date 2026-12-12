@@ -39,7 +39,7 @@ export function ControlField({
       required={required}
       labelTooltip={labelTooltip}
       labelTooltipAriaLabel={labelTooltipAriaLabel}
-      className="group-data-disabled:opacity-50"
+      className="group-data-disabled:text-rixl-fg-muted"
     >
       {label}
     </FieldLabelContent>

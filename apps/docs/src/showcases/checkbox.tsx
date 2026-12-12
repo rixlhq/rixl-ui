@@ -23,14 +23,14 @@ function BasicExample() {
 
 function StatesExample() {
   return (
-    <Group label="States">
-      <div className="flex flex-col gap-2">
-        <Checkbox label="Locked / unchecked" disabled />
-        <Checkbox label="Locked / checked" disabled defaultChecked />
-        <Checkbox label="Indeterminate (dash)" indeterminate />
-        <Checkbox label="You must agree before continuing" variant="error" />
-      </div>
-    </Group>
+    <div className="flex flex-col gap-3">
+      <Checkbox label="Product announcements" />
+      <Checkbox label="SMS updates" disabled />
+      <Checkbox label="Email updates" defaultChecked />
+      <Checkbox label="Security alerts" disabled defaultChecked />
+      <Checkbox label="Release updates" indeterminate />
+      <Checkbox label="Accept the terms to continue" variant="error" />
+    </div>
   );
 }
 
@@ -74,9 +74,14 @@ export const examples: Example[] = [
     id: "states",
     title: "States",
     render: StatesExample,
-    code: `<Checkbox label="Locked" disabled />
-<Checkbox label="Indeterminate" indeterminate />
-<Checkbox label="You must agree" variant="error" />`,
+    code: `<div className="flex flex-col gap-3">
+  <Checkbox label="Product announcements" />
+  <Checkbox label="SMS updates" disabled />
+  <Checkbox label="Email updates" defaultChecked />
+  <Checkbox label="Security alerts" disabled defaultChecked />
+  <Checkbox label="Release updates" indeterminate />
+  <Checkbox label="Accept the terms to continue" variant="error" />
+</div>`,
   },
   {
     id: "label",

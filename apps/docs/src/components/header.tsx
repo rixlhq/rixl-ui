@@ -15,7 +15,7 @@ type HeaderProps = {
   onThemeChange: (next: Theme) => void;
   direction: Direction;
   onDirectionChange: (next: Direction) => void;
-  active: Showcase | null;
+  active: Pick<Showcase, "title"> | null;
   /** True on the overview, where the "Components" crumb is the current page. */
   home: boolean;
 };

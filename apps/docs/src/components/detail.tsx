@@ -26,8 +26,8 @@ export const Detail = memo(function Detail({showcase}: {showcase: Showcase}) {
           {showcase.description ? <p>{showcase.description}</p> : null}
         </div>
         <div className="docs-import">
-          <code>{showcaseImport(showcase)}</code>
-          <CopyButton text={showcaseImport(showcase)} label="Copy import path" />
+          <code dir="ltr">{showcaseImport(showcase)}</code>
+          <CopyButton text={showcaseImport(showcase)} label="Copy import path" compact />
         </div>
         {examples.length > 1 ? (
           <div className="docs-example-picker">

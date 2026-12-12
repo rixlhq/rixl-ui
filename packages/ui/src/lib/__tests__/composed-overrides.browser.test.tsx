@@ -10,6 +10,7 @@ import {
 } from "../../components/dropdown-menu";
 import {InputGroup, InputGroupButton, InputGroupInput} from "../../components/input-group";
 import {Button} from "../../components/button";
+import {Input} from "../../components/input";
 import {Skeleton} from "../../components/skeleton";
 import {Select, SelectTrigger, SelectValue} from "../../components/select";
 import {SidebarInput} from "../../components/sidebar";
@@ -127,16 +128,22 @@ describe("a radius or shadow one component sets over its base", () => {
     });
   });
 
-  it("keeps the Input duration and easing on a Select trigger that also transitions scale", () => {
+  it("limits Select transitions to the border with Input timing", () => {
     render(
-      <Select>
-        <SelectTrigger aria-label="Fruit">
-          <SelectValue />
-        </SelectTrigger>
-      </Select>
+      <>
+        <Input aria-label="Name" data-testid="plain" />
+        <Select>
+          <SelectTrigger aria-label="Fruit">
+            <SelectValue />
+          </SelectTrigger>
+        </Select>
+      </>
     );
+    const input = styleOf("[data-testid='plain']");
     const style = styleOf("[data-slot='select-trigger']");
-    expect(style.transitionProperty).toContain("scale");
+    expect(style.transitionProperty).toBe("border-color");
+    expect(style.transitionDuration).toBe(input.transitionDuration);
+    expect(style.transitionTimingFunction).toBe(input.transitionTimingFunction);
     expect(style.transitionDuration).not.toBe("0s");
   });
 });

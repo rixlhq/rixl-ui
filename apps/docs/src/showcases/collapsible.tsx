@@ -11,7 +11,7 @@ export const description = "Show or hide a section of content.";
 
 export function Showcase() {
   return (
-    <Collapsible className="w-full max-w-xs">
+    <Collapsible className="relative w-full max-w-xs">
       <CollapsibleTrigger
         render={
           <Button variant="outline" size="sm">
@@ -19,7 +19,7 @@ export function Showcase() {
           </Button>
         }
       />
-      <CollapsiblePanel>
+      <CollapsiblePanel className="absolute inset-x-0 top-full">
         <div className="pt-2">
           <Card>
             <CardContent>Expandable panel content.</CardContent>

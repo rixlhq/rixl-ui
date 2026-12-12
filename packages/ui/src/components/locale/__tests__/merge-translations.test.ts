@@ -10,12 +10,12 @@ describe("mergeTranslations", () => {
   });
 
   it("lets an undefined value leave the lower layer's string alone", () => {
-    const merged = mergeTranslations({dialog: {close: "Fermer"}}, {dialog: {close: undefined}});
-    expect(merged.dialog?.close).toBe("Fermer");
+    const merged = mergeTranslations({label: {optional: "Facultatif"}}, {label: {optional: undefined}});
+    expect(merged.label?.optional).toBe("Facultatif");
   });
 
   it("skips undefined layers", () => {
-    expect(mergeTranslations(undefined, {dialog: {close: "X"}}, undefined)).toEqual({dialog: {close: "X"}});
+    expect(mergeTranslations(undefined, {label: {optional: "X"}}, undefined)).toEqual({label: {optional: "X"}});
   });
 
   it("[property] each key takes the last layer that defines it, and no other key appears", () => {
@@ -27,7 +27,10 @@ describe("mergeTranslations", () => {
         const merged = mergeTranslations(...(layers as (RixlTranslationsPartial | undefined)[])) as Record<string, Record<string, string>>;
         for (const g of ["g1", "g2"]) {
           for (const key of ["a", "b", "c"]) {
-            const expected = layers.map((l) => l?.[g]?.[key]).findLast((value) => value !== undefined);
+            const expected = layers
+              .map((l) => l?.[g]?.[key])
+              .reverse()
+              .find((value) => value !== undefined);
             expect(merged[g]?.[key]).toBe(expected);
           }
         }

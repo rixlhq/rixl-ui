@@ -37,14 +37,15 @@ describe("ButtonGroup", () => {
     expect(cls).toContain("w-max");
   });
 
-  it("joins the seam: overlaps borders and flattens inner corners", () => {
+  it("joins control segments and ignores non-control siblings", () => {
     render(
       <ButtonGroup data-testid="group" aria-label="Deploy">
         <Button>Deploy</Button>
       </ButtonGroup>
     );
     const cls = screen.getByTestId("group").className;
-    expect(cls).toContain("[&>*:not(:first-child)]:-ms-px");
+    expect(cls).toContain("nth-child(n+2_of_");
+    expect(cls).toContain(":has(>button,>a)");
     expect(cls).toContain("rounded-s-none");
     expect(cls).toContain("rounded-e-none");
   });

@@ -12,7 +12,7 @@ A commit records claims: the message and the code. Only commit what has been che
 1. Finish one logical change.
 2. Run the checks for what you touched, from `packages/ui`: `vp check`, `vp test`, and `vp pack` when entries, exports or config changed.
 3. Run the `code-simplifier` skill on the changed code, then rerun the checks.
-4. Run the Level 3 procedure on the uncommitted diff (`AGENTS.md`, "Working rules for every agent", rule 2), then hand the commit message to the owner, who commits. Start the next change only after that commit.
+4. Self-review the formatted diff and hand over the commit message. Apply the risk-based review policy in `AGENTS.md` (rule 2) to the complete change.
 
 ## Hooks
 

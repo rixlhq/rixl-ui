@@ -98,7 +98,7 @@ function DesktopSidebar({side, variant = "sidebar", collapsible = "offcanvas", c
       <div
         data-slot="sidebar-gap"
         className={cn(
-          "relative w-(--sidebar-width) bg-transparent transition-[width] duration-(--rixl-motion-sidebar) ease-(--rixl-ease-drawer)",
+          "relative w-(--sidebar-width) bg-transparent transition-[width] duration-(--rixl-motion-sidebar) ease-(--rixl-ease-drawer) motion-reduce:transition-none",
           "group-data-[collapsible=offcanvas]:w-0",
           isInset
             ? "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4)))]"
@@ -109,10 +109,13 @@ function DesktopSidebar({side, variant = "sidebar", collapsible = "offcanvas", c
         ref={panelRef}
         data-slot="sidebar-container"
         className={cn(
-          "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[inset-inline-start,inset-inline-end,width] duration-(--rixl-motion-sidebar) ease-(--rixl-ease-drawer) md:flex",
+          "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) duration-(--rixl-motion-sidebar) ease-(--rixl-ease-drawer) motion-reduce:transition-none md:flex",
+          // Visibility switches at the end of the slide so hidden links leave the tab order.
+          "group-data-[collapsible=offcanvas]:invisible",
+          collapsible === "icon" ? "transition-[width]" : "transition-[translate,visibility]",
           side === "left"
-            ? "start-0 group-data-[collapsible=offcanvas]:start-[calc(var(--sidebar-width)*-1)]"
-            : "end-0 group-data-[collapsible=offcanvas]:end-[calc(var(--sidebar-width)*-1)]",
+            ? "start-0 group-data-[collapsible=offcanvas]:-translate-x-full rtl:group-data-[collapsible=offcanvas]:translate-x-full"
+            : "end-0 group-data-[collapsible=offcanvas]:translate-x-full rtl:group-data-[collapsible=offcanvas]:-translate-x-full",
           isInset
             ? "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]"
             : "group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=left]:border-e group-data-[side=right]:border-s border-rixl-sidebar-border",

@@ -15,15 +15,18 @@ const CLOUDFLARE = ["Overview", "Metrics", "Deployments", "Bindings", "Observabi
 
 export function Showcase() {
   return (
-    <Tabs defaultValue="overview" variant="segmented">
-      <TabsList aria-label="Demo sections">
+    <Tabs defaultValue="overview" variant="segmented" className="w-full max-w-xs">
+      <TabsList aria-label="Demo sections" className="w-full [&_[role=tab]]:flex-1">
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="activity">Activity</TabsTrigger>
         <TabsTrigger value="settings">Settings</TabsTrigger>
       </TabsList>
-      <TabsContent value="overview">Everything in your workspace, at a glance.</TabsContent>
-      <TabsContent value="activity">You're all caught up. No recent activity.</TabsContent>
-      <TabsContent value="settings">Manage your workspace preferences.</TabsContent>
+      {/* Exiting and entering panels share a cell during the fade. Reserve two lines for narrow previews. */}
+      <div className="grid min-h-[2lh] text-sm text-rixl-fg-muted [&>*]:col-start-1 [&>*]:row-start-1">
+        <TabsContent value="overview">Everything in your workspace, at a glance.</TabsContent>
+        <TabsContent value="activity">You're all caught up. No recent activity.</TabsContent>
+        <TabsContent value="settings">Manage your workspace preferences.</TabsContent>
+      </div>
     </Tabs>
   );
 }

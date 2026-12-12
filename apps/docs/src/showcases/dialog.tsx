@@ -1,3 +1,4 @@
+import {useState, type ReactElement, type SyntheticEvent} from "react";
 import {Badge} from "@rixl/ui/badge";
 import {Button} from "@rixl/ui/button";
 import {
@@ -20,50 +21,83 @@ export const description = "Open a focused task above the current page.";
 export const notes =
   'Fullscreen below 640px; centered with four size variants on larger screens. Long content scrolls within the dialog. Use Table for horizontally scrollable data and include an explicit close action after long content. `role="alertdialog"` gives a confirmation that ignores outside clicks. DialogContent draws no close button: render DialogClose yourself, and name an icon-only one with aria-label. Accessible names: the app supplies them (aria-label, aria-labelledby or a visible label) and the library warns in development when one is missing, the way Kumo asks for a label on every Input.';
 
-export function Showcase() {
-  return (
-    <Dialog>
-      <DialogTrigger
-        render={
-          <Button variant="outline" size="sm">
-            Edit profile
-          </Button>
-        }
-      />
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Edit profile</DialogTitle>
-          <DialogDescription>Make changes to your profile here. Click save when you are done.</DialogDescription>
-        </DialogHeader>
-        <Input label="Name" defaultValue="Alex Morgan" />
-        <DialogFooter>
-          <DialogClose render={<Button variant="outline">Cancel</Button>} />
-          <Button>Save changes</Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
+const initialProfile = {name: "Alex Morgan", username: "@alex"};
+
+export function Showcase(): ReactElement {
+  return <ProfileExample compact />;
 }
 
-function BasicExample(_props: {state: Record<string, ControlValue>}) {
+function BasicExample(): ReactElement {
+  return <ProfileExample />;
+}
+
+function ProfileExample({compact = false}: {compact?: boolean}): ReactElement {
+  const [open, setOpen] = useState(false);
+  const [profile, setProfile] = useState(initialProfile);
+  const [draft, setDraft] = useState(profile);
+  const [saveStatus, setSaveStatus] = useState<"idle" | "pending" | "saved">("idle");
+
+  function changeOpen(nextOpen: boolean): void {
+    if (nextOpen) {
+      setDraft(profile);
+      setSaveStatus("idle");
+    }
+    setOpen(nextOpen);
+  }
+
+  function saveProfile(event: SyntheticEvent<HTMLFormElement>): void {
+    event.preventDefault();
+    setProfile(draft);
+    setSaveStatus("pending");
+    setOpen(false);
+  }
+
+  function announceSave(isOpen: boolean): void {
+    // Wait until the modal releases the rest of the page to assistive technology.
+    if (!isOpen) setSaveStatus((status) => (status === "pending" ? "saved" : status));
+  }
+
   return (
-    <Dialog>
-      <DialogTrigger render={<Button variant="outline">Edit profile</Button>} />
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Edit profile</DialogTitle>
-          <DialogDescription>Make changes to your profile here. Click save when you are done.</DialogDescription>
-        </DialogHeader>
-        <div className="grid gap-3">
-          <Input label="Display name" defaultValue="Alex Morgan" />
-          <Input label="Username" defaultValue="@alex" />
-        </div>
-        <DialogFooter>
-          <DialogClose render={<Button variant="outline">Cancel</Button>} />
-          <Button>Save changes</Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <div className="grid w-fit justify-items-center gap-2">
+      <Dialog open={open} onOpenChange={changeOpen} onOpenChangeComplete={announceSave}>
+        <DialogTrigger
+          render={
+            <Button variant="outline" size={compact ? "sm" : "base"}>
+              Edit profile
+            </Button>
+          }
+        />
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Edit profile</DialogTitle>
+            <DialogDescription>Changes are saved locally in this demo.</DialogDescription>
+          </DialogHeader>
+          <form className="grid gap-4" onSubmit={saveProfile}>
+            <div className="grid gap-3">
+              <Input
+                label={compact ? "Name" : "Display name"}
+                value={draft.name}
+                onChange={(event) => setDraft({...draft, name: event.currentTarget.value})}
+              />
+              {compact ? null : (
+                <Input
+                  label="Username"
+                  value={draft.username}
+                  onChange={(event) => setDraft({...draft, username: event.currentTarget.value})}
+                />
+              )}
+            </div>
+            <DialogFooter>
+              <DialogClose render={<Button variant="outline">Cancel</Button>} />
+              <Button type="submit">Save changes</Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+      <output className="min-h-4 text-center text-xs text-rixl-fg-muted">
+        {saveStatus === "saved" ? "Profile saved for this demo." : ""}
+      </output>
+    </div>
   );
 }
 
@@ -211,7 +245,86 @@ function LongContentExample() {
 }
 
 export const examples: Example[] = [
-  {id: "basic", title: "Basic", render: BasicExample},
+  {
+    id: "basic",
+    title: "Basic",
+    render: BasicExample,
+    code: `import {useState, type SyntheticEvent} from "react";
+import {Button} from "@rixl/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@rixl/ui/dialog";
+import {Input} from "@rixl/ui/input";
+
+export function ProfileExample() {
+  const [open, setOpen] = useState(false);
+  const [profile, setProfile] = useState({name: "Alex Morgan", username: "@alex"});
+  const [draft, setDraft] = useState(profile);
+  const [saveStatus, setSaveStatus] = useState<"idle" | "pending" | "saved">("idle");
+
+  function changeOpen(nextOpen: boolean): void {
+    if (nextOpen) {
+      setDraft(profile);
+      setSaveStatus("idle");
+    }
+    setOpen(nextOpen);
+  }
+
+  function saveProfile(event: SyntheticEvent<HTMLFormElement>): void {
+    event.preventDefault();
+    setProfile(draft);
+    setSaveStatus("pending");
+    setOpen(false);
+  }
+
+  function announceSave(isOpen: boolean): void {
+    // Wait until the modal releases the rest of the page to assistive technology.
+    if (!isOpen) setSaveStatus((status) => (status === "pending" ? "saved" : status));
+  }
+
+  return (
+    <div className="grid w-fit justify-items-center gap-2">
+      <Dialog open={open} onOpenChange={changeOpen} onOpenChangeComplete={announceSave}>
+        <DialogTrigger render={<Button variant="outline">Edit profile</Button>} />
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Edit profile</DialogTitle>
+            <DialogDescription>Changes are saved locally in this demo.</DialogDescription>
+          </DialogHeader>
+          <form className="grid gap-4" onSubmit={saveProfile}>
+            <div className="grid gap-3">
+              <Input
+                label="Display name"
+                value={draft.name}
+                onChange={(event) => setDraft({...draft, name: event.currentTarget.value})}
+              />
+              <Input
+                label="Username"
+                value={draft.username}
+                onChange={(event) => setDraft({...draft, username: event.currentTarget.value})}
+              />
+            </div>
+            <DialogFooter>
+              <DialogClose render={<Button variant="outline">Cancel</Button>} />
+              <Button type="submit">Save changes</Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+      <output className="min-h-4 text-center text-xs text-rixl-fg-muted">
+        {saveStatus === "saved" ? "Profile saved for this demo." : ""}
+      </output>
+    </div>
+  );
+}`,
+  },
   {
     id: "alert-dialog",
     title: "Alert dialog",

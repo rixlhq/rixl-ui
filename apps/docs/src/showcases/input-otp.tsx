@@ -7,7 +7,7 @@ export const path = "input-otp";
 export const title = "Input OTP";
 export const description = "Enter a verification code one digit at a time.";
 export const notes =
-  "Slots share Input's control surface (border, hover, invalid) and join into one bar; the active slot takes the focus ring. Set aria-invalid on the slots to show the invalid state.";
+  "Slots share a border and the active digit has an inset focus outline. Mark the input aria-invalid for assistive technology and each slot aria-invalid for the visible error border.";
 
 export function Showcase() {
   return (
@@ -31,7 +31,7 @@ function LengthsExample() {
   return (
     <div className="flex flex-col gap-4">
       <Group label="4 digits">
-        <InputOTP maxLength={4}>
+        <InputOTP maxLength={4} aria-label="4-digit verification code">
           <InputOTPGroup>
             <InputOTPSlot index={0} />
             <InputOTPSlot index={1} />
@@ -41,7 +41,7 @@ function LengthsExample() {
         </InputOTP>
       </Group>
       <Group label="6 digits, split">
-        <InputOTP maxLength={6}>
+        <InputOTP maxLength={6} aria-label="6-digit verification code">
           <InputOTPGroup>
             <InputOTPSlot index={0} />
             <InputOTPSlot index={1} />
@@ -56,7 +56,7 @@ function LengthsExample() {
         </InputOTP>
       </Group>
       <Group label="8 digits, split">
-        <InputOTP maxLength={8}>
+        <InputOTP maxLength={8} aria-label="8-digit verification code">
           <InputOTPGroup>
             <InputOTPSlot index={0} />
             <InputOTPSlot index={1} />
@@ -79,7 +79,7 @@ function LengthsExample() {
 function DisabledExample() {
   return (
     <Group label="Disabled">
-      <InputOTP maxLength={6} disabled>
+      <InputOTP maxLength={6} aria-label="Disabled verification code" disabled>
         <InputOTPGroup>
           <InputOTPSlot index={0} />
           <InputOTPSlot index={1} />
@@ -99,7 +99,7 @@ function DisabledExample() {
 function InvalidExample() {
   return (
     <Group label="Invalid">
-      <InputOTP maxLength={6} defaultValue="123456" aria-label="Verification code">
+      <InputOTP maxLength={6} defaultValue="123456" aria-label="Invalid verification code" aria-invalid>
         <InputOTPGroup>
           <InputOTPSlot index={0} aria-invalid />
           <InputOTPSlot index={1} aria-invalid />
@@ -119,7 +119,7 @@ function InvalidExample() {
 function ContiguousExample() {
   return (
     <Group label="Contiguous (4 digits, single group)">
-      <InputOTP maxLength={4}>
+      <InputOTP maxLength={4} aria-label="Contiguous 4-digit verification code">
         <InputOTPGroup>
           <InputOTPSlot index={0} />
           <InputOTPSlot index={1} />
@@ -134,7 +134,7 @@ function ContiguousExample() {
 function PrefilledExample() {
   return (
     <Group label="Prefilled (defaultValue)">
-      <InputOTP maxLength={6} defaultValue="123456">
+      <InputOTP maxLength={6} defaultValue="123456" aria-label="Prefilled verification code">
         <InputOTPGroup>
           <InputOTPSlot index={0} />
           <InputOTPSlot index={1} />
@@ -156,7 +156,7 @@ function ControlledExample() {
   return (
     <Group label="Controlled">
       <div className="flex flex-col gap-2">
-        <InputOTP maxLength={6} value={value} onChange={setValue}>
+        <InputOTP maxLength={6} value={value} onChange={setValue} aria-label="Controlled verification code">
           <InputOTPGroup>
             <InputOTPSlot index={0} />
             <InputOTPSlot index={1} />
@@ -184,7 +184,50 @@ export const examples: Example[] = [
     title: "Lengths",
     description: "4, 6 and 8 digit codes; longer codes split into groups.",
     render: LengthsExample,
-    code: `<InputOTP maxLength={6}>
+    code: `<div className="flex flex-col gap-4">
+  <InputOTP maxLength={4} aria-label="4-digit verification code">
+    <InputOTPGroup>
+      <InputOTPSlot index={0} />
+      <InputOTPSlot index={1} />
+      <InputOTPSlot index={2} />
+      <InputOTPSlot index={3} />
+    </InputOTPGroup>
+  </InputOTP>
+  <InputOTP maxLength={6} aria-label="6-digit verification code">
+    <InputOTPGroup>
+      <InputOTPSlot index={0} />
+      <InputOTPSlot index={1} />
+      <InputOTPSlot index={2} />
+    </InputOTPGroup>
+    <InputOTPSeparator />
+    <InputOTPGroup>
+      <InputOTPSlot index={3} />
+      <InputOTPSlot index={4} />
+      <InputOTPSlot index={5} />
+    </InputOTPGroup>
+  </InputOTP>
+  <InputOTP maxLength={8} aria-label="8-digit verification code">
+    <InputOTPGroup>
+      <InputOTPSlot index={0} />
+      <InputOTPSlot index={1} />
+      <InputOTPSlot index={2} />
+      <InputOTPSlot index={3} />
+    </InputOTPGroup>
+    <InputOTPSeparator />
+    <InputOTPGroup>
+      <InputOTPSlot index={4} />
+      <InputOTPSlot index={5} />
+      <InputOTPSlot index={6} />
+      <InputOTPSlot index={7} />
+    </InputOTPGroup>
+  </InputOTP>
+</div>`,
+  },
+  {
+    id: "disabled",
+    title: "Disabled",
+    render: DisabledExample,
+    code: `<InputOTP maxLength={6} aria-label="Disabled verification code" disabled>
   <InputOTPGroup>
     <InputOTPSlot index={0} />
     <InputOTPSlot index={1} />
@@ -199,29 +242,83 @@ export const examples: Example[] = [
 </InputOTP>`,
   },
   {
-    id: "disabled",
-    title: "Disabled",
-    render: DisabledExample,
-    code: `<InputOTP maxLength={6} disabled>
-  <InputOTPGroup>
-    <InputOTPSlot index={0} />
-  </InputOTPGroup>
-</InputOTP>`,
-  },
-  {
     id: "invalid",
     title: "Invalid",
-    description: "aria-invalid on each slot shows the same danger state as Input.",
+    description: "The red edges mark the invalid code. The inner outline follows the digit you are editing.",
     render: InvalidExample,
-    code: `<InputOTP maxLength={3}>
+    code: `<InputOTP maxLength={6} defaultValue="123456" aria-label="Invalid verification code" aria-invalid>
   <InputOTPGroup>
     <InputOTPSlot index={0} aria-invalid />
     <InputOTPSlot index={1} aria-invalid />
     <InputOTPSlot index={2} aria-invalid />
   </InputOTPGroup>
+  <InputOTPSeparator />
+  <InputOTPGroup>
+    <InputOTPSlot index={3} aria-invalid />
+    <InputOTPSlot index={4} aria-invalid />
+    <InputOTPSlot index={5} aria-invalid />
+  </InputOTPGroup>
 </InputOTP>`,
   },
-  {id: "contiguous", title: "Contiguous", render: ContiguousExample},
-  {id: "prefilled", title: "Prefilled", render: PrefilledExample},
-  {id: "controlled", title: "Controlled", render: ControlledExample},
+  {
+    id: "contiguous",
+    title: "Contiguous",
+    render: ContiguousExample,
+    code: `<InputOTP maxLength={4} aria-label="Contiguous 4-digit verification code">
+  <InputOTPGroup>
+    <InputOTPSlot index={0} />
+    <InputOTPSlot index={1} />
+    <InputOTPSlot index={2} />
+    <InputOTPSlot index={3} />
+  </InputOTPGroup>
+</InputOTP>`,
+  },
+  {
+    id: "prefilled",
+    title: "Prefilled",
+    render: PrefilledExample,
+    code: `<InputOTP maxLength={6} defaultValue="123456" aria-label="Prefilled verification code">
+  <InputOTPGroup>
+    <InputOTPSlot index={0} />
+    <InputOTPSlot index={1} />
+    <InputOTPSlot index={2} />
+  </InputOTPGroup>
+  <InputOTPSeparator />
+  <InputOTPGroup>
+    <InputOTPSlot index={3} />
+    <InputOTPSlot index={4} />
+    <InputOTPSlot index={5} />
+  </InputOTPGroup>
+</InputOTP>`,
+  },
+  {
+    id: "controlled",
+    title: "Controlled",
+    render: ControlledExample,
+    code: `import {useState} from "react";
+
+function ControlledCode() {
+  const [value, setValue] = useState("");
+
+  return (
+    <div>
+      <InputOTP maxLength={6} value={value} onChange={setValue} aria-label="Controlled verification code">
+        <InputOTPGroup>
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+          <InputOTPSlot index={2} />
+        </InputOTPGroup>
+        <InputOTPSeparator />
+        <InputOTPGroup>
+          <InputOTPSlot index={3} />
+          <InputOTPSlot index={4} />
+          <InputOTPSlot index={5} />
+        </InputOTPGroup>
+      </InputOTP>
+      <p>{value ? "Value: " + value : "Type a 6-digit code…"}</p>
+      {value.length === 6 ? <p>Complete!</p> : null}
+    </div>
+  );
+}`,
+  },
 ];

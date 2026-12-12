@@ -164,7 +164,7 @@ export const examples: Example[] = [
   {
     id: "error",
     title: "Error",
-    description: "error replaces the description and marks the trigger invalid.",
+    description: "Tab to the trigger and open the list. The red border stays visible while the message replaces the description.",
     render: ErrorExample,
     code: `<Select label="Favourite fruit" error="Please make a selection.">
   <SelectTrigger>
@@ -175,5 +175,11 @@ export const examples: Example[] = [
   },
   {id: "disabled", title: "Disabled", render: DisabledExample},
   {id: "grouped", title: "Grouped options", render: GroupedExample},
-  {id: "disabled-option", title: "Disabled option", render: DisabledOptionExample},
+  {
+    id: "disabled-option",
+    title: "Disabled option",
+    description:
+      "Tab to Plan and press Arrow Down to open the list. Press Arrow Up to outline Free while the checkmark stays on Pro. Press Escape to keep Pro selected.",
+    render: DisabledOptionExample,
+  },
 ];

@@ -64,7 +64,7 @@ describe("RadioGroup", () => {
       </RadioGroup>
     );
     const cls = screen.getByTestId("a").className;
-    expect(cls).toContain("border-rixl-border");
+    expect(cls).toContain("border-rixl-control-border");
     expect(cls).toContain("text-rixl-primary");
     expect(cls).toContain("rounded-full");
     expect(cls).toContain("size-4");
@@ -77,7 +77,7 @@ describe("RadioGroup", () => {
       </RadioGroup>
     );
     const cls = screen.getByTestId("a").className;
-    expect(cls).toContain("focus-visible:border-rixl-ring");
+    expect(cls).toContain("focus-visible:outline-2");
     expect(cls).toContain("aria-invalid:border-rixl-danger");
   });
 
@@ -88,7 +88,7 @@ describe("RadioGroup", () => {
       </RadioGroup>
     );
     const cls = screen.getByTestId("a").className;
-    expect(cls).toContain("data-unchecked:not-data-disabled:hover:border-rixl-border-strong");
+    expect(cls).toContain("data-unchecked:not-data-disabled:hover:border-rixl-fg-muted");
     expect(cls).toContain("data-checked:border-rixl-primary");
     expect(cls).toContain("active:scale-[var(--rixl-press-scale)]");
     expect(cls).toContain("motion-reduce:active:scale-100");

@@ -1,14 +1,8 @@
-import {describe, it, expect, afterEach, vi} from "vitest";
+import {describe, it, expect, afterEach} from "vitest";
 import {page, userEvent} from "vitest/browser";
 import {render, cleanup} from "@testing-library/react";
 import {axeViolations} from "../../../../test/a11y";
 import {InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput} from "../input-group";
-
-function boxShadowOf(testId: string): string {
-  const el = document.querySelector(`[data-testid="${testId}"]`);
-  if (!el) throw new Error(`missing #${testId}`);
-  return getComputedStyle(el).boxShadow;
-}
 
 function borderColorOf(testId: string): string {
   const el = document.querySelector(`[data-testid="${testId}"]`);
@@ -32,16 +26,14 @@ describe("InputGroup Browser Mode", () => {
       </div>
     );
 
-    expect(boxShadowOf("group")).not.toContain("3px");
-
-    // Keyboard focus lands on the input: the group wears the 3px ring.
-    // The ring shadow transitions in, so poll until it settles —
-    // Chromium reports the spread as 2.99999px once finished.
+    const group = getComputedStyle(page.getByTestId("group").element());
+    expect(group.outlineStyle).toBe("none");
     await userEvent.tab();
     await expect.element(page.getByPlaceholder("example.com")).toHaveFocus();
-    await vi.waitFor(() => {
-      expect(boxShadowOf("group")).toMatch(/ 3px|2\.99999px/);
-    });
+    expect(group.outlineWidth).toBe("2px");
+    await userEvent.tab();
+    await expect.element(page.getByRole("button", {name: "Go"})).toHaveFocus();
+    expect(group.outlineStyle).toBe("none");
   });
 
   it("turns the group chrome danger when the input is invalid", async () => {

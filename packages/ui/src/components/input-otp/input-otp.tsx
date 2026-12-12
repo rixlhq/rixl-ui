@@ -40,7 +40,7 @@ export const InputOTP = forwardRef<HTMLInputElement, InputOTPProps>(function Inp
     <OTPInput
       ref={ref}
       data-slot="input-otp"
-      containerClassName={cn("flex items-center gap-2 has-disabled:opacity-50", containerClassName)}
+      containerClassName={cn("flex min-w-0 max-w-full items-center gap-1 has-disabled:opacity-50", containerClassName)}
       className={cn("disabled:cursor-not-allowed", className)}
       {...(isControlled
         ? {value, onChange}

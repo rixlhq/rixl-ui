@@ -130,9 +130,12 @@ describe("showcase navigation", () => {
   });
   it("jumps to an example from the compact selector", async () => {
     await page.viewport(768, 900);
+    // The preceding phone layout has no sidebar. Wait for it to take its desktop space before aiming the click.
+    await expect.element(page.getByRole("link", {name: "Patterns", exact: true})).toBeVisible();
     const selector = page.getByRole("combobox", {name: "Jump to example"});
     await selector.click();
     const popup = page.getByRole("listbox");
+    await expect.element(popup).toBeVisible();
     expect(await axeViolations(popup.element())).toEqual([]);
     await page.getByRole("option", {name: "Sizes", exact: true}).click();
     await expect.element(page.getByRole("heading", {name: "Sizes", exact: true})).toBeInViewport();

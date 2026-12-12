@@ -10,6 +10,8 @@ export type SliderSize = "sm" | "base";
 export type SliderProps<Value extends SliderValue = SliderValue> = Omit<SliderPrimitive.Root.Props<Value>, "children"> & {
   /** Shows above the track and names every thumb that `getAriaLabel` does not. */
   label?: ReactNode;
+  /** Shows the current value or range using `format` and `locale`. @default false */
+  showValue?: boolean;
   /** @default "base" */
   size?: SliderSize;
   /** Names each thumb. Use it with no visible `label`, or to tell the thumbs of a range apart. */
@@ -51,7 +53,7 @@ function SliderThumbs({count, getAriaLabel, className}: SliderThumbsProps) {
         "transition-[border-color,box-shadow,scale] duration-(--rixl-motion-fast) ease-out",
         "hover:border-rixl-border-strong",
         "focus-within:border-rixl-ring focus-within:ring-rixl-ring/50 focus-within:ring-[3px] focus-visible:outline-none",
-        "data-dragging:border-rixl-ring data-dragging:scale-[var(--rixl-press-scale)] motion-reduce:data-dragging:scale-100 data-disabled:pointer-events-none data-disabled:opacity-50",
+        "data-dragging:border-rixl-ring data-dragging:scale-[var(--rixl-press-scale)] motion-reduce:data-dragging:scale-100 data-disabled:pointer-events-none",
         className
       )}
     />
@@ -70,6 +72,7 @@ function SliderBody({size, thumbCount, getAriaLabel}: SliderBodyProps) {
         "relative flex grow touch-none items-center select-none",
         "data-[orientation=horizontal]:w-full",
         "data-[orientation=vertical]:h-full data-[orientation=vertical]:flex-col",
+        "data-disabled:opacity-50",
         sizeClasses.control
       )}
     >
@@ -107,7 +110,7 @@ function SliderBody({size, thumbCount, getAriaLabel}: SliderBodyProps) {
  * press-in `scale` while dragging, which is off under reduced motion.
  */
 function SliderBase<Value extends SliderValue>(
-  {label, size = "base", getAriaLabel, className, orientation = "horizontal", ...props}: SliderProps<Value>,
+  {label, showValue = false, size = "base", getAriaLabel, className, orientation = "horizontal", ...props}: SliderProps<Value>,
   ref: ForwardedRef<HTMLDivElement>
 ) {
   useWarnMissingName(!label && !getAriaLabel && !props["aria-labelledby"], {
@@ -115,6 +118,11 @@ function SliderBase<Value extends SliderValue>(
     subject: "The slider thumb",
     fix: "Set label, getAriaLabel or aria-labelledby: <Slider label='Volume' />.",
   });
+  const visibleLabel = label ? (
+    <SliderPrimitive.Label data-slot="slider-label" className="text-rixl-fg text-sm font-medium data-disabled:text-rixl-fg-muted">
+      {label}
+    </SliderPrimitive.Label>
+  ) : null;
   return (
     <SliderPrimitive.Root
       ref={ref}
@@ -123,16 +131,19 @@ function SliderBase<Value extends SliderValue>(
       className={cn(
         "relative flex w-full touch-none flex-col gap-2 select-none",
         "data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:w-auto data-[orientation=vertical]:items-center",
-        "data-disabled:pointer-events-none data-disabled:opacity-50",
+        "data-disabled:pointer-events-none",
         className
       )}
       {...props}
     >
-      {label ? (
-        <SliderPrimitive.Label data-slot="slider-label" className="text-rixl-fg text-sm font-medium">
-          {label}
-        </SliderPrimitive.Label>
-      ) : null}
+      {showValue ? (
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          {visibleLabel}
+          <SliderPrimitive.Value data-slot="slider-value" className="text-rixl-fg-muted ms-auto text-end text-sm tabular-nums" />
+        </div>
+      ) : (
+        visibleLabel
+      )}
       <SliderBody size={size} thumbCount={countThumbs(props.value ?? props.defaultValue)} getAriaLabel={getAriaLabel} />
     </SliderPrimitive.Root>
   );

@@ -211,6 +211,38 @@ Tokens live in `src/styles/preset.css`. Two layers:
    drawer curve are read as `duration-(--rixl-motion-fast)` and
    `ease-(--rixl-ease-drawer)`.
 
+### Field appearance
+
+Input, InputArea, InputGroup, SelectTrigger and InputOTP slots use
+`--rixl-control-border` at rest and `--rixl-control-shadow` for a shallow
+inset edge. The keyboard outline uses `--rixl-focus-ring`. It sits outside
+the field and inside the active code slot. The danger border stays visible
+when focus moves.
+
+Unchecked Checkbox and RadioGroupItem borders and the off Switch track
+also use `--rixl-control-border` at rest. Their keyboard outlines use
+`--rixl-focus-ring` and sit outside the control, so the border, fill and
+selection indicator stay visible.
+
+Disabled Checkbox, RadioGroupItem, Switch and Slider labels use
+`--rixl-fg-muted`. Only the controls are dimmed, including the Slider
+track and thumbs.
+
+Override the boundary, focus and shadow tokens on a form to customize
+its controls. Check control boundaries and focus outlines against the
+surrounding page or card in both themes for at least 3:1 contrast.
+Check disabled labels for at least 4.5:1 if you override `--rixl-fg-muted`.
+
+```css
+.preferences {
+  --rixl-control-border: var(--rixl-fg-muted);
+  --rixl-focus-ring: var(--rixl-primary);
+  --rixl-control-shadow: 0 0 transparent;
+}
+```
+
+### Theme overrides
+
 Consumers override any token by redeclaring the variable:
 
 ```css

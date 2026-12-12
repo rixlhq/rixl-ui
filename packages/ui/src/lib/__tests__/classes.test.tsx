@@ -66,29 +66,8 @@ describe("focusRing", () => {
   });
 
   it.each([
-    ["Checkbox", () => <Checkbox data-testid="el" />],
-    [
-      "RadioGroupItem",
-      () => (
-        <RadioGroup>
-          <RadioGroupItem value="a" data-testid="el" />
-        </RadioGroup>
-      ),
-    ],
-    ["Switch", () => <Switch data-testid="el" />],
     ["Badge", () => <Badge data-testid="el">New</Badge>],
     ["Button", () => <Button data-testid="el">Save</Button>],
-    ["Input", () => <Input aria-label="Name" data-testid="el" />],
-    [
-      "SelectTrigger",
-      () => (
-        <Select>
-          <SelectTrigger aria-label="Fruit" data-testid="el">
-            <SelectValue />
-          </SelectTrigger>
-        </Select>
-      ),
-    ],
     [
       "CollapsibleDefaultTrigger",
       () => (
@@ -125,16 +104,6 @@ describe("pressFeedback", () => {
     ["RadioGroupItem", radio],
     ["Switch", () => <Switch data-testid="el" />],
     ["Button", () => <Button data-testid="el">Save</Button>],
-    [
-      "SelectTrigger",
-      () => (
-        <Select>
-          <SelectTrigger aria-label="Fruit" data-testid="el">
-            <SelectValue />
-          </SelectTrigger>
-        </Select>
-      ),
-    ],
     [
       "TabsTrigger",
       () => (
@@ -213,7 +182,6 @@ describe("invalidRing", () => {
     ["Checkbox", () => <Checkbox data-testid="el" />],
     ["RadioGroupItem", radio],
     ["Button", () => <Button data-testid="el">Save</Button>],
-    ["Input", () => <Input aria-label="Name" data-testid="el" />],
   ])("%s carries it", (_name, ui) => {
     render(ui());
     expect(hasEvery(screen.getByTestId("el"), invalidRing)).toBe(true);
@@ -225,15 +193,18 @@ describe("toggleControl", () => {
     expect(tokens(toggleControl)).toEqual(
       expect.arrayContaining([
         "border",
-        "border-rixl-border",
+        "border-rixl-control-border",
         "shadow-xs",
-        "outline-none",
+        "motion-reduce:transition-none",
+        "transition-[scale,border-color,background-color]",
         "touch-manipulation",
         "data-disabled:cursor-not-allowed",
         "data-disabled:opacity-50",
         "data-disabled:active:scale-100",
         ...tokens(pressFeedback),
-        ...tokens(focusRing),
+        "focus-visible:outline-2",
+        "focus-visible:outline-offset-2",
+        "focus-visible:outline-rixl-focus-ring",
       ])
     );
   });
@@ -246,7 +217,7 @@ describe("toggleControl", () => {
     render(ui());
     const element = screen.getByTestId("el");
     // Switch sets its own transparent border, which replaces the base border colour.
-    const base = tokens(toggleControl).filter((token) => token !== "border-rixl-border");
+    const base = tokens(toggleControl).filter((token) => token !== "border-rixl-control-border");
     expect(hasEvery(element, base.join(" "))).toBe(true);
   });
 });
@@ -365,11 +336,15 @@ describe("popupSurface", () => {
 });
 
 describe("menuItem", () => {
-  it("highlights on data-highlighted and dims when disabled", () => {
+  it("draws an inset focus cue on data-highlighted and dims when disabled", () => {
     expect(tokens(menuItem)).toEqual(
       expect.arrayContaining([
         "data-highlighted:bg-rixl-surface-muted",
         "data-highlighted:text-rixl-fg",
+        "data-highlighted:outline-2",
+        "data-highlighted:-outline-offset-2",
+        "data-highlighted:outline-solid",
+        "data-highlighted:outline-rixl-focus-ring",
         "data-disabled:pointer-events-none",
         "data-disabled:opacity-50",
       ])

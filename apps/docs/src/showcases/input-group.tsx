@@ -7,7 +7,7 @@ export const path = "input-group";
 export const title = "Input Group";
 export const description = "Combine a text input with a prefix, suffix, or action.";
 export const notes =
-  "The only place for icons, text addons and buttons around an input. The group wears the input chrome — border, shadow, 3px focus ring — while InputGroupInput renders borderless. Pass label, description, error and required to the group for the same built-in field as Input; InputGroupAddon align puts an addon before or after the input. (optional) shows only when required is explicitly false. labels takes optional, the field chrome copy; it beats RixlLocaleProvider (@rixl/ui/locale), then English.";
+  "InputGroup draws the border, inset shadow and focus outline around the field. InputGroupInput stays borderless. A button inside the group has its own focus indicator. Pass label, description, error and required to the group as you would to Input. Use align on InputGroupAddon to place it before or after the input. Set required to false to show (optional). The optional text in labels takes precedence over RixlLocaleProvider (@rixl/ui/locale) and the English default.";
 
 export function Showcase() {
   return (
@@ -196,7 +196,7 @@ export const examples: Example[] = [
   {
     id: "invalid",
     title: "Invalid",
-    description: "An aria-invalid input turns the whole group chrome danger.",
+    description: "The red border surrounds the group. Tab into the input to see a separate focus outline.",
     render: InvalidExample,
     code: `<InputGroup>
   <InputGroupAddon>https://</InputGroupAddon>

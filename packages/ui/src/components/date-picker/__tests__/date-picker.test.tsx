@@ -261,7 +261,7 @@ describe("DatePicker", () => {
 
   it("forwards react-day-picker props it has no wrapper for", () => {
     render(<DatePicker mode="single" defaultMonth={JUNE_2026} weekStartsOn={1} />);
-    expect(document.querySelector("[data-slot='calendar'] .rdp-weekday")).toHaveTextContent(/^Mo/);
+    expect(document.querySelector("[data-slot='calendar'] .rdp-weekday")?.textContent).toMatch(/^Mo/);
   });
 
   it("rejects the removed value and onSelect props and an omitted mode", () => {

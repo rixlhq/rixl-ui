@@ -1,4 +1,5 @@
 import * as React from "react";
+import {useDirection} from "@base-ui/react/direction-provider";
 import {DayPicker, getDefaultClassNames} from "react-day-picker";
 import {cn} from "../../lib/cn";
 import {datePickerSurface} from "./date-picker-surface-class-names";
@@ -20,11 +21,14 @@ const DatePickerGrid = React.forwardRef<HTMLDivElement, DatePickerGridProps>(
       captionLayout = "label",
       labels,
       components,
+      styles,
       ...props
     },
     ref
   ) => {
     const defaultClassNames = getDefaultClassNames();
+    const direction = useDirection();
+    const monthCount: React.CSSProperties & {"--month-count": number} = {"--month-count": numberOfMonths};
 
     return (
       <DatePickerRootContext.Provider value={ref}>
@@ -32,9 +36,15 @@ const DatePickerGrid = React.forwardRef<HTMLDivElement, DatePickerGridProps>(
           numberOfMonths={numberOfMonths}
           showOutsideDays={showOutsideDays}
           animate
-          className={cn("group/calendar [--cell-size:--spacing(9)]", datePickerSurface, className)}
+          dir={direction === "rtl" ? direction : undefined}
+          className={cn(
+            "group/calendar [--cell-size:--spacing(9)] [--month-width:calc(var(--cell-size)*7)] data-week-numbers:[--month-width:calc(var(--cell-size)*8)]",
+            datePickerSurface,
+            className
+          )}
           captionLayout={captionLayout}
           labels={{...datePickerLabels, ...labels}}
+          styles={{...styles, months: {...monthCount, ...styles?.months}}}
           classNames={{
             ...captionClassNames(defaultClassNames, captionLayout),
             ...gridClassNames(defaultClassNames),

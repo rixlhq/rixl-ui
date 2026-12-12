@@ -54,6 +54,17 @@ describe("Pagination composition", () => {
     expect(setPage).not.toHaveBeenCalled();
   });
 
+  it("allows IME confirmation before committing the page", () => {
+    const setPage = vi.fn();
+    render(<Pagination page={2} setPage={setPage} perPage={10} totalCount={50} />);
+    const input = screen.getByRole("textbox");
+    fireEvent.change(input, {target: {value: "4"}});
+    fireEvent.keyDown(input, {key: "Enter", isComposing: true});
+    expect(setPage).not.toHaveBeenCalled();
+    fireEvent.keyDown(input, {key: "Enter"});
+    expect(setPage).toHaveBeenCalledWith(4);
+  });
+
   it("commits a page draft on blur", () => {
     const setPage = vi.fn();
     render(
@@ -67,6 +78,17 @@ describe("Pagination composition", () => {
     expect(setPage).toHaveBeenCalledWith(4);
   });
 
+  it("keeps the selector beside a tabular page count and merges controls overrides", () => {
+    render(
+      <Pagination page={2} setPage={() => {}} perPage={10} totalCount={73}>
+        <PaginationControls className="rounded-full" />
+      </Pagination>
+    );
+    const controls = screen.getByRole("textbox").closest('[data-slot="pagination-controls"]');
+    expect(controls).toHaveClass("flex", "rounded-full", "tabular-nums");
+    expect(controls).toHaveTextContent("/ 8");
+  });
+
   it("renders the page input as an Input with its surface, slot and a default width a consumer can replace", () => {
     render(
       <Pagination page={2} setPage={() => {}} perPage={10} totalCount={50}>
@@ -76,7 +98,7 @@ describe("Pagination composition", () => {
     );
     const input = screen.getByRole("textbox", {name: "Go to page"});
     expect(input).toHaveAttribute("data-slot", "pagination-page-input");
-    expect(input).toHaveClass("border-rixl-border", "hover:border-rixl-border-strong", "h-9", "w-16");
+    expect(input).toHaveClass("border", "border-rixl-control-border", "h-11", "text-center", "tabular-nums", "w-16");
     expect(screen.getByRole("textbox", {name: "Wide"})).toHaveClass("w-40");
     expect(screen.getByRole("textbox", {name: "Wide"})).not.toHaveClass("w-16");
   });
@@ -99,6 +121,6 @@ describe("Pagination composition", () => {
     expect(input).toHaveValue("1");
     fireEvent.change(input, {target: {value: "3"}});
     fireEvent.keyDown(input, {key: "Enter"});
-    expect(setPage).not.toHaveBeenCalledWith(0);
+    expect(setPage).not.toHaveBeenCalled();
   });
 });

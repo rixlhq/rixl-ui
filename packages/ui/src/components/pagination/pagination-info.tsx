@@ -25,7 +25,7 @@ export const PaginationInfo = forwardRef<HTMLSpanElement, PaginationInfoProps>((
       data-slot="pagination-info"
       aria-live="polite"
       aria-atomic="true"
-      className={cn("mx-2 text-sm font-medium text-rixl-fg", className)}
+      className={cn("text-center text-sm tabular-nums wrap-anywhere text-rixl-fg-muted", className)}
       {...props}
     >
       {content}

@@ -36,12 +36,12 @@ describe("Switch with a label", () => {
     expect(container.querySelector("label")).toBeNull();
   });
 
-  it("dims the label text and the pointer when disabled", () => {
+  it("mutes the label and changes the cursor when disabled", () => {
     render(<Switch label="Accept" disabled />);
     const label = screen.getByText("Accept").closest("label")!;
     expect(label).toHaveAttribute("data-disabled");
     expect(label.className).toContain("data-disabled:cursor-not-allowed");
-    expect(screen.getByText("Accept").className).toContain("group-data-disabled:opacity-50");
+    expect(screen.getByText("Accept").className).toContain("group-data-disabled:text-rixl-fg-muted");
   });
 });
 

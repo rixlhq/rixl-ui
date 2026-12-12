@@ -29,7 +29,7 @@ const variantClasses = {
   ),
   secondary: cn("bg-rixl-secondary text-rixl-secondary-fg hover:bg-rixl-secondary-hover active:bg-rixl-secondary-active", pressShadow),
   "secondary-destructive": cn(
-    "bg-rixl-secondary text-rixl-danger hover:bg-rixl-secondary-hover active:bg-rixl-secondary-active focus-visible:ring-rixl-danger/20",
+    "bg-rixl-secondary text-rixl-danger-on-secondary hover:bg-rixl-secondary-hover active:bg-rixl-secondary-active focus-visible:ring-rixl-danger/20",
     pressShadow
   ),
   ghost: "hover:bg-rixl-surface-muted hover:text-rixl-fg active:bg-rixl-secondary-active",
@@ -43,13 +43,16 @@ const buttonVariants = cva(
     "outline-none",
     focusRing,
     invalidRing,
-    pressable
+    pressable,
+    // Positioners measure the trigger during activation. Keep the anchor still while its colour and shadow change.
+    "data-[slot=popover-trigger]:active:scale-100 data-[slot=dropdown-menu-trigger]:active:scale-100"
   ),
   {
     variants: {
       variant: variantClasses,
       size: {
-        xs: "h-7 gap-1 px-2.5 text-xs has-[>svg]:px-2 [&_svg:not([class*='size-'])]:size-3.5",
+        // Reserve the same leading slot for a plain SVG, a size-4 icon and its loading spinner.
+        xs: "h-7 gap-1 px-2.5 text-xs has-[>svg]:px-2 [&>svg:first-child]:basis-3.5 [&_svg:not([class*='size-'])]:size-3.5",
         sm: "h-8 gap-1.5 px-3 has-[>svg]:px-2.5",
         base: "h-9 px-4 py-2 has-[>svg]:px-3",
         // Wider surface, shallower press: same ratio reads as more travel.
@@ -104,7 +107,7 @@ function renderIcon(icon: ButtonIcon): ReactNode {
 }
 
 function ButtonSpinner() {
-  return <LoaderCircle data-slot="button-spinner" strokeWidth={2.5} className="size-4 animate-spin motion-reduce:animate-none" />;
+  return <LoaderCircle data-slot="button-spinner" strokeWidth={2.5} className="animate-spin motion-reduce:animate-none" />;
 }
 
 /** A disabled button takes no pointer events, so its tooltip hangs off a wrapper that does. */
@@ -121,27 +124,58 @@ function titleAsName(title: ReactNode, children: ReactNode, labelledBy: string |
   return isText && !labelledBy && Children.toArray(children).length === 0 ? String(title) : undefined;
 }
 
+// Preserve direct flex children and icon-dependent padding. Text fill can disappear
+// independently of currentColor, which still paints the spinner stroke.
+const loadingOverlay = "relative [-webkit-text-fill-color:transparent] [&>:not([data-slot=button-overlay])]:opacity-0";
+
+function buttonContent(icon: ButtonIcon, children: ReactNode, loading?: boolean) {
+  if (loading && !icon) {
+    return (
+      <>
+        {children}
+        <span data-slot="button-overlay" className="absolute inset-0 grid place-items-center">
+          <ButtonSpinner />
+        </span>
+      </>
+    );
+  }
+  return (
+    <>
+      {loading ? <ButtonSpinner /> : renderIcon(icon)}
+      {children}
+    </>
+  );
+}
+
+function nativeElement(render: ButtonProps["render"]) {
+  return !isValidElement(render) || render.type === "button";
+}
+
+function filledAttribute(variant: ButtonVariant) {
+  return variant === "outline" || variant === "ghost" ? undefined : "";
+}
+
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({className, variant, size, shape, icon, loading, title, disabled, nativeButton, render, children, ...props}, ref) => {
     // When rendered as a non-<button> element (e.g. render={<Link/>}), tell Base UI so it drops native button semantics.
-    const isNativeButton = nativeButton ?? (isValidElement(render) ? render.type === "button" : true);
+    const isNativeButton = nativeButton ?? nativeElement(render);
     // Falling back to `primary` keeps a bare <Button> styled.
     const resolved: ButtonVariant = variant ?? "primary";
     const button = (
       <ButtonPrimitive
         ref={ref}
         data-slot="button"
+        data-button-filled={filledAttribute(resolved)}
         data-loading={loading || undefined}
         aria-busy={loading || undefined}
         disabled={disabled || loading}
         nativeButton={isNativeButton}
         render={render}
-        className={cn(buttonVariants({variant: resolved, size, shape, className}))}
+        className={cn(buttonVariants({variant: resolved, size, shape}), loading && !icon && loadingOverlay, className)}
         aria-label={titleAsName(title, children, props["aria-labelledby"])}
         {...props}
       >
-        {loading ? <ButtonSpinner /> : renderIcon(icon)}
-        {children}
+        {buttonContent(icon, children, loading)}
       </ButtonPrimitive>
     );
     if (!title) return button;

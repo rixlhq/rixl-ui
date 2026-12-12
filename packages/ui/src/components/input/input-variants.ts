@@ -1,20 +1,19 @@
 import {cva} from "class-variance-authority";
 import {cn} from "../../lib/cn";
-import {focusRing, invalidRing} from "../../lib/classes";
 
 /**
- * Border, hover, focus, disabled and invalid states shared by every bordered form control (Input, InputArea, the Select trigger, OTP slots).
+ * Border, hover, focus, disabled and invalid states shared by every bordered form control (Input, InputArea, InputGroup, the Select trigger, OTP slots).
  * The read-only look is not here: `read-only:` is `:read-only`, which matches buttons and divs too.
  */
 export const controlSurface = cn(
   "placeholder:text-rixl-fg-muted selection:bg-rixl-primary selection:text-rixl-primary-fg",
-  "border-rixl-border flex w-full min-w-0 rounded-md border bg-transparent shadow-xs outline-none",
-  "transition-[color,box-shadow,border-color] duration-(--rixl-motion-fast) ease-out",
-  "hover:border-rixl-border-strong",
+  "border-rixl-control-border flex w-full min-w-0 rounded-md border bg-transparent shadow-(--rixl-control-shadow)",
+  "transition-[border-color] duration-(--rixl-motion-fast) ease-out motion-reduce:transition-none",
+  "hover:border-rixl-fg-muted",
   "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
-  focusRing,
-  invalidRing,
-  "aria-invalid:ring-[3px] aria-invalid:bg-rixl-danger/10 aria-invalid:hover:border-rixl-danger"
+  // Focus lands immediately, even while the border is changing or showing an error.
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rixl-focus-ring",
+  "aria-invalid:border-rixl-danger aria-invalid:hover:border-rixl-danger"
 );
 
 /** Height, padding and text size of single-line controls; Input and the Select trigger share them. */
@@ -26,7 +25,7 @@ export const controlSizes = {
 } as const;
 
 /** The muted background and default cursor of a text field the user can read but not edit. */
-const readOnlyTextField = "read-only:bg-rixl-surface-muted read-only:cursor-default read-only:hover:border-rixl-border";
+const readOnlyTextField = "read-only:bg-rixl-surface-muted read-only:cursor-default read-only:hover:border-rixl-control-border";
 
 export const inputVariants = cva(
   cn(

@@ -1,4 +1,4 @@
-import {forwardRef, type KeyboardEvent} from "react";
+import {forwardRef, useRef, type KeyboardEvent} from "react";
 import {cn} from "../../lib/cn";
 import {Input, type InputProps} from "../input";
 import {usePaginationContext} from "./use-pagination-context";
@@ -6,10 +6,10 @@ import {usePageDraft} from "./use-page-draft";
 
 export type PaginationPageInputProps = InputProps;
 
-function parseStrictPage(draft: string): number | null {
+function parsePage(draft: string, totalPages?: number): number | null {
   const trimmed = draft.trim();
-  if (!/^\d+$/.test(trimmed)) return null;
-  return Number(trimmed);
+  if (totalPages === undefined || !/^\d+$/.test(trimmed)) return null;
+  return Math.min(Math.max(1, Number(trimmed)), totalPages);
 }
 
 /** Strict integer page entry with invalid-draft recovery. */
@@ -17,22 +17,28 @@ export const PaginationPageInput = forwardRef<HTMLInputElement, PaginationPageIn
   ({onChange, onBlur, onKeyDown, className, ...props}, ref) => {
     const {page, totalPages, setPage} = usePaginationContext();
     const {value, setDraft, resetDraft} = usePageDraft(page);
+    const edited = useRef(false);
 
     const commit = (raw: string) => {
-      const parsed = parseStrictPage(raw);
-      if (parsed === null || totalPages === undefined) {
-        resetDraft();
-        return;
-      }
-      const target = Math.min(Math.max(1, parsed), totalPages);
+      // A controlled parent may still be fetching the requested page when focus leaves.
+      if (!edited.current) return;
+      edited.current = false;
+      const target = parsePage(raw, totalPages);
+      if (target === null) return resetDraft();
       setDraft(String(target));
-      setPage(target);
+      if (target !== page) setPage(target);
     };
 
     const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-      if (event.key === "Enter") commit((event.target as HTMLInputElement).value);
-      else if (event.key === "Escape") resetDraft();
       onKeyDown?.(event);
+      if (event.defaultPrevented || event.nativeEvent.isComposing) return;
+      if (event.key === "Enter") {
+        event.preventDefault();
+        commit(event.currentTarget.value);
+      } else if (event.key === "Escape") {
+        edited.current = false;
+        resetDraft();
+      }
     };
 
     return (
@@ -40,9 +46,10 @@ export const PaginationPageInput = forwardRef<HTMLInputElement, PaginationPageIn
         ref={ref}
         data-slot="pagination-page-input"
         inputMode="numeric"
-        className={cn("w-16", className)}
+        className={cn("h-11 w-16 min-w-11 bg-rixl-surface px-1 text-center font-medium tabular-nums", className)}
         value={value}
         onChange={(event) => {
+          edited.current = true;
           setDraft(event.target.value);
           onChange?.(event);
         }}

@@ -20,9 +20,14 @@ export function showcasePage(showcase: Showcase): Page {
   return {pathname: `/${showcase.path}`, title: `${showcase.title} · ${SITE_NAME}`, description: showcase.description ?? HOME_DESCRIPTION};
 }
 
-/** Every page in the sitemap: the overview and one per showcase. */
+export const patternsPage: Page = {
+  pathname: "/patterns",
+  title: "Patterns · Rixl UI",
+  description: "Interactive examples of forms, preferences, dialogs and data views built with Rixl UI.",
+};
+
 export function sitePages(showcases: Showcase[]): Page[] {
-  return [homePage(), ...showcases.map(showcasePage)];
+  return [homePage(), patternsPage, ...showcases.map(showcasePage)];
 }
 
 /** A route's `head()`: title, description, canonical URL and Open Graph tags. */

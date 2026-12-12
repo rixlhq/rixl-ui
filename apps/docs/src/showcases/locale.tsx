@@ -1,3 +1,4 @@
+import {useState} from "react";
 import {Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage} from "@rixl/ui/breadcrumb";
 import {CopyBlock} from "@rixl/ui/copy-block";
 import {Input} from "@rixl/ui/input";
@@ -69,10 +70,11 @@ function toLocale(value: ControlValue | undefined): Locale {
 }
 
 function Demo({locale}: {locale: Locale}) {
+  const [page, setPage] = useState(2);
   return (
     <RixlLocaleProvider translations={toRixlTranslations(messages[locale])}>
       <div className="flex w-full max-w-md flex-col gap-4">
-        <CopyBlock title="Token" text="sk_live_51H3xQ9kP2e0R8m" />
+        <CopyBlock title="Token" text="example_api_key_12345678" />
         <Input label="Display name" required={false} placeholder="Ada" />
         <Breadcrumb>
           <BreadcrumbList>
@@ -81,14 +83,22 @@ function Demo({locale}: {locale: Locale}) {
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
-        <Pagination page={2} setPage={() => {}} perPage={10} totalCount={80} />
+        <Pagination page={page} setPage={setPage} perPage={10} totalCount={80} className="justify-center" />
       </div>
     </RixlLocaleProvider>
   );
 }
 
 export function Showcase() {
-  return <Demo locale="de" />;
+  const [page, setPage] = useState(2);
+  return (
+    <RixlLocaleProvider translations={toRixlTranslations(messages.de)}>
+      <div className="flex w-full max-w-sm flex-col gap-3 sm:gap-6">
+        <Input label="Anzeigename" required={false} placeholder="Ada" />
+        <Pagination page={page} setPage={setPage} perPage={10} totalCount={80} className="justify-center" />
+      </div>
+    </RixlLocaleProvider>
+  );
 }
 
 function SwitchExample({state}: {state: Record<string, ControlValue>}) {
@@ -99,7 +109,7 @@ function InstanceExample() {
   return (
     <RixlLocaleProvider translations={toRixlTranslations(messages.de)}>
       <Group label="Provider: German; these instances: labels">
-        <CopyBlock title="Token" text="sk_live_51H3xQ9kP2e0R8m" labels={{copied: "Fertig!"}} className="w-full max-w-md" />
+        <CopyBlock title="Token" text="example_api_key_12345678" labels={{copied: "Fertig!"}} className="w-full max-w-md" />
         <Input label="Display name" required={false} labels={{optional: "(wenn du magst)"}} className="w-full max-w-md" />
         <Breadcrumb aria-label="Pfad">
           <BreadcrumbList>

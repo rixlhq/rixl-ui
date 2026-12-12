@@ -5,7 +5,7 @@ import {forwardRef, memo} from "react";
 import {Button, buttonVariants} from "../button";
 
 const PlusIcon = () => <svg data-testid="icon" />;
-const RefPlusIcon = forwardRef<SVGSVGElement>((_props, ref) => <svg ref={ref} data-testid="icon" />);
+const RefPlusIcon = forwardRef<SVGSVGElement, {className?: string}>((props, ref) => <svg {...props} ref={ref} data-testid="icon" />);
 RefPlusIcon.displayName = "RefPlusIcon";
 const MemoPlusIcon = memo(PlusIcon);
 
@@ -39,7 +39,7 @@ describe("Button", () => {
   it("styles secondary-destructive as danger text on the secondary surface", () => {
     render(<Button variant="secondary-destructive">Remove</Button>);
     const cls = screen.getByRole("button").className;
-    expect(cls).toContain("text-rixl-danger");
+    expect(cls).toContain("text-rixl-danger-on-secondary");
     expect(cls).toContain("bg-rixl-secondary");
     expect(cls).not.toContain("bg-rixl-danger");
   });
@@ -293,7 +293,8 @@ describe("Button", () => {
   });
 
   it("does not restyle for the native color attribute", () => {
-    render(<Button color="destructive">Delete</Button>);
+    render(<Button render={<button type="button" color="destructive" />}>Delete</Button>);
+    expect(screen.getByRole("button")).toHaveAttribute("color", "destructive");
     expect(screen.getByRole("button").className).not.toContain("bg-rixl-danger");
   });
 
@@ -314,7 +315,8 @@ describe("[property] Button class resolution", () => {
   it("a native color attribute never changes the classes", {timeout: 10000}, () => {
     fc.assert(
       fc.property(fc.constantFrom(...variants), fc.string(), (variant, color) => {
-        expect(classOf(<Button variant={variant} color={color} />)).toBe(classOf(<Button variant={variant} />));
+        const nativeProps = {type: "button", color} as const;
+        expect(classOf(<Button variant={variant} {...nativeProps} />)).toBe(classOf(<Button variant={variant} />));
       }),
       {numRuns: 30}
     );
