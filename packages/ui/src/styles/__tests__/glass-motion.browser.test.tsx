@@ -33,8 +33,10 @@ it("steers Glow from either edge and keeps the nested action clickable", async (
   const {frame, play, click, clips} = scene();
   await userEvent.hover(clips);
   const rim = getComputedStyle(frame, "::after");
-  const idle = rim.maskPosition;
   expect(getComputedStyle(frame).animationName).toBe("none");
+  // The pointer can start over the frame. Wait for its exit transition before sampling the vertical rim.
+  await Promise.all(frame.getAnimations({subtree: true}).map((animation) => animation.finished));
+  const idle = rim.maskPosition;
   await userEvent.hover(frame, {position: {x: 240, y: 64}});
   await expect.poll(() => rim.maskPosition).not.toBe(idle);
   await expect.poll(() => getComputedStyle(frame).animationPlayState).toBe("paused, paused");
