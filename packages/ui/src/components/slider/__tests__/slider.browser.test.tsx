@@ -23,6 +23,7 @@ describe("Slider Browser Mode", () => {
     const slider = page.getByRole("slider");
     await expect.element(slider).toBeVisible();
     await expect.element(slider).toHaveAttribute("aria-valuenow", "30");
+    await expect.element(page.getByRole("status")).not.toBeInTheDocument();
   });
 
   it("steps the value with ArrowRight and restores it with ArrowLeft", async () => {
@@ -40,15 +41,20 @@ describe("Slider Browser Mode", () => {
     await expect.element(slider).toHaveAttribute("aria-valuenow", "30");
   });
 
-  it("scales the thumb while dragging without moving it off the pointer", async () => {
-    render(<TestSlider defaultValue={30} />);
+  it("scales the thumb and updates the readout while dragging", async () => {
+    render(
+      <div className="p-8">
+        <Slider label="Volume" defaultValue={30} showValue />
+      </div>
+    );
 
     const control = document.querySelector<HTMLElement>("[data-slot='slider-control']")!;
     const thumb = document.querySelector<HTMLElement>("[data-slot='slider-thumb']")!;
+    const readout = page.getByRole("status");
+    await expect.element(readout).toHaveTextContent("30");
     const rect = control.getBoundingClientRect();
     const pointerX = rect.left + rect.width * 0.7;
     const pointer = {
-      pointerId: 1,
       pointerType: "mouse",
       button: 0,
       buttons: 1,
@@ -58,13 +64,58 @@ describe("Slider Browser Mode", () => {
     };
     control.dispatchEvent(new PointerEvent("pointerdown", pointer));
     await expect.poll(() => thumb.hasAttribute("data-dragging")).toBe(true);
+    await expect.element(readout).toHaveTextContent("70");
 
     // The transition on `scale` is separate from Base UI's inline `translate`, so the thumb's centre stays under the pointer even mid-transition.
     await expect.poll(() => getComputedStyle(thumb).scale).not.toBe("none");
     const thumbRect = thumb.getBoundingClientRect();
     expect(Math.abs(thumbRect.left + thumbRect.width / 2 - pointerX)).toBeLessThan(1);
 
-    document.dispatchEvent(new PointerEvent("pointerup", {...pointer, buttons: 0}));
+    const movedPointer = {...pointer, clientX: rect.left + rect.width * 0.8};
+    document.dispatchEvent(new PointerEvent("pointermove", movedPointer));
+    await expect.poll(() => readout.element().textContent).toBe("80");
+
+    document.dispatchEvent(new PointerEvent("pointerup", {...movedPointer, buttons: 0}));
+  });
+
+  it("updates a localized single readout with the keyboard without renaming its thumb", async () => {
+    render(<Slider label="Distance" defaultValue={12.5} step={0.5} locale="de-DE" format={{minimumFractionDigits: 1}} showValue />);
+
+    const slider = page.getByRole("slider", {name: "Distance", exact: true});
+    const readout = page.getByRole("status");
+    await expect.element(readout).toBeVisible();
+    await expect.poll(() => readout.element().textContent).toBe("12,5");
+    await expect.element(readout).toHaveAttribute("aria-live", "off");
+    slider.element().focus();
+    await userEvent.keyboard("{ArrowRight}");
+    await expect.poll(() => readout.element().textContent).toBe("13,0");
+    await expect.element(slider).toHaveAccessibleName("Distance");
+    await expect.element(slider).toHaveAttribute("aria-valuetext", "13,0");
+  });
+
+  it("updates both formatted range endpoints when the controlled value changes", async () => {
+    function Range({value}: {value: readonly number[]}) {
+      return (
+        <Slider
+          label="Distance"
+          value={value}
+          locale="en"
+          format={{style: "unit", unit: "kilometer"}}
+          getAriaLabel={(index) => (index === 0 ? "Minimum distance" : "Maximum distance")}
+          showValue
+        />
+      );
+    }
+
+    const {rerender} = render(<Range value={[10, 70]} />);
+    const readout = page.getByRole("status");
+    await expect.poll(() => readout.element().textContent).toBe("10 km – 70 km");
+    rerender(<Range value={[15, 65]} />);
+    await expect.poll(() => readout.element().textContent).toBe("15 km – 65 km");
+    await expect.element(page.getByRole("slider", {name: "Minimum distance"})).toHaveAttribute("aria-valuetext", "15 km start range");
+    await expect.element(page.getByRole("slider", {name: "Maximum distance"})).toHaveAttribute("aria-valuetext", "65 km end range");
+    await expect.element(page.getByRole("slider", {name: "Minimum distance", exact: true})).toHaveValue("15");
+    await expect.element(page.getByRole("slider", {name: "Maximum distance", exact: true})).toHaveValue("65");
   });
 
   it("names the thumb after the visible label", async () => {
@@ -87,6 +138,7 @@ describe("Slider Browser Mode", () => {
           size="sm"
           defaultValue={[20, 80]}
           getAriaLabel={(index) => (index === 0 ? "Minimum price" : "Maximum price")}
+          showValue
         />
       </div>
     );

@@ -50,8 +50,8 @@ Each numbered section is one owner commit. Start each behaviour change with its 
 
 ## 11. Slider values
 
-- [ ] 11.1 Add optional value display. Verify `slider.browser.test.tsx` — “single and range readouts follow drag, keys and controlled changes without renaming thumbs” including the off default, locale and number formatting.
-- [ ] 11.2 Update the Price example and matching snippet. Verify `number-locale.browser.test.tsx` in `apps/docs/src/__tests__` — “both formatted prices update independently”. Run `vp pack && vpr budget` in the UI package.
+- [x] 11.1 Add optional value display. Verify `slider.browser.test.tsx` — “single and range readouts follow drag, keys and controlled changes without renaming thumbs” including the off default, locale and number formatting. All 37 Slider tests passed. The readout follows Base UI formatting without a second copy of the value. Tested drag, keys, controlled updates, off default and thumb names.
+- [x] 11.2 Update the Price example and matching snippet. Verify `number-locale.browser.test.tsx` in `apps/docs/src/__tests__` — “both formatted prices update independently”. Run `vp pack && vpr budget` in the UI package. Both locale browser tests passed with the Price example using en-US USD for predictable pre-rendering. Package build and budget passed at 52.03 kB JS and 3.42 kB CSS.
 
 ## 12. Profile demo
 
