@@ -68,8 +68,10 @@ function Colors() {
           </TabsList>
         }
       >
-        <Palette mode="light" />
-        <Palette mode="dark" />
+        <div className="grid [&>*]:col-start-1 [&>*]:row-start-1">
+          <Palette mode="light" />
+          <Palette mode="dark" />
+        </div>
         <Usage title="Brand artwork">
           Use Flare for launch pages and campaign art. Keep the pink edge narrow, let vermilion cover half the ribbon and bring amber into
           the highlights.
