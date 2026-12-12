@@ -83,7 +83,14 @@ describe.each(["light", "dark"])("%s field focus", (theme) => {
       }
       await userEvent.tab();
       await expect.element(page.getByRole("button", {name: "Next"})).toHaveFocus();
-      for (const {field} of fields) expect(getComputedStyle(field).outlineStyle).toBe("none");
+      const messages = ["Enter an email.", "Write a message.", "Enter a URL.", "Choose a fruit."];
+      for (const [index, {field, input}] of fields.entries()) {
+        expect(getComputedStyle(field).outlineStyle).toBe("none");
+        const error = input.closest('[data-slot="input-field"]')!.querySelector('[data-slot="input-error"]')!;
+        expect(error).toBeVisible();
+        expect(error).toHaveTextContent(messages[index]);
+        expect(input.getAttribute("aria-describedby")?.split(" ")).toContain(error.id);
+      }
     }
   );
 

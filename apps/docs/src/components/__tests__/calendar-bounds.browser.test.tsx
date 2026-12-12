@@ -71,14 +71,15 @@ describe.each([320, 390, 768, 1280])("calendar previews at %spx", (width) => {
         {name: "Range with Presets", triggerName: "Select dates", count: 2},
       ]) {
         const trigger = page.getByRole("region", {name, exact: true}).getByRole("button", {name: triggerName, exact: true});
-        await checkPopover(trigger, count);
+        await checkPopover(trigger, count, name === "Range with Presets");
       }
     },
     30_000
   );
 });
 
-async function checkPopover(trigger: Locator, monthCount: number): Promise<void> {
+async function checkPopover(trigger: Locator, monthCount: number, hasPresets: boolean): Promise<void> {
+  const button = trigger.element();
   await trigger.click();
   const popup = page.getByRole("dialog");
   const finalMonth = popup.getByRole("grid").last();
@@ -107,7 +108,13 @@ async function checkPopover(trigger: Locator, monthCount: number): Promise<void>
     });
     expect(violations.map((violation) => violation.id)).toEqual([]);
   }
+  if (hasPresets) {
+    const preset = popup.getByRole("button", {name: "Last 7 days", exact: true});
+    await preset.click();
+    await expect.element(preset).toHaveAttribute("data-active", "true");
+    expect(button).not.toHaveTextContent("Select dates");
+  }
   await userEvent.keyboard("{Escape}");
   await expect.element(popup).not.toBeInTheDocument();
-  await expect.element(trigger).toHaveFocus();
+  await expect.poll(() => document.activeElement).toBe(button);
 }

@@ -2,7 +2,7 @@ import {flushSync} from "react-dom";
 import {createRoot} from "react-dom/client";
 import {RouterProvider} from "@tanstack/react-router";
 import {afterEach, beforeEach, expect, it, vi} from "vite-plus/test";
-import {page} from "vite-plus/test/browser";
+import {page, userEvent} from "vite-plus/test/browser";
 import {loadDocsRouter} from "../../__tests__/render-docs";
 import "../../styles.css";
 
@@ -31,7 +31,7 @@ function expectPagerWithinPreview(pager: Element) {
   const bounds = preview!.getBoundingClientRect();
   const controls = pager.querySelectorAll("button, input:not([aria-hidden='true']), label, [data-slot='pagination-info']");
   expect(controls.length).toBeGreaterThan(0);
-  for (const control of controls) {
+  for (const control of [pager, ...controls]) {
     const rect = control.getBoundingClientRect();
     expect(rect.width).toBeGreaterThan(0);
     const name = control.getAttribute("aria-label") ?? control.textContent ?? control.tagName;
@@ -62,6 +62,13 @@ it.for(["ltr", "rtl"])("page controls stay inside their own tile and frame (%s)"
       const pagers = document.querySelectorAll("[data-slot='pagination']");
       expect(pagers).toHaveLength(route.pagers);
       for (const pager of pagers) expectPagerWithinPreview(pager);
+      if (!route.path) {
+        const locale = page.getByRole("link", {name: "Locale", exact: true}).last().element().closest(".docs-demo-cell")!;
+        const field = locale.querySelector("input")!.getBoundingClientRect();
+        const tile = locale.getBoundingClientRect();
+        expect(field.left).toBeGreaterThanOrEqual(tile.left);
+        expect(field.right).toBeLessThanOrEqual(tile.right);
+      }
     }
   }
 });
@@ -97,11 +104,14 @@ it.for(["ltr", "rtl"])("tabs and copy actions stay operable without crossing til
     }
     expect(action).toBeEnabled();
     write.mockClear();
-    action.click();
+    await userEvent.click(action);
     await expect.poll(() => write.mock.calls[0]?.[0]).toBe(scroller.textContent);
-    if (scroller.scrollWidth > scroller.clientWidth) {
-      scroller.scrollLeft = direction === "rtl" ? -scroller.scrollWidth : scroller.scrollWidth;
-      expect(Math.abs(scroller.scrollLeft)).toBeGreaterThan(0);
+    if (width === 320) {
+      expect(scroller.scrollWidth).toBeGreaterThan(scroller.clientWidth);
+      scroller.focus();
+      expect(scroller).toHaveFocus();
+      await userEvent.keyboard(direction === "rtl" ? "{ArrowLeft}" : "{ArrowRight}");
+      await expect.poll(() => Math.abs(scroller.scrollLeft)).toBeGreaterThan(0);
     }
     await tabs.getByRole("tab", {name: "Settings"}).click();
     await expect.element(page.getByText("Manage your workspace preferences.")).toBeVisible();

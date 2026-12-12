@@ -106,11 +106,14 @@ it("shows and copies the same accessible names and validity in every OTP Code ta
     const example = page.getByRole("region", {name: title, exact: true});
     await example.getByRole("tab", {name: "Code", exact: true}).click();
     const code = example.element().querySelector("pre:not([hidden]) code")!.textContent!;
-    const inputs = [...code.matchAll(/<InputOTP ([^>]+)>/g)].map((match) => match[1]);
+    const inputs = [...code.matchAll(/<InputOTP ([^>]+)>([\s\S]*?)<\/InputOTP>/g)];
     expect(inputs).toHaveLength(names.length);
     for (const [index, name] of names.entries()) {
-      expect(inputs[index]).toContain(`aria-label="${name}"`);
-      expect(inputs[index].includes("aria-invalid")).toBe(title === "Invalid");
+      const [, attributes, slots] = inputs[index];
+      expect(attributes).toContain(`aria-label="${name}"`);
+      const count = Number(attributes.match(/maxLength=\{(\d+)\}/)?.[1]);
+      expect(slots.match(/<InputOTPSlot /g)).toHaveLength(count);
+      expect(attributes.split(" ").includes("aria-invalid")).toBe(title === "Invalid");
     }
     await example.getByRole("button", {name: "Copy code", exact: true}).click();
     expect(copy).toHaveBeenLastCalledWith(code);

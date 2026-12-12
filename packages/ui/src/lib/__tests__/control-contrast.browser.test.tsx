@@ -108,6 +108,25 @@ function Toggles() {
   );
 }
 
+function expectIndicator(toggle: HTMLElement, state: string) {
+  if (toggle.dataset.slot === "switch") {
+    const thumb = toggle.querySelector('[data-slot="switch-thumb"]')!;
+    expect(thumb).toBeVisible();
+    const offset = thumb.getBoundingClientRect().left - toggle.getBoundingClientRect().left;
+    expect(offset > toggle.getBoundingClientRect().width / 4).toBe(state === "true");
+    return;
+  }
+  const glyphs = [...toggle.querySelectorAll("svg")].filter((icon) => icon.checkVisibility({opacityProperty: true}));
+  if (state === "false") {
+    expect(glyphs).toHaveLength(0);
+    return;
+  }
+  expect(glyphs).toHaveLength(1);
+  expect(glyphs[0]).toBeVisible();
+  const icon = toggle.dataset.slot === "checkbox" ? (state === "mixed" ? "minus" : "check") : "circle";
+  expect(glyphs[0]).toHaveClass(`lucide-${icon}`);
+}
+
 function ToggleStates() {
   return (
     <div className="grid gap-3">
@@ -193,6 +212,7 @@ describe.each(["light", "dark"])("%s toggle contrast", (theme) => {
         expect(style.outlineOffset).toBe("2px");
         expect(edgeContrast(toggle, host, "outlineColor")).toBeGreaterThanOrEqual(3);
         expect(style.backgroundColor).toBe(fill);
+        expectIndicator(toggle, states[index]);
         if (toggle.dataset.slot !== "switch") {
           expect(toggle).toHaveAttribute("aria-invalid", "true");
           const danger = getComputedStyle(next).color;

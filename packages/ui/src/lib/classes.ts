@@ -86,6 +86,8 @@ export const menuItem = cn(
   "data-highlighted:outline-2 data-highlighted:-outline-offset-2 data-highlighted:outline-solid data-highlighted:outline-rixl-focus-ring",
   "relative flex cursor-default items-center gap-2 rounded-sm py-1.5 text-sm outline-hidden select-none",
   "data-disabled:pointer-events-none data-disabled:opacity-50",
+  // Base UI lets the keyboard highlight unavailable options. Dim the text without fading their outline.
+  "data-disabled:data-highlighted:opacity-100 data-disabled:data-highlighted:text-rixl-fg-muted",
   "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
 );
 

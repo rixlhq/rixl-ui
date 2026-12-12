@@ -120,12 +120,15 @@ describe.each(["light", "dark"])("%s popup focus", (theme) => {
     await userEvent.keyboard("{ArrowDown}");
     await expect.element(disabled).toHaveFocus();
     await expect.element(disabled).toHaveAttribute("aria-disabled", "true");
-    expect(getComputedStyle(disabled.element()).opacity).toBe("0.5");
+    expectFocusCue(disabled.element(), popup.element());
+    expect(getComputedStyle(disabled.element()).opacity).toBe("1");
+    expect(getComputedStyle(disabled.element()).color).not.toBe(getComputedStyle(next.element()).color);
     await userEvent.keyboard("{Enter}");
     await expect.element(disabled).toHaveAttribute(example.selectionAttribute, "false");
 
     await userEvent.keyboard("{ArrowUp}");
     await expect.element(next).toHaveFocus();
+    expect(getComputedStyle(disabled.element()).opacity).toBe("0.5");
     await userEvent.keyboard("{Escape}");
     await expect.element(trigger).toHaveAttribute("aria-expanded", "false");
     await expect.element(trigger).toHaveFocus();
