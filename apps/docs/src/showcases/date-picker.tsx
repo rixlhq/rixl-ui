@@ -3,6 +3,7 @@ import {DatePicker, type DateRange} from "@rixl/ui/date-picker";
 import {Button} from "@rixl/ui/button";
 import {Popover, PopoverContent, PopoverTrigger} from "@rixl/ui/popover";
 import type {Example} from "./registry";
+import {CaretDownIcon} from "../components/icons";
 import {Group} from "../components/showcase-layout";
 import {useHydrated} from "../hooks/use-hydrated";
 
@@ -21,9 +22,11 @@ export function Showcase() {
     <Popover>
       <PopoverTrigger
         render={
-          <Button variant="outline">
-            {value ? value.toLocaleDateString(undefined, {month: "short", day: "numeric", year: "numeric"}) : "Pick a date"}
-            <span aria-hidden="true">⌄</span>
+          <Button variant="outline" className="w-40 justify-between tabular-nums">
+            <span className="truncate">
+              {value ? value.toLocaleDateString(undefined, {month: "short", day: "numeric", year: "numeric"}) : "Pick a date"}
+            </span>
+            <CaretDownIcon />
           </Button>
         }
       />

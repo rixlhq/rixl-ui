@@ -1,0 +1,51 @@
+import {flushSync} from "react-dom";
+import {createRoot} from "react-dom/client";
+import {afterEach, describe, expect, it} from "vite-plus/test";
+import {page, userEvent} from "vite-plus/test/browser";
+import {Showcase} from "../../showcases/date-picker";
+import "../../styles.css";
+
+let container: HTMLDivElement;
+let unmount: () => void;
+
+afterEach(() => {
+  unmount?.();
+  container?.remove();
+  document.documentElement.removeAttribute("dir");
+});
+
+describe.each(["ltr", "rtl"] as const)("date picker overview in %s", (direction) => {
+  it("keeps its centered caret and trigger width after selecting a date", async () => {
+    document.documentElement.dir = direction;
+    await page.viewport(390, 900);
+    container = document.createElement("div");
+    document.body.append(container);
+    const root = createRoot(container);
+    unmount = () => flushSync(() => root.unmount());
+    flushSync(() => root.render(<Showcase />));
+
+    const trigger = page.getByRole("button", {name: "Pick a date", exact: true});
+    const button = trigger.element();
+    const caret = button.querySelector("svg")!;
+    const initialWidth = button.getBoundingClientRect().width;
+    const expectCaretPlacement = () => {
+      const buttonBounds = button.getBoundingClientRect();
+      const caretBounds = caret.getBoundingClientRect();
+      expect(buttonBounds.width).toBe(initialWidth);
+      expect(caretBounds.width).toBe(16);
+      expect(caretBounds.height).toBe(16);
+      expect(Math.abs(caretBounds.top + caretBounds.height / 2 - (buttonBounds.top + buttonBounds.height / 2))).toBeLessThanOrEqual(1);
+      const inlineEndGap = direction === "ltr" ? buttonBounds.right - caretBounds.right : caretBounds.left - buttonBounds.left;
+      const inlineStartGap = direction === "ltr" ? caretBounds.left - buttonBounds.left : buttonBounds.right - caretBounds.right;
+      expect(inlineEndGap).toBeLessThan(inlineStartGap);
+    };
+
+    expectCaretPlacement();
+    await trigger.click();
+    const popup = page.getByRole("dialog");
+    await expect.element(popup.getByRole("grid")).toBeVisible();
+    await userEvent.click(popup.getByRole("grid").getByRole("button").first());
+    expectCaretPlacement();
+    expect(button.textContent).not.toContain("Pick a date");
+  });
+});
