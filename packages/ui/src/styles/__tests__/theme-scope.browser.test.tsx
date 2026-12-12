@@ -135,23 +135,13 @@ describe("Theme scope Browser Mode", () => {
 
   it("reverts to the light values when the dark class is removed", async () => {
     const light = paintUnderRoot(null);
+    const dark = paintUnderRoot("dark");
+    expect(dark).not.toEqual(light);
     document.documentElement.classList.add("dark");
-    const {unmount} = render(<Subject />);
-    // The class flip starts colour transitions on the Button and Card; measure once they finish.
-    const settle = async () => {
-      const animated = [document.querySelector("[data-testid=button]")!, document.querySelector("[data-testid=card]")!] as Element[];
-      for (const element of animated) {
-        await Promise.all(element.getAnimations().map((animation) => animation.finished));
-      }
-    };
-    await settle();
-    const darkened = paint();
+    render(<Subject />);
+    await expect.poll(paint).toEqual(dark);
     document.documentElement.classList.remove("dark");
-    await settle();
-    const reverted = paint();
-    unmount();
-
-    expect(darkened).not.toEqual(light);
-    expect(reverted).toEqual(light);
+    // A class flip can cancel and replace transitions before their finished promises resolve.
+    await expect.poll(paint).toEqual(light);
   });
 });
