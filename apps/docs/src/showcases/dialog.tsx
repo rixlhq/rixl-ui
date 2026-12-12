@@ -94,7 +94,7 @@ function ProfileExample({compact = false}: {compact?: boolean}): ReactElement {
           </form>
         </DialogContent>
       </Dialog>
-      <output className="text-center text-xs text-rixl-fg-muted empty:sr-only">
+      <output className="min-h-4 text-center text-xs text-rixl-fg-muted">
         {saveStatus === "saved" ? "Profile saved for this demo." : ""}
       </output>
     </div>
@@ -318,7 +318,7 @@ export function ProfileExample() {
           </form>
         </DialogContent>
       </Dialog>
-      <output className="text-center text-xs text-rixl-fg-muted empty:sr-only">
+      <output className="min-h-4 text-center text-xs text-rixl-fg-muted">
         {saveStatus === "saved" ? "Profile saved for this demo." : ""}
       </output>
     </div>
