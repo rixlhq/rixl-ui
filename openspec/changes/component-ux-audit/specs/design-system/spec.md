@@ -1,5 +1,24 @@
 ## ADDED Requirements
 
+### Requirement: Interaction state follows the current props
+
+Controls SHALL clear obsolete interaction state when their content or mode changes. Observing Sidebar changes SHALL preserve uncontrolled toggling.
+
+#### Scenario: Replace a revealed value
+
+- **WHEN** the text or copied value changes or masking is re-enabled
+- **THEN** Copy Block requires a new reveal and discards stale clipboard feedback for a replaced value
+
+#### Scenario: Disable tab scrolling
+
+- **WHEN** an overflowing tab list stops being scrollable
+- **THEN** it clears its overflow and drag affordances
+
+#### Scenario: Listen to Sidebar changes
+
+- **WHEN** a provider receives an onOpenChange callback without an open prop
+- **THEN** the trigger toggles the panel and reports each resulting state
+
 ### Requirement: Pagination handles deferred page changes
 
 The page field SHALL commit each edited draft once and keep the surrounding form independent.
