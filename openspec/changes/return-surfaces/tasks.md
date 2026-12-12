@@ -12,3 +12,4 @@
 
 - [x] 2.1 Add Colors and Glass, typography and media examples. `vpr ci:docs` passed tests and prerendered all three guides.
 - [x] 2.2 Compare Original and Pearl, motion and transparency on six covers. All 24 navigation tests passed, including playing the reel through a Glow control.
+- [x] 2.3 Show the package props in Glass and in Button, Badge and Tabs. All 27 navigation tests passed.

@@ -150,6 +150,21 @@ export const examples: Example[] = [
 </Tabs>`,
   },
   {
+    id: "glass-rim",
+    title: "Glass rim",
+    description:
+      "Hover the selected tab to steer the reflection. Segmented and ghost tabs share the Pearl indicator. Import @rixl/ui/glass-motion.css after the preset.",
+    render: () => <Row rim="glow" labels={["Videos", "Photos"]} />,
+    code: `<Tabs rim="glow" defaultValue="videos">
+  <TabsList aria-label="Media">
+    <TabsTrigger value="videos">Videos</TabsTrigger>
+    <TabsTrigger value="photos">Photos</TabsTrigger>
+  </TabsList>
+  <TabsContent value="videos">Videos panel</TabsContent>
+  <TabsContent value="photos">Photos panel</TabsContent>
+</Tabs>`,
+  },
+  {
     id: "overflow",
     title: "Overflow & page header",
     description:

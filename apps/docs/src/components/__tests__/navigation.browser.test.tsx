@@ -65,6 +65,15 @@ describe("showcase navigation", () => {
     expect(art.element().closest(".dark")).not.toBeNull();
   });
 
+  it.each(["Button", "Badge", "Tabs"])("shows the %s rim API in a live example", async (name) => {
+    await page.viewport(1280, 900);
+    if (name !== "Button") await page.getByRole("link", {name, exact: true}).click();
+    const sample = page.getByRole("region", {name: "Glass rim", exact: true});
+    await expect.element(sample).toBeVisible();
+    expect(sample.element().querySelector('[data-rim="glow"] .rixl-cw')).not.toBeNull();
+    expect(await axeViolations(sample.element())).toEqual([]);
+  });
+
   it("compares the same cover across surfaces and rim modes without requesting video", async () => {
     await page.viewport(1280, 900);
     await page.getByRole("link", {name: "Glass", exact: true}).click();
@@ -84,6 +93,11 @@ describe("showcase navigation", () => {
     await page.getByRole("tab", {name: "Pearl", exact: true}).click();
     expect(getComputedStyle(play.element()).backdropFilter).toContain("blur(22px)");
     await page.getByRole("tab", {name: "Glow"}).click();
+    const reset = page.getByRole("button", {name: "Reset cover"}).element();
+    expect(reset.hasAttribute("data-button-filled")).toBe(true);
+    for (const item of [...controls, reset]) {
+      expect(item.querySelectorAll(":scope > .rixl-cw, :scope > .rixl-ccw")).toHaveLength(2);
+    }
     await userEvent.hover(play, {position: {x: 12, y: 20}});
     await expect.poll(() => getComputedStyle(play.element()).animationName).toContain("rixl-forward");
     await page.getByRole("tab", {name: "Sweep"}).click();

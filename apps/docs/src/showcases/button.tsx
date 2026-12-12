@@ -199,6 +199,25 @@ export const examples: Example[] = [
 <Button variant="secondary-destructive">Secondary destructive</Button>`,
   },
   {
+    id: "glass-rim",
+    title: "Glass rim",
+    description: "Secondary buttons use Pearl by default. Hover to compare reflections. Import @rixl/ui/glass-motion.css after the preset.",
+    render: () => (
+      <Group>
+        <Button variant="secondary">Static</Button>
+        <Button variant="secondary" rim="glow">
+          Glow
+        </Button>
+        <Button variant="secondary" rim="sweep">
+          Sweep
+        </Button>
+      </Group>
+    ),
+    code: `<Button variant="secondary">Static</Button>
+<Button variant="secondary" rim="glow">Glow</Button>
+<Button variant="secondary" rim="sweep">Sweep</Button>`,
+  },
+  {
     id: "press",
     title: "Press & motion",
     description: "Hover, then hold Remove. Its red text stays distinct as the secondary fill darkens or lightens.",
