@@ -129,7 +129,7 @@ Joined buttons SHALL retain the two outer rounded ends and one interior seam whi
 
 ### Requirement: Compact copy and paging controls
 
-Copy Block SHALL reserve usable space for its value and keep available actions reachable in narrow hosts. Pagination SHALL visually group navigation with aligned controls and a readable summary while retaining its public composition API.
+Copy Block SHALL keep its title, value and available actions on a single row in narrow hosts. The value SHALL scroll horizontally when needed while copy and reveal controls stay in place. Pagination SHALL visually group navigation with aligned controls and a readable summary while retaining its public composition API.
 
 #### Scenario: Narrow host with translated content
 
