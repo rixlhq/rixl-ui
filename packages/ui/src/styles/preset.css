@@ -207,7 +207,7 @@
 }
 
 @theme {
-  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-sans: "Instrument Sans", "Instrument Sans Variable", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
   --animate-caret-blink: caret-blink 1.25s ease-out infinite;
@@ -427,6 +427,7 @@
   --rixl-filter: blur(40px) contrast(125%) invert(20%) saturate(185%);
   --rixl-fill: rgb(0 0 0 / 56%);
   background: var(--rixl-solid);
+  box-shadow: none;
   color: white;
   font-variant-numeric: tabular-nums;
 }

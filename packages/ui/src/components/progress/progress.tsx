@@ -17,7 +17,7 @@ function ProgressHeader({label, showValue, customValue}: ProgressHeaderProps) {
         </ProgressPrimitive.Label>
       )}
       {hasValue ? (
-        <ProgressPrimitive.Value data-slot="progress-value" className="text-rixl-fg ms-auto text-sm font-medium tabular-nums">
+        <ProgressPrimitive.Value data-slot="progress-value" className="text-rixl-fg ms-auto font-mono text-xs font-medium tabular-nums">
           {customValue === undefined ? undefined : () => customValue}
         </ProgressPrimitive.Value>
       ) : null}

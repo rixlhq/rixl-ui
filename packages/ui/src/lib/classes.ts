@@ -60,7 +60,7 @@ export const feedbackTint = {
 } as const;
 
 /** The text style of a form label (`Label`, and the label a field renders around its control). */
-export const fieldLabel = "flex items-center gap-2 text-sm leading-none font-medium select-none";
+export const fieldLabel = "flex items-center gap-2 text-sm leading-tight font-semibold select-none";
 
 /** Mirrors a directional icon (chevron, arrow) under `dir="rtl"`. Not for icons that point up or down. */
 export const rtlFlip = "rtl:-scale-x-100";
@@ -71,7 +71,7 @@ export const rtlFlip = "rtl:-scale-x-100";
  */
 export const popupSurface = cn(
   "bg-rixl-surface text-rixl-fg z-50 max-h-(--available-height) max-w-[calc(100dvw-2rem)] origin-(--transform-origin) overflow-x-hidden overflow-y-auto overscroll-contain wrap-anywhere",
-  "rounded-md border border-rixl-border shadow-md outline-hidden",
+  "rounded-lg border border-rixl-border shadow-md outline-hidden",
   "transition-[scale,opacity] duration-(--rixl-motion-fast) ease-out motion-reduce:transition-none",
   "data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0"
 );
@@ -84,7 +84,7 @@ export const popupSurface = cn(
 export const menuItem = cn(
   "data-highlighted:bg-rixl-surface-muted data-highlighted:text-rixl-fg",
   "data-highlighted:outline-2 data-highlighted:-outline-offset-2 data-highlighted:outline-solid data-highlighted:outline-rixl-focus-ring",
-  "relative flex cursor-default items-center gap-2 rounded-sm py-1.5 text-sm outline-hidden select-none",
+  "relative flex cursor-default items-center gap-2 min-h-8 rounded-md py-1.5 text-sm outline-hidden select-none",
   "data-disabled:pointer-events-none data-disabled:opacity-50",
   // Base UI lets the keyboard highlight unavailable options. Dim the text without fading their outline.
   "data-disabled:data-highlighted:opacity-100 data-disabled:data-highlighted:text-rixl-fg-muted",

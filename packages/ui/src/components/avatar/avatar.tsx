@@ -44,7 +44,10 @@ const AvatarFallback = forwardRef<HTMLSpanElement, AvatarPrimitive.Fallback.Prop
     <AvatarPrimitive.Fallback
       ref={ref}
       data-slot="avatar-fallback"
-      className={cn("bg-rixl-surface-muted flex size-full items-center justify-center rounded-full", className)}
+      className={cn(
+        "bg-rixl-surface-muted font-semibold tracking-tight flex size-full items-center justify-center rounded-full",
+        className
+      )}
       {...props}
     />
   );

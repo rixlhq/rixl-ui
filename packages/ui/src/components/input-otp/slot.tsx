@@ -18,7 +18,7 @@ export const InputOTPSlot = forwardRef<HTMLDivElement, InputOTPSlotProps>(functi
       data-active={isActive}
       className={cn(
         controlSurface,
-        "relative h-9 w-9 items-center justify-center text-sm tabular-nums",
+        "relative h-9 w-9 items-center justify-center font-mono text-sm tabular-nums",
         // Slots join into one bar: only the outer edges are rounded and neighbours share one border.
         "rounded-none first:rounded-s-md last:rounded-e-md not-first:border-s-0",
         // Keep the active digit inside its shared edges so the adjacent error borders stay visible.

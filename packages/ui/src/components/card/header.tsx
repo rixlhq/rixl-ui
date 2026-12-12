@@ -20,7 +20,12 @@ export const CardHeader = forwardRef<HTMLDivElement, CardHeaderProps>(({classNam
 CardHeader.displayName = "CardHeader";
 
 export const CardTitle = forwardRef<HTMLDivElement, CardTitleProps>(({className, ...props}, ref) => (
-  <div ref={ref} data-slot="card-title" className={cn("min-w-0 leading-none font-semibold break-words", className)} {...props} />
+  <div
+    ref={ref}
+    data-slot="card-title"
+    className={cn("min-w-0 leading-tight font-semibold tracking-tight break-words", className)}
+    {...props}
+  />
 ));
 CardTitle.displayName = "CardTitle";
 

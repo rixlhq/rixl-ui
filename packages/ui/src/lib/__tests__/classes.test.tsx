@@ -160,7 +160,7 @@ describe("pressable", () => {
 
 describe("fieldLabel", () => {
   it("sets the form label's text style", () => {
-    expect(tokens(fieldLabel)).toEqual(["flex", "items-center", "gap-2", "text-sm", "leading-none", "font-medium", "select-none"]);
+    expect(tokens(fieldLabel)).toEqual(["flex", "items-center", "gap-2", "text-sm", "leading-tight", "font-semibold", "select-none"]);
   });
 
   it.each([

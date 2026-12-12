@@ -54,7 +54,7 @@ const toasterVariables = {
  * override what a variable does not reach.
  */
 const focusRing = "focus-visible:ring-[3px]! focus-visible:ring-rixl-ring/50!";
-const buttonShape = "h-8! rounded-md! px-3! text-sm! font-medium!";
+const buttonShape = "h-8! rounded-full! px-3! text-sm! font-semibold!";
 
 const defaultClassNames = {
   toast: cn("shadow-lg!", focusRing),

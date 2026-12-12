@@ -23,7 +23,7 @@ describe("Label", () => {
     render(<Label>Email</Label>);
     const label = screen.getByText("Email");
     expect(label.className).toContain("text-sm");
-    expect(label.className).toContain("font-medium");
+    expect(label.className).toContain("font-semibold");
     expect(label.className).toContain("select-none");
   });
 
@@ -36,7 +36,7 @@ describe("Label", () => {
     render(<Label className="text-red-500">Email</Label>);
     const label = screen.getByText("Email");
     expect(label.className).toContain("text-red-500");
-    expect(label.className).toContain("font-medium");
+    expect(label.className).toContain("font-semibold");
   });
 
   it("last-write-wins on conflicting Tailwind utilities via cn", () => {

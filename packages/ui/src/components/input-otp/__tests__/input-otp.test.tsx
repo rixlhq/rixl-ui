@@ -40,6 +40,7 @@ describe("InputOTP", () => {
     expect(cls).toContain("border-rixl-control-border");
     expect(cls).toContain("shadow-(--rixl-control-shadow)");
     expect(cls).toContain("tabular-nums");
+    expect(cls).toContain("font-mono");
     expect(cls).toContain("h-9");
     expect(cls).toContain("w-9");
   });

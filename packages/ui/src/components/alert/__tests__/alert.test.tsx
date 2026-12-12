@@ -84,7 +84,7 @@ describe("Alert", () => {
     );
     const t = screen.getByTestId("t");
     expect(t).toHaveAttribute("data-slot", "alert-title");
-    expect(t.className).toContain("font-medium");
+    expect(t.className).toContain("font-semibold");
     expect(t.className).not.toContain("line-clamp");
   });
 

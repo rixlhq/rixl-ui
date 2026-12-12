@@ -52,7 +52,7 @@ describe("Popover", () => {
     expect(cls).toContain("bg-rixl-surface");
     expect(cls).toContain("text-rixl-fg");
     expect(cls).toContain("border-rixl-border");
-    expect(cls).toContain("rounded-md");
+    expect(cls).toContain("rounded-lg");
     expect(cls).toContain("shadow-md");
     expect(cls).toContain("w-72");
     expect(cls).toContain("origin-(--transform-origin)");

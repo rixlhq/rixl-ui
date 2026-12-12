@@ -15,13 +15,9 @@ const indicatorVariants = cva(
   {
     variants: {
       variant: {
-        // The border carries most of the separation: the pill and its container
-        // are only a few percent apart in lightness, so colour alone does not
-        // read as raised.
-        segmented:
-          "rixl-glass [--rixl-pearl:var(--rixl-surface-raised)] [--rixl-pearl-solid:var(--rixl-surface-raised)] border-rixl-border shadow-sm rounded-full border",
+        segmented: "rixl-glass rounded-full border border-rixl-border-strong",
         underline: "border-rixl-primary border-b-2",
-        ghost: "rixl-glass shadow-none rounded-full",
+        ghost: "rixl-glass rounded-full",
       },
     },
     defaultVariants: {variant: "segmented"},
