@@ -76,6 +76,8 @@ export default defineConfig({
     minify: false,
     platform: "browser",
     sourcemap: true,
+    // Source maps already identify each module. Avoid repeating source paths in the shipped JS.
+    inputOptions: {experimental: {attachDebugInfo: "none"}},
     // The JSDoc stays in the .d.ts files, where editors read it; the JS keeps only the /* @__PURE__ */ hints bundlers need.
     outputOptions: {comments: {jsdoc: false}},
     target: "es2022",
