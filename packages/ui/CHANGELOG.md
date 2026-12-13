@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.7.0](https://github.com/rixlhq/rixl-ui/compare/@rixl/ui-v0.6.0...@rixl/ui-v0.7.0) (2026-12-13)
+
+
+### Features
+
+* **button:** default secondary to Pearl and share rim motion with Badge and Tabs ([d67d3c0](https://github.com/rixlhq/rixl-ui/commit/d67d3c03bf06d6d11ee658cf573f09654f40f9e6))
+* **controls:** use pill actions and Pearl navigation ([b7cc953](https://github.com/rixlhq/rixl-ui/commit/b7cc9538d7ad2c8e259d0e1216f59237afc13b46))
+* **tokens:** add opt-in Glow and Sweep glass reflections ([40fbe6b](https://github.com/rixlhq/rixl-ui/commit/40fbe6b6c0ff9c803cddb8370c2cb787f7c02647))
+* **tokens:** bring Return surfaces and media glass to the preset ([4ea82c9](https://github.com/rixlhq/rixl-ui/commit/4ea82c9e498a24e2ed79f53da0c0966d935882e0))
+* **ui:** refine field focus, popup geometry and data typography ([85763a5](https://github.com/rixlhq/rixl-ui/commit/85763a5f5d2932ac6b7081e3c263954b042b7150))
+
+
+### Bug Fixes
+
+* **button:** pair Pearl ink with its own hover and press fills ([66c46d1](https://github.com/rixlhq/rixl-ui/commit/66c46d1dcb1ee5f9bd9624af3a577be76da060f4))
+* **button:** retain nested controls when switching glass rims ([d49b0de](https://github.com/rixlhq/rixl-ui/commit/d49b0de1afe625e31fe5fc915b48506be6120f14))
+* **controls:** let consumer utilities replace Pearl defaults ([99ccb3c](https://github.com/rixlhq/rixl-ui/commit/99ccb3c1df4133b43303121d452a2370d8c97dd4))
+* **tokens:** keep dark Pearl legible over bright media ([8d466bf](https://github.com/rixlhq/rixl-ui/commit/8d466bff34909561823708d0d3cc2a2103ab7478))
+* **tokens:** keep Original transparent and isolate Clear photo edges ([b8d86c7](https://github.com/rixlhq/rixl-ui/commit/b8d86c78baee2835a2f9e2d976214b4d5afdf8c4))
+
 ## [0.6.0](https://github.com/rixlhq/rixl-ui/compare/@rixl/ui-v0.5.0...@rixl/ui-v0.6.0) (2026-12-12)
 
 
