@@ -81,6 +81,30 @@ it.each(["light", "dark"])("keeps Pearl focus, square corners and pressed feedba
   }
 });
 
+it.each(["light", "dark"])("keeps explicit Pearl ink readable through hover and press in %s", async (theme) => {
+  const {getByRole} = render(
+    <div className={theme}>
+      <Button glass="pearl">Play</Button>
+    </div>
+  );
+  const button = getByRole("button");
+  const host = button.parentElement!;
+  async function checkContrast() {
+    await Promise.all(button.getAnimations().map((animation) => animation.finished));
+    expect(getComputedStyle(button).backgroundImage).toBe("none");
+    expect(contrastRatio(button, button, host)).toBeGreaterThanOrEqual(4.5);
+  }
+  await userEvent.hover(button);
+  await checkContrast();
+  button.focus();
+  await userEvent.keyboard("[Space>]");
+  try {
+    await checkContrast();
+  } finally {
+    await userEvent.keyboard("[/Space]");
+  }
+});
+
 it("lets consumer utilities replace the automatic Pearl fill, ink and shadow", async () => {
   const custom = "bg-rixl-primary text-rixl-primary-fg shadow-md";
   const {getByText} = render(
