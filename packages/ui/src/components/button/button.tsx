@@ -153,8 +153,12 @@ function nativeElement(render: ButtonProps["render"]) {
   return !isValidElement(render) || render.type === "button";
 }
 
-function filledAttribute(variant: ButtonVariant) {
-  return variant === "outline" || variant === "ghost" ? undefined : "";
+function buttonAppearance(variant: ButtonVariant, glass: GlassProps["glass"]) {
+  const surface = glass ?? (variant === "secondary" ? "pearl" : undefined);
+  const filled = variant === "outline" || variant === "ghost" ? undefined : "";
+  // Filled Pearl controls supply their own hover and press fills paired with their ink.
+  const paintVariant = surface === "pearl" && filled !== undefined ? null : variant;
+  return {surface, filled, paintVariant};
 }
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -163,14 +167,14 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const isNativeButton = nativeButton ?? nativeElement(render);
     // Falling back to `primary` keeps a bare <Button> styled.
     const resolved: ButtonVariant = variant ?? "primary";
-    const surface = glass ?? (resolved === "secondary" ? "pearl" : undefined);
+    const {surface, filled, paintVariant} = buttonAppearance(resolved, glass);
     const busy = loading || undefined;
     const inert = disabled || loading;
     const button = (
       <ButtonPrimitive
         ref={ref}
         data-slot="button"
-        data-button-filled={filledAttribute(resolved)}
+        data-button-filled={filled}
         {...glassAttributes(surface, rim)}
         data-loading={busy}
         aria-busy={busy}
@@ -178,7 +182,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         nativeButton={isNativeButton}
         render={render}
         className={cn(
-          buttonVariants({variant: resolved, size, shape}),
+          buttonVariants({variant: paintVariant, size, shape}),
           glassClass(surface, rim),
           loading && !icon && loadingOverlay,
           className
