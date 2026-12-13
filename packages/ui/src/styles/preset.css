@@ -413,6 +413,9 @@
   .rixl-glass {
     border-radius: var(--rixl-radius-full);
   }
+  .bg-rixl-glass {
+    background: var(--rixl-paint);
+  }
   .rixl-clear {
     --rixl-corner: var(--rixl-radius-xl);
     border-radius: var(--rixl-corner);
@@ -430,10 +433,15 @@
   --rixl-solid: #17181b;
   --rixl-filter: blur(40px) contrast(125%) invert(20%) saturate(185%);
   --rixl-fill: transparent;
-  background: var(--rixl-solid);
-  box-shadow: none;
-  color: white;
+  --rixl-paint: var(--rixl-solid);
+  --rixl-ink: white;
   font-variant-numeric: tabular-nums;
+}
+/* Hand-authored glass still takes precedence over the underlying variant. */
+.rixl-glass:not(.rixl-control) {
+  background: var(--rixl-paint);
+  box-shadow: none;
+  color: var(--rixl-ink);
 }
 .rixl-glass[data-contrast] {
   --rixl-fill: rgb(0 0 0 / 56%);
@@ -442,7 +450,7 @@
   --rixl-solid: var(--rixl-pearl-solid);
   --rixl-filter: blur(22px) saturate(145%);
   --rixl-fill: var(--rixl-pearl);
-  color: var(--rixl-pearl-ink);
+  --rixl-ink: var(--rixl-pearl-ink);
 }
 .rixl-cw,
 .rixl-ccw {
@@ -486,7 +494,7 @@
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   @media not ((prefers-reduced-transparency: reduce) or (forced-colors: active)) {
     .rixl-glass:where(:not([data-opaque], [data-opaque] *)) {
-      background: var(--rixl-fill);
+      --rixl-paint: var(--rixl-fill);
       -webkit-backdrop-filter: var(--rixl-filter);
       backdrop-filter: var(--rixl-filter);
     }

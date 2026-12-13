@@ -4,6 +4,7 @@ import {useRender} from "@base-ui/react/use-render";
 import {cva, type VariantProps} from "class-variance-authority";
 import {cn} from "../../lib/cn";
 import {focusRingSidebar, pressFeedback} from "../../lib/classes";
+import {pearlControl} from "../../lib/glass";
 
 import {Skeleton} from "../skeleton";
 import {Tooltip, type TooltipProps} from "../tooltip";
@@ -29,7 +30,7 @@ export const sidebarMenuButtonVariants = cva(
     "active:bg-rixl-sidebar-accent active:text-rixl-sidebar-accent-fg",
     "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
     "group-has-data-[slot=sidebar-menu-action]/menu-item:pe-8",
-    "data-active:font-semibold data-active:text-rixl-sidebar-accent-fg",
+    "data-active:font-semibold",
     "data-popup-open:hover:bg-rixl-sidebar-accent data-popup-open:hover:text-rixl-sidebar-accent-fg",
     "group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2!",
     "[&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0"
@@ -63,7 +64,7 @@ export const SidebarMenuButton = React.forwardRef<HTMLButtonElement, SidebarMenu
   const button = useRender({
     defaultTagName: "button",
     ref,
-    props: mergeProps<"button">({className: cn(sidebarMenuButtonVariants({variant, size}), isActive && "rixl-glass", className)}, props),
+    props: mergeProps<"button">({className: cn(sidebarMenuButtonVariants({variant, size}), isActive && pearlControl, className)}, props),
     render,
     state: {slot: "sidebar-menu-button", size, active: isActive, surface: isActive ? "pearl" : undefined},
   });
