@@ -4,6 +4,7 @@ import {cleanup, render} from "@testing-library/react";
 import {axeViolations} from "../../../test/a11y";
 import {contrastRatio} from "../../../test/contrast";
 import {Button} from "../../components/button";
+import {SidebarMenuButton, SidebarProvider} from "../../components/sidebar";
 
 afterEach(cleanup);
 
@@ -77,6 +78,31 @@ it.each(["light", "dark"])("keeps Pearl focus, square corners and pressed feedba
     await expect.poll(() => style.backgroundColor).toMatch(/^rgb\(/);
   } finally {
     await userEvent.keyboard("[/Space]");
+  }
+});
+
+it("lets consumer utilities replace the automatic Pearl fill, ink and shadow", async () => {
+  const custom = "bg-rixl-primary text-rixl-primary-fg shadow-md";
+  const {getByText} = render(
+    <SidebarProvider>
+      <span className={custom}>Reference</span>
+      <Button variant="secondary" className={custom}>
+        Save
+      </Button>
+      <SidebarMenuButton isActive className={custom}>
+        Library
+      </SidebarMenuButton>
+    </SidebarProvider>
+  );
+  const reference = getByText("Reference");
+  await userEvent.hover(reference);
+  const expected = getComputedStyle(reference);
+  for (const name of ["Save", "Library"]) {
+    const style = getComputedStyle(getByText(name));
+    await expect.poll(() => style.backgroundColor).toBe(expected.backgroundColor);
+    expect(style.backgroundImage).toBe("none");
+    expect(style.color).toBe(expected.color);
+    expect(style.boxShadow).toBe(expected.boxShadow);
   }
 });
 

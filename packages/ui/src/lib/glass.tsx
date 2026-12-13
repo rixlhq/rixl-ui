@@ -24,7 +24,11 @@ export function glassAttributes(glass: GlassProps["glass"], rim?: GlassRim) {
   return {"data-surface": glass || undefined, "data-rim": rim};
 }
 
+// A bg-* utility lets cn remove the entire gradient when a consumer supplies a fill.
+export const pearlControl = "rixl-glass rixl-control bg-rixl-glass text-(color:--rixl-ink) shadow-none";
+
 export function glassClass(glass: GlassProps["glass"], rim?: GlassRim) {
+  if (glass === "pearl") return pearlControl;
   if (glass) return "rixl-glass";
   return rim && "rixl-rim";
 }
