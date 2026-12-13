@@ -2,6 +2,7 @@ import {afterEach, expect, it} from "vitest";
 import {cdp, userEvent} from "vitest/browser";
 import {cleanup, render} from "@testing-library/react";
 import {axeViolations} from "../../../test/a11y";
+import {contrastRatio} from "../../../test/contrast";
 import {Button} from "../../components/button";
 
 afterEach(cleanup);
@@ -30,6 +31,26 @@ it("uses the closest theme for Pearl, keeping Original white over media", () => 
   expect(getComputedStyle(pearl).backdropFilter).toContain("blur(22px)");
   expect(getComputedStyle(original).color).toBe("rgb(255, 255, 255)");
   expect(getComputedStyle(original).backdropFilter).toContain("blur(40px)");
+});
+
+it.each([
+  ["dark", "white"],
+  ["light", "black"],
+])("keeps both %s Pearl gradient stops legible over opposite-brightness footage", (theme, backdrop) => {
+  const {getByText, getByTestId} = render(
+    <div className={theme} style={{backgroundColor: backdrop}}>
+      <Button glass="pearl">Play</Button>
+      <span data-testid="stop" />
+    </div>
+  );
+  const button = getByText("Play");
+  const stop = getByTestId("stop");
+  const colors = getComputedStyle(button).backgroundImage.match(/rgba?\([^)]+\)/g) ?? [];
+  expect(colors).toHaveLength(2);
+  for (const color of colors) {
+    stop.style.backgroundColor = color;
+    expect(contrastRatio(button, stop, button.parentElement!)).toBeGreaterThanOrEqual(4.5);
+  }
 });
 
 it.each(["light", "dark"])("keeps Pearl focus, square corners and pressed feedback in %s", async (theme) => {
