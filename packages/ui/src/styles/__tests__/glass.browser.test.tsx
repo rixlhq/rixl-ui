@@ -2,7 +2,7 @@ import {afterEach, expect, it} from "vitest";
 import {cdp, userEvent} from "vitest/browser";
 import {cleanup, render} from "@testing-library/react";
 import {axeViolations} from "../../../test/a11y";
-import {contrastRatio} from "../../../test/contrast";
+import {contrastRatio, paintedBackground} from "../../../test/contrast";
 import {Button} from "../../components/button";
 import {CopyBlock} from "../../components/copy-block";
 import {InputArea} from "../../components/input";
@@ -77,36 +77,68 @@ it.each(["light", "dark"])("keeps glass focus, square corners and pressed feedba
   await userEvent.tab();
   expect(button).toHaveFocus();
   expect(style.outlineStyle).toBe("solid");
+  const gradient = style.backgroundImage;
+  const resting = style.backgroundColor;
   await userEvent.keyboard("[Space>]");
   try {
-    await expect.poll(() => style.backgroundImage).toBe("none");
-    await expect.poll(() => style.backgroundColor).toMatch(/^rgb\(/);
+    await expect.poll(() => style.backgroundColor).not.toBe(resting);
+    expect(style.backgroundImage).toBe(gradient);
+    expect(style.backgroundColor).not.toMatch(/^rgb\(/);
   } finally {
     await userEvent.keyboard("[/Space]");
   }
 });
 
-it.each(["light", "dark"])("keeps explicit glass ink readable through hover and press in %s", async (theme) => {
-  const {getByRole} = render(
-    <div className={theme}>
+it.each(["light", "dark"])("preserves glass and contrast through hover and press in %s", async (theme) => {
+  const {getAllByRole, getByTestId} = render(
+    <div className={theme} style={{backgroundColor: theme === "light" ? "black" : "white"}}>
       <Button glass>Play</Button>
+      <Button variant="secondary">Save</Button>
+      <Button glass variant="outline">
+        Edit
+      </Button>
+      <Button glass variant="ghost">
+        More
+      </Button>
+      <span data-testid="base" />
+      <span data-testid="stop" />
     </div>
   );
-  const button = getByRole("button");
-  const host = button.parentElement!;
-  async function checkContrast() {
-    await Promise.all(button.getAnimations().map((animation) => animation.finished));
-    expect(getComputedStyle(button).backgroundImage).toBe("none");
-    expect(contrastRatio(button, button, host)).toBeGreaterThanOrEqual(4.5);
-  }
-  await userEvent.hover(button);
-  await checkContrast();
-  button.focus();
-  await userEvent.keyboard("[Space>]");
-  try {
-    await checkContrast();
-  } finally {
-    await userEvent.keyboard("[/Space]");
+  const base = getByTestId("base");
+  const stop = getByTestId("stop");
+  for (const button of getAllByRole("button")) {
+    const style = getComputedStyle(button);
+    const gradient = style.backgroundImage;
+    const blur = style.backdropFilter;
+    const resting = style.backgroundColor;
+    expect(gradient).toContain("linear-gradient");
+    expect(blur).toContain("blur");
+    async function checkGlass() {
+      await Promise.all(button.getAnimations().map((animation) => animation.finished));
+      expect(style.backgroundImage).toBe(gradient);
+      expect(style.backdropFilter).toBe(blur);
+      const backdrop = button.parentElement!;
+      const tinted = paintedBackground(button, backdrop);
+      base.style.backgroundColor = theme === "light" ? "white" : "black";
+      expect(paintedBackground(button, base)).not.toEqual(tinted);
+      base.style.backgroundColor = "rgb(" + tinted.join(",") + ")";
+      for (const color of gradient.match(/rgba?\([^)]+\)/g) ?? []) {
+        stop.style.backgroundColor = color;
+        expect(contrastRatio(button, stop, base)).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+    await userEvent.hover(button);
+    await checkGlass();
+    const hover = style.backgroundColor;
+    expect(hover).not.toBe(resting);
+    button.focus();
+    await userEvent.keyboard("[Space>]");
+    try {
+      await checkGlass();
+      expect(style.backgroundColor).not.toBe(hover);
+    } finally {
+      await userEvent.keyboard("[/Space]");
+    }
   }
 });
 
@@ -177,6 +209,7 @@ it("retains an opaque selection edge and readable controls with reduced transpar
   try {
     const {upload, play, frame} = scene();
     for (const control of [upload, play]) {
+      await userEvent.hover(control);
       const style = getComputedStyle(control);
       expect(style.backdropFilter).toBe("none");
       expect(getComputedStyle(control, "::after").backgroundImage).toBe("none");

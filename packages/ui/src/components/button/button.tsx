@@ -18,16 +18,15 @@ import {Tooltip} from "../tooltip";
 /** Shadow collapses as the surface depresses, so it reads as pushed in rather than merely smaller. */
 const pressShadow = "shadow-xs active:shadow-none";
 
+const outlineBorder = "border border-rixl-border hover:border-rixl-border-strong";
+
 const variantClasses = {
   primary: cn("bg-rixl-primary text-rixl-primary-fg hover:bg-rixl-primary-hover active:bg-rixl-primary-active", pressShadow),
   destructive: cn(
     "bg-rixl-danger text-rixl-danger-fg hover:bg-rixl-danger-hover active:bg-rixl-danger-active focus-visible:ring-rixl-danger/20",
     pressShadow
   ),
-  outline: cn(
-    "border border-rixl-border bg-rixl-bg hover:bg-rixl-surface-muted hover:text-rixl-fg hover:border-rixl-border-strong active:bg-rixl-secondary-active",
-    pressShadow
-  ),
+  outline: cn(outlineBorder, "bg-rixl-bg hover:bg-rixl-surface-muted hover:text-rixl-fg active:bg-rixl-secondary-active", pressShadow),
   secondary: cn("bg-rixl-secondary text-rixl-secondary-fg hover:bg-rixl-secondary-hover active:bg-rixl-secondary-active", pressShadow),
   "secondary-destructive": cn(
     "bg-rixl-secondary text-rixl-danger-on-secondary hover:bg-rixl-secondary-hover active:bg-rixl-secondary-active focus-visible:ring-rixl-danger/20",
@@ -156,8 +155,8 @@ function nativeElement(render: ButtonProps["render"]) {
 function buttonAppearance(variant: ButtonVariant, glass: GlassProps["glass"]) {
   const surface = glass ?? variant === "secondary";
   const filled = variant === "outline" || variant === "ghost" ? undefined : "";
-  // Filled glass controls supply their own hover and press fills paired with their ink.
-  const paintVariant = surface && filled !== undefined ? null : variant;
+  // Flat variants would paint opaque backgrounds under the gradient on hover and press.
+  const paintVariant = surface ? null : variant;
   return {surface, filled, paintVariant};
 }
 
@@ -184,6 +183,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         className={cn(
           buttonVariants({variant: paintVariant, size, shape}),
           glassClass(surface, rim),
+          surface && resolved === "outline" && outlineBorder,
           loading && !icon && loadingOverlay,
           className
         )}

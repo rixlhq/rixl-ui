@@ -461,15 +461,16 @@
 .rixl-ccw {
   display: none;
 }
-/* Avoid a transparent flash on press. */
-.rixl-glass[data-button-filled] {
-  transition-property: scale, box-shadow, border-color, color;
-}
-.rixl-glass[data-button-filled]:where(:hover:not(:disabled, [data-disabled])) {
-  --rixl-paint: var(--rixl-secondary-hover);
-}
-.rixl-glass[data-button-filled]:is(:active, [aria-pressed="true"], [data-pressed]) {
-  --rixl-paint: var(--rixl-secondary-active);
+/* Tint beneath the same gradient. Opaque mode uses the solid state colour. */
+.rixl-glass:is([data-button-filled], [data-slot="button"]) {
+  &:where(:hover:not(:disabled, [data-disabled])) {
+    --rixl-glass-solid: var(--rixl-secondary-hover);
+    --rixl-tint: color-mix(in srgb, var(--rixl-glass-ink) 10%, transparent);
+  }
+  &:is(:active, [aria-pressed="true"], [data-pressed]) {
+    --rixl-glass-solid: var(--rixl-secondary-active);
+    --rixl-tint: color-mix(in srgb, var(--rixl-glass-ink) 20%, transparent);
+  }
 }
 .rixl-glass:not(.rixl-field):focus-visible {
   outline: 2px solid var(--rixl-fg);

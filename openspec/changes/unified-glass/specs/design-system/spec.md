@@ -14,6 +14,12 @@ The preset SHALL apply one theme-aware glass material to controls and media over
 - **WHEN** a consumer places a glass action over media and a secondary button beside it
 - **THEN** both use the nearest theme's material and provide readable opaque fallbacks under reduced transparency
 
+#### Scenario: Glass button interaction
+
+- **WHEN** a glass button is hovered, pressed or selected
+- **THEN** the translucent gradient and backdrop blur remain visible with subtle state feedback and readable text over media
+- **AND** opaque and reduced-transparency modes retain solid fills
+
 #### Scenario: Wide field
 
 - **WHEN** a user expands a text area
