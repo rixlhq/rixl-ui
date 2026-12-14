@@ -2,6 +2,8 @@
 
 Glass renders on both native fields and elements that support generated content.
 
+Text inputs match `:focus-visible` after a pointer click as well as keyboard navigation. A shadow along the bottom edge follows rounded corners and keeps the glass reflection and error border readable. Use the existing focus token for contrast and restore the full outline when increased contrast is requested or the browser suppresses shadows in forced colors.
+
 ## Decisions
 
 - Apply the same material directly to the glass class in the nearest theme. Use a neutral gray dark fill and theme-aware ink.
