@@ -20,6 +20,12 @@ The preset SHALL apply one theme-aware glass material to controls and media over
 - **THEN** the translucent gradient and backdrop blur remain visible with subtle state feedback and readable text over media
 - **AND** opaque and reduced-transparency modes retain solid fills
 
+#### Scenario: Touch feedback
+
+- **WHEN** a user touches a button, tab, sidebar action, toggle or its label
+- **THEN** it shows its press feedback while held and clears on release or cancellation, without blocking scroll or activation
+- **AND** Select triggers give feedback without shifting the popup anchor, disabled controls stay still and reduced motion suppresses scaling
+
 #### Scenario: Wide field
 
 - **WHEN** a user expands a text area

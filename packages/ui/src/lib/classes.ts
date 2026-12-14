@@ -1,3 +1,5 @@
+import type {DOMAttributes, PointerEvent} from "react";
+import {mergeProps} from "@base-ui/react/merge-props";
 import {cn} from "./cn";
 import {glassField} from "./glass";
 
@@ -25,6 +27,33 @@ export const focusRingSidebar = "ring-rixl-sidebar-ring focus-visible:ring-2";
  * `toggleControl` cancels it for the span roots Base UI renders.
  */
 export const pressFeedback = "active:scale-[var(--rixl-press-scale)] motion-reduce:active:scale-100";
+
+// Touch browsers may defer :active until the synthetic click. Pointer capture
+// is implicit on touch, so a scroll cancels the press without blocking the pan.
+function trackPress({currentTarget, target, pointerType, isPrimary, type}: PointerEvent<HTMLElement>) {
+  if (pointerType !== "touch" || !isPrimary) return;
+  let control = currentTarget;
+  if (currentTarget instanceof HTMLLabelElement) {
+    const toggle = currentTarget.querySelector<HTMLElement>(":scope > [role]");
+    if (!toggle) return;
+    // The label may also contain a link or an independent tooltip button.
+    if (target instanceof Element && !toggle.contains(target) && target.closest("a,button")) return;
+    control = toggle;
+  }
+  control.toggleAttribute("data-rixl-touch", type === "pointerdown" && !control.matches(":disabled,[data-disabled],[aria-disabled=true]"));
+}
+
+export const touchPress = {
+  onPointerDownCapture: trackPress,
+  onPointerUpCapture: trackPress,
+  onPointerCancelCapture: trackPress,
+  onLostPointerCaptureCapture: trackPress,
+};
+
+export function withTouchPress<Props extends DOMAttributes<HTMLElement>>(props: Props) {
+  // mergeProps types only the DOM attributes, but preserves Base UI props such as value and render.
+  return mergeProps(props, touchPress) as Props;
+}
 
 /** Press feedback plus the transition that animates it, for a pressable whose surface also changes colour or shadow (Button, Tabs trigger). */
 export const pressable = cn(

@@ -1,55 +1,55 @@
-import type {ReactNode} from "react";
+import type {AriaAttributes, DOMAttributes, ReactNode} from "react";
 import {Field} from "@base-ui/react/field";
 import {cn} from "../../lib/cn";
-import {fieldLabel} from "../../lib/classes";
+import {useWarnMissingName} from "../../lib/warn-missing-name";
+import {fieldLabel, touchPress, withTouchPress} from "../../lib/classes";
 import {FieldLabelContent} from "./field-label-content";
 
-type ControlFieldProps = {
-  /** The component the app rendered, named in the missing-name warning. */
-  component: string;
-  label: ReactNode;
-  required?: boolean;
-  labelTooltip?: ReactNode;
-  labelTooltipAriaLabel?: string;
-  /** `true` (default) puts the control before the label text, `false` after it. */
-  controlFirst?: boolean;
-  disabled?: boolean;
-  /** Inside a group of controls: a `Field.Item`, which gives the control its own label scope, instead of a `Field.Root`. */
-  inGroup?: boolean;
-  /** The control; the `Field.Label` encloses it, so a click on the text reaches it. */
-  children: ReactNode;
-};
+type ToggleProps = AriaAttributes &
+  DOMAttributes<HTMLElement> & {
+    label?: ReactNode;
+    labelTooltip?: ReactNode;
+    labelTooltipAriaLabel?: string;
+    controlFirst?: boolean;
+    required?: boolean;
+    disabled?: boolean;
+  };
 
-/** A toggle control (Checkbox, Switch, RadioGroupItem) with its label, as Base UI's `Field` documents: the label encloses the control. */
-export function ControlField({
-  component,
-  label,
-  required,
-  labelTooltip,
-  labelTooltipAriaLabel,
-  controlFirst = true,
-  disabled,
-  inGroup,
-  children,
-}: ControlFieldProps) {
-  const Root = inGroup ? Field.Item : Field.Root;
-  const text = (
-    <FieldLabelContent
-      component={component}
-      required={required}
-      labelTooltip={labelTooltip}
-      labelTooltipAriaLabel={labelTooltipAriaLabel}
-      className="group-data-disabled:text-rixl-fg-muted"
-    >
-      {label}
-    </FieldLabelContent>
-  );
-  return (
-    <Root data-slot="control-field" disabled={disabled} className={cn("inline-flex min-h-6", !controlFirst && !inGroup && "pe-2")}>
-      <Field.Label className={cn(fieldLabel, "group cursor-pointer data-disabled:cursor-not-allowed")}>
-        {controlFirst ? children : text}
-        {controlFirst ? text : children}
-      </Field.Label>
-    </Root>
-  );
+/** A labelled toggle shares the label's touch target. Bare toggles handle their own presses. */
+export function useControlField<Props extends ToggleProps>(
+  component: "Checkbox" | "Switch" | "RadioGroupItem",
+  props: Props,
+  inGroup?: boolean
+) {
+  const {label, labelTooltip, labelTooltipAriaLabel, controlFirst = true, ...control} = props;
+  useWarnMissingName(!label && !props["aria-label"] && !props["aria-labelledby"], {
+    component,
+    subject: component,
+    fix: `Provide either a label prop: <${component} label='Accept terms' />, an aria-label: <${component} aria-label='Select item' />, or aria-labelledby for a custom label association.`,
+  });
+  function wrap(children: ReactNode) {
+    if (!label) return children;
+    // A grouped control gets its own label scope inside the enclosing field.
+    const Root = inGroup ? Field.Item : Field.Root;
+    const text = (
+      <FieldLabelContent
+        component={component}
+        required={component === "RadioGroupItem" ? undefined : props.required}
+        labelTooltip={labelTooltip}
+        labelTooltipAriaLabel={labelTooltipAriaLabel}
+        className="group-data-disabled:text-rixl-fg-muted"
+      >
+        {label}
+      </FieldLabelContent>
+    );
+    return (
+      <Root data-slot="control-field" disabled={props.disabled} className={cn("inline-flex min-h-6", !controlFirst && !inGroup && "pe-2")}>
+        <Field.Label {...touchPress} className={cn(fieldLabel, "group cursor-pointer data-disabled:cursor-not-allowed")}>
+          {controlFirst ? children : text}
+          {controlFirst ? text : children}
+        </Field.Label>
+      </Root>
+    );
+  }
+  return {wrap, control: label ? control : withTouchPress(control)};
 }
