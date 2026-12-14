@@ -113,14 +113,39 @@ describe("showcase navigation", () => {
     await page.getByRole("tab", {name: "Page-wide"}).click();
     await page.getByRole("button", {name: "Search components"}).click();
     const field = page.getByRole("textbox", {name: "Search components"});
-    await field.hover();
+    await field.hover({position: {x: 10, y: 10}});
     const group = field.element().closest('[data-slot="input-group"]')!;
     expect(getComputedStyle(group).getPropertyValue("--rixl-direction")).toBe("180deg");
-    await expect.poll(() => getComputedStyle(group).backgroundImage.match(/radial-gradient/g)).toHaveLength(1);
+    await expect.poll(() => getComputedStyle(group).backgroundImage).toMatch(/^linear-gradient\([\d.]+deg,/);
     await page.getByRole("navigation", {name: "Component results"}).getByRole("link", {name: "Button", exact: true}).click();
     await expect.element(page.getByRole("heading", {name: "Button", exact: true})).toBeVisible();
     await expect.element(page.getByRole("tab", {name: "Page-wide"})).toHaveAttribute("aria-selected", "true");
     await expect.element(page.getByRole("tab", {name: "Vertical"})).toHaveAttribute("aria-selected", "true");
+  });
+
+  it.each(["Light", "Dark"])("steers the same %s rim on multiple surfaces in Page-wide", async (theme) => {
+    await page.viewport(1280, 900);
+    await page.getByRole("link", {name: "Glass", exact: true}).click();
+    await page.getByRole("tab", {name: theme + " theme"}).click();
+    const field = page.getByRole("textbox", {name: "Workspace"});
+    const email = page.getByRole("textbox", {name: "Email"}).element();
+    const copy = document.querySelector('[data-slot="copy-block"]')!;
+    const edge = getComputedStyle(copy, "::after");
+    const input = getComputedStyle(field.element());
+    const original = [input.backgroundImage, edge.backgroundImage];
+    const withoutAngle = (image: string) => image.replace(/^linear-gradient\([\d.]+deg, /, "linear-gradient(");
+    const thickness = edge.padding;
+    await Promise.all(email.getAnimations().map((animation) => animation.finished));
+    const invalid = getComputedStyle(email).borderColor;
+    await page.getByRole("tab", {name: "Page-wide"}).click();
+    await field.hover({position: {x: 24, y: 10}});
+    await expect.poll(() => input.backgroundImage).not.toBe(original[0]);
+    await expect.poll(() => edge.backgroundImage).not.toBe(original[1]);
+    expect([input.backgroundImage, edge.backgroundImage].map(withoutAngle)).toEqual(original.map(withoutAngle));
+    expect(edge.padding).toBe(thickness);
+    expect(getComputedStyle(email).borderColor).toBe(invalid);
+    await page.getByRole("tab", {name: "Static"}).click();
+    expect([input.backgroundImage, edge.backgroundImage]).toEqual(original);
   });
 
   it("compares rim positions on the live controls and media without losing edits", async () => {

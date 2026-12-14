@@ -56,4 +56,4 @@ The preset SHALL apply one theme-aware glass material to controls and media over
 
 - **WHEN** a visitor selects Static, Glow or Page-wide and a vertical or diagonal starting direction in the docs header
 - **THEN** the choices apply across navigation, including portalled controls, without remounting edited examples
-- **AND** Page-wide replaces the edge with one shared light and respects motion and transparency preferences
+- **AND** Page-wide steers visible rims toward one pointer using the same gradient, brightness and thickness as Glow, respecting motion and transparency preferences

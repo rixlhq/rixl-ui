@@ -1,5 +1,5 @@
 import {useEffect, useSyncExternalStore} from "react";
-import {steerFields} from "./steer-fields";
+import {steerFields, steerPage} from "./steer-fields";
 
 const listeners = new Set<() => void>();
 
@@ -51,17 +51,7 @@ export function useGlass() {
   useEffect(() => {
     const root = document.documentElement;
     if (motion.value === "Glow") return steerFields(root);
-    if (motion.value !== "Page-wide") return;
-    function track(event: PointerEvent) {
-      root.style.setProperty("--rixl-pointer", event.clientX + "px " + event.clientY + "px");
-    }
-    root.classList.add("docs-glass-light");
-    root.addEventListener("pointermove", track, true);
-    return () => {
-      root.removeEventListener("pointermove", track, true);
-      root.classList.remove("docs-glass-light");
-      root.style.removeProperty("--rixl-pointer");
-    };
+    if (motion.value === "Page-wide") return steerPage(root);
   }, [motion.value]);
 
   return {motion, angle};

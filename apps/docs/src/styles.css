@@ -580,32 +580,5 @@ body {
     [data-docs-steer="reverse"] {
       animation-play-state: paused, running;
     }
-
-    /* One light in viewport coordinates replaces the material's directional gradient. */
-    @scope (.docs-glass-light:hover) to ([data-opaque]) {
-      :is(.rixl-glass, .rixl-clear, .rixl-rim) {
-        --rixl-edge: radial-gradient(
-            circle 155px at var(--rixl-pointer, -200px -200px),
-            white 0%,
-            var(--rixl-shine) 26%,
-            var(--rixl-shade) 75%,
-            color-mix(in srgb, var(--rixl-shade) 55%, transparent) 100%
-          )
-          fixed;
-      }
-      /* Tracks and marks have no static rim. Clip their reflection to one pixel. */
-      .rixl-field:not(.border-rixl-field, input, textarea, [aria-invalid="true"])::after {
-        background: var(--rixl-edge);
-        padding: 1px;
-        mask:
-          linear-gradient(white, white) content-box,
-          linear-gradient(white, white);
-        mask-composite: exclude;
-      }
-      [data-slot="copy-block"],
-      .rixl-field.border:not(.border-rixl-field, [aria-invalid="true"], [data-checked]) {
-        border-color: transparent;
-      }
-    }
   }
 }
