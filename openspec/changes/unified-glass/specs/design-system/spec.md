@@ -58,6 +58,14 @@ The preset SHALL apply one theme-aware glass material to controls and media over
 - **THEN** the field keeps one directional rim with no additional solid outline or change in border emphasis
 - **AND** keyboard focus and validation remain distinct, with a solid boundary in opaque mode
 
+#### Scenario: Field focus follows the lower edge
+
+- **WHEN** Input, InputArea, InputGroup, Select or a DatePicker dropdown shows focus
+- **THEN** a 2px accent follows the lower edge at 3:1 contrast or better against the page and card in both themes
+- **AND** the glass rim and any validation border stay visible
+- **AND** the wrapper carries the cue for an embedded field, while adjacent buttons keep their own focus
+- **AND** increased contrast or forced colors show a full outline
+
 #### Scenario: Glow steers the static reflection
 
 - **WHEN** a pointer moves around an element with Glow enabled
