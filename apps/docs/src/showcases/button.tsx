@@ -201,7 +201,7 @@ export const examples: Example[] = [
   {
     id: "glass-rim",
     title: "Glass rim",
-    description: "Secondary buttons use Pearl by default. Hover to compare reflections. Import @rixl/ui/glass-motion.css after the preset.",
+    description: "Secondary buttons use glass by default. Hover to compare reflections. Import @rixl/ui/glass-motion.css after the preset.",
     render: () => (
       <Group>
         <Button variant="secondary">Static</Button>

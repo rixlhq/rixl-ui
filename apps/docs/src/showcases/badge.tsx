@@ -65,19 +65,19 @@ export const examples: Example[] = [
   {
     id: "glass-rim",
     title: "Glass rim",
-    description: "Use Pearl on a plain background or Original over footage. Import @rixl/ui/glass-motion.css after the preset.",
+    description: "Use glass on plain backgrounds or over footage. Import @rixl/ui/glass-motion.css after the preset.",
     render: () => (
       <Group>
-        <Badge glass="pearl" rim="glow">
+        <Badge glass rim="glow">
           4K
         </Badge>
-        <Badge glass="pearl" rim="sweep">
+        <Badge glass rim="sweep">
           Dolby Vision
         </Badge>
       </Group>
     ),
-    code: `<Badge glass="pearl" rim="glow">4K</Badge>
-<Badge glass="pearl" rim="sweep">Dolby Vision</Badge>`,
+    code: `<Badge glass rim="glow">4K</Badge>
+<Badge glass rim="sweep">Dolby Vision</Badge>`,
   },
   {
     id: "link",

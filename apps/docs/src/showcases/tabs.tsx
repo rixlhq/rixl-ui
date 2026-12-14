@@ -153,7 +153,7 @@ export const examples: Example[] = [
     id: "glass-rim",
     title: "Glass rim",
     description:
-      "Hover the selected tab to steer the reflection. Segmented and ghost tabs share the Pearl indicator. Import @rixl/ui/glass-motion.css after the preset.",
+      "Hover the selected tab to steer the reflection. Segmented and ghost tabs share the glass indicator. Import @rixl/ui/glass-motion.css after the preset.",
     render: () => <Row rim="glow" labels={["Videos", "Photos"]} />,
     code: `<Tabs rim="glow" defaultValue="videos">
   <TabsList aria-label="Media">

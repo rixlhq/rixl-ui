@@ -51,11 +51,7 @@ function DesignGuides() {
               Aa
             </span>
           )}
-          <span
-            className="rixl-glass absolute start-3 bottom-3 inline-flex items-center gap-2 px-3 py-2 text-sm font-semibold group-hover:underline group-hover:underline-offset-4"
-            data-surface={image ? "original" : "pearl"}
-            data-contrast={image === "flare-light" || undefined}
-          >
+          <span className="rixl-glass absolute start-3 bottom-3 inline-flex items-center gap-2 px-3 py-2 text-sm font-semibold group-hover:underline group-hover:underline-offset-4">
             {title}
             <ArrowRightIcon />
           </span>
