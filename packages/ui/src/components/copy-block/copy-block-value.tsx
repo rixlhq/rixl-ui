@@ -17,9 +17,8 @@ type CopyBlockValueProps = {
 
 /** The scrolling area of a `CopyBlock`: its value, custom children, or bullets while masked. */
 export function CopyBlockValue({titleId, text, children, textSize, masked}: CopyBlockValueProps) {
-  const {ref, isOverflowing} = useOverflowDetect(!masked);
-  const scrollable = !masked && isOverflowing;
-  const line = "whitespace-nowrap font-mono text-rixl-fg-muted";
+  const {ref, isOverflowing: scrollable} = useOverflowDetect(!masked);
+  const line = cn("whitespace-nowrap font-mono", textSize);
   return (
     <div
       ref={ref}
@@ -27,14 +26,14 @@ export function CopyBlockValue({titleId, text, children, textSize, masked}: Copy
       role={scrollable ? "group" : undefined}
       aria-labelledby={scrollable ? titleId : undefined}
       tabIndex={scrollable ? 0 : -1}
-      className="min-w-0 flex-1 overflow-x-auto [scrollbar-color:var(--rixl-border-strong)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-rixl-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rixl-focus-ring"
+      className="min-w-0 flex-1 overflow-x-auto text-ellipsis [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-within:text-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rixl-focus-ring"
     >
       {masked ? (
-        <p aria-hidden="true" className={cn(line, textSize)}>
+        <span aria-hidden="true" className={line}>
           {MASK}
-        </p>
+        </span>
       ) : (
-        (children ?? <p className={cn(line, textSize)}>{text}</p>)
+        (children ?? <span className={line}>{text}</span>)
       )}
     </div>
   );

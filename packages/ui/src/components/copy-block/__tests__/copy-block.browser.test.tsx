@@ -10,6 +10,27 @@ afterEach(() => {
 });
 
 describe("CopyBlock Browser Mode", () => {
+  it.each(["sm", "base", "lg"] as const)("keeps long %s values centered on one line and copies every character", async (size) => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal("navigator", {...navigator, clipboard: {writeText}});
+    const value = "example token ".repeat(12) + "end";
+    const {getByRole} = render(<CopyBlock className="w-60" size={size} title="Token" text={value} />);
+    const area = getByRole("group", {name: "Token:"});
+    const row = area.parentElement!;
+    const style = getComputedStyle(area);
+    expect(style.scrollbarWidth).toBe("none");
+    expect(style.textOverflow).toBe("ellipsis");
+    expect(area.scrollWidth).toBeGreaterThan(area.clientWidth);
+    expect(area.scrollHeight).toBe(parseFloat(style.lineHeight));
+    expect(getComputedStyle(row).backgroundImage).toContain("linear-gradient");
+    const center = (element: Element) => element.getBoundingClientRect().top + element.getBoundingClientRect().height / 2;
+    expect(center(area)).toBe(center(row));
+    area.scrollLeft = area.scrollWidth;
+    expect(area.scrollLeft).toBeGreaterThan(0);
+    await userEvent.click(getByRole("button"));
+    expect(writeText).toHaveBeenCalledWith(value);
+  });
+
   it.each(["ltr", "rtl"])("tabs into overflowing custom content before its link and copy action (%s)", async (dir) => {
     const value = "example_value_".repeat(5);
     const fixture = (width: number) => (
