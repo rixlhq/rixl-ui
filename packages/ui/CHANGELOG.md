@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.9.0](https://github.com/rixlhq/rixl-ui/compare/@rixl/ui-v0.8.0...@rixl/ui-v0.9.0) (2026-12-14)
+
+
+### Features
+
+* **dialog:** add named close buttons and edge placements ([5a6feed](https://github.com/rixlhq/rixl-ui/commit/5a6feedff2afb5c63ab6a8b6c747d19f47e92a01))
+* **file-picker:** validate native selections and drops together ([f5c69b5](https://github.com/rixlhq/rixl-ui/commit/f5c69b5bf74e99c6ea83ff6f3a5e59a47dcec94d))
+* **select:** share Field and support searchable single and multiple choices ([052fe6a](https://github.com/rixlhq/rixl-ui/commit/052fe6aafc25af14c3b4c8e1518a55ae2ab7d3cf))
+* **table:** support controlled sorting, sticky columns and page selection ([4f1b60a](https://github.com/rixlhq/rixl-ui/commit/4f1b60a3f40e168dd2160316f2d09034d2f722af))
+
+
+### Bug Fixes
+
+* **select:** support Base UI 1.7 with primitive option IDs ([812f32e](https://github.com/rixlhq/rixl-ui/commit/812f32ed5a593737a5402ba07a1b0b8faf12f864))
+* **select:** use the muted surface token for selected values ([2f94568](https://github.com/rixlhq/rixl-ui/commit/2f94568ecbf45c4a5bf7fcbddd31345f11fb9754))
+
 ## [0.8.0](https://github.com/rixlhq/rixl-ui/compare/@rixl/ui-v0.7.0...@rixl/ui-v0.8.0) (2026-12-14)
 
 
