@@ -9,6 +9,7 @@ import * as skeleton from "./skeleton";
 import * as progress from "./progress";
 import * as slider from "./slider";
 import * as alert from "./alert";
+import * as field from "./field";
 import * as input from "./input";
 import * as inputGroup from "./input-group";
 import * as inputArea from "./input-area";
@@ -101,6 +102,7 @@ export const showcases: Showcase[] = [
   progress,
   slider,
   alert,
+  field,
   input,
   inputGroup,
   inputArea,

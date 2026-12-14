@@ -1,0 +1,131 @@
+import {useMemo, useRef, type ReactNode} from "react";
+import {Combobox} from "@base-ui/react/combobox";
+import {Check, X} from "lucide-react";
+import {menuItem, popupSurface} from "../../lib/classes";
+import {cn} from "../../lib/cn";
+import {Field, type FieldProps} from "../field";
+import {controlSurface} from "../input/input-variants";
+
+export type SelectOption = {value: string; label: string; disabled?: boolean};
+
+type ChoiceProps<Multiple extends boolean> = Pick<
+  Combobox.Root.Props<string, Multiple, SelectOption>,
+  "value" | "defaultValue" | "onValueChange" | "name" | "onInputValueChange" | "inputValue"
+>;
+
+export type SearchSelectProps = Omit<FieldProps, "children"> & {
+  items: readonly SelectOption[];
+  placeholder?: string;
+  "aria-label"?: string;
+  /** Pass the localized status while fetching results. */
+  loading?: ReactNode;
+  empty?: ReactNode;
+} & (
+    | (ChoiceProps<false> & {searchable: true; multiple?: false})
+    | (ChoiceProps<true> & {multiple: true; searchable?: true; removeLabel: (label: string) => string})
+  );
+
+function SelectedValues({items, removeLabel}: Pick<SearchSelectProps, "items"> & {removeLabel: (label: string) => string}) {
+  return (
+    <Combobox.Value>
+      {(values: string[]) =>
+        values.map((value) => {
+          const label = items.find((item) => item.value === value)?.label ?? value;
+          return (
+            <Combobox.Chip key={value} className="inline-flex max-w-full items-center rounded-full bg-rixl-muted ps-2.5 text-sm">
+              <span className="truncate">{label}</span>
+              <Combobox.ChipRemove
+                aria-label={removeLabel(label)}
+                className="grid size-7 shrink-0 place-items-center rounded-full hover:bg-rixl-fg/10"
+              >
+                <X aria-hidden="true" className="size-3.5" />
+              </Combobox.ChipRemove>
+            </Combobox.Chip>
+          );
+        })
+      }
+    </Combobox.Value>
+  );
+}
+
+function SearchPopup({anchor, message}: {anchor: React.RefObject<HTMLDivElement | null>; message: ReactNode}) {
+  return (
+    <Combobox.Portal>
+      <Combobox.Positioner anchor={anchor} sideOffset={4} className="isolate z-50">
+        <Combobox.Popup className={cn(popupSurface, "w-(--anchor-width) p-1")}>
+          <Combobox.Empty className="text-sm text-rixl-fg-muted not-empty:p-2">{message}</Combobox.Empty>
+          <Combobox.List>
+            {(item: SelectOption) => (
+              <Combobox.Item key={item.value} value={item.value} disabled={item.disabled} className={cn(menuItem, "justify-between")}>
+                {item.label}
+                <Combobox.ItemIndicator>
+                  <Check aria-hidden="true" className="size-4" />
+                </Combobox.ItemIndicator>
+              </Combobox.Item>
+            )}
+          </Combobox.List>
+        </Combobox.Popup>
+      </Combobox.Positioner>
+    </Combobox.Portal>
+  );
+}
+
+function SearchControl({anchor, props}: {anchor: React.RefObject<HTMLDivElement | null>; props: SearchSelectProps}) {
+  const {items, placeholder, "aria-label": ariaLabel} = props;
+  const input = (
+    <Combobox.Input
+      aria-label={ariaLabel}
+      placeholder={placeholder}
+      className="h-7 min-w-0 flex-[1_0_5rem] bg-transparent outline-none placeholder:text-rixl-fg-muted"
+    />
+  );
+  const surface = cn(
+    controlSurface,
+    "min-h-9 flex-wrap items-center gap-1 px-3 py-1 text-base sm:text-sm focus-within:outline-2 focus-within:outline-rixl-focus-ring has-aria-invalid:border-rixl-danger has-disabled:opacity-50"
+  );
+  return props.multiple ? (
+    <Combobox.Chips ref={anchor} className={surface}>
+      <SelectedValues items={items} removeLabel={props.removeLabel} />
+      {input}
+    </Combobox.Chips>
+  ) : (
+    <div ref={anchor} className={surface}>
+      {input}
+    </div>
+  );
+}
+
+export function SearchSelect(props: SearchSelectProps) {
+  const {items, loading, empty, required, disabled} = props;
+  const anchor = useRef<HTMLDivElement>(null);
+  const collection = useMemo(() => Combobox.createItems(items, {getValue: (item) => item.value, getLabel: (item) => item.label}), [items]);
+  return (
+    <Field
+      label={props.label}
+      labelTooltip={props.labelTooltip}
+      labelTooltipAriaLabel={props.labelTooltipAriaLabel}
+      description={props.description}
+      error={props.error}
+      labels={props.labels}
+      required={required}
+      disabled={disabled}
+    >
+      <Combobox.Root<string, boolean, SelectOption>
+        items={collection}
+        filteredItems={loading ? [] : undefined}
+        name={props.name}
+        required={required}
+        disabled={disabled}
+        multiple={props.multiple}
+        value={props.value}
+        defaultValue={props.defaultValue}
+        onValueChange={props.onValueChange as Combobox.Root.Props<string, boolean>["onValueChange"]}
+        inputValue={props.inputValue}
+        onInputValueChange={props.onInputValueChange}
+      >
+        <SearchControl anchor={anchor} props={props} />
+        <SearchPopup anchor={anchor} message={loading || empty} />
+      </Combobox.Root>
+    </Field>
+  );
+}

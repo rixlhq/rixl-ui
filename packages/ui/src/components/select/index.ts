@@ -1,3 +1,4 @@
+export type {SelectOption, SearchSelectProps} from "./search";
 export {
   Select,
   SelectContent,

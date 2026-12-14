@@ -4,7 +4,7 @@ import {Group} from "../components/showcase-layout";
 
 export const path = "select";
 export const title = "Select";
-export const description = "Choose one value from a list of options.";
+export const description = "Choose one or more known values, with optional search.";
 export const notes =
   "Portalled Base UI Select on the same control surface and sizes as Input. The root takes label, labelTooltip, description and error for the built-in field; the trigger takes size (xs, sm, base, lg) and fills its container, so set a width with className. A trigger without a label needs an aria-label. The info-icon button is icon-only, so name it with labelTooltipAriaLabel; setting labelTooltip without it warns in development. (optional) shows after the label only when required is explicitly false (nothing for true or undefined, as in Kumo). Translate it with labels={{optional}} on the field, or app-wide with RixlLocaleProvider (input.optional); labels wins.";
 
@@ -132,7 +132,47 @@ function DisabledOptionExample() {
   );
 }
 
+const regions = [
+  {value: "eu", label: "Europe"},
+  {value: "us", label: "United States"},
+  {value: "ca", label: "Canada"},
+];
+
+function SearchExample() {
+  return (
+    <div className="grid w-full max-w-sm gap-4">
+      <Select searchable items={regions} label="Home region" placeholder="Search regions" empty="No matching regions" />
+      <Select
+        multiple
+        items={regions}
+        label="Markets"
+        defaultValue={["eu"]}
+        removeLabel={(name) => "Remove " + name}
+        empty="No matching regions"
+      />
+    </div>
+  );
+}
+
 export const examples: Example[] = [
+  {
+    id: "search",
+    title: "Search and multiple selection",
+    render: SearchExample,
+    description:
+      "Search matches labels. The value holds an ID or, with multiple, an array of IDs. Pass loading with a status message while fetching items and empty for zero matches.",
+    code: `import {Select} from "@rixl/ui/select";
+
+const regions = [
+  {value: "eu", label: "Europe"},
+  {value: "us", label: "United States"},
+  {value: "ca", label: "Canada"},
+];
+
+<Select searchable items={regions} label="Home region" placeholder="Search regions" empty="No matching regions" />
+<Select multiple items={regions} label="Markets" defaultValue={["eu"]}
+  removeLabel={name => "Remove " + name} empty="No matching regions" />`,
+  },
   {
     id: "sizes",
     title: "Sizes",
