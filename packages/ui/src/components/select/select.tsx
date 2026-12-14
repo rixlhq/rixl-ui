@@ -71,8 +71,8 @@ export type SelectProps<Value = string> = Omit<SelectPrimitive.Root.Props<Value>
   labels?: Partial<LabelLabels>;
 };
 
-export function Select<Value = string>(props: SelectProps<Value>): React.JSX.Element;
 export function Select(props: SearchSelectProps): React.JSX.Element;
+export function Select<Value = string>(props: SelectProps<Value>): React.JSX.Element;
 export function Select<Value = string>(props: SelectProps<Value> | SearchSelectProps) {
   if ("searchable" in props || props.multiple) return <SearchSelect {...props} />;
   return <ComposedSelect {...props} />;
