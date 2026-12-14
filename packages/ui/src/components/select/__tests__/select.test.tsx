@@ -199,11 +199,10 @@ describe("Select open popup", () => {
     expect(screen.getByRole("option", {name: "Banana"}).querySelector("svg")).not.toBeNull();
   });
 
-  it("uses the default cursor on options, as menu items do", () => {
+  it("uses the pointer cursor on options, as menu items do", () => {
     render(<OpenSelect refs={{}} />);
     const option = screen.getByRole("option", {name: "Apple"});
-    expect(option).toHaveClass("cursor-default");
-    expect(option).not.toHaveClass("cursor-pointer");
+    expect(option).toHaveClass("cursor-pointer");
   });
 
   it("forwards refs to the element carrying each part's data-slot", () => {

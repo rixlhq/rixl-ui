@@ -62,14 +62,20 @@ The Toaster's action, cancel and close buttons SHALL show a focus ring on keyboa
 - **WHEN** an option of an open multiple Select is selected
 - **THEN** its check runs CSS transitions on `scale` and `opacity` with a duration of 120ms
 
-### Requirement: Select item cursor
+### Requirement: Interactive cursors
 
-`SelectItem` SHALL use `cursor-default`, as the `DropdownMenu` items do.
+Enabled click targets SHALL show a pointer hand. Disabled and read-only controls SHALL avoid the hand. Text entry, dragging and resizing SHALL retain their distinct cursors.
 
-#### Scenario: Cursor
+#### Scenario: Picking a value
 
-- **WHEN** a `Select` is open
-- **THEN** an item has `cursor-default` and not `cursor-pointer`
+- **WHEN** a pointer moves over Select, including pagination pickers
+- **THEN** the trigger, enabled options and chip removal buttons show the hand, while the search input uses a text cursor
+- **AND** DropdownMenu actions and toggle controls follow the same enabled and disabled rule
+
+#### Scenario: Adjusting a slider
+
+- **WHEN** the pointer hovers the slider track or thumb
+- **THEN** it shows a hand, switches to grabbing during a drag and returns to the hand on release
 
 ### Requirement: Select parts forward refs
 

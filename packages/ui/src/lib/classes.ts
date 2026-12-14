@@ -20,6 +20,10 @@ export const focusRingBorderless = "focus-visible:ring-rixl-ring/50 focus-visibl
  */
 export const focusRingSidebar = "ring-rixl-sidebar-ring focus-visible:ring-2";
 
+/** Native buttons, Base UI parts and links expose disabled state differently. */
+export const actionCursor =
+  "cursor-pointer data-readonly:cursor-default disabled:cursor-not-allowed data-disabled:cursor-not-allowed aria-disabled:cursor-not-allowed";
+
 /**
  * Press feedback shared by every pressable component through `--rixl-press-scale`. `motion-reduce` drops
  * the transform only, so a colour or shadow change still shows the press. The scale is plain `active:`
@@ -118,10 +122,11 @@ export const popupSurface = cn(
  * of the selection mark. Each row adds its own horizontal padding.
  */
 export const menuItem = cn(
+  actionCursor,
   "data-highlighted:bg-rixl-surface-muted data-highlighted:text-rixl-fg",
   "data-highlighted:outline-2 data-highlighted:-outline-offset-2 data-highlighted:outline-solid data-highlighted:outline-rixl-focus-ring",
   "data-checked:font-medium data-selected:font-medium",
-  "relative flex cursor-default items-center gap-2 min-h-9 rounded-md py-1.5 text-sm outline-hidden select-none",
+  "relative flex items-center gap-2 min-h-9 rounded-md py-1.5 text-sm outline-hidden select-none",
   "data-disabled:pointer-events-none data-disabled:opacity-50",
   // Base UI lets the keyboard highlight unavailable options. Dim the text without fading their outline.
   "data-disabled:data-highlighted:opacity-100 data-disabled:data-highlighted:text-rixl-fg-muted",

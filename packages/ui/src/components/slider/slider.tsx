@@ -1,6 +1,7 @@
 import {forwardRef, type ForwardedRef, type ReactElement, type ReactNode, type Ref} from "react";
 import {Slider as SliderPrimitive} from "@base-ui/react/slider";
 import {cn} from "../../lib/cn";
+import {actionCursor} from "../../lib/classes";
 import {glassControl, glassField} from "../../lib/glass";
 import {useWarnMissingName} from "../../lib/warn-missing-name";
 
@@ -66,7 +67,8 @@ function SliderBody({size, thumbCount, getAriaLabel}: SliderBodyProps) {
     <SliderPrimitive.Control
       data-slot="slider-control"
       className={cn(
-        "relative flex grow touch-none items-center select-none",
+        actionCursor,
+        "relative flex grow touch-none items-center select-none data-dragging:cursor-grabbing",
         "data-[orientation=horizontal]:w-full",
         "data-[orientation=vertical]:h-full data-[orientation=vertical]:flex-col",
         "data-disabled:opacity-50",

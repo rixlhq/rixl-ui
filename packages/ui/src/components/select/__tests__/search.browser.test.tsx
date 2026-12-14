@@ -91,8 +91,12 @@ it("removes individual values and skips disabled items", async () => {
   render(
     <Select multiple label="Regions" items={items} defaultValue={["eu"]} removeLabel={(name) => "Remove " + name} onValueChange={change} />
   );
-  await page.getByRole("combobox", {name: "Regions"}).click();
+  const input = page.getByRole("combobox", {name: "Regions"});
+  expect(getComputedStyle(input.element()).cursor).toBe("text");
+  expect(getComputedStyle(page.getByRole("button", {name: "Remove Europe"}).element()).cursor).toBe("pointer");
+  await input.click();
   await expect.element(page.getByRole("option", {name: "Canada"})).toHaveAttribute("aria-disabled", "true");
+  expect(getComputedStyle(page.getByRole("option", {name: "Canada"}).element()).cursor).not.toBe("pointer");
   await page.getByRole("option", {name: "United States"}).click();
   expect(change.mock.calls[0]?.[0]).toEqual(["eu", "us"]);
   await userEvent.keyboard("{Escape}");

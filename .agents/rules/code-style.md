@@ -25,6 +25,8 @@ Shared lint rules live in the root `vite.config.ts`; UI-specific complexity caps
 
 ## Styling
 
+- Match the cursor to the interaction. Use the shared `actionCursor` for enabled click targets, including button-like triggers, menu items and toggle controls. Keep the hand off disabled, read-only and passive elements. Use text cursors for editing, grabbing while dragging and directional cursors for resizing. Check the actual hit target in Chromium, including nested icons and slider thumbs.
+
 - Tailwind 4 utilities only. Inline `style` only for values computed at runtime.
 - Compose classes with `cn` from `src/lib/cn.ts` (relative import), a plain re-export of the `cn` package (tailwind-merge rules, last write wins), with `className` last. A consumer class replaces the component's own: `rounded-full` over `rounded-md`, `shadow-none` over `shadow-xs`, `ease-linear` over `ease-out`. A component restyles a base it builds on the same way, through `className` (`rounded-none border-0 shadow-none`), and never with an important modifier (`rounded-none!`). Important modifiers stay only where they override third-party styles (Sonner) or inline positioning.
 - Variants go through `cva`. Export the helper as `<name>Variants` when consumers need the classes on their own elements.

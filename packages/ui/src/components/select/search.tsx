@@ -1,7 +1,7 @@
 import {useMemo, useRef, type ReactNode} from "react";
 import {Combobox} from "@base-ui/react/combobox";
 import {Check, X} from "lucide-react";
-import {popupSurface} from "../../lib/classes";
+import {actionCursor, popupSurface} from "../../lib/classes";
 import {cn} from "../../lib/cn";
 import {Field, type FieldProps} from "../field";
 import {controlSurface} from "../input/input-variants";
@@ -39,7 +39,7 @@ function SelectedValues({options, removeLabel}: {options: Options; removeLabel: 
               <span className="truncate">{label}</span>
               <Combobox.ChipRemove
                 aria-label={removeLabel(label)}
-                className="grid size-7 shrink-0 place-items-center rounded-full hover:bg-rixl-fg/10"
+                className={cn(actionCursor, "grid size-7 shrink-0 place-items-center rounded-full hover:bg-rixl-fg/10")}
               >
                 <X aria-hidden="true" className="size-3.5" />
               </Combobox.ChipRemove>
