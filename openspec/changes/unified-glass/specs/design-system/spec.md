@@ -30,6 +30,7 @@ The preset SHALL apply one theme-aware glass material to controls and media over
 - **WHEN** a glass button is hovered, pressed or selected
 - **THEN** the translucent gradient and backdrop blur remain visible with subtle state feedback and readable text over media
 - **AND** opaque and reduced-transparency modes retain solid fills
+- **AND** buttons and docs navigation controls give hover feedback without underlining their labels
 
 #### Scenario: Touch feedback
 

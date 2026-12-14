@@ -25,6 +25,27 @@ async function mount(width: number) {
 
 afterEach(() => unmount?.());
 
+it("keeps guide pills and component captions free of hover underlines", async () => {
+  await mount(1280);
+  const guides = page.getByRole("navigation", {name: "Design guides"});
+  for (const name of ["Colors", "Glass", "Typography"]) {
+    const link = guides.getByRole("link", {name});
+    await link.hover();
+    expect(getComputedStyle(link.element()).textDecorationLine, name).toBe("none");
+    const pill = getComputedStyle(link.getByText(name).element());
+    expect(pill.textDecorationLine, name).toBe("none");
+    expect(pill.backgroundColor, name).not.toBe("rgba(0, 0, 0, 0)");
+    expect(pill.backdropFilter, name).toContain("blur");
+  }
+  const caption = page.getByRole("main").getByRole("link", {name: "Button", exact: true});
+  const arrow = getComputedStyle(caption.element().querySelector("svg")!);
+  const rest = arrow.color;
+  await caption.hover();
+  expect(getComputedStyle(caption.element()).textDecorationLine).toBe("none");
+  expect(getComputedStyle(caption.getByText("Button").element()).textDecorationLine).toBe("none");
+  expect(arrow.color).not.toBe(rest);
+});
+
 it("uses glass for overview actions and popup triggers", async () => {
   await mount(1280);
   for (const name of ["Continue", "Cancel", "Toggle section", "Pick a date", "Edit profile", "Open popover", "Hover me", "Trigger toast"]) {

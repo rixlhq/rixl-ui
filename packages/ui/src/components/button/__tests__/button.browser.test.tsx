@@ -33,7 +33,7 @@ describe("Button title in the browser", () => {
     await expect.element(page.getByRole("button", {name: "Search"})).toBeVisible();
   });
 
-  it("keeps every variant stationary throughout hover", async () => {
+  it("keeps every variant stationary and its label free of underlines on hover", async () => {
     const variants = ["primary", "outline", "ghost", "secondary", "destructive", "secondary-destructive"] as const;
     render(
       <div className="grid gap-2 p-4">
@@ -55,6 +55,7 @@ describe("Button title in the browser", () => {
         if (animation instanceof CSSTransition) expect(animation.transitionProperty).toMatch(/color|shadow/);
       }
       await Promise.all(animations.map((animation) => animation.finished));
+      expect(getComputedStyle(element).textDecorationLine, variant).toBe("none");
       expect(element.getBoundingClientRect().toJSON()).toEqual(rest);
     }
   });
