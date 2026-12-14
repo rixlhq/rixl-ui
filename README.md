@@ -213,7 +213,7 @@ Tokens live in `src/styles/preset.css`. Two layers:
 
 ### Field appearance
 
-Input, InputArea, InputGroup, SelectTrigger and InputOTP slots use the
+Input, InputArea, InputGroup, SelectTrigger and the InputOTP container use the
 button's glass rim and keep it steady on hover and while a list is open.
 Fields use `--rixl-control-border` in opaque or higher-contrast modes and
 in browsers without `background-clip: border-area` support. The shadow

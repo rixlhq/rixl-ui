@@ -22,20 +22,22 @@ describe("InputOTP Browser Mode", () => {
     cleanup();
   });
 
-  it("draws one joined bar: a start border and rounded start on the first slot only", () => {
+  it("separates adjacent digits with one inline divider", () => {
     render(<Code />);
     const [first, middle, last] = slots();
-    expect([first.borderInlineStartWidth, middle.borderInlineStartWidth, last.borderInlineStartWidth]).toEqual(["1px", "0px", "0px"]);
+    expect([first.borderInlineStartWidth, middle.borderInlineStartWidth, last.borderInlineStartWidth]).toEqual(["0px", "1px", "1px"]);
     expect([first.borderStartStartRadius, middle.borderStartStartRadius, last.borderStartStartRadius]).not.toEqual(["0px", "0px", "0px"]);
     expect([middle.borderStartStartRadius, middle.borderStartEndRadius]).toEqual(["0px", "0px"]);
     expect(last.borderStartEndRadius).not.toBe("0px");
   });
 
-  it("colours every border of an invalid slot with the danger token", () => {
+  it("marks the whole code when slots are invalid", () => {
     render(<Code invalid />);
-    const [first, middle] = slots();
-    expect(middle.borderTopColor).toBe(first.borderTopColor);
-    expect(first.borderTopColor).not.toBe(getComputedStyle(document.body).color);
+    const code = document.querySelector("[data-input-otp-container]")!;
+    const danger = document.createElement("span");
+    danger.style.color = "var(--rixl-danger)";
+    code.append(danger);
+    expect(getComputedStyle(code).borderTopColor).toBe(getComputedStyle(danger).color);
   });
 
   it("has no WCAG 2.2 AA violations", async () => {

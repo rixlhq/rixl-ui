@@ -30,8 +30,8 @@ function Fields() {
       </Select>
       <InputOTP aria-label="Code" maxLength={2}>
         <InputOTPGroup>
-          <InputOTPSlot index={0} data-testid="field" />
-          <InputOTPSlot index={1} data-testid="field" />
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
         </InputOTPGroup>
       </InputOTP>
     </>
@@ -63,7 +63,8 @@ describe.each(["light", "dark"])("%s field boundaries", (theme) => {
     const host = getByTestId("host");
     const rim = getComputedStyle(getByTestId("reference"), "::after").backgroundImage;
     expect(rim).toContain("linear-gradient");
-    for (const field of getAllByTestId("field")) {
+    const code = host.querySelector<HTMLElement>("[data-input-otp-container]")!;
+    for (const field of [...getAllByTestId("field"), code]) {
       const style = getComputedStyle(field);
       const paint = style.backgroundImage;
       expect(style.backgroundClip).toBe("border-area, border-box");
@@ -74,9 +75,7 @@ describe.each(["light", "dark"])("%s field boundaries", (theme) => {
       expect(style.borderTopWidth).toBe("1px");
       expect(style.borderTopColor).toBe("rgba(0, 0, 0, 0)");
       expect(getComputedStyle(field, "::after").backgroundImage).toBe("none");
-      // The native code input covers the digit slots and receives their pointer events.
-      const target = field.closest("[data-input-otp-container]") ?? field;
-      await userEvent.hover(target);
+      await userEvent.hover(field);
       await Promise.all(field.getAnimations().map((animation) => animation.finished));
       expect(style.borderTopColor).toBe("rgba(0, 0, 0, 0)");
       expect(style.backgroundImage).toBe(paint);

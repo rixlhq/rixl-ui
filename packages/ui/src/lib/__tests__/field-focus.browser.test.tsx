@@ -132,15 +132,16 @@ describe.each(["light", "dark"])("%s field focus", (theme) => {
       </div>
     );
     const [first, second] = getAllByTestId("digit");
+    const code = first.closest("[data-input-otp-container]")!;
     const danger = getComputedStyle(getByTestId("danger")).color;
     await userEvent.tab();
     await expect.poll(() => getComputedStyle(first).outlineStyle).toBe("solid");
     expectFocus(first, getByTestId("host"));
-    expect(getComputedStyle(first).borderTopColor).toBe(danger);
+    expect(getComputedStyle(code).borderTopColor).toBe(danger);
     await userEvent.keyboard("2");
     await expect.poll(() => getComputedStyle(first).outlineStyle).toBe("none");
     expectFocus(second, getByTestId("host"));
-    expect(getComputedStyle(second).borderTopColor).toBe(danger);
+    expect(getComputedStyle(code).borderTopColor).toBe(danger);
     expect(parseFloat(getComputedStyle(second).outlineOffset)).toBeLessThan(0);
   });
 });

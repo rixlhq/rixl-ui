@@ -7,7 +7,7 @@ export const path = "input-otp";
 export const title = "Input OTP";
 export const description = "Enter a verification code one digit at a time.";
 export const notes =
-  "Slots share a border and the active digit has an inset focus outline. Mark the input aria-invalid for assistive technology and each slot aria-invalid for the visible error border.";
+  "A single rim surrounds the code. Focus follows the active digit. Set aria-invalid on InputOTP to mark the entire code.";
 
 export function Showcase() {
   return (
@@ -101,15 +101,15 @@ function InvalidExample() {
     <Group label="Invalid">
       <InputOTP maxLength={6} defaultValue="123456" aria-label="Invalid verification code" aria-invalid>
         <InputOTPGroup>
-          <InputOTPSlot index={0} aria-invalid />
-          <InputOTPSlot index={1} aria-invalid />
-          <InputOTPSlot index={2} aria-invalid />
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+          <InputOTPSlot index={2} />
         </InputOTPGroup>
         <InputOTPSeparator />
         <InputOTPGroup>
-          <InputOTPSlot index={3} aria-invalid />
-          <InputOTPSlot index={4} aria-invalid />
-          <InputOTPSlot index={5} aria-invalid />
+          <InputOTPSlot index={3} />
+          <InputOTPSlot index={4} />
+          <InputOTPSlot index={5} />
         </InputOTPGroup>
       </InputOTP>
     </Group>
@@ -244,19 +244,19 @@ export const examples: Example[] = [
   {
     id: "invalid",
     title: "Invalid",
-    description: "The red edges mark the invalid code. The inner outline follows the digit you are editing.",
+    description: "The red rim marks the invalid code. The inner outline follows the digit you are editing.",
     render: InvalidExample,
     code: `<InputOTP maxLength={6} defaultValue="123456" aria-label="Invalid verification code" aria-invalid>
   <InputOTPGroup>
-    <InputOTPSlot index={0} aria-invalid />
-    <InputOTPSlot index={1} aria-invalid />
-    <InputOTPSlot index={2} aria-invalid />
+    <InputOTPSlot index={0} />
+    <InputOTPSlot index={1} />
+    <InputOTPSlot index={2} />
   </InputOTPGroup>
   <InputOTPSeparator />
   <InputOTPGroup>
-    <InputOTPSlot index={3} aria-invalid />
-    <InputOTPSlot index={4} aria-invalid />
-    <InputOTPSlot index={5} aria-invalid />
+    <InputOTPSlot index={3} />
+    <InputOTPSlot index={4} />
+    <InputOTPSlot index={5} />
   </InputOTPGroup>
 </InputOTP>`,
   },

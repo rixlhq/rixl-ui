@@ -37,8 +37,8 @@ describe("InputOTP", () => {
   it("applies base classes and tabular-nums to a slot", () => {
     render(<Basic />);
     const cls = screen.getByTestId("s0").className;
-    expect(cls).toContain("border-rixl-field");
-    expect(cls).toContain("shadow-(--rixl-control-shadow)");
+    expect(cls).not.toContain("rixl-glass");
+    expect(cls).not.toContain("shadow-");
     expect(cls).toContain("tabular-nums");
     expect(cls).toContain("font-mono");
     expect(cls).toContain("h-9");
@@ -52,11 +52,11 @@ describe("InputOTP", () => {
     expect(cls).toContain("data-[active=true]:outline-rixl-focus-ring");
   });
 
-  it("applies aria-invalid classes to a slot", () => {
-    render(<Basic />);
-    const cls = screen.getByTestId("s0").className;
-    expect(cls).toContain("aria-invalid:border-rixl-danger");
-    expect(cls).not.toContain("data-[active=true]:border-");
+  it("uses a single field surface around both groups", () => {
+    const {container} = render(<Basic />);
+    const code = container.querySelector("[data-input-otp-container]")!;
+    expect(code).toHaveClass("border-rixl-field", "shadow-(--rixl-control-shadow)", "w-fit");
+    expect(code.querySelectorAll(".rixl-glass")).toHaveLength(0);
   });
 
   it("renders the group wrapper with data-slot='input-otp-group'", () => {
@@ -97,15 +97,7 @@ describe("InputOTP", () => {
     const cls = screen.getByTestId("s0").className;
     expect(cls).toContain("h-12");
     expect(cls).toContain("w-12");
-    expect(cls).toContain("border-rixl-field");
-  });
-
-  it("shares Input's control surface: hover and a border-only error", () => {
-    render(<Basic />);
-    const cls = screen.getByTestId("s0").className;
-    expect(cls).not.toContain("hover:border-");
-    expect(cls).not.toContain("aria-invalid:bg-");
-    expect(cls).not.toContain("aria-invalid:ring-");
+    expect(cls).not.toContain("rixl-glass");
   });
 
   it("keeps the slot at its own size, not the surface's full width", () => {
@@ -116,9 +108,8 @@ describe("InputOTP", () => {
   it("joins slots into one bar: rounded outer edges only, one border between neighbours", () => {
     render(<Basic />);
     const cls = screen.getByTestId("s1").className;
-    expect(cls).toContain("rounded-none");
     expect(cls).toContain("first:rounded-s-md");
     expect(cls).toContain("last:rounded-e-md");
-    expect(cls).toContain("not-first:border-s-0");
+    expect(cls).toContain("not-first:border-s");
   });
 });
