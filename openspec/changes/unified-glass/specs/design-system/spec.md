@@ -28,3 +28,9 @@ The preset SHALL apply one theme-aware glass material to controls and media over
 
 - **WHEN** a user zooms in on glass controls or a media preview
 - **THEN** a reflection on a bordered control occupies the same edge as its border, fields have no separate highlight line, and the static media rim stays one CSS pixel wide at any corner radius
+
+#### Scenario: Independent hover motion
+
+- **WHEN** the optional motion stylesheet is loaded and a section uses `data-rim="hover"`
+- **THEN** only hovered glass surfaces sweep their own edge, with no page pointer handler and no hit regions over editable content
+- **AND** explicit local rim settings take precedence, invalid fields retain their border, and motion preferences and opaque fallbacks still apply

@@ -3,9 +3,70 @@ import {cdp, userEvent} from "vitest/browser";
 import {cleanup, render} from "@testing-library/react";
 import {Badge} from "../../components/badge";
 import {Button} from "../../components/button";
+import {Input, InputArea} from "../../components/input";
+import {CopyBlock} from "../../components/copy-block";
 import {Tabs, TabsList, TabsTrigger} from "../../components/tabs";
 
 afterEach(cleanup);
+
+function hoverScene() {
+  const {getByRole, getByText} = render(
+    <div data-rim="hover">
+      <div className="rixl-clear">
+        <Input aria-label="Title" />
+      </div>
+      <Input aria-label="Invalid" aria-invalid="true" />
+      <InputArea aria-label="Notes" />
+      <CopyBlock text="Example" />
+      <Button glass rim="static">
+        Static
+      </Button>
+      <Button glass rim="glow">
+        Glow
+      </Button>
+      <Button glass data-opaque="">
+        Solid
+      </Button>
+    </div>
+  );
+  return {
+    title: getByRole("textbox", {name: "Title"}),
+    invalid: getByRole("textbox", {name: "Invalid"}),
+    notes: getByRole("textbox", {name: "Notes"}),
+    row: getByText("Example").closest('[data-slot="copy-block"]')!,
+    glow: getByText("Glow"),
+    excluded: [getByText("Static"), getByText("Solid")],
+  };
+}
+
+it("sweeps just the hovered glass control and preserves explicit rim modes", async () => {
+  const {title, invalid, notes, row, glow, excluded} = hoverScene();
+  const rowRim = getComputedStyle(row, "::after");
+  await userEvent.hover(title);
+  expect(getComputedStyle(title).animationName).toBe("rixl-sweep");
+  expect(getComputedStyle(title.closest(".rixl-clear")!, "::after").animationName).toBe("none");
+  expect(getComputedStyle(notes).animationName).toBe("none");
+  expect(rowRim.animationName).toBe("none");
+  await userEvent.fill(title, "Media");
+  expect(title).toHaveValue("Media");
+  await userEvent.hover(notes);
+  expect(getComputedStyle(notes).animationName).toBe("rixl-sweep");
+  expect(getComputedStyle(title).animationName).toBe("none");
+  await userEvent.hover(invalid);
+  expect(getComputedStyle(invalid).animationName).toBe("none");
+  expect(getComputedStyle(invalid).backgroundImage).not.toContain("conic-gradient");
+  await userEvent.hover(row);
+  expect(rowRim.animationName).toBe("rixl-sweep");
+  expect(rowRim.backgroundImage).toContain("conic-gradient");
+  await expect.poll(() => rowRim.getPropertyValue("--rixl-sweep")).toBe("112deg");
+  await userEvent.hover(glow);
+  expect(getComputedStyle(glow).animationName).toContain("rixl-reverse");
+  expect(rowRim.animationName).toBe("none");
+  for (const button of excluded) {
+    await userEvent.hover(button);
+    expect(getComputedStyle(button, "::after").animationName).toBe("none");
+  }
+});
 
 function scene() {
   const click = vi.fn();
@@ -118,6 +179,11 @@ it.each([
     await userEvent.hover(play);
     expect(getComputedStyle(play, "::after").transitionDuration).toBe("0s");
     if (name !== "prefers-reduced-motion") expect(getComputedStyle(play).backdropFilter).toBe("none");
+    const {title, row} = hoverScene();
+    await userEvent.hover(title);
+    expect(getComputedStyle(title).animationName).toBe("none");
+    await userEvent.hover(row);
+    expect(getComputedStyle(row, "::after").animationName).toBe("none");
   } finally {
     await media.send("Emulation.setEmulatedMedia", {features: []});
   }
