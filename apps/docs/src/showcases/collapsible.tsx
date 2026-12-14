@@ -14,7 +14,7 @@ export function Showcase() {
     <Collapsible className="relative w-full max-w-xs">
       <CollapsibleTrigger
         render={
-          <Button variant="outline" size="sm">
+          <Button variant="secondary" size="sm">
             Toggle section
           </Button>
         }

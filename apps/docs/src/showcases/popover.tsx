@@ -12,19 +12,7 @@ export const description = "Show supporting content beside its trigger.";
 export function Showcase() {
   return (
     <Popover>
-      <PopoverTrigger render={<Button variant="outline">Open popover</Button>} />
-      <PopoverContent>
-        <p className="text-sm font-medium">Placements</p>
-        <p className="mt-1 text-sm text-rixl-fg-muted">The popover closes on outside press, Escape, and when it loses focus.</p>
-      </PopoverContent>
-    </Popover>
-  );
-}
-
-function BasicExample(_props: {state: Record<string, ControlValue>}) {
-  return (
-    <Popover>
-      <PopoverTrigger render={<Button variant="outline">Open popover</Button>} />
+      <PopoverTrigger render={<Button variant="secondary">Open popover</Button>} />
       <PopoverContent>
         <p className="text-sm font-medium">Placements</p>
         <p className="mt-1 text-sm text-rixl-fg-muted">The popover closes on outside press, Escape, and when it loses focus.</p>
@@ -81,7 +69,7 @@ function FormInsideExample(_props: {state: Record<string, ControlValue>}) {
 }
 
 export const examples: Example[] = [
-  {id: "basic", title: "Basic", render: BasicExample},
+  {id: "basic", title: "Basic", render: Showcase},
   {id: "sides", title: "Sides", render: SidesExample},
   {id: "alignments", title: "Alignments", render: AlignmentsExample},
   {id: "form", title: "Form inside", render: FormInsideExample},

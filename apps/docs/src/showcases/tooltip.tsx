@@ -11,7 +11,7 @@ export const notes =
 
 export function Showcase() {
   return (
-    <Tooltip content="Add to library" render={<Button variant="outline" size="sm" />}>
+    <Tooltip content="Add to library" render={<Button variant="secondary" size="sm" />}>
       Hover me
     </Tooltip>
   );
