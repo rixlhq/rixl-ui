@@ -9,4 +9,4 @@
 
 ## 2. Verification
 
-- [ ] 2.1 Run workspace checks, budget and OpenSpec validation.
+- [x] 2.1 Run workspace checks, budget and OpenSpec validation. All 10 workspace checks, 1,611 UI tests, 313 docs tests, three size limits and strict validation passed.

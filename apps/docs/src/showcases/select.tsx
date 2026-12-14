@@ -169,9 +169,15 @@ const regions = [
   {value: "ca", label: "Canada"},
 ];
 
-<Select searchable items={regions} label="Home region" placeholder="Search regions" empty="No matching regions" />
-<Select multiple items={regions} label="Markets" defaultValue={["eu"]}
-  removeLabel={name => "Remove " + name} empty="No matching regions" />`,
+function RegionFields() {
+  return (
+    <div className="grid w-full max-w-sm gap-4">
+      <Select searchable items={regions} label="Home region" placeholder="Search regions" empty="No matching regions" />
+      <Select multiple items={regions} label="Markets" defaultValue={["eu"]}
+        removeLabel={name => "Remove " + name} empty="No matching regions" />
+    </div>
+  );
+}`,
   },
   {
     id: "sizes",
