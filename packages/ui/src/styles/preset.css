@@ -517,8 +517,7 @@
         border: 0;
         padding: 1px;
         box-shadow: none;
-        --rixl-edge: linear-gradient(152deg, var(--rixl-shine) 9%, #fff3 38%, var(--rixl-shade) 64%, var(--rixl-shine) 92%);
-        background: var(--rixl-edge);
+        background: linear-gradient(152deg, var(--rixl-shine) 9%, #fff3 38%, var(--rixl-shade) 64%, var(--rixl-shine) 92%);
         backdrop-filter: saturate(330%) contrast(130%);
         mask:
           linear-gradient(white, white) content-box,

@@ -9,7 +9,6 @@ Two material names asked callers to choose a fill for the background. A white re
 - Use a single theme-aware glass material on media and plain surfaces.
 - **BREAKING** Replace named glass values with a boolean on Button and Badge. Retire the surface selector and contrast tint.
 - Keep directional reflections on compact controls. Use vertical shading on wide fields.
-- Let one container light nearby glass edges from a shared pointer position.
 
 ## Capabilities
 
@@ -23,7 +22,7 @@ The preset, controls and docs guide change together. Consumers migrate named val
 
 ## Non-goals
 
-Video playback behavior is outside this change.
+Video playback behavior and the optional motion API are outside this change.
 
 ## Acceptance
 
