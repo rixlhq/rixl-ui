@@ -3,7 +3,7 @@ import {normalizePagination, type NormalizedPagination} from "./normalize-pagina
 import {useTranslations} from "../locale/use-translations";
 import {DEFAULT_PAGINATION_LABELS, type PaginationLabels} from "./pagination-labels";
 
-export type PaginationView = {
+export type PaginationView = Pick<PaginationProps, "setPerPage" | "pageSizeOptions" | "pageSelector"> & {
   className?: string;
   children?: PaginationProps["children"];
   controls: PaginationProps["controls"];
@@ -20,6 +20,9 @@ export function usePaginationView({
   page,
   setPage,
   perPage,
+  setPerPage,
+  pageSizeOptions,
+  pageSelector,
   totalCount,
   hasNextPage,
   controls,
@@ -32,6 +35,9 @@ export function usePaginationView({
     className,
     children,
     controls,
+    setPerPage,
+    pageSizeOptions,
+    pageSelector,
     text,
     normalized: normalizePagination({page, perPage, totalCount, hasNextPage}),
     setPage,

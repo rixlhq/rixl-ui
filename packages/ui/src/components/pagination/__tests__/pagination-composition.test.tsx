@@ -94,6 +94,24 @@ describe("Pagination composition", () => {
     expect(screen.queryByRole("combobox")).toBeNull();
   });
 
+  it("offers a labelled Pearl size picker and a localized page dropdown in the default layout", () => {
+    render(
+      <Pagination
+        page={2}
+        setPage={() => {}}
+        perPage={25}
+        setPerPage={() => {}}
+        totalCount={100}
+        pageSelector="dropdown"
+        labels={{pageSize: "Par page", pageCount: (count) => `${count} pages au total`}}
+      />
+    );
+    const sizes = screen.getByRole("combobox", {name: "Par page"});
+    expect(sizes).toHaveTextContent("25");
+    expect(sizes).toHaveAttribute("data-surface", "pearl");
+    expect(screen.getByRole("combobox", {name: "Page number"})).toHaveAccessibleDescription("4 pages au total");
+  });
+
   it("respects an explicit size on a composed picker", () => {
     render(
       <Pagination setPage={() => {}} perPage={25} totalCount={50}>
