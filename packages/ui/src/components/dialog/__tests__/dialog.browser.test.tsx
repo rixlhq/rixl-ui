@@ -1,5 +1,5 @@
 import {describe, it, expect, afterEach} from "vitest";
-import {page, userEvent} from "vitest/browser";
+import {cdp, page, userEvent} from "vitest/browser";
 import {render, cleanup} from "@testing-library/react";
 import {axeViolations} from "../../../../test/a11y";
 import {Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger} from "../dialog";
@@ -27,6 +27,43 @@ function TestDialog({defaultOpen = false}: {defaultOpen?: boolean} = {}) {
 }
 
 describe("Dialog Browser Mode", () => {
+  it.each([
+    ["responsive", "ltr"],
+    ["responsive", "rtl"],
+    ["start", "ltr"],
+    ["end", "rtl"],
+    ["bottom", "ltr"],
+    ["centered", "rtl"],
+  ] as const)("keeps the %s close target inside the safe area in %s", async (placement, dir) => {
+    const {innerWidth, innerHeight} = window;
+    try {
+      await page.viewport(375, 812);
+      await cdp().send("Emulation.setSafeAreaInsetsOverride", {insets: {top: 59, left: 38, right: 42}});
+      render(
+        <Dialog defaultOpen>
+          <DialogContent dir={dir} placement={placement} closeLabel="Close">
+            <DialogTitle>Preferences</DialogTitle>
+          </DialogContent>
+        </Dialog>
+      );
+      const close = page.getByRole("button", {name: "Close"});
+      await expect.element(close).toBeVisible();
+      const panel = page.getByRole("dialog").element();
+      await expect.poll(() => getComputedStyle(panel).opacity).toBe("1");
+      const box = close.element().getBoundingClientRect();
+      if (placement === "centered" || placement === "bottom") {
+        expect(box.top - panel.getBoundingClientRect().top).toBeLessThan(16);
+      }
+      expect(box.top).toBeGreaterThanOrEqual(59);
+      expect(page.getByRole("heading").element().getBoundingClientRect().top).toBeGreaterThanOrEqual(59);
+      expect(box.left).toBeGreaterThanOrEqual(38);
+      expect(box.right).toBeLessThanOrEqual(375 - 42);
+    } finally {
+      await cdp().send("Emulation.setSafeAreaInsetsOverride", {insets: {}});
+      await page.viewport(innerWidth, innerHeight);
+    }
+  });
+
   it.each([
     ["start", "ltr", "left"],
     ["start", "rtl", "right"],

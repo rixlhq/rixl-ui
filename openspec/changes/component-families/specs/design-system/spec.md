@@ -12,6 +12,11 @@ DialogContent SHALL support opt-in dismissal and logical panel placement.
 - **THEN** the dialog offers a named icon button that closes through DialogClose and restores focus to the trigger
 - **AND** omitting the label leaves closing actions to the caller
 
+#### Scenario: Dismissal on a display with a cutout
+
+- **WHEN** the dialog touches a screen edge with a safe-area inset
+- **THEN** the entire close button stays inside the safe area in LTR and RTL
+
 #### Scenario: Edge panel
 
 - **WHEN** a dialog requests start, end or bottom placement
