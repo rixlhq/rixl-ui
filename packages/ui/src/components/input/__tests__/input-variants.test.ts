@@ -8,8 +8,7 @@ describe("controlSurface", () => {
     const surface = classSet(controlSurface);
     for (const cls of [
       "border-rixl-field",
-      "focus-visible:outline-rixl-focus-ring",
-      "focus-visible:outline-2",
+      "field-focus:outline-rixl-focus-ring",
       "disabled:opacity-50",
       "aria-invalid:border-rixl-danger",
     ]) {

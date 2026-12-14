@@ -345,6 +345,7 @@
   }
 }
 
+@custom-variant field-focus (&:is(:focus-visible, :has(:is(input, select):focus-visible)));
 @custom-variant active (&:is(:active, [data-rixl-touch]));
 
 @utility animate-in {

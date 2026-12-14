@@ -33,7 +33,7 @@ describe("Input", () => {
   it("applies focus-visible classes", () => {
     render(<Input placeholder="Email" />);
     const cls = screen.getByPlaceholderText("Email").className;
-    expect(cls).toContain("focus-visible:outline-rixl-focus-ring");
+    expect(cls).toContain("field-focus:shadow-");
     expect(cls).toContain("bg-rixl-glass");
   });
 

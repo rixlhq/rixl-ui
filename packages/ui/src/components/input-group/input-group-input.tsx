@@ -22,7 +22,11 @@ export const InputGroupInput = forwardRef<HTMLInputElement, InputGroupInputProps
       size={group.size}
       required={required ?? group.required}
       disabled={disabled ?? group.disabled}
-      className={cn("h-full flex-1 rounded-none border-0 bg-transparent px-2 shadow-none focus-visible:outline-0", className)}
+      className={cn(
+        "h-full flex-1 rounded-none border-0 bg-transparent px-2 shadow-none",
+        "field-focus:shadow-none contrast-more:field-focus:outline-0 forced-colors:field-focus:outline-0",
+        className
+      )}
       {...props}
     />
   );

@@ -15,25 +15,28 @@ describe("InputGroup Browser Mode", () => {
     cleanup();
   });
 
-  it("rings the group on keyboard focus and stays quiet before it", async () => {
+  it("marks the bottom edge only while the group input has focus", async () => {
     render(
       <div className="p-8">
         <InputGroup data-testid="group">
           <InputGroupAddon>https://</InputGroupAddon>
-          <InputGroupInput placeholder="example.com" />
+          <InputGroupInput aria-label="Website" placeholder="example.com" />
           <InputGroupButton>Go</InputGroupButton>
         </InputGroup>
       </div>
     );
 
     const group = getComputedStyle(page.getByTestId("group").element());
-    expect(group.outlineStyle).toBe("none");
+    const restingShadow = group.boxShadow;
     await userEvent.tab();
     await expect.element(page.getByPlaceholder("example.com")).toHaveFocus();
-    expect(group.outlineWidth).toBe("2px");
+    expect(group.outlineWidth).toBe("0px");
+    expect(group.boxShadow).not.toBe(restingShadow);
     await userEvent.tab();
-    await expect.element(page.getByRole("button", {name: "Go"})).toHaveFocus();
-    expect(group.outlineStyle).toBe("none");
+    const button = page.getByRole("button", {name: "Go"});
+    await expect.element(button).toHaveFocus();
+    expect(getComputedStyle(button.element()).outlineStyle).toBe("solid");
+    expect(group.boxShadow).toBe(restingShadow);
   });
 
   it("turns the group chrome danger when the input is invalid", async () => {

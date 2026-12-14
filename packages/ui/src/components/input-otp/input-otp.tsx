@@ -1,7 +1,7 @@
 import {forwardRef, useState, type ComponentProps} from "react";
 import {OTPInput} from "input-otp";
 import {cn} from "../../lib/cn";
-import {controlSurface} from "../input/input-variants";
+import {controlBase} from "../input/input-variants";
 
 import {InputOTPGroup, type InputOTPGroupProps} from "./group";
 import {InputOTPSlot, type InputOTPSlotProps} from "./slot";
@@ -42,7 +42,7 @@ export const InputOTP = forwardRef<HTMLInputElement, InputOTPProps>(function Inp
       ref={ref}
       data-slot="input-otp"
       containerClassName={cn(
-        controlSurface,
+        controlBase,
         "w-fit max-w-full items-center gap-1 has-disabled:opacity-50 has-[[aria-invalid=true]]:border-rixl-danger",
         containerClassName
       )}

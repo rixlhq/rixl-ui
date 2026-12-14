@@ -9,8 +9,6 @@ export function inputGroupClassName(size: VariantProps<typeof inputVariants>["si
     // An even 2px inset on every side, so an edge button sits as far from the
     // end as from the top and bottom; children own the inner spacing.
     "items-center gap-0 p-0.5",
-    "has-[[data-slot=input-group-input]:focus-visible]:outline-2",
-    "has-[[data-slot=input-group-input]:focus-visible]:outline-rixl-focus-ring",
     "has-[[data-slot=input-group-input][aria-invalid=true]]:border-rixl-danger",
     "has-[[data-slot=input-group-input]:disabled]:opacity-50",
     className
