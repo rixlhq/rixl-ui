@@ -16,7 +16,9 @@ function scene() {
       <div className="light">
         <Button variant="secondary">Upload</Button>
         <div data-testid="frame" className="rixl-clear h-24 rounded-xl">
-          <Button className="rixl-glass absolute bottom-2 start-2">Play</Button>
+          <Button variant="secondary" className="rixl-glass absolute bottom-2 start-2">
+            Play
+          </Button>
         </div>
       </div>
     </div>
@@ -37,14 +39,18 @@ it("uses the closest theme on secondary buttons and custom media controls", () =
 it.each([
   ["dark", "white"],
   ["light", "black"],
-])("keeps all %s glass gradient stops legible over opposite-brightness footage", (theme, backdrop) => {
+  ["dark", "black"],
+  ["light", "white"],
+])("keeps all %s primary glass gradient stops legible over %s footage", (theme, backdrop) => {
   const {getByText, getByTestId} = render(
     <div className={theme} style={{backgroundColor: backdrop}}>
-      <Button glass>Play</Button>
+      <Button>Play</Button>
+      <Button variant="secondary">Cancel</Button>
       <span data-testid="stop" />
     </div>
   );
   const button = getByText("Play");
+  expect(getComputedStyle(button).color).not.toBe(getComputedStyle(getByText("Cancel")).color);
   const stop = getByTestId("stop");
   const colors = getComputedStyle(button).backgroundImage.match(/rgba?\([^)]+\)/g) ?? [];
   expect(colors.length).toBeGreaterThanOrEqual(2);
@@ -92,7 +98,7 @@ it.each(["light", "dark"])("keeps glass focus, square corners and pressed feedba
 it.each(["light", "dark"])("preserves glass and contrast through hover and press in %s", async (theme) => {
   const {getAllByRole, getByTestId} = render(
     <div className={theme} style={{backgroundColor: theme === "light" ? "black" : "white"}}>
-      <Button glass>Play</Button>
+      <Button>Play</Button>
       <Button variant="secondary">Save</Button>
       <Button glass variant="outline">
         Edit

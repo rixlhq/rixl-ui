@@ -8,6 +8,10 @@ Glass renders on both native fields and elements that support generated content.
 - Use light and shadow on opposing edges. Keep reflection motion optional and separate from the fill.
 - Shade inputs vertically, including groups, text areas and digit slots. Clip the shared rim to the border area so native inputs can paint it without a wrapper. Use a solid boundary for opaque surfaces and browsers without border-area clipping.
 - Preserve opaque fallbacks, state colors and class overrides.
+- Give primary actions a stronger tint and inverted text so they stand out beside neutral actions. Both use the same blur and rim.
+- Clip the edge of scrollable popup panels to the border like native fields. A positioned pseudo-element would move with the contents.
+- Measure Page-wide proximity from the nearest point on the control. Ease along the shorter arc inside a 112 px radius and return to rest outside it.
+- Taper the two highlights along the same masked edge in the Vertical preview. A vertical linear gradient gives every pixel along a horizontal edge identical brightness.
 
 ## Risks
 

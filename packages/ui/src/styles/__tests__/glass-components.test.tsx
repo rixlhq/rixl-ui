@@ -5,7 +5,7 @@ import {Badge} from "../../components/badge";
 import {Tabs, TabsList, TabsTrigger} from "../../components/tabs";
 
 describe("component glass", () => {
-  it("defaults only neutral secondary buttons to glass and allows opting out", () => {
+  it("defaults primary and secondary buttons to glass and allows opting out", () => {
     const {getByText} = render(
       <>
         <Button variant="secondary">Save</Button>
@@ -17,10 +17,12 @@ describe("component glass", () => {
         </Button>
         <Button variant="destructive">Delete</Button>
         <Button>Send</Button>
+        <Button glass={false}>Flat</Button>
       </>
     );
     expect(getByText("Save")).toHaveClass("rixl-glass");
-    for (const label of ["Solid", "Remove", "Delete", "Send"]) expect(getByText(label)).not.toHaveClass("rixl-glass");
+    expect(getByText("Send")).toHaveClass("rixl-glass");
+    for (const label of ["Solid", "Remove", "Delete", "Flat"]) expect(getByText(label)).not.toHaveClass("rixl-glass");
   });
 
   it("adds a single pair of hidden regions without replacing icons, labels or polymorphic children", () => {

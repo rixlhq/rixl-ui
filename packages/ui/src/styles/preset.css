@@ -1,4 +1,3 @@
-/* Import after Tailwind. The closest theme wins. */
 @layer rixl-tokens {
   :root,
   .light {
@@ -7,6 +6,7 @@
     --rixl-flare-red: #ff4026;
     --rixl-flare-amber: #ffab37;
     --rixl-glass-stops: #ffffffbf, #ebedefa0 38%, #c6cad0a8 80%, #fefeffbf;
+    --rixl-primary-stops: #39393dd9, #1c1c20db 48%, #111114dc 76%, #313136d9;
     --rixl-shine: white;
     --rixl-direction: 152deg;
     --rixl-shade: #1a263c59;
@@ -88,6 +88,7 @@
   .dark {
     color-scheme: dark;
     --rixl-glass-stops: #414141bf, #3b3b3bbb 53%, #303030b8 76%, #404040bf;
+    --rixl-primary-stops: #ffffffeb, #efeff2d9 48%, #c9c9cfd9 80%, #fafafaeb;
     --rixl-shine: #ffffff80;
     --rixl-shade: #ffffff16;
     --rixl-glass-shadow: inset 0 2px 3px #fff1, inset 0 -2px 3px #0000002b, 0 2px 4px #0003, 0 5px 12px -4px #0004;
@@ -252,7 +253,6 @@
   }
 }
 
-/* Keep outside @theme so Tailwind retains keyframes referenced from @utility. */
 @keyframes rixl-enter {
   from {
     opacity: var(--rixl-enter-opacity, 1);
@@ -437,7 +437,6 @@
     --rixl-corner: var(--rixl-radius-xl);
     border-radius: var(--rixl-corner);
     overflow: clip;
-    /* Isolate the corner blur from the page. */
     filter: opacity(1);
     box-shadow: 0 2px 8px #0002;
   }
@@ -465,13 +464,13 @@
 }
 @media (hover: hover) {
   .rixl-glass:is([data-button-filled], [data-slot="button"]):where(:hover:not(:disabled, [data-disabled])) {
-    --rixl-glass-solid: var(--rixl-secondary-hover);
+    --rixl-glass-solid: var(--rixl-glass-hover, var(--rixl-secondary-hover));
     --rixl-tint: color-mix(in srgb, var(--rixl-glass-ink) 10%, transparent);
   }
 }
 .rixl-glass:is([data-button-filled], [data-slot="button"], [role="combobox"]) {
   &:is(:active, [data-rixl-touch], [aria-pressed="true"], [data-pressed]) {
-    --rixl-glass-solid: var(--rixl-secondary-active);
+    --rixl-glass-solid: var(--rixl-glass-active, var(--rixl-secondary-active));
     --rixl-tint: color-mix(in srgb, var(--rixl-glass-ink) 20%, transparent);
   }
 }
@@ -506,7 +505,6 @@
       -webkit-backdrop-filter: blur(18px) saturate(175%);
       backdrop-filter: blur(18px) saturate(175%);
 
-      /* Native inputs have no ::after. */
       @supports (background-clip: border-area) {
         @media not (prefers-contrast: more) {
           &.border-rixl-field {
@@ -517,7 +515,6 @@
       }
     }
     .rixl-clear:where(:not([data-opaque], [data-opaque] *))::before {
-      /* Blur before clipping. */
       --r: var(--rixl-corner);
       --blur: blur(clamp(3px, calc(var(--r) * 0.35), 7px));
       --span: calc(100% - 2 * var(--r));

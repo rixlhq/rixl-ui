@@ -123,8 +123,8 @@ function Glass() {
       </div>
       <Usage title="Controls">
         <p>
-          Secondary buttons, selected tabs and fields use glass by default. Add <code>glass</code> to a badge or another button variant to
-          use the same surface.
+          Primary buttons use a contrasting glass tint. Secondary buttons, selected tabs and fields use neutral glass. Set{" "}
+          <code>glass={"{false}"}</code> on a button for a flat fill.
         </p>
         <CopyBlock text={"<Button glass>Play</Button>\n<Badge glass>Live</Badge>"} />
       </Usage>
