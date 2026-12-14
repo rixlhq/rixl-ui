@@ -27,11 +27,18 @@ function TestDialog({defaultOpen = false}: {defaultOpen?: boolean} = {}) {
 }
 
 describe("Dialog Browser Mode", () => {
-  it.each(["start", "end", "bottom"] as const)("places a %s panel in RTL and restores focus after dismissal", async (placement) => {
+  it.each([
+    ["start", "ltr", "left"],
+    ["start", "rtl", "right"],
+    ["end", "ltr", "right"],
+    ["end", "rtl", "left"],
+    ["bottom", "ltr", "bottom"],
+    ["bottom", "rtl", "bottom"],
+  ] as const)("places a %s panel in %s and restores focus after dismissal", async (placement, dir, side) => {
     render(
       <Dialog>
         <DialogTrigger>Open panel</DialogTrigger>
-        <DialogContent dir="rtl" placement={placement} closeLabel="Fermer">
+        <DialogContent dir={dir} placement={placement} closeLabel="Fermer">
           <DialogHeader>
             <DialogTitle>Preferences</DialogTitle>
           </DialogHeader>
@@ -45,8 +52,8 @@ describe("Dialog Browser Mode", () => {
     await expect.element(close).toBeVisible();
     const edge = () => {
       const box = panel.element().getBoundingClientRect();
-      if (placement === "bottom") return innerHeight - box.bottom;
-      return placement === "start" ? document.documentElement.clientWidth - box.right : box.left;
+      if (side === "bottom") return innerHeight - box.bottom;
+      return side === "right" ? document.documentElement.clientWidth - box.right : box.left;
     };
     await expect.poll(() => Math.abs(edge())).toBeLessThan(1);
     expect(await axeViolations(panel.element())).toEqual([]);
