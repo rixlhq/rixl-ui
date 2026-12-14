@@ -141,6 +141,30 @@ it.each(["light", "dark"])("tints Select without moving the popup anchor in %s m
   }
 });
 
+it("shows a stationary press on tabs and toggles with reduced motion", async () => {
+  await cdp().send("Emulation.setEmulatedMedia", {features: [{name: "prefers-reduced-motion", value: "reduce"}]});
+  const {getByRole} = render(
+    <div className="p-6">
+      <Tabs defaultValue="first">
+        <TabsList aria-label="Items">
+          <TabsTrigger value="first">First</TabsTrigger>
+          <TabsTrigger value="next">Next</TabsTrigger>
+        </TabsList>
+      </Tabs>
+      <Switch label="Updates" />
+    </div>
+  );
+  for (const control of [getByRole("tab", {name: "Next"}), getByRole("switch")]) {
+    const style = getComputedStyle(control);
+    const rest = style.opacity;
+    await hold(control, async () => {
+      await expect.poll(() => style.opacity).not.toBe(rest);
+      expect(["none", "1"]).toContain(style.scale);
+    });
+    await expect.poll(() => style.opacity).toBe(rest);
+  }
+});
+
 it("keeps the Glass tint without scaling under reduced motion and activates once on release", async () => {
   await cdp().send("Emulation.setEmulatedMedia", {features: [{name: "prefers-reduced-motion", value: "reduce"}]});
   const onClick = vi.fn();

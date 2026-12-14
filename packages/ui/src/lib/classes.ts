@@ -26,20 +26,16 @@ export const focusRingSidebar = "ring-rixl-sidebar-ring focus-visible:ring-2";
  * so a consumer `active:scale-100` merges over it; a native disabled button cannot be pressed, and
  * `toggleControl` cancels it for the span roots Base UI renders.
  */
-export const pressFeedback = "active:scale-[var(--rixl-press-scale)] motion-reduce:active:scale-100";
+export const pressFeedback =
+  "active:scale-[var(--rixl-press-scale)] motion-reduce:active:scale-100 motion-reduce:data-rixl-touch:opacity-75";
 
 // Touch browsers may defer :active until the synthetic click. Pointer capture
 // is implicit on touch, so a scroll cancels the press without blocking the pan.
 function trackPress({currentTarget, target, pointerType, isPrimary, type}: PointerEvent<HTMLElement>) {
   if (pointerType !== "touch" || !isPrimary) return;
-  let control = currentTarget;
-  if (currentTarget instanceof HTMLLabelElement) {
-    const toggle = currentTarget.querySelector<HTMLElement>(":scope > [role]");
-    if (!toggle) return;
-    // The label may also contain a link or an independent tooltip button.
-    if (target instanceof Element && !toggle.contains(target) && target.closest("a,button")) return;
-    control = toggle;
-  }
+  const control = currentTarget instanceof HTMLLabelElement ? currentTarget.querySelector<HTMLElement>(":scope > [role]") : currentTarget;
+  // The label may also contain a link or an independent tooltip button.
+  if (!control || (target instanceof Element && !control.contains(target) && target.closest("a,button"))) return;
   control.toggleAttribute("data-rixl-touch", type === "pointerdown" && !control.matches(":disabled,[data-disabled],[aria-disabled=true]"));
 }
 

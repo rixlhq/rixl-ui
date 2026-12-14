@@ -90,7 +90,11 @@ const radio = () => (
 
 describe("pressFeedback", () => {
   it("scales to the press token and holds still under reduced motion", () => {
-    expect(tokens(pressFeedback)).toEqual(["active:scale-[var(--rixl-press-scale)]", "motion-reduce:active:scale-100"]);
+    expect(tokens(pressFeedback)).toEqual([
+      "active:scale-[var(--rixl-press-scale)]",
+      "motion-reduce:active:scale-100",
+      "motion-reduce:data-rixl-touch:opacity-75",
+    ]);
   });
 
   it("loses to a consumer class that sets the press scale", () => {
