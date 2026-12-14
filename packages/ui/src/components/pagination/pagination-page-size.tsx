@@ -33,8 +33,7 @@ export const PaginationPageSize = forwardRef<HTMLButtonElement, PaginationPageSi
           ref={ref}
           id={triggerId}
           className={cn(
-            "relative w-auto min-w-20 shrink-0 justify-center rounded-full border-transparent px-6 font-medium tabular-nums",
-            "[&>svg]:absolute [&>svg]:end-1.5",
+            "w-fit min-w-11 shrink-0 justify-center gap-1.5 rounded-full border-transparent px-3 font-medium tabular-nums",
             !props.size && "h-11",
             className
           )}

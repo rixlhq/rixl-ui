@@ -33,7 +33,7 @@ Pagination SHALL offer a labelled size selector when given `perPage` and `setPer
 #### Scenario: Center the size
 
 - **WHEN** a page size is selected in either reading direction
-- **THEN** the digits are centered across the trigger with space for the chevron at its inline end
+- **THEN** the trigger fits the selected digits and inline chevron together, with equal outer padding and a consistent gap in either direction
 
 #### Scenario: Custom layout
 

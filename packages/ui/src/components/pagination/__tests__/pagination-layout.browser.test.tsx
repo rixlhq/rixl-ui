@@ -126,13 +126,15 @@ it.for(["ltr", "rtl"] as const)("groups the range and size picker before navigat
   expectWithinPager(pager, [range, size, controls]);
 });
 
-it.for(["ltr", "rtl"] as const)("centers page size digits independently of the chevron in %s", (dir) => {
+it.for(["ltr", "rtl"] as const)("fits the page size and chevron together with equal padding in %s", (dir) => {
   document.documentElement.dir = dir;
+  const sizes = [5, 25, 250, 1000];
   const fixture = (perPage: number) => (
-    <Pagination perPage={perPage} pageSizeOptions={[5, 25, 100, 1000]} setPerPage={() => {}} totalCount={5000} setPage={() => {}} />
+    <Pagination perPage={perPage} pageSizeOptions={sizes} setPerPage={() => {}} totalCount={5000} setPage={() => {}} />
   );
   const {getByRole, rerender} = render(fixture(5));
-  for (const perPage of [5, 25, 100, 1000]) {
+  let previousWidth = 0;
+  for (const perPage of sizes) {
     rerender(fixture(perPage));
     const trigger = getByRole("combobox", {name: "Rows per page"});
     const box = trigger.getBoundingClientRect();
@@ -141,8 +143,13 @@ it.for(["ltr", "rtl"] as const)("centers page size digits independently of the c
     range.selectNodeContents(trigger.querySelector('[data-slot="select-value"]')!);
     const digits = range.getBoundingClientRect();
     expect(digits.width).toBeGreaterThan(0);
-    expect(digits.left + digits.width / 2).toBeCloseTo(box.left + box.width / 2, 0);
-    expect(dir === "ltr" ? icon.left - digits.right : digits.left - icon.right).toBeGreaterThan(0);
+    const [left, right] = dir === "ltr" ? [digits, icon] : [icon, digits];
+    expect(left.left - box.left).toBeCloseTo(box.right - right.right, 0);
+    expect(right.left - left.right).toBeCloseTo(6, 0);
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    expect(box.width).toBeGreaterThanOrEqual(44);
+    expect(box.width).toBeGreaterThan(previousWidth);
+    previousWidth = box.width;
   }
 });
 
