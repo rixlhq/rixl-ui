@@ -21,9 +21,9 @@ describe("Button", () => {
     expect(screen.getByRole("button")).toHaveAttribute("data-slot", "button");
   });
 
-  it("applies the primary variant classes by default", () => {
+  it("applies primary glass by default", () => {
     render(<Button>Save</Button>);
-    expect(screen.getByRole("button").className).toContain("bg-rixl-primary");
+    expect(screen.getByRole("button")).toHaveClass("bg-rixl-glass", "text-rixl-primary-fg");
   });
 
   it("respects an explicit variant", () => {
@@ -33,7 +33,7 @@ describe("Button", () => {
 
   it("applies the primary variant when asked for it by name", () => {
     render(<Button variant="primary">Save</Button>);
-    expect(screen.getByRole("button").className).toContain("bg-rixl-primary");
+    expect(screen.getByRole("button")).toHaveClass("bg-rixl-glass", "text-rixl-primary-fg");
   });
 
   it("styles secondary-destructive as danger text on the secondary surface", () => {
@@ -68,7 +68,7 @@ describe("Button", () => {
     render(<Button className="w-full">Wide</Button>);
     const btn = screen.getByRole("button");
     expect(btn.className).toContain("w-full");
-    expect(btn.className).toContain("bg-rixl-primary");
+    expect(btn.className).toContain("bg-rixl-glass");
   });
 
   it("lets a consumer radius replace the pill", () => {
@@ -202,8 +202,8 @@ describe("Button", () => {
       expect(cls).toContain("touch-manipulation");
     });
 
-    it("collapses the shadow on press so the surface reads as depressed", () => {
-      render(<Button>Save</Button>);
+    it("collapses the flat variant shadow on press", () => {
+      render(<Button glass={false}>Save</Button>);
       const cls = screen.getByRole("button").className;
       expect(cls).toContain("shadow-xs");
       expect(cls).toContain("active:shadow-none");
@@ -221,8 +221,8 @@ describe("Button", () => {
       expect(cls).not.toContain("hover:shadow-sm");
     });
 
-    it("drops the transform but keeps colour under reduced motion", () => {
-      render(<Button>Save</Button>);
+    it("drops the transform but keeps flat colour under reduced motion", () => {
+      render(<Button glass={false}>Save</Button>);
       const cls = screen.getByRole("button").className;
       expect(cls).toContain("motion-reduce:active:scale-100");
       expect(cls).toContain("active:bg-rixl-primary-active");

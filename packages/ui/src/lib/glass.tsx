@@ -3,7 +3,7 @@ import type {ReactNode} from "react";
 export type GlassRim = "static" | "glow" | "sweep";
 
 export type GlassProps = {
-  /** Glass is the default on secondary buttons. Pass false to keep the flat variant. */
+  /** Primary and secondary buttons use glass by default. Pass false for a flat fill. */
   glass?: boolean;
   /** Glow and Sweep require the optional glass-motion.css import. */
   rim?: GlassRim;

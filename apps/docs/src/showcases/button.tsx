@@ -16,7 +16,7 @@ export function Showcase() {
         <Button>
           Continue <span aria-hidden="true">→</span>
         </Button>
-        <Button variant="outline">Cancel</Button>
+        <Button variant="secondary">Cancel</Button>
       </div>
       <Button variant="ghost" size="sm">
         Learn more
@@ -219,7 +219,8 @@ export const examples: Example[] = [
   {
     id: "glass-rim",
     title: "Glass rim",
-    description: "Secondary buttons use glass by default. Hover to compare reflections. Import @rixl/ui/glass-motion.css after the preset.",
+    description:
+      "Primary and secondary buttons use glass by default. Hover to compare reflections. Import @rixl/ui/glass-motion.css after the preset.",
     render: GlassRimExample,
     code: `<Button variant="secondary">Static</Button>
 <Button variant="secondary" rim="glow">Glow</Button>

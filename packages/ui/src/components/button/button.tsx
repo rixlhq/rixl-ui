@@ -20,6 +20,12 @@ const pressShadow = "shadow-xs active:shadow-none";
 
 const outlineBorder = "border border-rixl-border hover:border-rixl-border-strong";
 
+const primaryGlass = cn(
+  "text-rixl-primary-fg shadow-sm [--rixl-glass-stops:var(--rixl-primary-stops)]",
+  "[--rixl-glass-solid:var(--rixl-primary)] [--rixl-glass-ink:var(--rixl-primary-fg)]",
+  "[--rixl-glass-hover:var(--rixl-primary-hover)] [--rixl-glass-active:var(--rixl-primary-active)]"
+);
+
 const variantClasses = {
   primary: cn("bg-rixl-primary text-rixl-primary-fg hover:bg-rixl-primary-hover active:bg-rixl-primary-active", pressShadow),
   destructive: cn(
@@ -152,12 +158,14 @@ function nativeElement(render: ButtonProps["render"]) {
   return !isValidElement(render) || render.type === "button";
 }
 
+const glassVariants: Partial<Record<ButtonVariant, string>> = {primary: primaryGlass, outline: outlineBorder};
+
 function buttonAppearance(variant: ButtonVariant, glass: GlassProps["glass"]) {
-  const surface = glass ?? variant === "secondary";
+  const surface = glass ?? (variant === "primary" || variant === "secondary");
   const filled = variant === "outline" || variant === "ghost" ? undefined : "";
   // Flat variants would paint opaque backgrounds under the gradient on hover and press.
   const paintVariant = surface ? null : variant;
-  return {surface, filled, paintVariant};
+  return {surface, filled, paintVariant, glassVariant: surface && glassVariants[variant]};
 }
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -166,7 +174,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const isNativeButton = nativeButton ?? nativeElement(render);
     // Falling back to `primary` keeps a bare <Button> styled.
     const resolved: ButtonVariant = variant ?? "primary";
-    const {surface, filled, paintVariant} = buttonAppearance(resolved, glass);
+    const {surface, filled, paintVariant, glassVariant} = buttonAppearance(resolved, glass);
     const busy = loading || undefined;
     const inert = disabled || loading;
     const button = (
@@ -183,7 +191,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         className={cn(
           buttonVariants({variant: paintVariant, size, shape}),
           glassClass(surface, rim),
-          surface && resolved === "outline" && outlineBorder,
+          glassVariant,
           loading && !icon && loadingOverlay,
           className
         )}
