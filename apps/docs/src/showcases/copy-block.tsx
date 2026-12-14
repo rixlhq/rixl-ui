@@ -69,7 +69,8 @@ export const examples: Example[] = [
   {
     id: "value",
     title: "Value copy",
-    description: "Scroll sideways or focus the value and use the arrow keys to read the rest. Copy always includes the full value.",
+    description:
+      "A faded edge shows where more text is hidden. Scroll sideways or focus the value and use the arrow keys. Copy includes the full value.",
     render: Showcase,
     code: `<CopyBlock title="API Key" text="example_api_key_51H3xQ9kP2e0R8mD4c7N2a8V6s1" className="w-full max-w-md" />`,
   },

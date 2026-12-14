@@ -15,6 +15,11 @@ Editable fields, selection controls and range tracks SHALL share Pearl material 
 
 CopyBlock SHALL keep an overflowing plain text value on a single centered line without a visible scrollbar.
 
+#### Scenario: Scroll without focus
+
+- **WHEN** a user scrolls a long value horizontally without clicking it
+- **THEN** the visible text follows the scroll position, only edges with hidden text fade, and the last character is readable at the end
+
 #### Scenario: A long value in a narrow panel
 
 - **WHEN** the value overflows its available space
