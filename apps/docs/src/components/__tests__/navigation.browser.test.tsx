@@ -98,6 +98,27 @@ describe("showcase navigation", () => {
     expect(document.querySelector("video")).toBeNull();
   });
 
+  it("compares rim positions on the live controls and media without losing edits", async () => {
+    await page.viewport(1280, 900);
+    await page.getByRole("link", {name: "Glass", exact: true}).click();
+    const field = page.getByRole("textbox", {name: "Workspace"});
+    await field.fill("Second studio");
+    const play = page.getByRole("button", {name: "Play reel"}).element();
+    await page.getByRole("button", {name: "Vertical"}).click();
+    const edge = getComputedStyle(play, "::after");
+    const vertical = edge.backgroundImage;
+    expect(vertical).toContain("linear-gradient");
+    expect(getComputedStyle(field.element()).backgroundImage.startsWith(vertical)).toBe(true);
+    await page.getByRole("button", {name: "Diagonal"}).click();
+    expect(edge.backgroundImage).not.toBe(vertical);
+    expect(getComputedStyle(field.element()).backgroundImage.startsWith(edge.backgroundImage)).toBe(true);
+    await page.getByRole("button", {name: "Static", exact: true}).click();
+    expect(play.querySelector(".rixl-cw")).toBeNull();
+    await page.getByRole("button", {name: "Glow", exact: true}).click();
+    expect(play.querySelector(".rixl-cw")).not.toBeNull();
+    await expect.element(field).toHaveValue("Second studio");
+  });
+
   it("selects a Clear frame and loads the reel only on request", async () => {
     await page.viewport(1280, 900);
     await page.getByRole("link", {name: "Glass", exact: true}).click();
