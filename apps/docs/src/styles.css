@@ -342,10 +342,6 @@ body {
   margin-top: 3rem;
   font-size: 0.875rem;
 }
-.docs-pagination a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
 .docs-pagination span {
   display: block;
   font-size: 0.6875rem;
@@ -464,9 +460,13 @@ body {
   font-size: 0.875rem;
 }
 @media (hover: hover) and (pointer: fine) {
-  .docs-demo-caption:hover > span {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  .docs-guide-link:hover > .rixl-glass {
+    --rixl-glass-solid: var(--rixl-secondary-hover);
+    --rixl-tint: color-mix(in srgb, var(--rixl-glass-ink) 10%, transparent);
+  }
+  .docs-demo-caption:hover svg,
+  .docs-pagination a:hover span {
+    color: var(--rixl-fg);
   }
 }
 .docs-demo-caption:active {

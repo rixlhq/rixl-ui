@@ -31,6 +31,16 @@ afterEach(() => {
 });
 
 describe("showcase navigation", () => {
+  it("highlights adjacent component labels without underlining the links", async () => {
+    const links = page.getByRole("navigation", {name: "Adjacent components"}).getByRole("link");
+    await expect.element(links.first()).toBeInTheDocument();
+    for (const link of links.elements()) {
+      await page.elementLocator(link).hover();
+      expect(getComputedStyle(link).textDecorationLine).toBe("none");
+      expect(getComputedStyle(link.querySelector("span")!).color).toBe(getComputedStyle(link).color);
+    }
+  });
+
   it("includes the Loading switch inside its touch label", async () => {
     const toggle = page.getByRole("switch", {name: "Loading", exact: true});
     await expect.element(toggle).toBeVisible();

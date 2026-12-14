@@ -39,7 +39,7 @@ function DesignGuides() {
         <Link
           key={to}
           to={to}
-          className="group relative h-32 overflow-hidden rounded-xl border border-rixl-border bg-rixl-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rixl-focus-ring last:col-span-2 last:h-20 lg:h-44 lg:last:col-span-1 lg:last:h-44"
+          className="docs-guide-link relative h-32 overflow-hidden rounded-xl border border-rixl-border bg-rixl-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rixl-focus-ring last:col-span-2 last:h-20 lg:h-44 lg:last:col-span-1 lg:last:h-44"
         >
           {image ? (
             <Artwork name={image} alt="" thumbnail />
@@ -51,7 +51,7 @@ function DesignGuides() {
               Aa
             </span>
           )}
-          <span className="rixl-glass absolute start-3 bottom-3 inline-flex items-center gap-2 px-3 py-2 text-sm font-semibold group-hover:underline group-hover:underline-offset-4">
+          <span className="rixl-glass absolute start-3 bottom-3 inline-flex items-center gap-2 px-3 py-2 text-sm font-semibold">
             {title}
             <ArrowRightIcon />
           </span>
