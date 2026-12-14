@@ -186,6 +186,7 @@
   --color-rixl-warning: var(--rixl-warning);
 
   --color-rixl-control-border: var(--rixl-control-border);
+  --color-rixl-switch-off: light-dark(var(--rixl-fg-muted), var(--rixl-fg-subtle));
   --color-rixl-field: var(--rixl-stroke, var(--rixl-control-border));
   --color-rixl-focus-ring: var(--rixl-focus-ring);
   --color-rixl-ring: var(--rixl-ring);
@@ -489,7 +490,7 @@
   @media not ((prefers-reduced-transparency: reduce) or (forced-colors: active)) {
     .rixl-glass:where(:not(.rixl-control), .bg-rixl-glass):where(:not([data-opaque], [data-opaque] *)) {
       --rixl-fill: linear-gradient(var(--rixl-angle), var(--rixl-glass-stops));
-      --rixl-paint: var(--rixl-fill);
+      --rixl-paint: var(--rixl-fill) var(--rixl-tint,);
       -webkit-backdrop-filter: blur(18px) saturate(175%);
       backdrop-filter: blur(18px) saturate(175%);
 
@@ -524,7 +525,7 @@
     @supports (mask-composite: exclude) {
       :is(.rixl-clear, .rixl-glass, .rixl-rim):where(:not(.rixl-field, [data-opaque], [data-opaque] *))::after {
         border: 0;
-        padding: 1px;
+        padding: min(1px, 5%);
         box-shadow: none;
         background: var(--rixl-edge);
         backdrop-filter: saturate(330%) contrast(130%);

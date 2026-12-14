@@ -26,7 +26,7 @@ describe("Switch", () => {
     render(<Switch />);
     const cls = screen.getByRole("switch").className;
     expect(cls).toContain("data-checked:bg-rixl-primary");
-    expect(cls).toContain("data-unchecked:bg-rixl-fg-muted");
+    expect(cls).toContain("data-unchecked:bg-rixl-switch-off");
   });
 
   it("applies focus-visible classes", () => {

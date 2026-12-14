@@ -31,7 +31,7 @@ const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
       className={cn(
         toggleControl,
         "rixl-rim peer inline-flex h-5 w-9 p-px rounded-full border-transparent",
-        "data-checked:bg-rixl-primary data-unchecked:bg-rixl-fg-muted",
+        "data-checked:bg-rixl-primary data-unchecked:bg-rixl-switch-off",
         "data-checked:not-data-disabled:hover:bg-rixl-primary-hover data-unchecked:not-data-disabled:hover:bg-rixl-primary/80",
         className
       )}
@@ -41,6 +41,8 @@ const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
         data-slot="switch-thumb"
         className={cn(
           glassField,
+          // In dark mode the bright track would otherwise wash out the translucent thumb.
+          "[--rixl-tint:light-dark(transparent,var(--rixl-bg))]",
           "pointer-events-none block size-4 rounded-full shadow-sm transition-transform duration-(--rixl-motion-fast) ease-out motion-reduce:transition-none",
           "data-checked:translate-x-full rtl:data-checked:-translate-x-full"
         )}

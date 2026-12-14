@@ -34,3 +34,14 @@ The preset SHALL apply one theme-aware glass material to controls and media over
 - **WHEN** a user hovers a field, presses a Select trigger or opens its list
 - **THEN** the field keeps one directional rim with no additional solid outline or change in border emphasis
 - **AND** keyboard focus and validation remain distinct, with a solid boundary in opaque mode
+
+#### Scenario: One verification code
+
+- **WHEN** a code is contiguous or split into groups
+- **THEN** one glass surface surrounds the entire code, validation marks that surface and the active digit retains its inset focus outline
+
+#### Scenario: Compact controls
+
+- **WHEN** a slider thumb changes size
+- **THEN** the reflection follows its diameter while the pointer and keyboard retain control of the value
+- **AND** the dark switch distinguishes the on and off tracks and the glass thumb

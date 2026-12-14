@@ -81,11 +81,12 @@ describe("Slider", () => {
     }
   });
 
-  it("transitions the border colour that hover and drag change, not the text colour", () => {
+  it("keeps one glass rim during hover and drag", () => {
     render(<Slider label="Volume" />);
     const cls = part("thumb").className;
-    expect(cls).toContain("transition-[border-color,box-shadow,scale]");
-    expect(cls).toContain("hover:border-rixl-border-strong");
+    expect(cls).toContain("transition-[box-shadow,scale]");
+    expect(cls).not.toContain("hover:border-");
+    expect(cls).not.toContain("data-dragging:border-");
   });
 
   it("presses the thumb in while dragging, except under reduced motion", () => {

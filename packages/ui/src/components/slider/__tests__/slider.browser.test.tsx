@@ -17,6 +17,15 @@ describe("Slider Browser Mode", () => {
     cleanup();
   });
 
+  it.each(["sm", "base"] as const)("scales the static reflection with the %s thumb", (size) => {
+    render(<Slider label="Volume" size={size} defaultValue={50} />);
+    const thumb = document.querySelector('[data-slot="slider-thumb"]')!;
+    const rim = getComputedStyle(thumb, "::after");
+    expect(rim.backgroundImage).toContain("linear-gradient");
+    expect(parseFloat(rim.paddingTop)).toBeCloseTo(thumb.getBoundingClientRect().width * 0.05, 1);
+    expect(getComputedStyle(thumb).borderWidth).toBe("0px");
+  });
+
   it("renders the thumb and exposes the seeded value", async () => {
     render(<TestSlider />);
 

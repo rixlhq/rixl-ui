@@ -1,7 +1,7 @@
 import {forwardRef, type ForwardedRef, type ReactElement, type ReactNode, type Ref} from "react";
 import {Slider as SliderPrimitive} from "@base-ui/react/slider";
 import {cn} from "../../lib/cn";
-import {glassField} from "../../lib/glass";
+import {glassControl, glassField} from "../../lib/glass";
 import {useWarnMissingName} from "../../lib/warn-missing-name";
 
 type SliderValue = number | readonly number[];
@@ -45,13 +45,12 @@ function SliderThumbs({count, getAriaLabel, className}: SliderThumbsProps) {
         // No transform transition: the thumb must track the pointer 1:1 while
         // dragging. Base UI positions it with inset and the `translate` property, so
         // the separate `scale` property can ease on press without lagging it.
-        glassField,
-        "border-rixl-control-border block shrink-0 rounded-full border shadow-sm",
-        "transition-[border-color,box-shadow,scale] duration-(--rixl-motion-fast) ease-out",
-        "hover:border-rixl-border-strong",
+        glassControl,
+        "block shrink-0 rounded-full forced-colors:border contrast-more:border contrast-more:border-rixl-control-border",
+        "transition-[box-shadow,scale] duration-(--rixl-motion-fast) ease-out",
         // Base UI focuses a nested range input.
         "has-focus-visible:outline-2 has-focus-visible:outline-rixl-focus-ring",
-        "data-dragging:border-rixl-ring data-dragging:scale-[var(--rixl-press-scale)] motion-reduce:data-dragging:scale-100 data-disabled:pointer-events-none",
+        "data-dragging:scale-[var(--rixl-press-scale)] motion-reduce:data-dragging:scale-100 data-disabled:pointer-events-none",
         className
       )}
     />
