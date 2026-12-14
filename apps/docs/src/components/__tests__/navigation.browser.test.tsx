@@ -31,6 +31,14 @@ afterEach(() => {
 });
 
 describe("showcase navigation", () => {
+  it("includes the Loading switch inside its touch label", async () => {
+    const toggle = page.getByRole("switch", {name: "Loading", exact: true});
+    await expect.element(toggle).toBeVisible();
+    const label = toggle.element().closest("label");
+    expect(label?.textContent).toContain("Loading");
+    await userEvent.click(label!);
+    await expect.element(toggle).not.toBeChecked();
+  });
   it.each(["Colors", "Glass", "Typography"])("opens %s from the sidebar and fits a phone", async (name) => {
     await page.viewport(1280, 900);
     await page.getByRole("link", {name, exact: true}).click();
