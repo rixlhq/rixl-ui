@@ -28,3 +28,9 @@ The preset SHALL apply one theme-aware glass material to controls and media over
 
 - **WHEN** a user zooms in on glass controls or a media preview
 - **THEN** a reflection on a bordered control occupies the same edge as its border, fields have no separate highlight line, and the static media rim stays one CSS pixel wide at any corner radius
+
+#### Scenario: Field interaction
+
+- **WHEN** a user hovers a field, presses a Select trigger or opens its list
+- **THEN** the field keeps one directional rim with no additional solid outline or change in border emphasis
+- **AND** keyboard focus and validation remain distinct, with a solid boundary in opaque mode
