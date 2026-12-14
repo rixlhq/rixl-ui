@@ -73,7 +73,8 @@ export default defineConfig({
     exports: false,
     dts: true,
     format: "esm",
-    minify: false,
+    // Compact the shared entry points while retaining source maps and typed declarations.
+    minify: true,
     platform: "browser",
     sourcemap: true,
     // Source maps already identify each module. Avoid repeating source paths in the shipped JS.
