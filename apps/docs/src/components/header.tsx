@@ -26,8 +26,8 @@ export function Header({theme, onThemeChange, direction, onDirectionChange, acti
   return (
     <header className="docs-header">
       <div className="flex min-w-0 items-center gap-3">
-        <SidebarTrigger aria-label="Toggle sidebar" />
-        <Separator orientation="vertical" className="h-4" />
+        <SidebarTrigger aria-label="Toggle sidebar" shape="circle" className="size-9" />
+        <Separator orientation="vertical" className="hidden h-4 md:block" />
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
@@ -52,8 +52,7 @@ export function Header({theme, onThemeChange, direction, onDirectionChange, acti
       <div className="flex items-center gap-2 sm:gap-3">
         <ComponentSearch />
         <Button
-          variant="ghost"
-          size="sm"
+          variant={direction === "rtl" ? "secondary" : "ghost"}
           aria-label="RTL layout"
           aria-pressed={direction === "rtl"}
           onClick={() => onDirectionChange(direction === "rtl" ? "ltr" : "rtl")}

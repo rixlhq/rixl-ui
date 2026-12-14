@@ -40,7 +40,7 @@ export function ComponentSearch() {
     >
       <PopoverTrigger
         render={
-          <Button ref={triggerRef} variant="outline" size="sm" className="docs-search-trigger">
+          <Button ref={triggerRef} variant="secondary" className="docs-search-trigger">
             <SearchIcon />
             <span className="max-[1441px]:sr-only">Search components</span>
             <kbd aria-hidden="true">⌘ K</kbd>

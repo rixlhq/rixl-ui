@@ -241,8 +241,35 @@ describe("showcase navigation", () => {
     await expect.element(trigger).toHaveFocus();
     await expect.element(popup).not.toBeInTheDocument();
   });
+  it("keeps Search glass across header sizes and highlights RTL when selected", async () => {
+    const trigger = page.getByRole("button", {name: "Search components", exact: true});
+    for (const width of [1441, 1440, 320]) {
+      await page.viewport(width, 900);
+      await expect.element(trigger).toBeVisible();
+      const search = trigger.element();
+      const style = getComputedStyle(search);
+      expect(style.backgroundImage).toContain("linear-gradient");
+      expect(style.backdropFilter).toContain("blur");
+      const box = search.getBoundingClientRect();
+      if (width === 1441) expect(box.width).toBeGreaterThan(box.height);
+      else expect(box.width).toBe(box.height);
+    }
+    await expect.poll(() => document.querySelector("[data-slot=sidebar-container]")).toBeNull();
+    const header = document.querySelector(".docs-header")!;
+    expect(header.scrollWidth).toBeLessThanOrEqual(header.clientWidth);
+    for (const list of header.querySelectorAll('[role="tablist"]')) {
+      await expect.poll(() => list.scrollWidth - list.clientWidth).toBe(0);
+    }
+    const sidebar = header.querySelector("[data-slot=sidebar-trigger]")!;
+    expect(getComputedStyle(sidebar).backgroundImage).toBe("none");
+    const rtl = page.getByRole("button", {name: "RTL layout"});
+    expect(getComputedStyle(rtl.element()).backgroundImage).toBe("none");
+    await rtl.click();
+    await expect.element(rtl).toHaveAttribute("aria-pressed", "true");
+    expect(getComputedStyle(rtl.element()).backgroundImage).toContain("linear-gradient");
+  });
   it("names the search trigger from its visible text", async () => {
-    await page.viewport(1440, 900);
+    await page.viewport(1441, 900);
     const trigger = page.getByRole("button", {name: "Search components", exact: true});
     // The rule is experimental, so the WCAG tag set skips it unless it is turned on by id.
     const {violations} = await axe.run(trigger.element(), {

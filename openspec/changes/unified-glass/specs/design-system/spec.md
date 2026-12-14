@@ -64,6 +64,11 @@ The preset SHALL apply one theme-aware glass material to controls and media over
 - **THEN** the reflection follows its diameter while the pointer and keyboard retain control of the value
 - **AND** the dark switch distinguishes the on and off tracks and the glass thumb
 
+#### Scenario: Docs header controls
+
+- **WHEN** the header switches between a full Search pill and a compact icon
+- **THEN** Search keeps its glass surface and accessible name, the sidebar toggle stays a circular ghost action, and RTL uses glass while selected
+
 #### Scenario: Compare glass across docs pages
 
 - **WHEN** a visitor selects Static, Glow or Page-wide and a vertical or diagonal starting direction in the docs header
