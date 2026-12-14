@@ -1,4 +1,7 @@
 /* Import after the preset. TabsList drives its non-interactive glass indicator. */
+:root {
+  --rixl-glow-period: 1.4s;
+}
 @property --rixl-sweep {
   syntax: "<angle>";
   inherits: false;
@@ -68,8 +71,8 @@
       /* Two hover regions drive opposite clocks. Both pause in the gap around the ray. */
       &[data-rim="glow"]:hover:has(> .rixl-cw, > [data-active] > .rixl-cw) {
         animation:
-          rixl-forward 820ms linear infinite paused,
-          rixl-reverse 820ms linear infinite paused;
+          rixl-forward var(--rixl-glow-period) linear infinite paused,
+          rixl-reverse var(--rixl-glow-period) linear infinite paused;
         --rixl-turn: calc(var(--rixl-forward) - var(--rixl-reverse));
 
         &[data-slot="tabs-list"] > .rixl-glass {

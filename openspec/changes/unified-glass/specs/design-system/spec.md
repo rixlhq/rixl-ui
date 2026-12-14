@@ -6,8 +6,13 @@ The preset SHALL apply one theme-aware glass material to controls and media over
 
 #### Scenario: Default controls
 
-- **WHEN** a consumer uses a secondary button without a glass prop
-- **THEN** it uses the same glass as an explicit glass badge, and setting `glass={false}` restores the flat button
+- **WHEN** a consumer uses a primary or secondary button without a glass prop
+- **THEN** both use glass, primary has a contrasting tint and setting `glass={false}` restores the flat variant
+
+#### Scenario: Floating controls
+
+- **WHEN** a visitor opens Popover, Select or DropdownMenu in the component overview
+- **THEN** the trigger and panel both use glass with a single rim and a readable opaque fallback
 
 #### Scenario: Controls over a photo
 
@@ -52,6 +57,12 @@ The preset SHALL apply one theme-aware glass material to controls and media over
 - **WHEN** a pointer moves around an element with Glow enabled
 - **THEN** the existing rim rotates with the two steering clocks, preserving its theme colors, mask and thickness
 - **AND** it returns to the static angle on exit and leaves nested static controls still
+- **AND** buttons and fields use the same slower rotation speed on entry
+
+#### Scenario: Vertical reflection
+
+- **WHEN** a visitor selects Vertical in the docs
+- **THEN** the highlight on wide fields tapers toward both ends, and rotating it preserves the single edge
 
 #### Scenario: One verification code
 
@@ -73,4 +84,5 @@ The preset SHALL apply one theme-aware glass material to controls and media over
 
 - **WHEN** a visitor selects Static, Glow or Page-wide and a vertical or diagonal starting direction in the docs header
 - **THEN** the choices apply across navigation, including portalled controls, without remounting edited examples
-- **AND** Page-wide steers visible rims toward one pointer using the same gradient, brightness and thickness as Glow, respecting motion and transparency preferences
+- **AND** Page-wide steers nearby rims toward the pointer using the same gradient, brightness and thickness as Glow, respecting motion and transparency preferences
+- **AND** distant components keep their static rim and nearby controls return to rest when the pointer moves away
