@@ -118,18 +118,25 @@ export function SearchSelect(props: SearchSelectProps) {
       disabled={disabled}
     >
       <Combobox.Root<string, boolean>
-        items={values}
+        items={loading ? [] : values}
         itemToStringLabel={(value) => options.get(value)?.label ?? value}
-        filteredItems={loading ? [] : undefined}
         name={props.name}
         required={required}
         disabled={disabled}
         multiple={props.multiple}
         value={props.value}
         defaultValue={props.defaultValue}
-        onValueChange={props.onValueChange as Combobox.Root.Props<string, boolean>["onValueChange"]}
+        onValueChange={(value, details) => {
+          // Clearing a search or dismissing it must not commit a selection change.
+          if (details.reason === "input-clear" || details.reason === "escape-key") return details.cancel();
+          if (props.multiple && Array.isArray(value)) props.onValueChange?.(value, details);
+          if (!props.multiple && !Array.isArray(value)) props.onValueChange?.(value, details);
+        }}
         inputValue={props.inputValue}
-        onInputValueChange={props.onInputValueChange}
+        onInputValueChange={(value, details) => {
+          if (details.reason === "escape-key") return details.cancel();
+          props.onInputValueChange?.(value, details);
+        }}
       >
         <SearchControl anchor={anchor} options={options} props={props} />
         <SearchPopup anchor={anchor} options={options} message={loading || empty} />

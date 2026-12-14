@@ -104,10 +104,50 @@ it("removes individual values and skips disabled items", async () => {
   expect(change.mock.calls.at(-1)?.[0]).toEqual(["us"]);
 });
 
-it("reports loading without offering stale choices", async () => {
-  render(<Select searchable label="Region" items={items} loading="Loading regions" empty="No regions" />);
+it("keeps chips on Escape when the list is closed", async () => {
+  const change = vi.fn();
+  render(
+    <Select
+      multiple
+      label="Regions"
+      items={items}
+      defaultValue={["eu"]}
+      removeLabel={(label) => "Remove " + label}
+      onValueChange={change}
+    />
+  );
+  await userEvent.tab();
+  await expect.element(page.getByRole("combobox")).toHaveFocus();
+  await userEvent.keyboard("{Escape}");
+  expect(change).not.toHaveBeenCalled();
+  await expect.element(page.getByRole("button", {name: "Remove Europe"})).toBeVisible();
+});
+
+it.each([true, false])("keeps a submitted choice on Escape after editing the query: %s", async (edit) => {
+  const change = vi.fn();
+  const {container} = render(
+    <form>
+      <Select searchable name="region" label="Region" items={items} defaultValue="eu" onValueChange={change} />
+    </form>
+  );
+  const input = page.getByRole("combobox");
+  await userEvent.tab();
+  if (edit) {
+    await input.click();
+    await input.fill("");
+  }
+  await userEvent.keyboard("{Escape}");
+  expect(change).not.toHaveBeenCalled();
+  await expect.element(input).toHaveValue("Europe");
+  expect(new FormData(container.querySelector("form")!).get("region")).toBe("eu");
+});
+
+it.each([undefined, "eu"])("reports loading without offering stale choices for %s", async (defaultValue) => {
+  render(<Select searchable label="Region" defaultValue={defaultValue} items={items} loading="Loading regions" empty="No regions" />);
   await page.getByRole("combobox").click();
+  if (defaultValue) await expect.element(page.getByRole("combobox")).toHaveValue("Europe");
   await expect.element(page.getByText("Loading regions")).toBeVisible();
   await expect.element(page.getByText("No regions")).not.toBeInTheDocument();
   await expect.element(page.getByRole("option")).not.toBeInTheDocument();
+  expect(await axeViolations(document.body)).toEqual([]);
 });
