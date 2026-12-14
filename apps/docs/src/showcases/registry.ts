@@ -10,6 +10,7 @@ import * as progress from "./progress";
 import * as slider from "./slider";
 import * as alert from "./alert";
 import * as field from "./field";
+import * as filePicker from "./file-picker";
 import * as input from "./input";
 import * as inputGroup from "./input-group";
 import * as inputArea from "./input-area";
@@ -103,6 +104,7 @@ export const showcases: Showcase[] = [
   slider,
   alert,
   field,
+  filePicker,
   input,
   inputGroup,
   inputArea,

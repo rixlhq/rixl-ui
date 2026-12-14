@@ -19,6 +19,7 @@ export * from "./components/progress";
 export * from "./components/slider";
 export * from "./components/alert";
 export * from "./components/field";
+export * from "./components/file-picker";
 export * from "./components/input";
 export * from "./components/input-group";
 export * from "./components/checkbox";
