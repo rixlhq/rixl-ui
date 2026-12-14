@@ -42,6 +42,7 @@ export default defineConfig({
       progress: "src/components/progress/index.ts",
       slider: "src/components/slider/index.ts",
       alert: "src/components/alert/index.ts",
+      field: "src/components/field/index.ts",
       input: "src/components/input/index.ts",
       "input-group": "src/components/input-group/index.ts",
       checkbox: "src/components/checkbox/index.ts",

@@ -90,6 +90,11 @@
       "development": "./src/components/alert/index.ts",
       "import": "./dist/alert.js"
     },
+    "./field": {
+      "types": "./dist/field.d.ts",
+      "development": "./src/components/field/index.ts",
+      "import": "./dist/field.js"
+    },
     "./input": {
       "types": "./dist/input.d.ts",
       "development": "./src/components/input/index.ts",
