@@ -126,6 +126,26 @@ it.for(["ltr", "rtl"] as const)("groups the range and size picker before navigat
   expectWithinPager(pager, [range, size, controls]);
 });
 
+it.for(["ltr", "rtl"] as const)("centers page size digits independently of the chevron in %s", (dir) => {
+  document.documentElement.dir = dir;
+  const fixture = (perPage: number) => (
+    <Pagination perPage={perPage} pageSizeOptions={[5, 25, 100, 1000]} setPerPage={() => {}} totalCount={5000} setPage={() => {}} />
+  );
+  const {getByRole, rerender} = render(fixture(5));
+  for (const perPage of [5, 25, 100, 1000]) {
+    rerender(fixture(perPage));
+    const trigger = getByRole("combobox", {name: "Rows per page"});
+    const box = trigger.getBoundingClientRect();
+    const icon = trigger.querySelector("svg")!.getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(trigger.querySelector('[data-slot="select-value"]')!);
+    const digits = range.getBoundingClientRect();
+    expect(digits.width).toBeGreaterThan(0);
+    expect(digits.left + digits.width / 2).toBeCloseTo(box.left + box.width / 2, 0);
+    expect(dir === "ltr" ? icon.left - digits.right : digits.left - icon.right).toBeGreaterThan(0);
+  }
+});
+
 it.for(scenarios)(
   "$pageSelector pagers keep all actions and selected page across 286px and wide hosts ($locale.lang, $direction)",
   async ({pageSelector, direction, locale}) => {
@@ -181,6 +201,8 @@ it.for(scenarios)(
       const {width, height} = button.element().getBoundingClientRect();
       expect(width).toBeGreaterThanOrEqual(44);
       expect(height).toBeGreaterThanOrEqual(44);
+      expect(width).toBe(height);
+      expect(parseFloat(getComputedStyle(button.element()).borderRadius)).toBeGreaterThanOrEqual(width / 2);
       expect(button.element().className).toContain("shadow-none");
       expect(button.element().className).toContain("border-0");
     }

@@ -4,7 +4,12 @@
 
 ### Requirement: Pagination separates the range and current page
 
-Pagination SHALL show a range at the start and Pearl navigation at the end of a wide default layout. Full navigation SHALL show the current page alone with a localized accessible page count.
+Pagination SHALL show a range at the start and glass navigation at the end of a wide default layout. Full navigation SHALL show the current page alone with a localized accessible page count.
+
+#### Scenario: Round controls
+
+- **WHEN** a user points to a navigation arrow
+- **THEN** each arrow has a circular target at least 44 CSS pixels across
 
 #### Scenario: Jump in a narrow panel
 
@@ -24,6 +29,11 @@ Pagination SHALL offer a labelled size selector when given `perPage` and `setPer
 
 - **WHEN** a user selects 20 from sizes 10 and 20 on page three of 80 results
 - **THEN** the pager requests size 20 and page one, and after the parent updates, shows 1–20 of 80 and offers four pages
+
+#### Scenario: Center the size
+
+- **WHEN** a page size is selected in either reading direction
+- **THEN** the digits are centered across the trigger with space for the chevron at its inline end
 
 #### Scenario: Custom layout
 

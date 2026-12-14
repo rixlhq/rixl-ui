@@ -32,7 +32,12 @@ export const PaginationPageSize = forwardRef<HTMLButtonElement, PaginationPageSi
         <SelectTrigger
           ref={ref}
           id={triggerId}
-          className={cn("w-20 shrink-0 rounded-full border-transparent font-medium tabular-nums", !props.size && "h-11", className)}
+          className={cn(
+            "relative w-auto min-w-20 shrink-0 justify-center rounded-full border-transparent px-6 font-medium tabular-nums",
+            "[&>svg]:absolute [&>svg]:end-1.5",
+            !props.size && "h-11",
+            className
+          )}
           {...props}
         >
           <SelectValue />
