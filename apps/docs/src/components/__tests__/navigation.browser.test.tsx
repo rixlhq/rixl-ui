@@ -86,6 +86,13 @@ describe("showcase navigation", () => {
       expect(getComputedStyle(item).backgroundImage).toContain("linear-gradient");
       expect(getComputedStyle(item).backdropFilter).toBe(getComputedStyle(reset).backdropFilter);
     }
+    for (const surface of [play.closest(".rixl-clear")!, play, check, time, reset]) {
+      expect(surface.getAttribute("data-rim")).toBe("glow");
+      expect(surface.querySelectorAll(":scope > :is(.rixl-cw, .rixl-ccw)")).toHaveLength(2);
+    }
+    await page.getByRole("button", {name: "Reset cover"}).hover();
+    expect(getComputedStyle(reset).animationName).toBe("rixl-forward, rixl-reverse");
+    expect(getComputedStyle(play).animationName).toBe("none");
     expect(page.getByRole("tablist", {name: "Surface"}).elements()).toHaveLength(0);
     expect(page.getByRole("switch", {name: "Contrast"}).elements()).toHaveLength(0);
     expect(document.querySelector("video")).toBeNull();
