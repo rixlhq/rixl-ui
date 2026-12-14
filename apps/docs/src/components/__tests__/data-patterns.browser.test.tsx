@@ -51,6 +51,22 @@ function checkActions(region: Element) {
   }
 }
 
+it("sorts before paging and keeps selection scoped to the visible projects", async () => {
+  await mount(layouts[1]);
+  const table = page.getByRole("table", {name: "Workspace projects"});
+  await table.getByRole("button", {name: "Project"}).click();
+  await expect.element(table.getByText("Help center")).toBeVisible();
+  await table.getByRole("checkbox", {name: "Select Help center"}).click();
+  const all = table.getByRole("checkbox", {name: "Select this page"});
+  await expect.element(all).toHaveAttribute("aria-checked", "mixed");
+  await all.click();
+  await expect.element(all).toBeChecked();
+  await page.getByRole("button", {name: "Next page"}).click();
+  await expect.element(all).not.toBeChecked();
+  await page.getByRole("button", {name: "Previous page"}).click();
+  await expect.element(all).toBeChecked();
+});
+
 it.each(layouts)("filters and pages through results at $viewport px ($direction, $theme)", async (layout) => {
   await mount(layout);
   const region = page.getByRole("region", {name: "Filtered projects"});

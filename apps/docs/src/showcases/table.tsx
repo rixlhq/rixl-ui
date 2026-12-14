@@ -6,7 +6,7 @@ export const path = "table";
 export const title = "Table";
 export const description = "Present structured information in rows and columns.";
 export const notes =
-  'Plain HTML table styled as a data grid. Row hover + selected states (a row with `aria-selected="true"` reads as selected); opt-in sticky header (`sticky`) and opt-in scroll via `containerClassName`.';
+  'Pass sort and onSortChange to TableHead for keyboard sorting with aria-sort. Use sticky="start" or "end" on both header and body cells to pin a column. TableHeader takes sticky to pin the header. The projects table in Patterns uses getTableSelection(visibleIds, selectedIds, setSelectedIds) with Checkbox. Spread selection.all on the page checkbox and selection.row(id) on each row checkbox. Set aria-selected on the row for the selected background.';
 
 export function Showcase() {
   return (

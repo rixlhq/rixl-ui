@@ -1,6 +1,8 @@
 import {useEffect, useRef, useState} from "react";
 import {Badge, type BadgeProps} from "@rixl/ui/badge";
 import {Button} from "@rixl/ui/button";
+import {Checkbox} from "@rixl/ui/checkbox";
+import {getTableSelection, type TableSort} from "@rixl/ui/table";
 import {Input} from "@rixl/ui/input";
 import {Pagination, PaginationControls, PaginationInfo} from "@rixl/ui/pagination";
 import {Skeleton} from "@rixl/ui/skeleton";
@@ -25,13 +27,21 @@ const statusVariants = {Active: "success", Planned: "secondary", Complete: "outl
 >;
 
 export function ProjectTable() {
+  const [sort, setSort] = useState<TableSort>();
+  const [selected, setSelected] = useState<string[]>([]);
   const [filter, setFilter] = useState("");
   const [page, setPage] = useState(1);
   const summary = useRef<HTMLSpanElement>(null);
   const query = filter.trim().toLowerCase();
   const matching = projects.filter(({name}) => name.toLowerCase().includes(query));
+  if (sort) matching.sort((a, b) => a.name.localeCompare(b.name) * (sort === "ascending" ? 1 : -1));
   const first = (page - 1) * perPage;
   const visible = matching.slice(first, first + perPage);
+  const selection = getTableSelection(
+    visible.map((project) => project.name),
+    selected,
+    setSelected
+  );
 
   return (
     <div className="grid min-w-0 gap-4">
@@ -49,7 +59,18 @@ export function ProjectTable() {
         <TableCaption className="sr-only">Workspace projects</TableCaption>
         <TableHeader className="bg-rixl-surface-muted/50">
           <TableRow>
-            <TableHead scope="col" className="px-3">
+            <TableHead sticky="start" scope="col" className="w-9">
+              <Checkbox aria-label="Select this page" {...selection.all} />
+            </TableHead>
+            <TableHead
+              scope="col"
+              className="px-3"
+              sort={sort}
+              onSortChange={(direction) => {
+                setSort(direction);
+                setPage(1);
+              }}
+            >
               Project
             </TableHead>
             <TableHead scope="col" className="px-3 text-end">
@@ -59,7 +80,10 @@ export function ProjectTable() {
         </TableHeader>
         <TableBody>
           {visible.map(({name, team, status}) => (
-            <TableRow key={name}>
+            <TableRow key={name} aria-selected={selection.row(name).checked}>
+              <TableCell sticky="start">
+                <Checkbox aria-label={"Select " + name} {...selection.row(name)} />
+              </TableCell>
               <TableCell className="px-3 py-2.5 whitespace-normal">
                 <p className="font-medium">{name}</p>
                 <p className="text-xs text-rixl-fg-muted">{team}</p>
@@ -71,7 +95,7 @@ export function ProjectTable() {
           ))}
           {matching.length === 0 && (
             <TableRow>
-              <TableCell colSpan={2} className="px-3 py-6 whitespace-normal text-rixl-fg-muted">
+              <TableCell colSpan={3} className="px-3 py-6 whitespace-normal text-rixl-fg-muted">
                 No matching projects.
               </TableCell>
             </TableRow>

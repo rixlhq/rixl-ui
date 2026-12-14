@@ -1,3 +1,5 @@
+export {getTableSelection} from "./selection";
+export type {TableSort} from "./header";
 export {
   Table,
   TableHeader,
