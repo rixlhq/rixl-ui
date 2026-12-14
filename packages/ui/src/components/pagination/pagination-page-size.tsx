@@ -1,5 +1,6 @@
 import {forwardRef, useId} from "react";
 import {cn} from "../../lib/cn";
+import {pearlControl} from "../../lib/glass";
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue, type SelectTriggerProps} from "../select";
 import {usePaginationContext} from "./use-pagination-context";
 
@@ -30,7 +31,18 @@ export const PaginationPageSize = forwardRef<HTMLButtonElement, PaginationPageSi
       </label>
       {/* Base UI keys items by string, so the number crosses the Select as text. */}
       <Select value={String(value)} onValueChange={(next) => onChange(Number(next))}>
-        <SelectTrigger ref={ref} id={triggerId} className={cn("w-20 shrink-0", className)} {...props}>
+        <SelectTrigger
+          ref={ref}
+          id={triggerId}
+          data-surface="pearl"
+          className={cn(
+            pearlControl,
+            "w-20 shrink-0 rounded-full border-transparent font-medium tabular-nums",
+            !props.size && "h-11",
+            className
+          )}
+          {...props}
+        >
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

@@ -8,6 +8,8 @@ export type PaginationLabels = {
   lastPage: string;
   /** Accessible name of the page input and the page dropdown. */
   pageNumber: string;
+  /** Accessible description of the page input and dropdown. */
+  pageCount?: (totalPages: number) => string;
   /** Visible and accessible name of the page-size Select. */
   pageSize: string;
   /** Default info text when the total is unknown. */
@@ -23,6 +25,7 @@ export const DEFAULT_PAGINATION_LABELS: PaginationLabels = {
   nextPage: "Go to next page",
   lastPage: "Go to last page",
   pageNumber: "Page number",
+  pageCount: (count) => (count === 1 ? "1 page" : `${count} pages`),
   pageSize: "Rows per page",
   page: (page) => `Page ${page}`,
   showing: (range, total) => `Showing ${range} of ${total}`,

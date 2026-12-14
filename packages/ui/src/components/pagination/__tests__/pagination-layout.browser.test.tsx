@@ -14,6 +14,7 @@ const german: Partial<PaginationLabels> = {
   nextPage: "Nächste Seite",
   lastPage: "Letzte Seite",
   pageNumber: "Seitennummer",
+  pageCount: (count) => `${count} Seiten`,
   pageSize: "Zeilen pro Seite",
   showing: (range, total) => `Ergebnisse ${range} von ${total}`,
 };
@@ -24,6 +25,7 @@ const locales = [
     navigation: "Pagination",
     buttons: ["Go to first page", "Go to previous page", "Go to next page", "Go to last page"],
     pageNumber: "Page number",
+    pageCount: "8 pages",
     pageSize: "Rows per page",
     showing: "Showing 41–50 of 80",
   },
@@ -32,6 +34,7 @@ const locales = [
     navigation: "Seitennavigation",
     buttons: ["Erste Seite", "Vorherige Seite", "Nächste Seite", "Letzte Seite"],
     pageNumber: "Seitennummer",
+    pageCount: "8 Seiten",
     pageSize: "Zeilen pro Seite",
     showing: "Ergebnisse 41–50 von 80",
   },
@@ -73,24 +76,24 @@ afterEach(() => {
   resetDirection();
 });
 
-it("keeps a large page count clear of the next button and preserves the field on resize", () => {
+it("aligns the range and controls at opposite ends and preserves a large page on resize", () => {
   const fixture = (width: number) => (
     <div style={{width}}>
       <Pagination page={4096} perPage={10} totalCount={100000} setPage={() => {}} />
     </div>
   );
   const {getByRole, getByText, rerender} = render(fixture(wide));
-  const count = getByText("/ 10000");
+  const pager = getByRole("navigation");
+  const controls = pager.querySelector('[data-slot="pagination-controls"]')!;
   const field = getByRole("textbox");
-  expect(count.scrollWidth).toBeLessThanOrEqual(count.clientWidth);
-  expect(count.getBoundingClientRect().right).toBeLessThanOrEqual(
-    getByRole("button", {name: "Go to next page"}).getBoundingClientRect().left
-  );
+  expect(getByText("Showing 40951–40960 of 100000").getBoundingClientRect().left).toBe(pager.getBoundingClientRect().left);
+  expect(controls.getBoundingClientRect().right).toBe(pager.getBoundingClientRect().right);
+  expect(getComputedStyle(controls).backdropFilter).toContain("blur");
+  expect(controls).not.toHaveTextContent("/ 10000");
   field.focus();
   rerender(fixture(254));
-  expect(count).not.toBeVisible();
   expect(field).toHaveFocus();
-  expect(field).toHaveAccessibleDescription("/ 10000");
+  expect(field).toHaveAccessibleDescription("10000 pages");
   expect(field.scrollWidth).toBeLessThanOrEqual(field.clientWidth);
 });
 
@@ -164,7 +167,7 @@ it.for(scenarios)(
     await expect.element(selector).toHaveFocus();
     rerender(fixture(254));
     expectWithinPager(pager.element(), visible);
-    await expect.element(pager.getByText("/ 8")).toBeVisible();
+    await expect.element(selector).toHaveAccessibleDescription(locale.pageCount);
     expect(selector.element().getBoundingClientRect().width).toBeGreaterThanOrEqual(44);
     rerender(fixture(wide));
     await expect.element(info).toBeVisible();

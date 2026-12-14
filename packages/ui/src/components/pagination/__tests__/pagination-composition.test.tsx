@@ -78,15 +78,29 @@ describe("Pagination composition", () => {
     expect(setPage).toHaveBeenCalledWith(4);
   });
 
-  it("keeps the selector beside a tabular page count and merges controls overrides", () => {
+  it("describes the total without a visible fraction and merges Pearl controls overrides", () => {
     render(
       <Pagination page={2} setPage={() => {}} perPage={10} totalCount={73}>
-        <PaginationControls className="rounded-full" />
+        <PaginationControls className="rounded-md" />
       </Pagination>
     );
     const controls = screen.getByRole("textbox").closest('[data-slot="pagination-controls"]');
-    expect(controls).toHaveClass("flex", "rounded-full", "tabular-nums");
-    expect(controls).toHaveTextContent("/ 8");
+    expect(controls).toHaveClass("flex", "rounded-md", "tabular-nums", "rixl-glass");
+    expect(controls).not.toHaveClass("rounded-full");
+    expect(controls).toHaveAttribute("data-surface", "pearl");
+    expect(controls).not.toHaveTextContent("/");
+    expect(screen.getByRole("textbox")).toHaveAccessibleDescription("8 pages");
+    expect(controls).not.toHaveTextContent("8 pages");
+    expect(screen.queryByRole("combobox")).toBeNull();
+  });
+
+  it("respects an explicit size on a composed picker", () => {
+    render(
+      <Pagination setPage={() => {}} perPage={25} totalCount={50}>
+        <PaginationPageSize value={25} onChange={() => {}} size="sm" />
+      </Pagination>
+    );
+    expect(screen.getByRole("combobox")).toHaveClass("h-8");
   });
 
   it("renders the page input as an Input with its surface, slot and a default width a consumer can replace", () => {

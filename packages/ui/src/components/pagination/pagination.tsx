@@ -37,20 +37,25 @@ export type PaginationProps = ComponentProps<"nav"> &
  * snap); chevrons mirror in RTL via `rtl:-scale-x-100`.
  */
 export const Pagination = forwardRef<HTMLElement, PaginationProps>((props, ref) => {
-  const {className, children, controls, text, normalized, setPage, labels, navProps} = usePaginationView(props);
+  const view = usePaginationView(props);
+  const {normalized, setPage, labels} = view;
   return (
     <nav
       ref={ref}
       data-slot="pagination"
       aria-label={labels.navigation}
-      className={cn("flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-2", className)}
-      {...navProps}
+      className={cn(
+        "flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-2",
+        view.children == null && "@container",
+        view.className
+      )}
+      {...view.navProps}
     >
       <PaginationProvider normalized={normalized} setPage={setPage} labels={labels}>
-        {children ?? (
+        {view.children ?? (
           <>
-            <PaginationInfo>{text}</PaginationInfo>
-            <PaginationControls controls={controls} />
+            <PaginationInfo className="@min-[26rem]:me-auto">{view.text}</PaginationInfo>
+            <PaginationControls controls={view.controls} />
           </>
         )}
       </PaginationProvider>
