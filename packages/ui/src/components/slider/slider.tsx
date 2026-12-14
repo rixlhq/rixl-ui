@@ -1,6 +1,7 @@
 import {forwardRef, type ForwardedRef, type ReactElement, type ReactNode, type Ref} from "react";
 import {Slider as SliderPrimitive} from "@base-ui/react/slider";
 import {cn} from "../../lib/cn";
+import {pearlField} from "../../lib/glass";
 import {useWarnMissingName} from "../../lib/warn-missing-name";
 
 type SliderValue = number | readonly number[];
@@ -31,10 +32,6 @@ const SIZE_CLASSES: Record<SliderSize, {control: string; track: string; thumb: s
   },
 };
 
-function countThumbs(value: SliderValue | undefined) {
-  return Array.isArray(value) ? value.length : 1;
-}
-
 type SliderThumbsProps = {count: number; getAriaLabel: SliderProps["getAriaLabel"]; className: string};
 
 function SliderThumbs({count, getAriaLabel, className}: SliderThumbsProps) {
@@ -48,11 +45,12 @@ function SliderThumbs({count, getAriaLabel, className}: SliderThumbsProps) {
         // No transform transition: the thumb must track the pointer 1:1 while
         // dragging. Base UI positions it with inset and the `translate` property, so
         // the separate `scale` property can ease on press without lagging it.
-        // The nested range input takes focus, so ring on focus-within.
-        "border-rixl-control-border bg-rixl-surface block shrink-0 rounded-full border shadow-xs",
+        pearlField,
+        "border-rixl-control-border block shrink-0 rounded-full border shadow-sm",
         "transition-[border-color,box-shadow,scale] duration-(--rixl-motion-fast) ease-out",
         "hover:border-rixl-border-strong",
-        "focus-within:border-rixl-ring focus-within:ring-rixl-ring/50 focus-within:ring-[3px] focus-visible:outline-none",
+        // Base UI focuses a nested range input.
+        "has-focus-visible:outline-2 has-focus-visible:outline-rixl-focus-ring",
         "data-dragging:border-rixl-ring data-dragging:scale-[var(--rixl-press-scale)] motion-reduce:data-dragging:scale-100 data-disabled:pointer-events-none",
         className
       )}
@@ -79,7 +77,8 @@ function SliderBody({size, thumbCount, getAriaLabel}: SliderBodyProps) {
       <SliderPrimitive.Track
         data-slot="slider-track"
         className={cn(
-          "bg-rixl-secondary relative grow overflow-hidden rounded-full",
+          pearlField,
+          "grow overflow-hidden rounded-full",
           "data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full",
           sizeClasses.track
         )}
@@ -110,7 +109,7 @@ function SliderBody({size, thumbCount, getAriaLabel}: SliderBodyProps) {
  * press-in `scale` while dragging, which is off under reduced motion.
  */
 function SliderBase<Value extends SliderValue>(
-  {label, showValue = false, size = "base", getAriaLabel, className, orientation = "horizontal", ...props}: SliderProps<Value>,
+  {label, showValue = false, size = "base", getAriaLabel, className, ...props}: SliderProps<Value>,
   ref: ForwardedRef<HTMLDivElement>
 ) {
   useWarnMissingName(!label && !getAriaLabel && !props["aria-labelledby"], {
@@ -118,6 +117,7 @@ function SliderBase<Value extends SliderValue>(
     subject: "The slider thumb",
     fix: "Set label, getAriaLabel or aria-labelledby: <Slider label='Volume' />.",
   });
+  const value = props.value ?? props.defaultValue;
   const visibleLabel = label ? (
     <SliderPrimitive.Label data-slot="slider-label" className="text-rixl-fg text-sm font-medium data-disabled:text-rixl-fg-muted">
       {label}
@@ -127,7 +127,6 @@ function SliderBase<Value extends SliderValue>(
     <SliderPrimitive.Root
       ref={ref}
       data-slot="slider"
-      orientation={orientation}
       className={cn(
         "relative flex w-full touch-none flex-col gap-2 select-none",
         "data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:w-auto data-[orientation=vertical]:items-center",
@@ -144,7 +143,7 @@ function SliderBase<Value extends SliderValue>(
       ) : (
         visibleLabel
       )}
-      <SliderBody size={size} thumbCount={countThumbs(props.value ?? props.defaultValue)} getAriaLabel={getAriaLabel} />
+      <SliderBody size={size} thumbCount={Array.isArray(value) ? value.length : 1} getAriaLabel={getAriaLabel} />
     </SliderPrimitive.Root>
   );
 }

@@ -26,7 +26,7 @@ describe("Progress", () => {
   it("applies base classes to the track", () => {
     const {container} = render(<Progress value={30} aria-label="Upload" />);
     const cls = container.querySelector("[data-slot='progress-track']")!.className;
-    expect(cls).toContain("bg-rixl-primary/20");
+    expect(cls).toContain("bg-rixl-glass");
     expect(cls).toContain("rounded-full");
     expect(cls).toContain("h-2");
   });
@@ -38,11 +38,13 @@ describe("Progress", () => {
     expect(cls).toContain("flex-col");
   });
 
-  it("lets trackClassName win over the track's own height", () => {
-    const {container} = render(<Progress value={30} trackClassName="h-4" />);
+  it("lets trackClassName override the track height and glass fill", () => {
+    const {container} = render(<Progress value={30} trackClassName="h-4 bg-rixl-danger" />);
     const cls = container.querySelector("[data-slot='progress-track']")!.className;
     expect(cls).toContain("h-4");
     expect(cls).not.toContain("h-2");
+    expect(cls).toContain("bg-rixl-danger");
+    expect(cls).not.toContain("bg-rixl-glass");
   });
 
   it("merges indicatorClassName onto the indicator", () => {

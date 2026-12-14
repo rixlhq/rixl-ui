@@ -53,9 +53,9 @@ describe("Slider", () => {
 
   it("applies token classes to track, indicator and thumb", () => {
     render(<Slider label="Volume" />);
-    expect(part("track").className).toContain("bg-rixl-secondary");
+    expect(part("track").className).toContain("bg-rixl-glass");
     expect(part("indicator").className).toContain("bg-rixl-primary");
-    expect(part("thumb").className).toContain("bg-rixl-surface");
+    expect(part("thumb").className).toContain("bg-rixl-glass");
   });
 
   it("defaults to the base size", () => {

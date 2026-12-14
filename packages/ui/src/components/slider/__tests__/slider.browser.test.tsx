@@ -34,6 +34,9 @@ describe("Slider Browser Mode", () => {
     // click on the input never dispatches. Focus it directly instead — the
     // input still owns keyboard handling once focused.
     (slider.element() as HTMLElement).focus();
+    const thumb = document.querySelector("[data-slot='slider-thumb']")!;
+    expect(getComputedStyle(thumb).outlineWidth).toBe("2px");
+    expect(getComputedStyle(thumb).backgroundImage).toContain("linear-gradient");
     await userEvent.keyboard("{ArrowRight}");
     await expect.element(slider).toHaveAttribute("aria-valuenow", "31");
 
