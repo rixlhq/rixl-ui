@@ -28,3 +28,9 @@ The preset SHALL apply one theme-aware glass material to controls and media over
 
 - **WHEN** a user zooms in on glass controls or a media preview
 - **THEN** a reflection on a bordered control occupies the same edge as its border, fields have no separate highlight line, and the static media rim stays one CSS pixel wide at any corner radius
+
+#### Scenario: Shared interactive rim
+
+- **WHEN** a container with `data-rim="interactive"` supplies `--rixl-pointer` in viewport pixels and the motion stylesheet is loaded
+- **THEN** glass and media edges in the container follow the same light without individual rim props, including native fields on browsers with border-area clipping
+- **AND** leaving the container, opting out, reduced motion, reduced transparency or forced colors suppress the moving light

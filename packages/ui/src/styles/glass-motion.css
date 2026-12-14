@@ -27,6 +27,42 @@
 
 @supports (backdrop-filter: blur(1px)) and (width: abs(-1px)) {
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (not (prefers-reduced-transparency: reduce)) and (forced-colors: none) {
+    /* Fixed backgrounds share viewport coordinates, even on neighboring edges. */
+    @scope ([data-rim="interactive"]:hover:not([data-opaque], [data-opaque] *)) to ([data-rim], [data-opaque]) {
+      :is(.rixl-glass, .rixl-clear, .rixl-rim) {
+        --rixl-light: radial-gradient(
+            circle 110px at var(--rixl-pointer, -200px -200px),
+            white 12%,
+            #fffd 25%,
+            var(--rixl-shade) 56%,
+            transparent
+          )
+          fixed;
+
+        &:not(.rixl-field)::after {
+          background: var(--rixl-light), var(--rixl-edge);
+        }
+        &.rixl-field:not(input, textarea, [aria-invalid="true"], :has([aria-invalid="true"]))::after {
+          padding: 1px;
+          background: var(--rixl-light);
+          mask:
+            linear-gradient(white, white) content-box,
+            linear-gradient(white, white);
+          mask-composite: exclude;
+        }
+      }
+      /* Native inputs cannot host a pseudo-element. Keep the validation border and custom fills intact. */
+      @supports (background-clip: border-area) {
+        :is(input, textarea).bg-rixl-glass.border:not([aria-invalid="true"]) {
+          border-color: transparent;
+          background:
+            var(--rixl-light) border-area,
+            linear-gradient(var(--rixl-control-border) 0 0) border-area,
+            var(--rixl-paint);
+        }
+      }
+    }
+
     :is(.rixl-glass, .rixl-rim, .rixl-clear, [data-slot="tabs-list"]):is([data-rim="glow"], [data-rim="sweep"]):not(
         [data-opaque],
         [data-opaque] *

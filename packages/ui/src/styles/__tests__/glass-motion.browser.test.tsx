@@ -2,10 +2,66 @@ import {afterEach, expect, it, vi} from "vitest";
 import {cdp, userEvent} from "vitest/browser";
 import {cleanup, render} from "@testing-library/react";
 import {Badge} from "../../components/badge";
-import {Button} from "../../components/button";
+import {Button, interactiveRim} from "../../components/button";
+import {Input, InputArea} from "../../components/input";
+import {CopyBlock} from "../../components/copy-block";
 import {Tabs, TabsList, TabsTrigger} from "../../components/tabs";
 
 afterEach(cleanup);
+
+function sharedLight() {
+  const {getByTestId, getByText, getByRole} = render(
+    <>
+      <div data-testid="scope" {...interactiveRim}>
+        <Input aria-label="Title" />
+        <InputArea aria-label="Notes" />
+        <CopyBlock text="Example" />
+        <div className="rixl-clear" data-testid="cover">
+          <Button glass>Watch</Button>
+        </div>
+        <Button glass rim="static">
+          Static
+        </Button>
+        <Button glass data-opaque="">
+          Solid
+        </Button>
+      </div>
+      <button>Outside</button>
+    </>
+  );
+  return {
+    scope: getByTestId("scope"),
+    title: getByRole("textbox", {name: "Title"}),
+    notes: getByRole("textbox", {name: "Notes"}),
+    edges: [getByTestId("cover"), getByText("Watch"), getByText("Example").closest('[data-slot="copy-block"]')!],
+    excluded: [getByText("Static"), getByText("Solid")],
+    outside: getByText("Outside"),
+  };
+}
+
+it("lights nearby controls from one pointer without adding hit regions", async () => {
+  const {scope, title, notes, edges, excluded, outside} = sharedLight();
+  const images = () => edges.map((element) => getComputedStyle(element, "::after").backgroundImage);
+  await userEvent.hover(outside);
+  const idle = images();
+  let previous = "";
+  for (const x of [10, 150]) {
+    await userEvent.hover(title, {position: {x, y: 10}});
+    const point = scope.style.getPropertyValue("--rixl-pointer");
+    expect(point).not.toBe(previous);
+    previous = point;
+    for (const image of images()) expect(image).toContain(`at ${point}`);
+    for (const field of [title, notes]) expect(getComputedStyle(field).backgroundImage).toContain(`at ${point}`);
+    for (const element of excluded) expect(getComputedStyle(element, "::after").backgroundImage).not.toContain("radial-gradient");
+  }
+  await userEvent.fill(title, "Media");
+  expect(title).toHaveValue("Media");
+  await userEvent.hover(outside);
+  expect(images()).toEqual(idle);
+  scope.removeAttribute("data-rim");
+  await userEvent.hover(title);
+  expect(images()).toEqual(idle);
+});
 
 function scene() {
   const click = vi.fn();
@@ -118,6 +174,10 @@ it.each([
     await userEvent.hover(play);
     expect(getComputedStyle(play, "::after").transitionDuration).toBe("0s");
     if (name !== "prefers-reduced-motion") expect(getComputedStyle(play).backdropFilter).toBe("none");
+    const {title, edges} = sharedLight();
+    await userEvent.hover(title);
+    expect(getComputedStyle(title).backgroundImage).not.toContain("radial-gradient");
+    for (const edge of edges) expect(getComputedStyle(edge, "::after").backgroundImage).not.toContain("radial-gradient");
   } finally {
     await media.send("Emulation.setEmulatedMedia", {features: []});
   }
