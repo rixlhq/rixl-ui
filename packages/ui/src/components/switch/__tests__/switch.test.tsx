@@ -26,7 +26,7 @@ describe("Switch", () => {
     render(<Switch />);
     const cls = screen.getByRole("switch").className;
     expect(cls).toContain("data-checked:bg-rixl-primary");
-    expect(cls).toContain("data-unchecked:bg-rixl-control-border");
+    expect(cls).toContain("data-unchecked:bg-rixl-switch-off");
   });
 
   it("applies focus-visible classes", () => {
@@ -40,7 +40,7 @@ describe("Switch", () => {
     render(<Switch />);
     const cls = screen.getByRole("switch").className;
     expect(cls).toContain("data-checked:not-data-disabled:hover:bg-rixl-primary-hover");
-    expect(cls).toContain("data-unchecked:not-data-disabled:hover:bg-rixl-fg-muted");
+    expect(cls).toContain("data-unchecked:not-data-disabled:hover:bg-rixl-primary/80");
     expect(cls).toContain("active:scale-[var(--rixl-press-scale)]");
     expect(cls).toContain("motion-reduce:active:scale-100");
   });
@@ -49,7 +49,7 @@ describe("Switch", () => {
     const {container} = render(<Switch />);
     const thumb = container.querySelector("[data-slot='switch-thumb']");
     expect(thumb).not.toBeNull();
-    expect(thumb!.className).toContain("bg-rixl-surface");
+    expect(thumb!.className).toContain("bg-rixl-glass");
     expect(thumb!.className).toContain("rounded-full");
     expect(thumb!.className).toContain("shadow-sm");
   });

@@ -26,6 +26,8 @@ afterEach(() => {
   window.history.replaceState(null, "", "/");
   localStorage.removeItem("rixl-ui-playground-direction");
   localStorage.removeItem("rixl-ui-playground-theme");
+  localStorage.removeItem("rixl-ui-playground-motion");
+  localStorage.removeItem("rixl-ui-playground-angle");
 });
 
 describe("showcase navigation", () => {
@@ -74,51 +76,108 @@ describe("showcase navigation", () => {
     expect(await axeViolations(sample.element())).toEqual([]);
   });
 
-  it("compares the same cover across surfaces and rim modes without requesting video", async () => {
+  it("shows one glass treatment on all media controls without a material picker", async () => {
     await page.viewport(1280, 900);
     await page.getByRole("link", {name: "Glass", exact: true}).click();
-    const play = page.getByRole("button", {name: "Play reel"});
-    expect(play.element().closest(".rixl-clear")).not.toBeNull();
+    const play = page.getByRole("button", {name: "Play reel"}).element();
+    expect(play.closest(".rixl-clear")).not.toBeNull();
     const check = page.getByRole("button", {name: "Swell"}).element().querySelector(".rixl-glass")!;
     const time = page.getByText("00:18", {exact: true}).element();
-    const controls = [play.element(), check, time];
-    for (const item of controls) {
-      expect(getComputedStyle(item).backgroundColor).toBe("rgba(0, 0, 0, 0)");
-      expect(getComputedStyle(item, "::after").transitionDuration).toBe("0s");
-    }
-    await page.getByRole("switch", {name: "Contrast"}).click();
-    for (const item of controls) {
-      await expect.poll(() => getComputedStyle(item).backgroundColor).toBe("rgba(0, 0, 0, 0.56)");
-    }
-    await page.getByRole("tab", {name: "Pearl", exact: true}).click();
-    expect(getComputedStyle(play.element()).backdropFilter).toContain("blur(22px)");
-    await page.getByRole("tab", {name: "Glow"}).click();
     const reset = page.getByRole("button", {name: "Reset cover"}).element();
-    expect(reset.hasAttribute("data-button-filled")).toBe(true);
-    for (const item of [...controls, reset]) {
-      expect(item.querySelectorAll(":scope > .rixl-cw, :scope > .rixl-ccw")).toHaveLength(2);
+    for (const item of [play, check, time, reset]) {
+      expect(getComputedStyle(item).backgroundImage).toContain("linear-gradient");
+      expect(getComputedStyle(item).backdropFilter).toBe(getComputedStyle(reset).backdropFilter);
     }
-    await userEvent.hover(play, {position: {x: 12, y: 20}});
-    await expect.poll(() => getComputedStyle(play.element()).animationName).toContain("rixl-forward");
-    await page.getByRole("tab", {name: "Sweep"}).click();
-    await userEvent.hover(play);
-    await expect.poll(() => getComputedStyle(play.element(), "::after").getPropertyValue("--rixl-sweep")).toBe("112deg");
+    for (const surface of [play.closest(".rixl-clear")!, play, check, time, reset]) {
+      expect(surface.getAttribute("data-rim")).toBe("glow");
+      expect(surface.querySelectorAll(":scope > :is(.rixl-cw, .rixl-ccw)")).toHaveLength(2);
+    }
+    await page.getByRole("button", {name: "Reset cover"}).hover();
+    expect(getComputedStyle(reset).animationName).toBe("rixl-forward, rixl-reverse");
+    expect(getComputedStyle(play).animationName).toBe("none");
+    expect(page.getByRole("tablist", {name: "Surface"}).elements()).toHaveLength(0);
+    expect(page.getByRole("switch", {name: "Contrast"}).elements()).toHaveLength(0);
     expect(document.querySelector("video")).toBeNull();
   });
 
-  it("selects a Clear frame, previews opaque glass and loads the reel only on request", async () => {
+  it("applies the navbar rim settings across routes and portalled controls", async () => {
+    await page.viewport(1280, 900);
+    await page.getByRole("tab", {name: "Vertical"}).click();
+    await page.getByRole("tab", {name: "Static"}).click();
+    const sample = page.getByRole("region", {name: "Glass rim"});
+    expect(sample.element().querySelector('[data-rim="glow"],[data-rim="sweep"]')).toBeNull();
+    await page.getByRole("link", {name: "Glass", exact: true}).click();
+    const play = page.getByRole("button", {name: "Play reel"});
+    await expect.element(play).toBeVisible();
+    expect(play.element().querySelector(".rixl-cw")).toBeNull();
+    await page.getByRole("tab", {name: "Page-wide"}).click();
+    await page.getByRole("button", {name: "Search components"}).click();
+    const field = page.getByRole("textbox", {name: "Search components"});
+    await field.hover({position: {x: 10, y: 10}});
+    const group = field.element().closest('[data-slot="input-group"]')!;
+    expect(getComputedStyle(group).getPropertyValue("--rixl-direction")).toBe("180deg");
+    await expect.poll(() => getComputedStyle(group).backgroundImage).toMatch(/^linear-gradient\([\d.]+deg,/);
+    await page.getByRole("navigation", {name: "Component results"}).getByRole("link", {name: "Button", exact: true}).click();
+    await expect.element(page.getByRole("heading", {name: "Button", exact: true})).toBeVisible();
+    await expect.element(page.getByRole("tab", {name: "Page-wide"})).toHaveAttribute("aria-selected", "true");
+    await expect.element(page.getByRole("tab", {name: "Vertical"})).toHaveAttribute("aria-selected", "true");
+  });
+
+  it.each(["Light", "Dark"])("steers the same %s rim on multiple surfaces in Page-wide", async (theme) => {
     await page.viewport(1280, 900);
     await page.getByRole("link", {name: "Glass", exact: true}).click();
-    await page.getByRole("tab", {name: "Glow"}).click();
+    await page.getByRole("tab", {name: theme + " theme"}).click();
+    const field = page.getByRole("textbox", {name: "Workspace"});
+    const email = page.getByRole("textbox", {name: "Email"}).element();
+    const copy = document.querySelector('[data-slot="copy-block"]')!;
+    const edge = getComputedStyle(copy, "::after");
+    const input = getComputedStyle(field.element());
+    const original = [input.backgroundImage, edge.backgroundImage];
+    const withoutAngle = (image: string) => image.replace(/^linear-gradient\([\d.]+deg, /, "linear-gradient(");
+    const thickness = edge.padding;
+    await Promise.all(email.getAnimations().map((animation) => animation.finished));
+    const invalid = getComputedStyle(email).borderColor;
+    await page.getByRole("tab", {name: "Page-wide"}).click();
+    await field.hover({position: {x: 24, y: 10}});
+    await expect.poll(() => input.backgroundImage).not.toBe(original[0]);
+    await expect.poll(() => edge.backgroundImage).not.toBe(original[1]);
+    expect([input.backgroundImage, edge.backgroundImage].map(withoutAngle)).toEqual(original.map(withoutAngle));
+    expect(edge.padding).toBe(thickness);
+    expect(getComputedStyle(email).borderColor).toBe(invalid);
+    await page.getByRole("tab", {name: "Static"}).click();
+    expect([input.backgroundImage, edge.backgroundImage]).toEqual(original);
+  });
+
+  it("compares rim positions on the live controls and media without losing edits", async () => {
+    await page.viewport(1280, 900);
+    await page.getByRole("link", {name: "Glass", exact: true}).click();
+    const field = page.getByRole("textbox", {name: "Workspace"});
+    await field.fill("Second studio");
+    const play = page.getByRole("button", {name: "Play reel"}).element();
+    await page.getByRole("tab", {name: "Vertical"}).click();
+    const edge = getComputedStyle(play, "::after");
+    const vertical = edge.backgroundImage;
+    expect(vertical).toContain("linear-gradient");
+    expect(getComputedStyle(field.element()).backgroundImage.startsWith(vertical)).toBe(true);
+    await page.getByRole("tab", {name: "Diagonal"}).click();
+    expect(edge.backgroundImage).not.toBe(vertical);
+    expect(getComputedStyle(field.element()).backgroundImage.startsWith(edge.backgroundImage)).toBe(true);
+    await page.getByRole("tab", {name: "Static", exact: true}).click();
+    expect(play.querySelector(".rixl-cw")).toBeNull();
+    await page.getByRole("tab", {name: "Glow", exact: true}).click();
+    expect(play.querySelector(".rixl-cw")).not.toBeNull();
+    await expect.element(field).toHaveValue("Second studio");
+  });
+
+  it("selects a Clear frame and loads the reel only on request", async () => {
+    await page.viewport(1280, 900);
+    await page.getByRole("link", {name: "Glass", exact: true}).click();
     const night = page.getByRole("button", {name: "Night", exact: true});
     await night.click();
     await expect.element(night).toHaveAttribute("aria-pressed", "true");
     expect(night.element().classList.contains("rixl-clear")).toBe(true);
-    await page.getByRole("switch", {name: "Opaque"}).click();
     const play = page.getByRole("button", {name: "Play reel"});
-    expect(getComputedStyle(play.element()).backdropFilter).toBe("none");
     expect(document.querySelector("video")).toBeNull();
-    await page.getByRole("switch", {name: "Opaque"}).click();
     await play.click({position: {x: 14, y: 21}});
     await expect.poll(() => document.querySelector("video")?.getAttribute("src")).toBe("/return/glass-reel.mp4");
     await expect.poll(() => document.activeElement?.tagName).toBe("VIDEO");

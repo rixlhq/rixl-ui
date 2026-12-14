@@ -78,7 +78,7 @@ it.each(["ltr", "rtl"])("OTP inputs expose meaningful names and the correct vali
   expect(violations.map((violation) => violation.id)).toEqual([]);
 });
 
-it("keeps the danger border on every slot while the invalid input is focused", async () => {
+it("keeps the shared danger rim while the invalid input is focused", async () => {
   await mount("/input-otp");
   await page.viewport(320, 900);
   const input = page.getByRole("textbox", {name: "Invalid verification code", exact: true});
@@ -88,13 +88,13 @@ it("keeps the danger border on every slot while the invalid input is focused", a
   danger.style.color = "var(--rixl-danger)";
   input.element().closest(".docs-example-stage")!.append(danger);
   const dangerColor = getComputedStyle(danger).color;
-  const borders = () => slots.map((slot) => getComputedStyle(slot).borderTopColor);
-  expect(borders()).toEqual(slots.map(() => dangerColor));
+  const code = input.element().closest("[data-input-otp-container]")!;
+  expect(getComputedStyle(code).borderTopColor).toBe(dangerColor);
 
   await userEvent.click(input);
   await expect.element(input).toHaveFocus();
   await expect.poll(() => slots.some((slot) => getComputedStyle(slot).outlineStyle === "solid")).toBe(true);
-  expect(borders()).toEqual(slots.map(() => dangerColor));
+  expect(getComputedStyle(code).borderTopColor).toBe(dangerColor);
 });
 
 it("shows and copies the same accessible names and validity in every OTP Code tab", async () => {

@@ -14,6 +14,7 @@ const german: Partial<PaginationLabels> = {
   nextPage: "Nächste Seite",
   lastPage: "Letzte Seite",
   pageNumber: "Seitennummer",
+  pageCount: (count) => `${count} Seiten`,
   pageSize: "Zeilen pro Seite",
   showing: (range, total) => `Ergebnisse ${range} von ${total}`,
 };
@@ -24,6 +25,7 @@ const locales = [
     navigation: "Pagination",
     buttons: ["Go to first page", "Go to previous page", "Go to next page", "Go to last page"],
     pageNumber: "Page number",
+    pageCount: "8 pages",
     pageSize: "Rows per page",
     showing: "Showing 41–50 of 80",
   },
@@ -32,6 +34,7 @@ const locales = [
     navigation: "Seitennavigation",
     buttons: ["Erste Seite", "Vorherige Seite", "Nächste Seite", "Letzte Seite"],
     pageNumber: "Seitennummer",
+    pageCount: "8 Seiten",
     pageSize: "Zeilen pro Seite",
     showing: "Ergebnisse 41–50 von 80",
   },
@@ -73,25 +76,81 @@ afterEach(() => {
   resetDirection();
 });
 
-it("keeps a large page count clear of the next button and preserves the field on resize", () => {
+it("aligns the range and controls at opposite ends and preserves a large page on resize", () => {
   const fixture = (width: number) => (
     <div style={{width}}>
       <Pagination page={4096} perPage={10} totalCount={100000} setPage={() => {}} />
     </div>
   );
   const {getByRole, getByText, rerender} = render(fixture(wide));
-  const count = getByText("/ 10000");
+  const pager = getByRole("navigation");
+  const controls = pager.querySelector('[data-slot="pagination-controls"]')!;
   const field = getByRole("textbox");
-  expect(count.scrollWidth).toBeLessThanOrEqual(count.clientWidth);
-  expect(count.getBoundingClientRect().right).toBeLessThanOrEqual(
-    getByRole("button", {name: "Go to next page"}).getBoundingClientRect().left
-  );
+  expect(getByText("Showing 40951–40960 of 100000").getBoundingClientRect().left).toBe(pager.getBoundingClientRect().left);
+  expect(controls.getBoundingClientRect().right).toBe(pager.getBoundingClientRect().right);
+  expect(getComputedStyle(controls).backdropFilter).toContain("blur");
+  expect(controls).not.toHaveTextContent("/ 10000");
+  expect(pager.querySelector('[data-slot="pagination-separator"]')).toBeNull();
   field.focus();
   rerender(fixture(254));
-  expect(count).not.toBeVisible();
   expect(field).toHaveFocus();
-  expect(field).toHaveAccessibleDescription("/ 10000");
+  expect(field).toHaveAccessibleDescription("10000 pages");
   expect(field.scrollWidth).toBeLessThanOrEqual(field.clientWidth);
+});
+
+it.for(["ltr", "rtl"] as const)("groups the range and size picker before navigation in %s", (dir) => {
+  const fixture = (width: number) => (
+    <div dir={dir} style={{width}}>
+      <Pagination perPage={25} totalCount={500} setPage={() => {}} setPerPage={() => {}} />
+    </div>
+  );
+  const {getByRole, getByText, rerender} = render(fixture(wide));
+  const pager = getByRole("navigation");
+  const range = getByText("Showing 1–25 of 500");
+  const divider = getByRole("separator");
+  const size = pager.querySelector('[data-slot="pagination-page-size"]')!;
+  const controls = pager.querySelector('[data-slot="pagination-controls"]')!;
+  const start = dir === "ltr" ? "left" : "right";
+  const end = dir === "ltr" ? "right" : "left";
+  const gap = (before: Element, after: Element) => Math.abs(after.getBoundingClientRect()[start] - before.getBoundingClientRect()[end]);
+  expect(divider).toHaveAttribute("aria-orientation", "vertical");
+  expect(divider).toBeVisible();
+  expect(range.getBoundingClientRect()[start]).toBe(pager.getBoundingClientRect()[start]);
+  expect(gap(range, divider)).toBe(gap(divider, size));
+  expect(gap(divider, size)).toBeLessThan(gap(size, controls));
+  expect(controls.getBoundingClientRect()[end]).toBe(pager.getBoundingClientRect()[end]);
+
+  rerender(fixture(254));
+  expect(divider).not.toBeVisible();
+  expect(size.getBoundingClientRect().top).toBeGreaterThanOrEqual(range.getBoundingClientRect().bottom);
+  expectWithinPager(pager, [range, size, controls]);
+});
+
+it.for(["ltr", "rtl"] as const)("fits the page size and chevron together with equal padding in %s", (dir) => {
+  document.documentElement.dir = dir;
+  const sizes = [5, 25, 250, 1000];
+  const fixture = (perPage: number) => (
+    <Pagination perPage={perPage} pageSizeOptions={sizes} setPerPage={() => {}} totalCount={5000} setPage={() => {}} />
+  );
+  const {getByRole, rerender} = render(fixture(5));
+  let previousWidth = 0;
+  for (const perPage of sizes) {
+    rerender(fixture(perPage));
+    const trigger = getByRole("combobox", {name: "Rows per page"});
+    const box = trigger.getBoundingClientRect();
+    const icon = trigger.querySelector("svg")!.getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(trigger.querySelector('[data-slot="select-value"]')!);
+    const digits = range.getBoundingClientRect();
+    expect(digits.width).toBeGreaterThan(0);
+    const [left, right] = dir === "ltr" ? [digits, icon] : [icon, digits];
+    expect(left.left - box.left).toBeCloseTo(box.right - right.right, 0);
+    expect(right.left - left.right).toBeCloseTo(6, 0);
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    expect(box.width).toBeGreaterThanOrEqual(44);
+    expect(box.width).toBeGreaterThan(previousWidth);
+    previousWidth = box.width;
+  }
 });
 
 it.for(scenarios)(
@@ -149,6 +208,8 @@ it.for(scenarios)(
       const {width, height} = button.element().getBoundingClientRect();
       expect(width).toBeGreaterThanOrEqual(44);
       expect(height).toBeGreaterThanOrEqual(44);
+      expect(width).toBe(height);
+      expect(parseFloat(getComputedStyle(button.element()).borderRadius)).toBeGreaterThanOrEqual(width / 2);
       expect(button.element().className).toContain("shadow-none");
       expect(button.element().className).toContain("border-0");
     }
@@ -164,7 +225,7 @@ it.for(scenarios)(
     await expect.element(selector).toHaveFocus();
     rerender(fixture(254));
     expectWithinPager(pager.element(), visible);
-    await expect.element(pager.getByText("/ 8")).toBeVisible();
+    await expect.element(selector).toHaveAccessibleDescription(locale.pageCount);
     expect(selector.element().getBoundingClientRect().width).toBeGreaterThanOrEqual(44);
     rerender(fixture(wide));
     await expect.element(info).toBeVisible();

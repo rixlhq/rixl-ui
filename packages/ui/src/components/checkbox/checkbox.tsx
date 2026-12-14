@@ -2,7 +2,7 @@ import {forwardRef, useContext, type ReactNode} from "react";
 import {Checkbox as CheckboxPrimitive} from "@base-ui/react/checkbox";
 import {Check, Minus} from "lucide-react";
 import {cn} from "../../lib/cn";
-import {indicatorPop, invalidRing, selectionControl} from "../../lib/classes";
+import {indicatorPop, selectionControl} from "../../lib/classes";
 import {useWarnUnnamedControl} from "../../lib/warn-missing-name";
 import {ControlField} from "../label/control-field";
 import {InCheckboxGroup} from "./checkbox-group-context";
@@ -10,10 +10,7 @@ import {InCheckboxGroup} from "./checkbox-group-context";
 /** The check, or the dash for `indeterminate`; Base UI mounts it with the checked state and it pops in. */
 function CheckboxIndicator() {
   return (
-    <CheckboxPrimitive.Indicator
-      data-slot="checkbox-indicator"
-      className={cn("text-rixl-primary-fg flex items-center justify-center", indicatorPop)}
-    >
+    <CheckboxPrimitive.Indicator data-slot="checkbox-indicator" className={cn("flex items-center justify-center", indicatorPop)}>
       <Check data-slot="checkbox-icon" strokeWidth={3} className="size-3.5 [[data-indeterminate]_&]:hidden" />
       <Minus data-slot="checkbox-icon" strokeWidth={3} className="hidden size-3.5 [[data-indeterminate]_&]:block" />
     </CheckboxPrimitive.Indicator>
@@ -48,14 +45,13 @@ const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox(
       data-slot="checkbox"
       className={cn(
         selectionControl,
-        "peer inline-flex size-4 justify-center rounded-xs",
-        "data-checked:bg-rixl-primary data-checked:text-rixl-primary-fg data-checked:border-rixl-primary",
+        "peer inline-flex rounded-xs",
+        // The glass gradient would cover the selected background colour.
+        "data-checked:bg-none data-indeterminate:bg-none",
+        "data-checked:bg-rixl-primary data-checked:text-rixl-primary-fg",
         "data-indeterminate:bg-rixl-primary data-indeterminate:text-rixl-primary-fg data-indeterminate:border-rixl-primary",
-        "data-checked:not-data-disabled:hover:bg-rixl-primary-hover data-checked:not-data-disabled:hover:border-rixl-primary-hover",
-        "data-indeterminate:not-data-disabled:hover:bg-rixl-primary-hover data-indeterminate:not-data-disabled:hover:border-rixl-primary-hover",
-        invalidRing,
-        "aria-invalid:data-checked:border-rixl-danger aria-invalid:not-data-disabled:hover:data-unchecked:border-rixl-danger",
-        "aria-invalid:data-indeterminate:border-rixl-danger aria-invalid:not-data-disabled:hover:data-checked:border-rixl-danger aria-invalid:not-data-disabled:hover:data-indeterminate:border-rixl-danger",
+        "data-checked:not-data-disabled:hover:bg-rixl-primary-hover data-indeterminate:not-data-disabled:hover:bg-rixl-primary-hover",
+        "aria-invalid:data-indeterminate:border-rixl-danger",
         className
       )}
       {...props}

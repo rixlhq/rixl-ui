@@ -1,7 +1,6 @@
 import {forwardRef, useContext, type ComponentProps} from "react";
 import {OTPInputContext} from "input-otp";
 import {cn} from "../../lib/cn";
-import {controlSurface} from "../input/input-variants";
 
 export type InputOTPSlotProps = ComponentProps<"div"> & {
   index: number;
@@ -17,11 +16,9 @@ export const InputOTPSlot = forwardRef<HTMLDivElement, InputOTPSlotProps>(functi
       data-slot="input-otp-slot"
       data-active={isActive}
       className={cn(
-        controlSurface,
-        "relative h-9 w-9 items-center justify-center font-mono text-sm tabular-nums",
-        // Slots join into one bar: only the outer edges are rounded and neighbours share one border.
-        "rounded-none first:rounded-s-md last:rounded-e-md not-first:border-s-0",
-        // Keep the active digit inside its shared edges so the adjacent error borders stay visible.
+        "relative -my-px flex h-9 w-9 min-w-0 items-center justify-center font-mono text-sm tabular-nums",
+        "not-first:border-s border-rixl-border-strong/60 first:rounded-s-md last:rounded-e-md",
+        // Keep focus inside the shared rim.
         "data-[active=true]:outline-2 data-[active=true]:-outline-offset-4 data-[active=true]:outline-rixl-focus-ring",
         className
       )}

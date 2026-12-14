@@ -33,7 +33,7 @@ describe("InputGroup", () => {
       </InputGroup>
     );
     const cls = screen.getByTestId("group").className;
-    expect(cls).toContain("border-rixl-control-border");
+    expect(cls).toContain("border-rixl-field");
     expect(cls).toContain("rounded-md");
     expect(cls).toContain("shadow-(--rixl-control-shadow)");
     expect(cls).toContain("items-center");
@@ -106,7 +106,7 @@ describe("InputGroup", () => {
     );
     const cls = screen.getByTestId("group").className;
     expect(cls).toContain("max-w-sm");
-    expect(cls).toContain("border-rixl-control-border");
+    expect(cls).toContain("border-rixl-field");
   });
 
   it("forwards the ref to the group <div>", () => {

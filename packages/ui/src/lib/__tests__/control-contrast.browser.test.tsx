@@ -4,6 +4,7 @@ import {userEvent} from "vitest/browser";
 import {cleanup, render} from "@testing-library/react";
 import {axeViolations} from "../../../test/a11y";
 import {edgeContrast} from "../../../test/contrast";
+import {Button} from "../../components/button";
 import {Card} from "../../components/card";
 import {Checkbox} from "../../components/checkbox";
 import {Input, InputArea} from "../../components/input";
@@ -29,8 +30,8 @@ function Fields() {
       </Select>
       <InputOTP aria-label="Code" maxLength={2}>
         <InputOTPGroup>
-          <InputOTPSlot index={0} data-testid="field" />
-          <InputOTPSlot index={1} data-testid="field" />
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
         </InputOTPGroup>
       </InputOTP>
     </>
@@ -40,10 +41,13 @@ function Fields() {
 afterEach(cleanup);
 
 describe.each(["light", "dark"])("%s field boundaries", (theme) => {
-  it.each(["page", "card"])("fields meet 3:1 at rest and hover on %s", async (surface) => {
+  it.each(["page", "card"])("keeps a single glass rim on hover and a 3:1 opaque boundary on %s", async (surface) => {
     const {getByTestId, getAllByTestId} = render(
       <div className={theme === "light" ? "dark" : "light"}>
         <div className={theme}>
+          <Button variant="secondary" data-testid="reference">
+            Save
+          </Button>
           {surface === "page" ? (
             <div className="bg-rixl-bg p-4" data-testid="host">
               <Fields />
@@ -57,20 +61,53 @@ describe.each(["light", "dark"])("%s field boundaries", (theme) => {
       </div>
     );
     const host = getByTestId("host");
-    for (const field of getAllByTestId("field")) {
-      expect(getComputedStyle(field).borderTopWidth).toBe("1px");
-      expect(edgeContrast(field, host, "borderTopColor"), field.dataset.slot).toBeGreaterThanOrEqual(3);
-      // The native code input covers the digit slots and receives their pointer events.
-      const target = field.closest("[data-input-otp-container]") ?? field;
-      await userEvent.hover(target);
+    const rim = getComputedStyle(getByTestId("reference"), "::after").backgroundImage;
+    expect(rim).toContain("linear-gradient");
+    const code = host.querySelector<HTMLElement>("[data-input-otp-container]")!;
+    for (const field of [...getAllByTestId("field"), code]) {
+      const style = getComputedStyle(field);
+      const paint = style.backgroundImage;
+      expect(style.backgroundClip).toBe("border-area, border-box");
+      expect(paint.startsWith(rim)).toBe(true);
+      expect(paint.match(/linear-gradient/g)).toHaveLength(2);
+      expect(paint.slice(paint.lastIndexOf("linear-gradient"))).not.toMatch(/deg|to (left|right)/);
+      expect(style.backdropFilter).toContain("blur");
+      expect(style.borderTopWidth).toBe("1px");
+      expect(style.borderTopColor).toBe("rgba(0, 0, 0, 0)");
+      expect(getComputedStyle(field, "::after").backgroundImage).toBe("none");
+      await userEvent.hover(field);
       await Promise.all(field.getAnimations().map((animation) => animation.finished));
+      expect(style.borderTopColor).toBe("rgba(0, 0, 0, 0)");
+      expect(style.backgroundImage).toBe(paint);
+      field.setAttribute("data-opaque", "");
+      await Promise.all(field.getAnimations().map((animation) => animation.finished));
+      expect(style.backgroundImage).toBe("none");
       expect(edgeContrast(field, host, "borderTopColor"), field.dataset.slot).toBeGreaterThanOrEqual(3);
     }
   });
 
+  it("uses the glass fallback under data-opaque and respects custom fills", () => {
+    const {getByLabelText} = render(
+      <div className={theme}>
+        <Input aria-label="Custom" className="bg-rixl-danger" />
+        <div data-opaque>
+          <Input aria-label="Opaque" />
+        </div>
+      </div>
+    );
+    const opaque = getComputedStyle(getByLabelText("Opaque"));
+    const custom = getComputedStyle(getByLabelText("Custom"));
+    expect(opaque.backgroundImage).toBe("none");
+    expect(opaque.backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
+    expect(opaque.backdropFilter).toBe("none");
+    expect(custom.backgroundImage).toBe("none");
+    expect(custom.backgroundColor).not.toBe(opaque.backgroundColor);
+    expect(custom.backdropFilter).toBe("none");
+  });
+
   it("scopes control overrides without recolouring separators or card borders", async () => {
     const {getByTestId} = render(
-      <Card className={theme} data-testid="card">
+      <Card className={theme} data-testid="card" data-opaque>
         <Separator data-testid="line" />
         <Input aria-label="Name" data-testid="field" className="transition-none" />
         <Input aria-label="Custom" data-testid="custom" className="border-rixl-danger shadow-none" />
@@ -112,9 +149,18 @@ function expectIndicator(toggle: HTMLElement, state: string) {
   if (toggle.dataset.slot === "switch") {
     const thumb = toggle.querySelector('[data-slot="switch-thumb"]')!;
     expect(thumb).toBeVisible();
+    expect(getComputedStyle(thumb).backgroundImage).toContain("linear-gradient");
     const offset = thumb.getBoundingClientRect().left - toggle.getBoundingClientRect().left;
     expect(offset > toggle.getBoundingClientRect().width / 4).toBe(state === "true");
     return;
+  }
+  const fill = getComputedStyle(toggle);
+  if (toggle.dataset.slot === "checkbox" && state !== "false") {
+    expect(fill.backgroundImage).toBe("none");
+    expect(fill.backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
+    expect(fill.backgroundColor).not.toBe(fill.color);
+  } else {
+    expect(fill.backgroundImage).toContain("linear-gradient");
   }
   const glyphs = [...toggle.querySelectorAll("svg")].filter((icon) => icon.checkVisibility({opacityProperty: true}));
   if (state === "false") {

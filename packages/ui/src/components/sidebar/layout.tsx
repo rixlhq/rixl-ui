@@ -21,7 +21,7 @@ export const SidebarInset = React.forwardRef<HTMLElement, SidebarInsetProps>(fun
 SidebarInset.displayName = "SidebarInset";
 
 export const SidebarInput = React.forwardRef<HTMLInputElement, SidebarInputProps>(function SidebarInput({className, ...props}, ref) {
-  return <Input ref={ref} data-slot="sidebar-input" className={cn("bg-rixl-bg h-8 w-full shadow-none", className)} {...props} />;
+  return <Input ref={ref} data-slot="sidebar-input" className={cn("h-8 w-full shadow-none", className)} {...props} />;
 });
 SidebarInput.displayName = "SidebarInput";
 

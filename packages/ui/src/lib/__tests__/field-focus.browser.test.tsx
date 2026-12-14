@@ -71,12 +71,18 @@ describe.each(["light", "dark"])("%s field focus", (theme) => {
         expect(input.getAttribute("aria-describedby")?.split(" ")).toContain(error?.id);
         const style = getComputedStyle(field);
         expect(style.borderTopColor).toBe(danger);
-        expect(style.backgroundColor).toBe("rgba(0, 0, 0, 0)");
+        expect(style.backgroundImage).toContain("linear-gradient");
+        expect(style.backdropFilter).toContain("blur");
+        if (input !== field) {
+          expect(getComputedStyle(input).backgroundImage).toBe("none");
+          expect(getComputedStyle(input).backdropFilter).toBe("none");
+        }
         expect(style.outlineStyle).toBe("none");
         const shadow = style.boxShadow;
         await userEvent.tab();
         expect(input).toHaveFocus();
         expectFocus(field, host);
+        expect(style.outlineOffset).toBe("0px");
         expect(style.borderTopColor).toBe(danger);
         expect(style.boxShadow).toBe(shadow);
         if (input !== field) expect(getComputedStyle(input).outlineWidth).toBe("0px");
@@ -126,15 +132,16 @@ describe.each(["light", "dark"])("%s field focus", (theme) => {
       </div>
     );
     const [first, second] = getAllByTestId("digit");
+    const code = first.closest("[data-input-otp-container]")!;
     const danger = getComputedStyle(getByTestId("danger")).color;
     await userEvent.tab();
     await expect.poll(() => getComputedStyle(first).outlineStyle).toBe("solid");
     expectFocus(first, getByTestId("host"));
-    expect(getComputedStyle(first).borderTopColor).toBe(danger);
+    expect(getComputedStyle(code).borderTopColor).toBe(danger);
     await userEvent.keyboard("2");
     await expect.poll(() => getComputedStyle(first).outlineStyle).toBe("none");
     expectFocus(second, getByTestId("host"));
-    expect(getComputedStyle(second).borderTopColor).toBe(danger);
+    expect(getComputedStyle(code).borderTopColor).toBe(danger);
     expect(parseFloat(getComputedStyle(second).outlineOffset)).toBeLessThan(0);
   });
 });

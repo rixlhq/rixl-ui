@@ -1,0 +1,65 @@
+## ADDED Requirements
+
+### Requirement: Single glass material
+
+The preset SHALL apply one theme-aware glass material to controls and media overlays. Button and Badge SHALL accept boolean glass. Form fields SHALL shade vertically.
+
+#### Scenario: Default controls
+
+- **WHEN** a consumer uses a secondary button without a glass prop
+- **THEN** it uses the same glass as an explicit glass badge, and setting `glass={false}` restores the flat button
+
+#### Scenario: Controls over a photo
+
+- **WHEN** a consumer places a glass action over media and a secondary button beside it
+- **THEN** both use the nearest theme's material and provide readable opaque fallbacks under reduced transparency
+
+#### Scenario: Glass button interaction
+
+- **WHEN** a glass button is hovered, pressed or selected
+- **THEN** the translucent gradient and backdrop blur remain visible with subtle state feedback and readable text over media
+- **AND** opaque and reduced-transparency modes retain solid fills
+
+#### Scenario: Wide field
+
+- **WHEN** a user expands a text area
+- **THEN** its fill varies vertically and its focus and validation cues remain visible
+
+#### Scenario: Long copy value
+
+- **WHEN** a user views a wide CopyBlock
+- **THEN** the fill shades vertically along the entire single-line value
+
+#### Scenario: Single visible edge
+
+- **WHEN** a user zooms in on glass controls or a media preview
+- **THEN** a reflection on a bordered control occupies the same edge as its border, fields have no separate highlight line, and the static media rim stays one CSS pixel wide at any corner radius
+
+#### Scenario: Field interaction
+
+- **WHEN** a user hovers a field, presses a Select trigger or opens its list
+- **THEN** the field keeps one directional rim with no additional solid outline or change in border emphasis
+- **AND** keyboard focus and validation remain distinct, with a solid boundary in opaque mode
+
+#### Scenario: Glow steers the static reflection
+
+- **WHEN** a pointer moves around an element with Glow enabled
+- **THEN** the existing rim rotates with the two steering clocks, preserving its theme colors, mask and thickness
+- **AND** it returns to the static angle on exit and leaves nested static controls still
+
+#### Scenario: One verification code
+
+- **WHEN** a code is contiguous or split into groups
+- **THEN** one glass surface surrounds the entire code, validation marks that surface and the active digit retains its inset focus outline
+
+#### Scenario: Compact controls
+
+- **WHEN** a slider thumb changes size
+- **THEN** the reflection follows its diameter while the pointer and keyboard retain control of the value
+- **AND** the dark switch distinguishes the on and off tracks and the glass thumb
+
+#### Scenario: Compare glass across docs pages
+
+- **WHEN** a visitor selects Static, Glow or Page-wide and a vertical or diagonal starting direction in the docs header
+- **THEN** the choices apply across navigation, including portalled controls, without remounting edited examples
+- **AND** Page-wide steers visible rims toward one pointer using the same gradient, brightness and thickness as Glow, respecting motion and transparency preferences

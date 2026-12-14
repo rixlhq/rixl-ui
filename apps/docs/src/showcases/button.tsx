@@ -1,3 +1,4 @@
+import {useGlow} from "../hooks/use-glass";
 import {Button} from "@rixl/ui/button";
 import type {ControlValue, Example} from "./registry";
 import {Group} from "../components/showcase-layout";
@@ -185,6 +186,23 @@ function PolymorphicExample() {
   );
 }
 
+function GlassRimExample() {
+  const glow = useGlow();
+  return (
+    <Group>
+      <Button variant="secondary" rim="static">
+        Static
+      </Button>
+      <Button variant="secondary" rim={glow ? "glow" : undefined}>
+        Glow
+      </Button>
+      <Button variant="secondary" rim={glow ? "sweep" : undefined}>
+        Sweep
+      </Button>
+    </Group>
+  );
+}
+
 export const examples: Example[] = [
   {
     id: "variants",
@@ -201,18 +219,8 @@ export const examples: Example[] = [
   {
     id: "glass-rim",
     title: "Glass rim",
-    description: "Secondary buttons use Pearl by default. Hover to compare reflections. Import @rixl/ui/glass-motion.css after the preset.",
-    render: () => (
-      <Group>
-        <Button variant="secondary">Static</Button>
-        <Button variant="secondary" rim="glow">
-          Glow
-        </Button>
-        <Button variant="secondary" rim="sweep">
-          Sweep
-        </Button>
-      </Group>
-    ),
+    description: "Secondary buttons use glass by default. Hover to compare reflections. Import @rixl/ui/glass-motion.css after the preset.",
+    render: GlassRimExample,
     code: `<Button variant="secondary">Static</Button>
 <Button variant="secondary" rim="glow">Glow</Button>
 <Button variant="secondary" rim="sweep">Sweep</Button>`,

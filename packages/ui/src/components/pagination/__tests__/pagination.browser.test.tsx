@@ -95,6 +95,37 @@ describe("Pagination Browser Mode", () => {
     expect(page.getByRole("navigation").element().contains(document.activeElement)).toBe(true);
   });
 
+  it("returns to the first page and updates the page choices when the default size picker changes", async () => {
+    function Pager() {
+      const [current, setCurrent] = useState(3);
+      const [perPage, setPerPage] = useState(10);
+      return (
+        <Pagination
+          page={current}
+          setPage={setCurrent}
+          totalCount={80}
+          perPage={perPage}
+          setPerPage={setPerPage}
+          pageSizeOptions={[10, 20]}
+          pageSelector="dropdown"
+        />
+      );
+    }
+    render(<Pager />);
+    const size = page.getByRole("combobox", {name: "Rows per page"});
+    await size.click();
+    await expect.element(page.getByRole("option", {name: "20"})).toBeVisible();
+    expect(page.getByRole("option").all()).toHaveLength(2);
+    await page.getByRole("option", {name: "20"}).click();
+    await expect.element(size).toHaveFocus();
+    await expect.element(page.getByText("Showing 1–20 of 80")).toBeVisible();
+    const selector = page.getByRole("combobox", {name: "Page number"});
+    await expect.element(selector).toHaveAccessibleDescription("4 pages");
+    await selector.click();
+    await expect.element(page.getByRole("option", {name: "4"})).toBeVisible();
+    expect(page.getByRole("option").all()).toHaveLength(4);
+  });
+
   it("changes the page size through the Select", async () => {
     const sizes: number[] = [];
     render(<Demo onSize={(size) => sizes.push(size)} />);
@@ -102,6 +133,15 @@ describe("Pagination Browser Mode", () => {
     await userEvent.click(page.getByRole("combobox", {name: "Rows per page"}));
     await userEvent.click(page.getByRole("option", {name: "50"}));
     expect(sizes).toEqual([50]);
+  });
+
+  it("resets the requested page even when a smaller result set has clamped it to page one", async () => {
+    const pages: number[] = [];
+    render(<Pagination page={3} setPage={(next) => pages.push(next)} totalCount={40} perPage={50} setPerPage={() => {}} />);
+    await expect.element(page.getByRole("textbox")).toHaveValue("1");
+    await page.getByRole("combobox", {name: "Rows per page"}).click();
+    await page.getByRole("option", {name: "25", exact: true}).click();
+    expect(pages).toEqual([1]);
   });
 
   it("goes to a page picked from the dropdown selector", async () => {

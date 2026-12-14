@@ -14,6 +14,24 @@ describe("Switch Browser Mode", () => {
     cleanup();
   });
 
+  it.each(["dark", "light"])("separates the thumb from the off track in %s mode", (theme) => {
+    const {getByRole, getByTestId} = render(
+      <div className={theme}>
+        <Switch aria-label="Alerts" />
+        <span data-testid="reference" className={theme === "dark" ? "text-rixl-fg-subtle bg-rixl-bg" : "text-rixl-fg-muted"} />
+      </div>
+    );
+    const reference = getComputedStyle(getByTestId("reference"));
+    const track = getByRole("switch");
+    const thumb = track.querySelector('[data-slot="switch-thumb"]')!;
+    expect(getComputedStyle(track).backgroundColor).toBe(reference.color);
+    expect(getComputedStyle(thumb).backgroundColor).toBe(reference.backgroundColor);
+    expect(getComputedStyle(thumb).backgroundImage).toContain("linear-gradient");
+    track.setAttribute("data-opaque", "");
+    expect(getComputedStyle(thumb).backgroundImage).toBe("none");
+    expect(getComputedStyle(thumb).backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
+  });
+
   it.each(["ltr", "rtl"] as const)("insets the thumb evenly at both ends in %s", (dir) => {
     for (const checked of [false, true]) {
       const {container, unmount} = render(

@@ -19,7 +19,7 @@ export const PaginationNavButton = forwardRef<HTMLButtonElement, PaginationNavBu
       ref={ref}
       data-slot="pagination-nav-button"
       variant="ghost"
-      shape="square"
+      shape="circle"
       className={cn("min-h-11 min-w-11 border-0 shadow-none hover:bg-rixl-surface-raised focus-visible:ring-rixl-focus-ring", className)}
       onBlur={({currentTarget}) => {
         if (currentTarget.disabled) currentTarget.parentElement?.querySelector<HTMLElement>("input,button:enabled")?.focus();

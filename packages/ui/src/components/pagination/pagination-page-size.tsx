@@ -28,14 +28,22 @@ export const PaginationPageSize = forwardRef<HTMLButtonElement, PaginationPageSi
       <label htmlFor={triggerId} className="wrap-anywhere">
         {label ?? labels.pageSize}
       </label>
-      {/* Base UI keys items by string, so the number crosses the Select as text. */}
-      <Select value={String(value)} onValueChange={(next) => onChange(Number(next))}>
-        <SelectTrigger ref={ref} id={triggerId} className={cn("w-20 shrink-0", className)} {...props}>
+      <Select value={value} onValueChange={(next) => onChange(next)}>
+        <SelectTrigger
+          ref={ref}
+          id={triggerId}
+          className={cn(
+            "w-fit min-w-11 shrink-0 justify-center gap-1.5 rounded-full px-3 font-medium tabular-nums",
+            !props.size && "h-11",
+            className
+          )}
+          {...props}
+        >
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
           {options.map((option) => (
-            <SelectItem key={option} value={String(option)}>
+            <SelectItem key={option} value={option}>
               {option}
             </SelectItem>
           ))}

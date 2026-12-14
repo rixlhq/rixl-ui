@@ -53,9 +53,9 @@ describe("Slider", () => {
 
   it("applies token classes to track, indicator and thumb", () => {
     render(<Slider label="Volume" />);
-    expect(part("track").className).toContain("bg-rixl-secondary");
+    expect(part("track").className).toContain("bg-rixl-glass");
     expect(part("indicator").className).toContain("bg-rixl-primary");
-    expect(part("thumb").className).toContain("bg-rixl-surface");
+    expect(part("thumb").className).toContain("bg-rixl-glass");
   });
 
   it("defaults to the base size", () => {
@@ -81,11 +81,12 @@ describe("Slider", () => {
     }
   });
 
-  it("transitions the border colour that hover and drag change, not the text colour", () => {
+  it("keeps one glass rim during hover and drag", () => {
     render(<Slider label="Volume" />);
     const cls = part("thumb").className;
-    expect(cls).toContain("transition-[border-color,box-shadow,scale]");
-    expect(cls).toContain("hover:border-rixl-border-strong");
+    expect(cls).toContain("transition-[box-shadow,scale]");
+    expect(cls).not.toContain("hover:border-");
+    expect(cls).not.toContain("data-dragging:border-");
   });
 
   it("presses the thumb in while dragging, except under reduced motion", () => {

@@ -33,7 +33,7 @@ function Patterns() {
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Pattern
           title="Account settings"
-          note="Only the form overrides --rixl-control-border. Its fields stand out against the lighter card border and dividers."
+          note="The form uses glass fields. In opaque mode, --rixl-control-border gives them a stronger edge than the card and dividers."
         >
           <AccountSettings />
         </Pattern>

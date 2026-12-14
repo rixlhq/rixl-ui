@@ -53,9 +53,11 @@ describe("a radius or shadow one component sets over its base", () => {
     expect(styleOf("[data-slot='input-group-button']").borderRadius).toBe(RADIUS_SM);
   });
 
-  it("draws SidebarInput without the Input shadow", () => {
+  it("keeps the glass fill when SidebarInput removes the Input shadow", () => {
     render(<SidebarInput aria-label="Search" />);
-    expect(styleOf("[data-slot='sidebar-input']").boxShadow).not.toContain(RIXL_SHADOW_COLOUR);
+    const style = styleOf("[data-slot='sidebar-input']");
+    expect(style.backgroundImage).toContain("linear-gradient");
+    expect(style.boxShadow).not.toContain(RIXL_SHADOW_COLOUR);
   });
 
   it("rounds the segmented tabs overflow control with the large radius", () => {

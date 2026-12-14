@@ -47,7 +47,9 @@ describe.each(controls)("%s states in a browser", (_name, slot, field) => {
     const [enabled, disabled] = document.querySelectorAll<HTMLElement>(`[data-slot="${slot}"]`);
     const look = (el: HTMLElement) => `${getComputedStyle(el).borderColor} ${getComputedStyle(el).backgroundColor}`;
     const rest = look(enabled!);
-    expect(getComputedStyle(enabled!).backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
+    const style = getComputedStyle(enabled!);
+    if (slot === "switch") expect(style.backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
+    else expect(style.backgroundImage).toContain("linear-gradient");
     await userEvent.hover(enabled!);
     await expect.poll(() => look(enabled!)).not.toBe(rest);
     await userEvent.hover(disabled!);

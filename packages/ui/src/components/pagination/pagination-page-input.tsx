@@ -46,7 +46,7 @@ export const PaginationPageInput = forwardRef<HTMLInputElement, PaginationPageIn
         ref={ref}
         data-slot="pagination-page-input"
         inputMode="numeric"
-        className={cn("h-11 w-16 min-w-11 bg-rixl-surface px-1 text-center font-medium tabular-nums", className)}
+        className={cn("h-11 w-16 min-w-11 rounded-full px-1 text-center font-medium tabular-nums", className)}
         value={value}
         onChange={(event) => {
           edited.current = true;

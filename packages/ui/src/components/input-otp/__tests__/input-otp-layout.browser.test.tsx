@@ -42,6 +42,13 @@ describe.each(["ltr", "rtl"] as const)("InputOTP layout in %s", (dir) => {
     const host = getByTestId("host");
     const input = page.getByRole("textbox", {name: "Verification code", exact: true});
     const slots = [...host.querySelectorAll("[data-slot='input-otp-slot']")];
+    const container = host.querySelector("[data-input-otp-container]")!;
+    expect(host.querySelectorAll(".rixl-glass")).toHaveLength(1);
+    expect(getComputedStyle(container).backgroundClip).toBe("border-area, border-box");
+    for (const slot of slots) {
+      expect(getComputedStyle(slot).backgroundImage).toBe("none");
+      expect(getComputedStyle(slot).boxShadow).toBe("none");
+    }
     const last = slots[length - 1];
 
     expect(host.scrollWidth).toBeLessThanOrEqual(hostWidth);

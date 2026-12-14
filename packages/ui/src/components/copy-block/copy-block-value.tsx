@@ -17,24 +17,29 @@ type CopyBlockValueProps = {
 
 /** The scrolling area of a `CopyBlock`: its value, custom children, or bullets while masked. */
 export function CopyBlockValue({titleId, text, children, textSize, masked}: CopyBlockValueProps) {
-  const {ref, isOverflowing} = useOverflowDetect(!masked);
-  const scrollable = !masked && isOverflowing;
-  const line = "whitespace-nowrap font-mono text-rixl-fg-muted";
+  const {ref, isOverflowing: scrollable, canScrollStart, canScrollEnd} = useOverflowDetect(!masked);
+  const custom = !masked && children != null;
+  // A wheel or touch scroll needn't focus the row. Fade the value's own offscreen edges only.
   return (
     <div
       ref={ref}
-      dir={masked || children != null ? undefined : "auto"}
+      dir={custom ? undefined : "auto"}
       role={scrollable ? "group" : undefined}
       aria-labelledby={scrollable ? titleId : undefined}
       tabIndex={scrollable ? 0 : -1}
-      className="min-w-0 flex-1 overflow-x-auto [scrollbar-color:var(--rixl-border-strong)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-rixl-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rixl-focus-ring"
+      className={cn(
+        "min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        "focus-visible:mask-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rixl-focus-ring",
+        canScrollStart && "[&:where(:dir(ltr))]:mask-l-from-[calc(100%-1rem)] [&:where(:dir(rtl))]:mask-r-from-[calc(100%-1rem)]",
+        canScrollEnd && "[&:where(:dir(ltr))]:mask-r-from-[calc(100%-1rem)] [&:where(:dir(rtl))]:mask-l-from-[calc(100%-1rem)]"
+      )}
     >
-      {masked ? (
-        <p aria-hidden="true" className={cn(line, textSize)}>
-          {MASK}
-        </p>
+      {custom ? (
+        children
       ) : (
-        (children ?? <p className={cn(line, textSize)}>{text}</p>)
+        <p aria-hidden={masked} className={cn("whitespace-nowrap font-mono", textSize)}>
+          {masked ? MASK : text}
+        </p>
       )}
     </div>
   );
@@ -44,7 +49,7 @@ export function CopyBlockValue({titleId, text, children, textSize, masked}: Copy
 export function CopyBlockTitle({id, children}: {id: string; children?: string}) {
   if (!children) return null;
   return (
-    <span id={id} title={children} className="min-w-0 max-w-[min(6rem,30%)] shrink truncate text-xs font-medium text-rixl-fg-muted">
+    <span id={id} title={children} className="min-w-0 max-w-[min(6rem,30%)] shrink truncate text-xs font-medium opacity-80">
       {children}:
     </span>
   );

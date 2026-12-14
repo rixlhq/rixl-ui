@@ -1,4 +1,4 @@
-/* Import after Tailwind. The closest .light or .dark wins. Unlayered overrides take precedence. */
+/* Import after Tailwind. The closest theme wins. */
 @layer rixl-tokens {
   :root,
   .light {
@@ -6,9 +6,13 @@
     --rixl-flare-pink: #ff1481;
     --rixl-flare-red: #ff4026;
     --rixl-flare-amber: #ffab37;
-    --rixl-pearl: linear-gradient(#efefefc7, #dfdfdfb8);
-    --rixl-pearl-solid: #dbdbdb;
-    --rixl-pearl-ink: #121316;
+    --rixl-glass-stops: #ffffffbf, #ebedefa0 38%, #c6cad0a8 80%, #fefeffbf;
+    --rixl-shine: white;
+    --rixl-direction: 152deg;
+    --rixl-shade: #1a263c59;
+    --rixl-glass-shadow: inset 0 2px 2px #fffd, inset 0 -2px 4px #5960702d, 0 2px 3px #151c291a, 0 6px 12px -4px #161c3028;
+    --rixl-glass-solid: #dbdbdb;
+    --rixl-glass-ink: #121316;
 
     --rixl-bg: #f8f8f9;
     --rixl-overlay: rgb(18 18 20 / 28%);
@@ -44,9 +48,9 @@
     --rixl-success: oklch(0.48 0.12 145);
     --rixl-warning: oklch(0.5 0.11 80);
 
-    --rixl-control-border: oklch(0.64 0.014 260);
-    --rixl-control-shadow: inset 0 1px 2px oklch(0.2 0.01 265 / 0.055), 0 1px 0 oklch(1 0 0 / 0.8);
-    --rixl-focus-ring: #424247;
+    --rixl-control-border: #87888a;
+    --rixl-control-shadow: var(--rixl-glass-shadow);
+    --rixl-focus-ring: #555965;
 
     --rixl-ring: oklch(0.21 0 0 / 0.8);
 
@@ -83,9 +87,12 @@
 
   .dark {
     color-scheme: dark;
-    --rixl-pearl: linear-gradient(#474954cc, #383a44bf);
-    --rixl-pearl-solid: #505157;
-    --rixl-pearl-ink: #fcfcff;
+    --rixl-glass-stops: #414141bf, #3b3b3bbb 53%, #303030b8 76%, #404040bf;
+    --rixl-shine: #ffffff80;
+    --rixl-shade: #ffffff16;
+    --rixl-glass-shadow: inset 0 2px 3px #fff1, inset 0 -2px 3px #0000002b, 0 2px 4px #0003, 0 5px 12px -4px #0004;
+    --rixl-glass-solid: #454545;
+    --rixl-glass-ink: #fcfcff;
 
     --rixl-bg: #121214;
     --rixl-overlay: rgb(0 0 0 / 58%);
@@ -121,9 +128,9 @@
     --rixl-success: oklch(0.69 0.16 145);
     --rixl-warning: oklch(0.78 0.16 80);
 
-    --rixl-control-border: oklch(0.56 0.015 260);
-    --rixl-control-shadow: inset 0 1px 2px oklch(0 0 0 / 0.24), 0 1px 0 oklch(1 0 0 / 0.06);
-    --rixl-focus-ring: #ceced4;
+    --rixl-control-border: #777;
+    --rixl-control-shadow: var(--rixl-glass-shadow);
+    --rixl-focus-ring: #9499aa;
 
     --rixl-ring: oklch(0.95 0 0 / 0.8);
 
@@ -141,7 +148,6 @@
   }
 }
 
-/* Inline utilities resolve tokens locally, including inside a nested theme. */
 @theme inline {
   --color-rixl-flare-pink: var(--rixl-flare-pink);
   --color-rixl-flare-red: var(--rixl-flare-red);
@@ -181,6 +187,8 @@
   --color-rixl-warning: var(--rixl-warning);
 
   --color-rixl-control-border: var(--rixl-control-border);
+  --color-rixl-switch-off: light-dark(var(--rixl-fg-muted), var(--rixl-fg-subtle));
+  --color-rixl-field: var(--rixl-stroke, var(--rixl-control-border));
   --color-rixl-focus-ring: var(--rixl-focus-ring);
   --color-rixl-ring: var(--rixl-ring);
 
@@ -402,13 +410,20 @@
   --rixl-enter-translate-x: 0.5rem;
 }
 
-/* Leave positioning to utilities, including absolute media controls. */
 @layer components {
   .rixl-glass,
   .rixl-rim,
   .rixl-clear {
     position: relative;
     isolation: isolate;
+    --rixl-turn: 0deg;
+    --rixl-edge: linear-gradient(
+      calc(var(--rixl-direction) + var(--rixl-turn)),
+      var(--rixl-shine) 9%,
+      #fff3 38%,
+      var(--rixl-shade) 64%,
+      var(--rixl-shine) 92%
+    );
   }
   .rixl-glass {
     border-radius: var(--rixl-radius-full);
@@ -420,7 +435,7 @@
     --rixl-corner: var(--rixl-radius-xl);
     border-radius: var(--rixl-corner);
     overflow: clip;
-    /* Establish a backdrop root so the blur cannot sample the page through rounded corners. */
+    /* Isolate the corner blur from the page. */
     filter: opacity(1);
     box-shadow: 0 2px 8px #0002;
   }
@@ -430,45 +445,34 @@
 }
 
 .rixl-glass {
-  --rixl-solid: #17181b;
-  --rixl-filter: blur(40px) contrast(125%) invert(20%) saturate(185%);
-  --rixl-fill: transparent;
-  --rixl-paint: var(--rixl-solid);
-  --rixl-ink: white;
+  --rixl-angle: 180deg;
+  --rixl-paint: var(--rixl-glass-solid);
   font-variant-numeric: tabular-nums;
 }
-/* Hand-authored glass still takes precedence over the underlying variant. */
+.rixl-glass:not(.rixl-field, [data-slot="copy-block"]) {
+  --rixl-angle: 174deg;
+}
 .rixl-glass:not(.rixl-control) {
   background: var(--rixl-paint);
-  box-shadow: none;
-  color: var(--rixl-ink);
-}
-.rixl-glass[data-contrast] {
-  --rixl-fill: rgb(0 0 0 / 56%);
-}
-.rixl-glass[data-surface="pearl"] {
-  --rixl-solid: var(--rixl-pearl-solid);
-  --rixl-filter: blur(22px) saturate(145%);
-  --rixl-fill: var(--rixl-pearl);
-  --rixl-ink: var(--rixl-pearl-ink);
+  box-shadow: var(--rixl-glass-shadow);
+  color: var(--rixl-glass-ink);
 }
 .rixl-cw,
 .rixl-ccw {
   display: none;
 }
-/* A gradient switches instantly. Fading the background color would flash transparent on press. */
-.rixl-glass[data-surface="pearl"][data-button-filled] {
-  transition-property: scale, box-shadow, border-color, color;
+/* Tint beneath the same gradient. Opaque mode uses the solid state colour. */
+.rixl-glass:is([data-button-filled], [data-slot="button"]) {
+  &:where(:hover:not(:disabled, [data-disabled])) {
+    --rixl-glass-solid: var(--rixl-secondary-hover);
+    --rixl-tint: color-mix(in srgb, var(--rixl-glass-ink) 10%, transparent);
+  }
+  &:is(:active, [aria-pressed="true"], [data-pressed]) {
+    --rixl-glass-solid: var(--rixl-secondary-active);
+    --rixl-tint: color-mix(in srgb, var(--rixl-glass-ink) 20%, transparent);
+  }
 }
-.rixl-glass[data-surface="pearl"][data-button-filled]:where(:hover:not(:disabled, [data-disabled])) {
-  --rixl-solid: var(--rixl-secondary-hover);
-  --rixl-fill: var(--rixl-solid);
-}
-.rixl-glass[data-surface="pearl"][data-button-filled]:is(:active, [aria-pressed="true"], [data-pressed]) {
-  --rixl-solid: var(--rixl-secondary-active);
-  --rixl-fill: var(--rixl-solid);
-}
-.rixl-glass:focus-visible {
+.rixl-glass:not(.rixl-field):focus-visible {
   outline: 2px solid var(--rixl-fg);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px var(--rixl-surface);
@@ -493,10 +497,21 @@
 }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   @media not ((prefers-reduced-transparency: reduce) or (forced-colors: active)) {
-    .rixl-glass:where(:not([data-opaque], [data-opaque] *)) {
-      --rixl-paint: var(--rixl-fill);
-      -webkit-backdrop-filter: var(--rixl-filter);
-      backdrop-filter: var(--rixl-filter);
+    .rixl-glass:where(:not(.rixl-control), .bg-rixl-glass):where(:not([data-opaque], [data-opaque] *)) {
+      --rixl-fill: linear-gradient(var(--rixl-angle), var(--rixl-glass-stops));
+      --rixl-paint: var(--rixl-fill) var(--rixl-tint,);
+      -webkit-backdrop-filter: blur(18px) saturate(175%);
+      backdrop-filter: blur(18px) saturate(175%);
+
+      /* Native inputs have no ::after. */
+      @supports (background-clip: border-area) {
+        @media not (prefers-contrast: more) {
+          &.border-rixl-field {
+            --rixl-stroke: transparent;
+            --rixl-paint: var(--rixl-edge) border-area, var(--rixl-fill);
+          }
+        }
+      }
     }
     .rixl-clear:where(:not([data-opaque], [data-opaque] *))::before {
       /* Sample the full rectangle before the parent clips its rounded corners. */
@@ -516,18 +531,22 @@
         radial-gradient(circle farthest-side at top right, var(--far)) bottom left / var(--quarter),
         radial-gradient(circle farthest-side at top left, var(--far)) bottom right / var(--quarter);
     }
-    :is(.rixl-clear, .rixl-glass, .rixl-rim):where(:not([data-opaque], [data-opaque] *))::after {
-      --rixl-stroke: 1px;
-      border: 0;
-      box-shadow: inset 0 0 calc(1.65 * var(--rixl-stroke)) calc(0.5 * var(--rixl-stroke)) white;
-      opacity: 0.32;
-      mask:
-        radial-gradient(54% 40% at top, white 9%, #fffb 45%, transparent),
-        radial-gradient(49% 44% at bottom, #fffa 12%, #fff6 51%, transparent);
-    }
-    .rixl-clear:where(:not([data-opaque], [data-opaque] *))::after {
-      --rixl-stroke: clamp(2px, calc(var(--rixl-corner) / 5), 4px);
-      opacity: 0.48;
+    @supports (mask-composite: exclude) {
+      :is(.rixl-clear, .rixl-glass, .rixl-rim):where(:not(.rixl-field, [data-opaque], [data-opaque] *))::after {
+        border: 0;
+        padding: min(1px, 5%);
+        box-shadow: none;
+        background: var(--rixl-edge);
+        backdrop-filter: saturate(330%) contrast(130%);
+        mask:
+          linear-gradient(white, white) content-box,
+          linear-gradient(white, white);
+        mask-composite: exclude;
+      }
+      /* Align with the border. */
+      .rixl-glass.border::after {
+        inset: -1px;
+      }
     }
   }
 }

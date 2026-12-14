@@ -22,6 +22,7 @@ it("captures Pagination and Locale", {timeout: 30000}, async () => {
     for (const [width, theme, dir] of [
       [320, "light", "ltr"],
       [1280, "light", "ltr"],
+      [1280, "dark", "ltr"],
       [320, "dark", "rtl"],
     ] as const) {
       await page.viewport(width, 880);

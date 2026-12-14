@@ -11,10 +11,6 @@ export function Showcase() {
   return <CopyBlock title="API Key" text="example_api_key_51H3xQ9kP2e0R8mD4c7N2a8V6s1" className="w-full max-w-md" />;
 }
 
-function ValueExample(_props: {state: Record<string, ControlValue>}) {
-  return <CopyBlock title="API Key" text="example_api_key_12345678" className="w-full max-w-md" />;
-}
-
 function CustomContentExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <CopyBlock title="Endpoint" text="https://api.rixl.com/v1/media" className="w-full max-w-md">
@@ -73,9 +69,10 @@ export const examples: Example[] = [
   {
     id: "value",
     title: "Value copy",
-    description: "Click to copy — CopyIcon morphs into CheckIcon.",
-    render: ValueExample,
-    code: `<CopyBlock title="API Key" text="example_api_key_12345678" />`,
+    description:
+      "A faded edge shows where more text is hidden. Scroll sideways or focus the value and use the arrow keys. Copy includes the full value.",
+    render: Showcase,
+    code: `<CopyBlock title="API Key" text="example_api_key_51H3xQ9kP2e0R8mD4c7N2a8V6s1" className="w-full max-w-md" />`,
   },
   {
     id: "text-to-copy",
