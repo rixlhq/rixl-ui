@@ -41,8 +41,8 @@ describe("Badge Browser Mode", () => {
     expect(getComputedStyle(getByText("Outline")).borderTopColor).toBe(borderTokenColour());
   });
 
-  it("shows the same focus ring as a focused Button", async () => {
-    const {getByText, unmount} = render(<Button>Save</Button>);
+  it("shows the same focus ring as a flat Button", async () => {
+    const {getByText, unmount} = render(<Button glass={false}>Save</Button>);
     const button = await focusRing(getByText("Save"));
     unmount();
 
