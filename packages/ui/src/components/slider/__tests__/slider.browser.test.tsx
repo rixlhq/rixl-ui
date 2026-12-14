@@ -53,6 +53,11 @@ describe("Slider Browser Mode", () => {
     await expect.element(slider).toHaveAttribute("aria-valuenow", "30");
   });
 
+  it("keeps the hand off a disabled slider", () => {
+    render(<Slider label="Volume" defaultValue={30} disabled />);
+    expect(getComputedStyle(document.querySelector('[data-slot="slider-thumb"]')!).cursor).not.toBe("pointer");
+  });
+
   it("scales the thumb and updates the readout while dragging", async () => {
     render(
       <div className="p-8">
@@ -64,6 +69,10 @@ describe("Slider Browser Mode", () => {
     const thumb = document.querySelector<HTMLElement>("[data-slot='slider-thumb']")!;
     const readout = page.getByRole("status");
     await expect.element(readout).toHaveTextContent("30");
+    const start = thumb.getBoundingClientRect();
+    const hit = document.elementFromPoint(start.left + start.width / 2, start.top + start.height / 2)!;
+    expect(getComputedStyle(hit).cursor).toBe("pointer");
+    expect(getComputedStyle(control.querySelector('[data-slot="slider-track"]')!).cursor).toBe("pointer");
     const rect = control.getBoundingClientRect();
     const pointerX = rect.left + rect.width * 0.7;
     const pointer = {
@@ -76,6 +85,7 @@ describe("Slider Browser Mode", () => {
     };
     control.dispatchEvent(new PointerEvent("pointerdown", pointer));
     await expect.poll(() => thumb.hasAttribute("data-dragging")).toBe(true);
+    expect(getComputedStyle(thumb).cursor).toBe("grabbing");
     await expect.element(readout).toHaveTextContent("70");
 
     // The transition on `scale` is separate from Base UI's inline `translate`, so the thumb's centre stays under the pointer even mid-transition.
@@ -88,6 +98,7 @@ describe("Slider Browser Mode", () => {
     await expect.poll(() => readout.element().textContent).toBe("80");
 
     document.dispatchEvent(new PointerEvent("pointerup", {...movedPointer, buttons: 0}));
+    await expect.poll(() => getComputedStyle(thumb).cursor).toBe("pointer");
   });
 
   it("updates a localized single readout with the keyboard without renaming its thumb", async () => {

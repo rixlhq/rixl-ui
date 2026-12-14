@@ -2,13 +2,14 @@ import {forwardRef} from "react";
 import {Select as SelectPrimitive} from "@base-ui/react/select";
 import {cva, type VariantProps} from "class-variance-authority";
 import {ChevronDown} from "lucide-react";
-import {withTouchPress} from "../../lib/classes";
+import {actionCursor, withTouchPress} from "../../lib/classes";
 import {cn} from "../../lib/cn";
 import {controlSizes, controlSurface} from "../input/input-variants";
 
 export const selectTriggerVariants = cva(
   cn(
     controlSurface,
+    actionCursor,
     "data-[placeholder]:text-rixl-fg-muted [&_svg:not([class*='text-'])]:text-rixl-fg-muted",
     "items-center justify-between gap-2 whitespace-nowrap select-none touch-manipulation",
     "*:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2",

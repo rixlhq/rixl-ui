@@ -11,7 +11,7 @@
 - **Toaster parts**: action and cancel buttons take `Button`'s `sm` height, radius and focus ring; the close button gets a visible focus ring; the description inherits the toast colour at reduced strength. Overrides that cannot go through a variable use Tailwind's `!` modifier, because Sonner's stylesheet is unlayered.
 - **Select indicator**: `SelectItem`'s indicator stays mounted and scales and fades with the item's selected state, on the same duration and ease tokens as the `DropdownMenu` indicators (Base UI never starts its own transition on this indicator; see design.md).
 - **Select refs**: `SelectTrigger`, `SelectContent`, `SelectItem`, `SelectLabel`, `SelectSeparator`, `SelectScrollUpButton`, `SelectScrollDownButton` and `SelectGroup` forward their ref and have a `displayName`.
-- **Select cursor**: `SelectItem` uses `cursor-default`, as the menu items do.
+- **Interactive cursors**: Select triggers, options, menu items and other enabled actions show a pointer hand. Slider switches to grabbing during a drag.
 - Found while there: recorded in design.md.
 
 **Breaking status**: Not breaking. No export, prop or variant is removed. `richColors` becomes `true` by default on `Toaster`; a consumer who wants the neutral look passes `richColors={false}`.

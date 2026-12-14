@@ -10,7 +10,7 @@
 ## 2. Select
 
 - [x] 2.1 The item indicator scales and fades from the selected state. Evidence: `select.test.tsx` "scales and fades the check ...", "keeps the check mounted ..."; `select.browser.test.tsx` "shows the check only on the selected option", "transitions the check in ...".
-- [x] 2.2 `SelectItem` uses `cursor-default`. Evidence: `select.test.tsx`, `select.browser.test.tsx` "uses the default cursor on options".
+- [x] 2.2 Select, menu options and Slider show the hand over enabled targets. Chromium checks in `select.browser.test.tsx`, `search.browser.test.tsx`, `dropdown-menu.browser.test.tsx` and `slider.browser.test.tsx` cover selection, editing and dragging.
 - [x] 2.3 Every leaf forwards a ref and has a `displayName`. Evidence: `select.test.tsx`.
 
 ## 3. Gate

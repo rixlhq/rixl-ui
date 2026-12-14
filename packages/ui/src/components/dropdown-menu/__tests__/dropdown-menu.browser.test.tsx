@@ -60,6 +60,7 @@ describe("DropdownMenu Browser Mode", () => {
     const profile = page.getByTestId("item-profile");
     await expect.element(profile).toBeVisible();
     await expect.element(profile).toHaveTextContent("Profile");
+    expect(getComputedStyle(profile.element()).cursor).toBe("pointer");
 
     const settings = page.getByTestId("item-settings");
     await expect.element(settings).toBeVisible();

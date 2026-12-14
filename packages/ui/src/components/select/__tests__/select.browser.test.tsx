@@ -97,10 +97,28 @@ describe("Select Browser Mode", () => {
     await expect.element(trigger).toHaveFocus();
   });
 
-  it("uses the default cursor on options", async () => {
+  it("shows the hand on the trigger, its value and the options", async () => {
     render(<TestSelect />);
-    await userEvent.click(page.getByTestId("select-trigger"));
-    expect(getComputedStyle(document.querySelector<HTMLElement>("[data-testid=option-banana]")!).cursor).toBe("default");
+    const trigger = page.getByTestId("select-trigger");
+    expect(getComputedStyle(trigger.element()).cursor).toBe("pointer");
+    expect(getComputedStyle(trigger.element().querySelector('[data-slot="select-value"]')!).cursor).toBe("pointer");
+    await trigger.click();
+    await expect.element(page.getByTestId("option-banana")).toHaveStyle({cursor: "pointer"});
+  });
+
+  it("keeps the hand off disabled and read-only triggers", () => {
+    render(
+      <>
+        <Select disabled>
+          <SelectTrigger aria-label="Disabled" />
+        </Select>
+        <Select readOnly>
+          <SelectTrigger aria-label="Read only" />
+        </Select>
+      </>
+    );
+    expect(getComputedStyle(page.getByRole("combobox", {name: "Disabled"}).element()).cursor).toBe("not-allowed");
+    expect(getComputedStyle(page.getByRole("combobox", {name: "Read only"}).element()).cursor).toBe("default");
   });
 
   it("shows the check only on the selected option", async () => {
