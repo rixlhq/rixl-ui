@@ -80,7 +80,6 @@ describe("Tabs", () => {
 
     it("carries the active fill, so triggers do not", () => {
       render(<Basic />);
-      expect(indicator()).toHaveAttribute("data-surface", "pearl");
       expect(indicator()).toHaveClass("rixl-glass", "rounded-full");
       expect(screen.getByTestId("tab-account")).not.toHaveClass("rixl-glass");
     });

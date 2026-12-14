@@ -26,12 +26,5 @@ const indicatorVariants = cva(
 
 export function TabsIndicator() {
   const {variant} = useContext(TabsStyleContext);
-  return (
-    <TabsPrimitive.Indicator
-      data-slot="tabs-indicator"
-      data-surface={variant === "underline" ? undefined : "pearl"}
-      renderBeforeHydration
-      className={indicatorVariants({variant})}
-    />
-  );
+  return <TabsPrimitive.Indicator data-slot="tabs-indicator" renderBeforeHydration className={indicatorVariants({variant})} />;
 }

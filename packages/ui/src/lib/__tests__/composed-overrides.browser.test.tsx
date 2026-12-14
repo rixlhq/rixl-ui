@@ -53,7 +53,7 @@ describe("a radius or shadow one component sets over its base", () => {
     expect(styleOf("[data-slot='input-group-button']").borderRadius).toBe(RADIUS_SM);
   });
 
-  it("keeps the Pearl fill when SidebarInput removes the Input shadow", () => {
+  it("keeps the glass fill when SidebarInput removes the Input shadow", () => {
     render(<SidebarInput aria-label="Search" />);
     const style = styleOf("[data-slot='sidebar-input']");
     expect(style.backgroundImage).toContain("linear-gradient");

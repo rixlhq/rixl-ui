@@ -163,7 +163,7 @@ describe("Sidebar", () => {
     render(<Shell />);
     const cls = screen.getByTestId("menu-button").className;
     expect(cls).toContain("rounded-full");
-    expect(screen.getByTestId("menu-button")).toHaveAttribute("data-surface", "pearl");
+    expect(screen.getByTestId("menu-button")).toHaveClass("rixl-glass");
   });
 
   it("uses tokenized press scale and reduced-motion fallback on menu and sub-menu buttons", () => {

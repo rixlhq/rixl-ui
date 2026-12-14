@@ -2,7 +2,7 @@ import {forwardRef, type ReactNode} from "react";
 import {Switch as SwitchPrimitive} from "@base-ui/react/switch";
 import {cn} from "../../lib/cn";
 import {toggleControl} from "../../lib/classes";
-import {pearlField} from "../../lib/glass";
+import {glassField} from "../../lib/glass";
 import {useWarnUnnamedControl} from "../../lib/warn-missing-name";
 import {ControlField} from "../label/control-field";
 
@@ -40,7 +40,7 @@ const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
         className={cn(
-          pearlField,
+          glassField,
           "pointer-events-none block size-4 rounded-full shadow-sm transition-transform duration-(--rixl-motion-fast) ease-out motion-reduce:transition-none",
           "data-checked:translate-x-full rtl:data-checked:-translate-x-full"
         )}

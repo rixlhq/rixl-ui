@@ -1,6 +1,6 @@
 import {forwardRef, useId, useState, type ComponentProps} from "react";
 import {cn} from "../../lib/cn";
-import {pearlControl} from "../../lib/glass";
+import {glassControl} from "../../lib/glass";
 import {useTranslations} from "../locale/use-translations";
 import type {ButtonProps} from "../button";
 import {CopyButton, type CopyBlockTooltip} from "./copy-button";
@@ -58,9 +58,8 @@ export const CopyBlock = forwardRef<HTMLDivElement, CopyBlockProps>(
       <div
         ref={ref}
         data-slot="copy-block"
-        data-surface="pearl"
         data-copied={copied || undefined}
-        className={cn(pearlControl, "flex min-w-0 items-center rounded-lg border border-rixl-border", surface, className)}
+        className={cn(glassControl, "flex min-w-0 items-center rounded-lg border border-rixl-border", surface, className)}
         {...props}
       >
         <CopyBlockTitle id={titleId}>{title}</CopyBlockTitle>

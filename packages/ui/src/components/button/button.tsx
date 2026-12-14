@@ -4,7 +4,7 @@ import {cva, type VariantProps} from "class-variance-authority";
 import {LoaderCircle} from "lucide-react";
 import {cn} from "../../lib/cn";
 import {focusRing, invalidRing, pressable} from "../../lib/classes";
-import {glassAttributes, glassClass, withGlassLayers, type GlassProps} from "../../lib/glass";
+import {glassClass, withGlassLayers, type GlassProps} from "../../lib/glass";
 import {Tooltip} from "../tooltip";
 
 /**
@@ -154,10 +154,10 @@ function nativeElement(render: ButtonProps["render"]) {
 }
 
 function buttonAppearance(variant: ButtonVariant, glass: GlassProps["glass"]) {
-  const surface = glass ?? (variant === "secondary" ? "pearl" : undefined);
+  const surface = glass ?? variant === "secondary";
   const filled = variant === "outline" || variant === "ghost" ? undefined : "";
-  // Filled Pearl controls supply their own hover and press fills paired with their ink.
-  const paintVariant = surface === "pearl" && filled !== undefined ? null : variant;
+  // Filled glass controls supply their own hover and press fills paired with their ink.
+  const paintVariant = surface && filled !== undefined ? null : variant;
   return {surface, filled, paintVariant};
 }
 
@@ -175,7 +175,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         data-slot="button"
         data-button-filled={filled}
-        {...glassAttributes(surface, rim)}
+        data-rim={rim}
         data-loading={busy}
         aria-busy={busy}
         disabled={inert}

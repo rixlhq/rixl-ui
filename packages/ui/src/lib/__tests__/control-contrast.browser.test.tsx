@@ -70,7 +70,7 @@ describe.each(["light", "dark"])("%s field boundaries", (theme) => {
     }
   });
 
-  it("uses the Pearl fallback under data-opaque and respects custom fills", () => {
+  it("uses the glass fallback under data-opaque and respects custom fills", () => {
     const {getByLabelText} = render(
       <div className={theme}>
         <Input aria-label="Custom" className="bg-rixl-danger" />

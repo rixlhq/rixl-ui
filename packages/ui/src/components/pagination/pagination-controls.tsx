@@ -1,7 +1,7 @@
 import {forwardRef, type ComponentProps} from "react";
 import {ChevronFirst, ChevronLast, ChevronLeft, ChevronRight} from "lucide-react";
 import {cn} from "../../lib/cn";
-import {pearlControl} from "../../lib/glass";
+import {glassControl} from "../../lib/glass";
 import {PaginationNavButton} from "./pagination-nav-button";
 import {PaginationPageInput} from "./pagination-page-input";
 import {PaginationPageSelect} from "./pagination-page-select";
@@ -28,8 +28,7 @@ export const PaginationControls = forwardRef<HTMLDivElement, PaginationControlsP
     <div
       ref={ref}
       data-slot="pagination-controls"
-      data-surface="pearl"
-      className={cn(pearlControl, "flex min-w-0 items-center rounded-full p-1 text-sm tabular-nums", className)}
+      className={cn(glassControl, "flex min-w-0 items-center rounded-full p-1 text-sm tabular-nums", className)}
       {...props}
     >
       {jumpTo && <PaginationNavButton target={1} Icon={ChevronFirst} aria-label={labels.firstPage} {...backward} className={jump} />}

@@ -12,35 +12,33 @@ function scene() {
   const {getByText, getByTestId} = render(
     <div className="dark">
       <div className="light">
-        <Button className="rixl-glass" data-surface="pearl">
-          Upload
-        </Button>
+        <Button variant="secondary">Upload</Button>
         <div data-testid="frame" className="rixl-clear h-24 rounded-xl">
-          <Button className="rixl-glass absolute bottom-2 start-2" data-surface="original">
-            Play
-          </Button>
+          <Button className="rixl-glass absolute bottom-2 start-2">Play</Button>
         </div>
       </div>
     </div>
   );
-  return {pearl: getByText("Upload"), original: getByText("Play"), frame: getByTestId("frame")};
+  return {upload: getByText("Upload"), play: getByText("Play"), frame: getByTestId("frame")};
 }
 
-it("uses the closest theme for Pearl, keeping Original white over media", () => {
-  const {pearl, original} = scene();
-  expect(getComputedStyle(pearl).color).toBe("rgb(18, 19, 22)");
-  expect(getComputedStyle(pearl).backdropFilter).toContain("blur(22px)");
-  expect(getComputedStyle(original).color).toBe("rgb(255, 255, 255)");
-  expect(getComputedStyle(original).backdropFilter).toContain("blur(40px)");
+it("uses the closest theme on secondary buttons and custom media controls", () => {
+  const {upload, play} = scene();
+  for (const button of [upload, play]) {
+    const style = getComputedStyle(button);
+    expect(style.color).toBe("rgb(18, 19, 22)");
+    expect(style.backgroundImage).toContain("linear-gradient");
+    expect(style.backdropFilter).toContain("blur(22px)");
+  }
 });
 
 it.each([
   ["dark", "white"],
   ["light", "black"],
-])("keeps both %s Pearl gradient stops legible over opposite-brightness footage", (theme, backdrop) => {
+])("keeps both %s glass gradient stops legible over opposite-brightness footage", (theme, backdrop) => {
   const {getByText, getByTestId} = render(
     <div className={theme} style={{backgroundColor: backdrop}}>
-      <Button glass="pearl">Play</Button>
+      <Button glass>Play</Button>
       <span data-testid="stop" />
     </div>
   );
@@ -54,7 +52,7 @@ it.each([
   }
 });
 
-it.each(["light", "dark"])("keeps Pearl focus, square corners and pressed feedback in %s", async (theme) => {
+it.each(["light", "dark"])("keeps glass focus, square corners and pressed feedback in %s", async (theme) => {
   const {getByRole} = render(
     <div className={theme}>
       <Button variant="secondary" shape="square" title="Save" icon={<svg aria-hidden="true" />} />
@@ -81,10 +79,10 @@ it.each(["light", "dark"])("keeps Pearl focus, square corners and pressed feedba
   }
 });
 
-it.each(["light", "dark"])("keeps explicit Pearl ink readable through hover and press in %s", async (theme) => {
+it.each(["light", "dark"])("keeps explicit glass ink readable through hover and press in %s", async (theme) => {
   const {getByRole} = render(
     <div className={theme}>
-      <Button glass="pearl">Play</Button>
+      <Button glass>Play</Button>
     </div>
   );
   const button = getByRole("button");
@@ -105,7 +103,7 @@ it.each(["light", "dark"])("keeps explicit Pearl ink readable through hover and 
   }
 });
 
-it("lets consumer utilities replace the automatic Pearl fill, ink and shadow", async () => {
+it("lets consumer utilities replace the automatic glass fill, ink and shadow", async () => {
   const custom = "bg-rixl-primary text-rixl-primary-fg shadow-md";
   const {getByText} = render(
     <SidebarProvider>
@@ -130,16 +128,8 @@ it("lets consumer utilities replace the automatic Pearl fill, ink and shadow", a
   }
 });
 
-it("leaves the footage untinted until contrast is requested", async () => {
-  const {original} = scene();
-  expect(getComputedStyle(original).backgroundColor).toBe("rgba(0, 0, 0, 0)");
-  original.toggleAttribute("data-contrast", true);
-  await expect.poll(() => getComputedStyle(original).backgroundColor).toBe("rgba(0, 0, 0, 0.56)");
-  expect(getComputedStyle(original).backdropFilter).toContain("blur(40px)");
-});
-
 it("feathers Clear inward without obstructing positioned controls", () => {
-  const {frame, original} = scene();
+  const {frame, play} = scene();
   expect(getComputedStyle(frame).filter).toBe("opacity(1)");
   const edge = getComputedStyle(frame, "::before");
   expect(edge.maskImage).toContain("linear-gradient");
@@ -150,17 +140,17 @@ it("feathers Clear inward without obstructing positioned controls", () => {
   expect(edge.backdropFilter).toContain("blur");
   expect(edge.backdropFilter).not.toBe(largeBlur);
   expect(getComputedStyle(frame, "::after").pointerEvents).toBe("none");
-  expect(getComputedStyle(original).position).toBe("absolute");
-  const {x, y} = original.getBoundingClientRect();
-  expect(document.elementFromPoint(x + 12, y + 12)).toBe(original);
+  expect(getComputedStyle(play).position).toBe("absolute");
+  const {x, y} = play.getBoundingClientRect();
+  expect(document.elementFromPoint(x + 12, y + 12)).toBe(play);
 });
 
 it("retains an opaque selection edge and readable controls with reduced transparency", async () => {
   const media = cdp();
   await media.send("Emulation.setEmulatedMedia", {features: [{name: "prefers-reduced-transparency", value: "reduce"}]});
   try {
-    const {pearl, original, frame} = scene();
-    for (const control of [pearl, original]) {
+    const {upload, play, frame} = scene();
+    for (const control of [upload, play]) {
       const style = getComputedStyle(control);
       expect(style.backdropFilter).toBe("none");
       expect(style.backgroundColor).toMatch(/^rgb\(/);

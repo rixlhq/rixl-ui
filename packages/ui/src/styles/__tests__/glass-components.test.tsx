@@ -5,7 +5,7 @@ import {Badge} from "../../components/badge";
 import {Tabs, TabsList, TabsTrigger} from "../../components/tabs";
 
 describe("component glass", () => {
-  it("defaults only neutral secondary buttons to Pearl and allows opting out", () => {
+  it("defaults only neutral secondary buttons to glass and allows opting out", () => {
     const {getByText} = render(
       <>
         <Button variant="secondary">Save</Button>
@@ -20,15 +20,14 @@ describe("component glass", () => {
       </>
     );
     expect(getByText("Save")).toHaveClass("rixl-glass");
-    expect(getByText("Save")).toHaveAttribute("data-surface", "pearl");
     for (const label of ["Solid", "Remove", "Delete", "Send"]) expect(getByText(label)).not.toHaveClass("rixl-glass");
   });
 
   it("adds a single pair of hidden regions without replacing icons, labels or polymorphic children", () => {
     const {getByRole, getByText} = render(
       <>
-        <Button rim="glow" glass="original" title="Watch" shape="square" icon={<svg aria-hidden="true" />} />
-        <Badge render={<a href="/live" />} glass="original" rim="glow">
+        <Button rim="glow" glass title="Watch" shape="square" icon={<svg aria-hidden="true" />} />
+        <Badge render={<a href="/live" />} glass rim="glow">
           <b>Live</b>
         </Badge>
         <Tabs defaultValue="photos" rim="glow">
@@ -43,7 +42,7 @@ describe("component glass", () => {
     const badge = getByRole("link", {name: "Live"});
     expect(watch.firstElementChild?.tagName).toBe("svg");
     expect(badge.firstElementChild).toBe(getByText("Live"));
-    expect(badge).toHaveAttribute("data-surface", "original");
+    expect(badge).toHaveClass("rixl-glass", "bg-rixl-glass");
     expect(getByRole("tablist")).toHaveAttribute("data-rim", "glow");
     for (const control of [watch, badge, getByText("Photos"), getByText("Videos")]) {
       expect(control).not.toHaveAttribute("rim");
@@ -70,7 +69,7 @@ describe("component glass", () => {
   it("keeps static, sweep, and hand-authored Glow markup intact", () => {
     const {getByText} = render(
       <>
-        <Button glass="pearl" rim="static">
+        <Button glass rim="static">
           Save
         </Button>
         <Badge rim="sweep">Beta</Badge>

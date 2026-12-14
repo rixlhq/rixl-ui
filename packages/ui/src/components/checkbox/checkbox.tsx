@@ -46,7 +46,7 @@ const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox(
       className={cn(
         selectionControl,
         "peer inline-flex rounded-xs",
-        // The Pearl gradient would cover the selected background colour.
+        // The glass gradient would cover the selected background colour.
         "data-checked:bg-none data-indeterminate:bg-none",
         "data-checked:bg-rixl-primary data-checked:text-rixl-primary-fg",
         "data-indeterminate:bg-rixl-primary data-indeterminate:text-rixl-primary-fg data-indeterminate:border-rixl-primary",

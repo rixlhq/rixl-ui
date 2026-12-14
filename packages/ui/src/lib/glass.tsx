@@ -3,8 +3,8 @@ import type {ReactNode} from "react";
 export type GlassRim = "static" | "glow" | "sweep";
 
 export type GlassProps = {
-  /** Pearl is the default on secondary buttons. Pass false to keep the flat variant. */
-  glass?: "original" | "pearl" | false;
+  /** Glass is the default on secondary buttons. Pass false to keep the flat variant. */
+  glass?: boolean;
   /** Glow and Sweep require the optional glass-motion.css import. */
   rim?: GlassRim;
 };
@@ -20,19 +20,14 @@ export function GlassLayers({rim}: {rim?: GlassRim}) {
   );
 }
 
-export function glassAttributes(glass: GlassProps["glass"], rim?: GlassRim) {
-  return {"data-surface": glass || undefined, "data-rim": rim};
-}
-
 // A bg-* utility lets cn remove the entire gradient when a consumer supplies a fill.
-export const pearlControl = "rixl-glass rixl-control bg-rixl-glass text-(color:--rixl-ink) shadow-none";
+export const glassControl = "rixl-glass rixl-control bg-rixl-glass text-(color:--rixl-glass-ink) shadow-none";
 
-/** Pearl with focus handled by the field or its enclosing control. */
-export const pearlField = `${pearlControl} rixl-field`;
+/** Glass with focus handled by the field or its enclosing control. */
+export const glassField = `${glassControl} rixl-field`;
 
 export function glassClass(glass: GlassProps["glass"], rim?: GlassRim) {
-  if (glass === "pearl") return pearlControl;
-  if (glass) return "rixl-glass";
+  if (glass) return glassControl;
   return rim && "rixl-rim";
 }
 

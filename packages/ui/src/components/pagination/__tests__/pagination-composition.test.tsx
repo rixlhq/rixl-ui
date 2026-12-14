@@ -78,7 +78,7 @@ describe("Pagination composition", () => {
     expect(setPage).toHaveBeenCalledWith(4);
   });
 
-  it("describes the total without a visible fraction and merges Pearl controls overrides", () => {
+  it("describes the total without a visible fraction and merges glass controls overrides", () => {
     render(
       <Pagination page={2} setPage={() => {}} perPage={10} totalCount={73}>
         <PaginationControls className="rounded-md" />
@@ -87,14 +87,13 @@ describe("Pagination composition", () => {
     const controls = screen.getByRole("textbox").closest('[data-slot="pagination-controls"]');
     expect(controls).toHaveClass("flex", "rounded-md", "tabular-nums", "rixl-glass");
     expect(controls).not.toHaveClass("rounded-full");
-    expect(controls).toHaveAttribute("data-surface", "pearl");
     expect(controls).not.toHaveTextContent("/");
     expect(screen.getByRole("textbox")).toHaveAccessibleDescription("8 pages");
     expect(controls).not.toHaveTextContent("8 pages");
     expect(screen.queryByRole("combobox")).toBeNull();
   });
 
-  it("offers a labelled Pearl size picker and a localized page dropdown in the default layout", () => {
+  it("offers a labelled glass size picker and a localized page dropdown in the default layout", () => {
     render(
       <Pagination
         page={2}
@@ -108,7 +107,7 @@ describe("Pagination composition", () => {
     );
     const sizes = screen.getByRole("combobox", {name: "Par page"});
     expect(sizes).toHaveTextContent("25");
-    expect(sizes).toHaveAttribute("data-surface", "pearl");
+    expect(sizes).toHaveClass("rixl-glass");
     expect(screen.getByRole("combobox", {name: "Page number"})).toHaveAccessibleDescription("4 pages au total");
   });
 

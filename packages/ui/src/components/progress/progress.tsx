@@ -1,7 +1,7 @@
 import {forwardRef, type ReactNode} from "react";
 import {Progress as ProgressPrimitive} from "@base-ui/react/progress";
 import {cn} from "../../lib/cn";
-import {pearlField} from "../../lib/glass";
+import {glassField} from "../../lib/glass";
 import {useWarnMissingName} from "../../lib/warn-missing-name";
 
 type ProgressHeaderProps = Pick<ProgressProps, "label" | "customValue"> & {showValue: boolean};
@@ -49,7 +49,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(
       <ProgressHeader label={label} showValue={showValue} customValue={customValue} />
       <ProgressPrimitive.Track
         data-slot="progress-track"
-        className={cn(pearlField, "h-2 w-full overflow-hidden rounded-full", trackClassName)}
+        className={cn(glassField, "h-2 w-full overflow-hidden rounded-full", trackClassName)}
       >
         <ProgressPrimitive.Indicator
           data-slot="progress-indicator"

@@ -6,9 +6,9 @@
     --rixl-flare-pink: #ff1481;
     --rixl-flare-red: #ff4026;
     --rixl-flare-amber: #ffab37;
-    --rixl-pearl: linear-gradient(#efefefc7, #dfdfdfb8);
-    --rixl-pearl-solid: #dbdbdb;
-    --rixl-pearl-ink: #121316;
+    --rixl-glass-fill: linear-gradient(#efefefc7, #dfdfdfb8);
+    --rixl-glass-solid: #dbdbdb;
+    --rixl-glass-ink: #121316;
 
     --rixl-bg: #f8f8f9;
     --rixl-overlay: rgb(18 18 20 / 28%);
@@ -83,9 +83,9 @@
 
   .dark {
     color-scheme: dark;
-    --rixl-pearl: linear-gradient(#474954cc, #383a44bf);
-    --rixl-pearl-solid: #505157;
-    --rixl-pearl-ink: #fcfcff;
+    --rixl-glass-fill: linear-gradient(#474954cc, #383a44bf);
+    --rixl-glass-solid: #505157;
+    --rixl-glass-ink: #fcfcff;
 
     --rixl-bg: #121214;
     --rixl-overlay: rgb(0 0 0 / 58%);
@@ -430,43 +430,27 @@
 }
 
 .rixl-glass {
-  --rixl-solid: #17181b;
-  --rixl-filter: blur(40px) contrast(125%) invert(20%) saturate(185%);
-  --rixl-fill: transparent;
-  --rixl-paint: var(--rixl-solid);
-  --rixl-ink: white;
+  --rixl-paint: var(--rixl-glass-solid);
   font-variant-numeric: tabular-nums;
 }
-/* Hand-authored glass still takes precedence over the underlying variant. */
 .rixl-glass:not(.rixl-control) {
   background: var(--rixl-paint);
   box-shadow: none;
-  color: var(--rixl-ink);
-}
-.rixl-glass[data-contrast] {
-  --rixl-fill: rgb(0 0 0 / 56%);
-}
-.rixl-glass:is([data-surface="pearl"], .rixl-field) {
-  --rixl-solid: var(--rixl-pearl-solid);
-  --rixl-filter: blur(22px) saturate(145%);
-  --rixl-fill: var(--rixl-pearl);
-  --rixl-ink: var(--rixl-pearl-ink);
+  color: var(--rixl-glass-ink);
 }
 .rixl-cw,
 .rixl-ccw {
   display: none;
 }
 /* A gradient switches instantly. Fading the background color would flash transparent on press. */
-.rixl-glass[data-surface="pearl"][data-button-filled] {
+.rixl-glass[data-button-filled] {
   transition-property: scale, box-shadow, border-color, color;
 }
-.rixl-glass[data-surface="pearl"][data-button-filled]:where(:hover:not(:disabled, [data-disabled])) {
-  --rixl-solid: var(--rixl-secondary-hover);
-  --rixl-fill: var(--rixl-solid);
+.rixl-glass[data-button-filled]:where(:hover:not(:disabled, [data-disabled])) {
+  --rixl-paint: var(--rixl-secondary-hover);
 }
-.rixl-glass[data-surface="pearl"][data-button-filled]:is(:active, [aria-pressed="true"], [data-pressed]) {
-  --rixl-solid: var(--rixl-secondary-active);
-  --rixl-fill: var(--rixl-solid);
+.rixl-glass[data-button-filled]:is(:active, [aria-pressed="true"], [data-pressed]) {
+  --rixl-paint: var(--rixl-secondary-active);
 }
 .rixl-glass:not(.rixl-field):focus-visible {
   outline: 2px solid var(--rixl-fg);
@@ -495,9 +479,9 @@
   @media not ((prefers-reduced-transparency: reduce) or (forced-colors: active)) {
     /* A replaced fill (including the transparent input in a group) needs no second blur. */
     .rixl-glass:where(:not(.rixl-control), .bg-rixl-glass):where(:not([data-opaque], [data-opaque] *)) {
-      --rixl-paint: var(--rixl-fill);
-      -webkit-backdrop-filter: var(--rixl-filter);
-      backdrop-filter: var(--rixl-filter);
+      --rixl-paint: var(--rixl-glass-fill);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      backdrop-filter: blur(22px) saturate(145%);
     }
     .rixl-clear:where(:not([data-opaque], [data-opaque] *))::before {
       /* Sample the full rectangle before the parent clips its rounded corners. */

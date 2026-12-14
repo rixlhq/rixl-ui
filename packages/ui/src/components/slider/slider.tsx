@@ -1,7 +1,7 @@
 import {forwardRef, type ForwardedRef, type ReactElement, type ReactNode, type Ref} from "react";
 import {Slider as SliderPrimitive} from "@base-ui/react/slider";
 import {cn} from "../../lib/cn";
-import {pearlField} from "../../lib/glass";
+import {glassField} from "../../lib/glass";
 import {useWarnMissingName} from "../../lib/warn-missing-name";
 
 type SliderValue = number | readonly number[];
@@ -45,7 +45,7 @@ function SliderThumbs({count, getAriaLabel, className}: SliderThumbsProps) {
         // No transform transition: the thumb must track the pointer 1:1 while
         // dragging. Base UI positions it with inset and the `translate` property, so
         // the separate `scale` property can ease on press without lagging it.
-        pearlField,
+        glassField,
         "border-rixl-control-border block shrink-0 rounded-full border shadow-sm",
         "transition-[border-color,box-shadow,scale] duration-(--rixl-motion-fast) ease-out",
         "hover:border-rixl-border-strong",
@@ -77,7 +77,7 @@ function SliderBody({size, thumbCount, getAriaLabel}: SliderBodyProps) {
       <SliderPrimitive.Track
         data-slot="slider-track"
         className={cn(
-          pearlField,
+          glassField,
           "grow overflow-hidden rounded-full",
           "data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full",
           sizeClasses.track

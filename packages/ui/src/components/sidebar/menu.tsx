@@ -4,7 +4,7 @@ import {useRender} from "@base-ui/react/use-render";
 import {cva, type VariantProps} from "class-variance-authority";
 import {cn} from "../../lib/cn";
 import {focusRingSidebar, pressFeedback} from "../../lib/classes";
-import {pearlControl} from "../../lib/glass";
+import {glassControl} from "../../lib/glass";
 
 import {Skeleton} from "../skeleton";
 import {Tooltip, type TooltipProps} from "../tooltip";
@@ -64,9 +64,9 @@ export const SidebarMenuButton = React.forwardRef<HTMLButtonElement, SidebarMenu
   const button = useRender({
     defaultTagName: "button",
     ref,
-    props: mergeProps<"button">({className: cn(sidebarMenuButtonVariants({variant, size}), isActive && pearlControl, className)}, props),
+    props: mergeProps<"button">({className: cn(sidebarMenuButtonVariants({variant, size}), isActive && glassControl, className)}, props),
     render,
-    state: {slot: "sidebar-menu-button", size, active: isActive, surface: isActive ? "pearl" : undefined},
+    state: {slot: "sidebar-menu-button", size, active: isActive},
   });
 
   if (!tooltip) {

@@ -1,4 +1,4 @@
-/* Import after the preset. TabsList drives its non-interactive Pearl indicator. */
+/* Import after the preset. TabsList drives its non-interactive glass indicator. */
 @property --rixl-sweep {
   syntax: "<angle>";
   inherits: false;
