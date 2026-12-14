@@ -1,5 +1,53 @@
 # Changelog
 
+## [0.8.0](https://github.com/rixlhq/rixl-ui/compare/@rixl/ui-v0.7.0...@rixl/ui-v0.8.0) (2026-12-14)
+
+
+### ⚠ BREAKING CHANGES
+
+* **glass:** Replace named Button and Badge glass values with the bare glass prop. Custom controls use rixl-glass without data-surface or data-contrast. The fill, ink and solid tokens now use the --rixl-glass prefix.
+
+### Features
+
+* **glass:** light the rim and shade wide fields vertically ([8a33f16](https://github.com/rixlhq/rixl-ui/commit/8a33f160c7e0818dd84d416e3bf828124f022e79))
+* **glass:** replace named materials with a single boolean glass prop ([60b0ef0](https://github.com/rixlhq/rixl-ui/commit/60b0ef00444adbd3772a46916e449ba4232cf03c))
+* **glass:** share pointer lighting across a page or section ([057bbef](https://github.com/rixlhq/rixl-ui/commit/057bbefa32580164045ea49bd4a07aeefa04ad5e))
+* **glass:** sweep the hovered control with local CSS and preserve Glow steering ([9aec0c5](https://github.com/rixlhq/rixl-ui/commit/9aec0c55161f888924814f8575eb3861532cc167))
+* **pagination:** add optional page size and page selectors ([946bcbc](https://github.com/rixlhq/rixl-ui/commit/946bcbcb477acdd6b11c07a21aa4a80fa0b5fc33))
+
+
+### Bug Fixes
+
+* **button:** preserve glass translucency on hover and press ([f6eb6ad](https://github.com/rixlhq/rixl-ui/commit/f6eb6adfd964527c7aa1cde38f2b09bb7bb73af8))
+* **controls:** retain the sidebar shadow override and verify glass fills ([beb2c70](https://github.com/rixlhq/rixl-ui/commit/beb2c70fab289c3208ac0664dab1a04f9742c05f))
+* **controls:** show press feedback while touching controls and labels ([d2d0448](https://github.com/rixlhq/rixl-ui/commit/d2d0448dbfb4d9c94de1748fc6cb5cf8874ffc8e))
+* **controls:** use Pearl on checkbox, radio and switch controls ([30bf50e](https://github.com/rixlhq/rixl-ui/commit/30bf50ec5fa04cb467e0d919e7c3d5995becc56d))
+* **copy-block:** fade hidden edges while scrolling without focus ([cfd82b9](https://github.com/rixlhq/rixl-ui/commit/cfd82b92b54e9b235fea149c4978f80b26f06ade))
+* **copy-block:** keep long values on one glass row ([8e85aaf](https://github.com/rixlhq/rixl-ui/commit/8e85aaff01c304376a7e4d0653675392490449df))
+* **copy-block:** preserve value markup and demonstrate overflow in docs ([06d70c8](https://github.com/rixlhq/rixl-ui/commit/06d70c8628149f0a282947c8801e0b64c58a7ede))
+* **fields:** preserve shared validation transition timing ([6a6d006](https://github.com/rixlhq/rixl-ui/commit/6a6d0069031cb35c817cd041525e5bd9bcd5fb6b))
+* **fields:** use one glass rim through hover, press and open states ([02d35c3](https://github.com/rixlhq/rixl-ui/commit/02d35c3e96e472b989b304dcc3e29fdd619ecf83))
+* **glass:** align reflections with borders and thin the media rim ([4902ea8](https://github.com/rixlhq/rixl-ui/commit/4902ea87626fe41e7d06bc2ff09ae49bfea9a1a0))
+* **glass:** scale slider reflections and separate dark switch states ([b8b9684](https://github.com/rixlhq/rixl-ui/commit/b8b9684aedd3775f752d7b86b623098b125a7191))
+* **glass:** steer the static rim gradient with Glow ([8ad53ec](https://github.com/rixlhq/rixl-ui/commit/8ad53ecac4600ae4e4ca6d8915d1e4d1dbaa37d9))
+* **input-otp:** draw one glass rim around the entire code ([6c34916](https://github.com/rixlhq/rixl-ui/commit/6c34916596c047cc88b6b1dda11b62db94423f32))
+* **input-otp:** light the glass slots when the shared input is hovered ([20f4756](https://github.com/rixlhq/rixl-ui/commit/20f4756152fe3534c5c7cfce48a46369d7765529))
+* **input:** share Pearl fields and soften focus and text selection ([d6f7b27](https://github.com/rixlhq/rixl-ui/commit/d6f7b2708e105daf08bced6bf97979971790bfe7))
+* **pagination:** fit the page size pill to the value and inline chevron ([949fb5c](https://github.com/rixlhq/rixl-ui/commit/949fb5c4f6246ac320d4ec5fc2e5b64656f7b69f))
+* **pagination:** group the size picker with the result range ([76ad08e](https://github.com/rixlhq/rixl-ui/commit/76ad08e1acde4eb87dfc997ec56ffb158ade299b))
+* **pagination:** round arrow targets and center page size digits ([9874ddd](https://github.com/rixlhq/rixl-ui/commit/9874ddd2af4f75dfbf54617fb3896e0e985dcbd5))
+* **pagination:** show the current page in Pearl glass controls ([408cf08](https://github.com/rixlhq/rixl-ui/commit/408cf08dc072ec6089ac992ac59f6c093b0762a4))
+* **slider:** share Pearl tracks with progress and focus the active thumb ([969906d](https://github.com/rixlhq/rixl-ui/commit/969906d1cd707b6ea9d365775a91e3b60c27048d))
+* **switch:** increase contrast behind the Pearl thumb when off ([6cb2d87](https://github.com/rixlhq/rixl-ui/commit/6cb2d8785572d1125c5cb22af6ac61f2d2253b33))
+* **ui:** preserve touch feedback under reduced motion ([47776f7](https://github.com/rixlhq/rixl-ui/commit/47776f77ebc29ab71ec3bc9629c3cc5cd2b9ed6b))
+* **ui:** show touch feedback and keep navbar Search glass ([7f5046a](https://github.com/rixlhq/rixl-ui/commit/7f5046a66d35dda278bbdbac5a661518115628ee))
+
+
+### Reverts
+
+* **glass:** keep page-wide pointer tracking in the demo only ([d1aa0ca](https://github.com/rixlhq/rixl-ui/commit/d1aa0ca030b241fa88481dcb1d019cbea21d09be))
+* **glass:** remove the automatic hover sweep and keep Rixl rim modes ([bd93bd8](https://github.com/rixlhq/rixl-ui/commit/bd93bd84f9b213e9a7dcdd2f31197d2f4e853eec))
+
 ## [0.7.0](https://github.com/rixlhq/rixl-ui/compare/@rixl/ui-v0.6.0...@rixl/ui-v0.7.0) (2026-12-13)
 
 
