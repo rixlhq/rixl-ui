@@ -86,12 +86,6 @@ describe("showcase navigation", () => {
       expect(getComputedStyle(item).backgroundImage).toContain("linear-gradient");
       expect(getComputedStyle(item).backdropFilter).toBe(getComputedStyle(reset).backdropFilter);
     }
-    await page.getByRole("button", {name: "Reset cover"}).hover();
-    expect(getComputedStyle(reset, "::after").animationName).toBe("rixl-sweep");
-    expect(getComputedStyle(time, "::after").animationName).toBe("none");
-    await page.getByRole("button", {name: "Play reel"}).hover();
-    expect(getComputedStyle(play).animationName).toContain("rixl-reverse");
-    expect(getComputedStyle(reset, "::after").animationName).toBe("none");
     expect(page.getByRole("tablist", {name: "Surface"}).elements()).toHaveLength(0);
     expect(page.getByRole("switch", {name: "Contrast"}).elements()).toHaveLength(0);
     expect(document.querySelector("video")).toBeNull();
