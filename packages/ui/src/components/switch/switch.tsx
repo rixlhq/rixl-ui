@@ -31,8 +31,8 @@ const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
       className={cn(
         toggleControl,
         "rixl-rim peer inline-flex h-5 w-9 p-px rounded-full border-transparent",
-        "data-checked:bg-rixl-primary data-unchecked:bg-rixl-control-border",
-        "data-checked:not-data-disabled:hover:bg-rixl-primary-hover data-unchecked:not-data-disabled:hover:bg-rixl-fg-muted",
+        "data-checked:bg-rixl-primary data-unchecked:bg-rixl-fg-muted",
+        "data-checked:not-data-disabled:hover:bg-rixl-primary-hover data-unchecked:not-data-disabled:hover:bg-rixl-primary/80",
         className
       )}
       {...props}
