@@ -21,10 +21,11 @@ export function GlassLayers({rim}: {rim?: GlassRim}) {
 }
 
 // A bg-* utility lets cn remove the entire gradient when a consumer supplies a fill.
-export const glassControl = "rixl-glass rixl-control bg-rixl-glass text-(color:--rixl-glass-ink) shadow-none";
+const glassSurface = "rixl-glass rixl-control bg-rixl-glass text-(color:--rixl-glass-ink)";
+export const glassControl = `${glassSurface} shadow-(--rixl-glass-shadow)`;
 
 /** Glass with focus handled by the field or its enclosing control. */
-export const glassField = `${glassControl} rixl-field`;
+export const glassField = `${glassSurface} rixl-field shadow-none`;
 
 export function glassClass(glass: GlassProps["glass"], rim?: GlassRim) {
   if (glass) return glassControl;

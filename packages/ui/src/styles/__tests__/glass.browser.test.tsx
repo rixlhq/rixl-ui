@@ -28,14 +28,14 @@ it("uses the closest theme on secondary buttons and custom media controls", () =
     const style = getComputedStyle(button);
     expect(style.color).toBe("rgb(18, 19, 22)");
     expect(style.backgroundImage).toContain("linear-gradient");
-    expect(style.backdropFilter).toContain("blur(22px)");
+    expect(style.backdropFilter).toContain("blur(18px)");
   }
 });
 
 it.each([
   ["dark", "white"],
   ["light", "black"],
-])("keeps both %s glass gradient stops legible over opposite-brightness footage", (theme, backdrop) => {
+])("keeps all %s glass gradient stops legible over opposite-brightness footage", (theme, backdrop) => {
   const {getByText, getByTestId} = render(
     <div className={theme} style={{backgroundColor: backdrop}}>
       <Button glass>Play</Button>
@@ -45,7 +45,7 @@ it.each([
   const button = getByText("Play");
   const stop = getByTestId("stop");
   const colors = getComputedStyle(button).backgroundImage.match(/rgba?\([^)]+\)/g) ?? [];
-  expect(colors).toHaveLength(2);
+  expect(colors.length).toBeGreaterThanOrEqual(2);
   for (const color of colors) {
     stop.style.backgroundColor = color;
     expect(contrastRatio(button, stop, button.parentElement!)).toBeGreaterThanOrEqual(4.5);
@@ -63,8 +63,13 @@ it.each(["light", "dark"])("keeps glass focus, square corners and pressed feedba
   );
   const button = getByRole("button", {name: "Save"});
   const style = getComputedStyle(button);
-  expect(style.backdropFilter).toContain("blur(22px)");
+  expect(style.backdropFilter).toContain("blur(18px)");
   expect(style.backgroundImage).toContain("linear-gradient");
+  const edge = getComputedStyle(button, "::after");
+  expect(edge.backgroundImage).toContain("linear-gradient");
+  expect(edge.maskComposite).toContain("exclude");
+  expect(edge.pointerEvents).toBe("none");
+  expect(style.boxShadow).toContain("inset");
   expect(style.borderRadius).toBe("10px");
   expect(getComputedStyle(getByRole("button", {name: "Disabled"})).opacity).toBe("0.5");
   await userEvent.tab();
@@ -136,7 +141,10 @@ it("feathers Clear inward without obstructing positioned controls", () => {
   expect(edge.maskImage).toContain("radial-gradient");
   expect(edge.borderTopLeftRadius).toBe("0px");
   const largeBlur = edge.backdropFilter;
+  const rim = getComputedStyle(frame, "::after");
+  expect(parseFloat(rim.paddingTop)).toBeGreaterThanOrEqual(2);
   frame.style.setProperty("--rixl-corner", "10px");
+  expect(rim.paddingTop).toBe("2px");
   expect(edge.backdropFilter).toContain("blur");
   expect(edge.backdropFilter).not.toBe(largeBlur);
   expect(getComputedStyle(frame, "::after").pointerEvents).toBe("none");
@@ -153,6 +161,7 @@ it("retains an opaque selection edge and readable controls with reduced transpar
     for (const control of [upload, play]) {
       const style = getComputedStyle(control);
       expect(style.backdropFilter).toBe("none");
+      expect(getComputedStyle(control, "::after").backgroundImage).toBe("none");
       expect(style.backgroundColor).toMatch(/^rgb\(/);
       expect(style.backgroundImage).toBe("none");
     }

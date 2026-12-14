@@ -6,7 +6,10 @@
     --rixl-flare-pink: #ff1481;
     --rixl-flare-red: #ff4026;
     --rixl-flare-amber: #ffab37;
-    --rixl-glass-fill: linear-gradient(#efefefc7, #dfdfdfb8);
+    --rixl-glass-stops: #ffffffbf, #ebedefa0 38%, #c6cad0a8 80%, #fefeffbf;
+    --rixl-shine: white;
+    --rixl-shade: #1a263c69;
+    --rixl-glass-shadow: inset 0 2px 2px #fffd, inset 0 -2px 4px #59607035, 0 2px 3px #151c291a, 0 6px 12px -4px #161c3028;
     --rixl-glass-solid: #dbdbdb;
     --rixl-glass-ink: #121316;
 
@@ -44,8 +47,8 @@
     --rixl-success: oklch(0.48 0.12 145);
     --rixl-warning: oklch(0.5 0.11 80);
 
-    --rixl-control-border: oklch(0.64 0.014 260);
-    --rixl-control-shadow: inset 0 1px 0 oklch(1 0 0 / 0.58);
+    --rixl-control-border: #87888a;
+    --rixl-control-shadow: inset 0 1px 1px var(--rixl-shine), var(--rixl-glass-shadow);
     --rixl-focus-ring: #555965;
 
     --rixl-ring: oklch(0.21 0 0 / 0.8);
@@ -83,8 +86,11 @@
 
   .dark {
     color-scheme: dark;
-    --rixl-glass-fill: linear-gradient(#474954cc, #383a44bf);
-    --rixl-glass-solid: #505157;
+    --rixl-glass-stops: #414141bf, #3b3b3bbb 53%, #303030b8 76%, #404040bf;
+    --rixl-shine: #ffffff80;
+    --rixl-shade: #ffffff10;
+    --rixl-glass-shadow: inset 0 2px 3px #fff1, inset 0 -2px 3px #0003, 0 2px 4px #0003, 0 5px 12px -4px #0004;
+    --rixl-glass-solid: #454545;
     --rixl-glass-ink: #fcfcff;
 
     --rixl-bg: #121214;
@@ -121,8 +127,8 @@
     --rixl-success: oklch(0.69 0.16 145);
     --rixl-warning: oklch(0.78 0.16 80);
 
-    --rixl-control-border: oklch(0.56 0.015 260);
-    --rixl-control-shadow: inset 0 1px 0 oklch(1 0 0 / 0.12);
+    --rixl-control-border: #777;
+    --rixl-control-shadow: inset 0 1px 1px var(--rixl-shine), var(--rixl-glass-shadow);
     --rixl-focus-ring: #9499aa;
 
     --rixl-ring: oklch(0.95 0 0 / 0.8);
@@ -430,12 +436,16 @@
 }
 
 .rixl-glass {
+  --rixl-angle: 180deg;
   --rixl-paint: var(--rixl-glass-solid);
   font-variant-numeric: tabular-nums;
 }
+.rixl-glass:not(.rixl-field, [data-slot="copy-block"]) {
+  --rixl-angle: 174deg;
+}
 .rixl-glass:not(.rixl-control) {
   background: var(--rixl-paint);
-  box-shadow: none;
+  box-shadow: var(--rixl-glass-shadow);
   color: var(--rixl-glass-ink);
 }
 .rixl-cw,
@@ -479,9 +489,9 @@
   @media not ((prefers-reduced-transparency: reduce) or (forced-colors: active)) {
     /* A replaced fill (including the transparent input in a group) needs no second blur. */
     .rixl-glass:where(:not(.rixl-control), .bg-rixl-glass):where(:not([data-opaque], [data-opaque] *)) {
-      --rixl-paint: var(--rixl-glass-fill);
-      -webkit-backdrop-filter: blur(22px) saturate(145%);
-      backdrop-filter: blur(22px) saturate(145%);
+      --rixl-paint: linear-gradient(var(--rixl-angle), var(--rixl-glass-stops));
+      -webkit-backdrop-filter: blur(18px) saturate(175%);
+      backdrop-filter: blur(18px) saturate(175%);
     }
     .rixl-clear:where(:not([data-opaque], [data-opaque] *))::before {
       /* Sample the full rectangle before the parent clips its rounded corners. */
@@ -501,18 +511,22 @@
         radial-gradient(circle farthest-side at top right, var(--far)) bottom left / var(--quarter),
         radial-gradient(circle farthest-side at top left, var(--far)) bottom right / var(--quarter);
     }
-    :is(.rixl-clear, .rixl-glass, .rixl-rim):where(:not([data-opaque], [data-opaque] *))::after {
-      --rixl-stroke: 1px;
-      border: 0;
-      box-shadow: inset 0 0 calc(1.65 * var(--rixl-stroke)) calc(0.5 * var(--rixl-stroke)) white;
-      opacity: 0.32;
-      mask:
-        radial-gradient(54% 40% at top, white 9%, #fffb 45%, transparent),
-        radial-gradient(49% 44% at bottom, #fffa 12%, #fff6 51%, transparent);
-    }
-    .rixl-clear:where(:not([data-opaque], [data-opaque] *))::after {
-      --rixl-stroke: clamp(2px, calc(var(--rixl-corner) / 5), 4px);
-      opacity: 0.48;
+    /* Only draw the gradient when the browser can cut out its center. */
+    @supports (mask-composite: exclude) {
+      :is(.rixl-clear, .rixl-glass, .rixl-rim):where(:not(.rixl-field, [data-opaque], [data-opaque] *))::after {
+        border: 0;
+        padding: 1px;
+        box-shadow: none;
+        background: linear-gradient(152deg, var(--rixl-shine) 9%, #fff3 38%, var(--rixl-shade) 64%, var(--rixl-shine) 92%);
+        backdrop-filter: saturate(330%) contrast(130%);
+        mask:
+          linear-gradient(white, white) content-box,
+          linear-gradient(white, white);
+        mask-composite: exclude;
+      }
+      .rixl-clear::after {
+        padding: clamp(2px, calc(var(--rixl-corner) / 5), 4px);
+      }
     }
   }
 }

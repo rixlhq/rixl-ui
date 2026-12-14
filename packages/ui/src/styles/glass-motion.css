@@ -36,6 +36,13 @@
 
       &::after,
       &[data-slot="tabs-list"] > .rixl-glass::after {
+        /* The moving mask lights the inset edge instead of the static gradient. */
+        background: none;
+        backdrop-filter: none;
+        padding: 0;
+        box-shadow: inset 0 0 2px 0.5px white;
+        opacity: 0.45;
+        mask-composite: add;
         /* Project two opposing reflections onto a rectangle or capsule. */
         --ray: calc(270deg + var(--rixl-turn) + var(--rixl-sweep));
         --dx: cos(var(--ray));

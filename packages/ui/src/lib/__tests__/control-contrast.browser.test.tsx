@@ -58,7 +58,9 @@ describe.each(["light", "dark"])("%s field boundaries", (theme) => {
     );
     const host = getByTestId("host");
     for (const field of getAllByTestId("field")) {
-      expect(getComputedStyle(field).backgroundImage).toContain("linear-gradient");
+      const fill = getComputedStyle(field).backgroundImage;
+      expect(fill).toContain("linear-gradient");
+      expect(fill).not.toMatch(/deg|to (left|right)/);
       expect(getComputedStyle(field).backdropFilter).toContain("blur");
       expect(getComputedStyle(field).borderTopWidth).toBe("1px");
       expect(edgeContrast(field, host, "borderTopColor"), field.dataset.slot).toBeGreaterThanOrEqual(3);
