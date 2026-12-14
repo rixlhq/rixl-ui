@@ -4,6 +4,7 @@ import {cleanup, render} from "@testing-library/react";
 import {Badge} from "../../components/badge";
 import {Button} from "../../components/button";
 import {Input, InputArea} from "../../components/input";
+import {InputOTP, InputOTPGroup, InputOTPSlot} from "../../components/input-otp";
 import {CopyBlock} from "../../components/copy-block";
 import {Tabs, TabsList, TabsTrigger} from "../../components/tabs";
 
@@ -66,6 +67,25 @@ it("sweeps just the hovered glass control and preserves explicit rim modes", asy
     await userEvent.hover(button);
     expect(getComputedStyle(button, "::after").animationName).toBe("none");
   }
+});
+
+it("sweeps the code slots when their shared input receives the pointer", async () => {
+  const {getByLabelText, getByText} = render(
+    <div data-rim="hover">
+      <InputOTP maxLength={2} aria-label="Code" defaultValue="12">
+        <InputOTPGroup>
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+        </InputOTPGroup>
+      </InputOTP>
+    </div>
+  );
+  const code = getByLabelText("Code");
+  await userEvent.hover(code);
+  const rim = getComputedStyle(getByText("1"), "::after");
+  expect(rim.animationName).toBe("rixl-sweep");
+  code.setAttribute("aria-invalid", "true");
+  expect(rim.animationName).toBe("none");
 });
 
 function scene() {

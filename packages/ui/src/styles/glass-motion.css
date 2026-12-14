@@ -38,6 +38,7 @@
           [aria-invalid="true"],
           :has([aria-invalid="true"], .rixl-glass:hover:not(.bg-transparent))
         ),
+      [data-input-otp-container]:hover:not(:has([aria-invalid="true"])) .rixl-glass,
       [data-slot="tabs-list"]:has(> [data-active]:hover) > .rixl-glass {
         &:not(input, textarea)::after,
         &:is(input, textarea).bg-rixl-glass.border {
