@@ -85,6 +85,9 @@ export function steerPage(root: HTMLElement) {
 // Native fields and drag handles need unrestricted pointer events. Use the
 // library clocks directly on the hovered surface, without a second element.
 export function steerFields(root: HTMLElement) {
+  // Match the feature gate for the two animation clocks in styles.css.
+  if (!CSS.supports("(backdrop-filter: blur(1px)) and (width: abs(-1px))")) return;
+
   let active: HTMLElement | undefined;
   let frame = 0;
   let aim = 0;
