@@ -1,16 +1,23 @@
 import {useLayoutEffect, useRef, useState} from "react";
-import {getNextOverflowState, type OverflowState} from "./get-next-overflow-state";
-
-const INITIAL_OVERFLOW: OverflowState = {isOverflowing: false, canScrollStart: false, canScrollEnd: false};
 
 export function useOverflowDetect(enabled: boolean) {
   const ref = useRef<HTMLDivElement>(null);
-  const [state, setState] = useState<OverflowState>(INITIAL_OVERFLOW);
+  const [isOverflowing, setOverflowing] = useState(false);
+  const [canScrollStart, setCanScrollStart] = useState(false);
+  const [canScrollEnd, setCanScrollEnd] = useState(false);
 
   useLayoutEffect(() => {
     if (!enabled || !ref.current) return;
     const el = ref.current;
-    const check = () => setState((prev) => getNextOverflowState(el, prev));
+    const check = () => {
+      const distance = el.scrollWidth - el.clientWidth;
+      const position = getComputedStyle(el).direction === "rtl" ? -el.scrollLeft : el.scrollLeft;
+      // Ignore fractional rounding and rubber-band scrolling beyond either end.
+      const overflows = distance > 1;
+      setOverflowing(overflows);
+      setCanScrollStart(overflows && position > 1);
+      setCanScrollEnd(overflows && distance - position > 1);
+    };
 
     const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(check) : null;
     ro?.observe(el);
@@ -26,5 +33,10 @@ export function useOverflowDetect(enabled: boolean) {
     };
   }, [enabled]);
 
-  return {ref, ...(enabled ? state : INITIAL_OVERFLOW)};
+  return {
+    ref,
+    isOverflowing: enabled && isOverflowing,
+    canScrollStart: enabled && canScrollStart,
+    canScrollEnd: enabled && canScrollEnd,
+  };
 }
