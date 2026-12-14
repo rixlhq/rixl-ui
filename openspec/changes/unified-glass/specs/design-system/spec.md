@@ -20,6 +20,12 @@ The preset SHALL apply one theme-aware glass material to controls and media over
 - **THEN** the translucent gradient and backdrop blur remain visible with subtle state feedback and readable text over media
 - **AND** opaque and reduced-transparency modes retain solid fills
 
+#### Scenario: Touch feedback
+
+- **WHEN** a user touches a button, tab, sidebar action, toggle or its label
+- **THEN** it shows its press feedback while held and clears on release or cancellation, without blocking scroll or activation
+- **AND** Select triggers give feedback without shifting the popup anchor, disabled controls stay still and reduced motion suppresses scaling
+
 #### Scenario: Wide field
 
 - **WHEN** a user expands a text area
@@ -57,6 +63,11 @@ The preset SHALL apply one theme-aware glass material to controls and media over
 - **WHEN** a slider thumb changes size
 - **THEN** the reflection follows its diameter while the pointer and keyboard retain control of the value
 - **AND** the dark switch distinguishes the on and off tracks and the glass thumb
+
+#### Scenario: Docs header controls
+
+- **WHEN** the header switches between a full Search pill and a compact icon
+- **THEN** Search keeps its glass surface and accessible name, the sidebar toggle stays a circular ghost action, and RTL uses glass while selected
 
 #### Scenario: Compare glass across docs pages
 

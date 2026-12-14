@@ -343,6 +343,8 @@
   }
 }
 
+@custom-variant active (&:is(:active, [data-rixl-touch]));
+
 @utility animate-in {
   animation-name: rixl-enter;
   animation-duration: var(--tw-duration, var(--rixl-motion-base));
@@ -461,13 +463,14 @@
 .rixl-ccw {
   display: none;
 }
-/* Tint beneath the same gradient. Opaque mode uses the solid state colour. */
-.rixl-glass:is([data-button-filled], [data-slot="button"]) {
-  &:where(:hover:not(:disabled, [data-disabled])) {
+@media (hover: hover) {
+  .rixl-glass:is([data-button-filled], [data-slot="button"]):where(:hover:not(:disabled, [data-disabled])) {
     --rixl-glass-solid: var(--rixl-secondary-hover);
     --rixl-tint: color-mix(in srgb, var(--rixl-glass-ink) 10%, transparent);
   }
-  &:is(:active, [aria-pressed="true"], [data-pressed]) {
+}
+.rixl-glass:is([data-button-filled], [data-slot="button"], [role="combobox"]) {
+  &:is(:active, [data-rixl-touch], [aria-pressed="true"], [data-pressed]) {
     --rixl-glass-solid: var(--rixl-secondary-active);
     --rixl-tint: color-mix(in srgb, var(--rixl-glass-ink) 20%, transparent);
   }
@@ -508,13 +511,13 @@
         @media not (prefers-contrast: more) {
           &.border-rixl-field {
             --rixl-stroke: transparent;
-            --rixl-paint: var(--rixl-edge) border-area, var(--rixl-fill);
+            --rixl-paint: var(--rixl-edge) border-area, var(--rixl-fill) var(--rixl-tint,);
           }
         }
       }
     }
     .rixl-clear:where(:not([data-opaque], [data-opaque] *))::before {
-      /* Sample the full rectangle before the parent clips its rounded corners. */
+      /* Blur before clipping. */
       --r: var(--rixl-corner);
       --blur: blur(clamp(3px, calc(var(--r) * 0.35), 7px));
       --span: calc(100% - 2 * var(--r));
@@ -543,7 +546,6 @@
           linear-gradient(white, white);
         mask-composite: exclude;
       }
-      /* Align with the border. */
       .rixl-glass.border::after {
         inset: -1px;
       }

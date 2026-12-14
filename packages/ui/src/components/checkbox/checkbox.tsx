@@ -3,8 +3,7 @@ import {Checkbox as CheckboxPrimitive} from "@base-ui/react/checkbox";
 import {Check, Minus} from "lucide-react";
 import {cn} from "../../lib/cn";
 import {indicatorPop, selectionControl} from "../../lib/classes";
-import {useWarnUnnamedControl} from "../../lib/warn-missing-name";
-import {ControlField} from "../label/control-field";
+import {useControlField} from "../label/control-field";
 import {InCheckboxGroup} from "./checkbox-group-context";
 
 /** The check, or the dash for `indeterminate`; Base UI mounts it with the checked state and it pops in. */
@@ -30,17 +29,12 @@ function CheckboxIndicator() {
  * encloses it; without one it is the bare control, which the app names with
  * `aria-label` or `aria-labelledby`.
  */
-const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox(
-  {className, label, labelTooltip, labelTooltipAriaLabel, controlFirst, variant, required, disabled, ...props},
-  ref
-) {
+const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox({className, variant, ...props}, ref) {
   const inGroup = useContext(InCheckboxGroup);
-  useWarnUnnamedControl({component: "Checkbox", label, ariaLabel: props["aria-label"], ariaLabelledBy: props["aria-labelledby"]});
-  const control = (
+  const {wrap, control} = useControlField("Checkbox", props, inGroup);
+  return wrap(
     <CheckboxPrimitive.Root
       ref={ref}
-      required={required}
-      disabled={disabled}
       aria-invalid={variant === "error" ? true : undefined}
       data-slot="checkbox"
       className={cn(
@@ -54,25 +48,10 @@ const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox(
         "aria-invalid:data-indeterminate:border-rixl-danger",
         className
       )}
-      {...props}
+      {...control}
     >
       <CheckboxIndicator />
     </CheckboxPrimitive.Root>
-  );
-  if (!label) return control;
-  return (
-    <ControlField
-      component="Checkbox"
-      label={label}
-      required={required}
-      labelTooltip={labelTooltip}
-      labelTooltipAriaLabel={labelTooltipAriaLabel}
-      controlFirst={controlFirst}
-      disabled={disabled}
-      inGroup={inGroup}
-    >
-      {control}
-    </ControlField>
   );
 });
 Checkbox.displayName = "Checkbox";

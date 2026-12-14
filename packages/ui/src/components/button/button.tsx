@@ -3,7 +3,7 @@ import {Button as ButtonPrimitive} from "@base-ui/react/button";
 import {cva, type VariantProps} from "class-variance-authority";
 import {LoaderCircle} from "lucide-react";
 import {cn} from "../../lib/cn";
-import {focusRing, invalidRing, pressable} from "../../lib/classes";
+import {focusRing, invalidRing, pressable, withTouchPress} from "../../lib/classes";
 import {glassClass, withGlassLayers, type GlassProps} from "../../lib/glass";
 import {Tooltip} from "../tooltip";
 
@@ -188,7 +188,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           className
         )}
         aria-label={titleAsName(title, children, props["aria-labelledby"])}
-        {...props}
+        {...withTouchPress(props)}
       >
         {withGlassLayers(buttonContent(icon, children, loading), rim)}
       </ButtonPrimitive>

@@ -3,8 +3,7 @@ import {Switch as SwitchPrimitive} from "@base-ui/react/switch";
 import {cn} from "../../lib/cn";
 import {toggleControl} from "../../lib/classes";
 import {glassField} from "../../lib/glass";
-import {useWarnUnnamedControl} from "../../lib/warn-missing-name";
-import {ControlField} from "../label/control-field";
+import {useControlField} from "../label/control-field";
 
 /**
  * Rixl Switch — a two-state toggle.
@@ -17,16 +16,11 @@ import {ControlField} from "../label/control-field";
  * encloses it; without one it is the bare control, which the app names with
  * `aria-label` or `aria-labelledby`.
  */
-const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
-  {className, label, labelTooltip, labelTooltipAriaLabel, controlFirst, required, disabled, ...props},
-  ref
-) {
-  useWarnUnnamedControl({component: "Switch", label, ariaLabel: props["aria-label"], ariaLabelledBy: props["aria-labelledby"]});
-  const control = (
+const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch({className, ...props}, ref) {
+  const {wrap, control} = useControlField("Switch", props);
+  return wrap(
     <SwitchPrimitive.Root
       ref={ref}
-      required={required}
-      disabled={disabled}
       data-slot="switch"
       className={cn(
         toggleControl,
@@ -35,7 +29,7 @@ const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
         "data-checked:not-data-disabled:hover:bg-rixl-primary-hover data-unchecked:not-data-disabled:hover:bg-rixl-primary/80",
         className
       )}
-      {...props}
+      {...control}
     >
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
@@ -48,20 +42,6 @@ const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
         )}
       />
     </SwitchPrimitive.Root>
-  );
-  if (!label) return control;
-  return (
-    <ControlField
-      component="Switch"
-      label={label}
-      required={required}
-      labelTooltip={labelTooltip}
-      labelTooltipAriaLabel={labelTooltipAriaLabel}
-      controlFirst={controlFirst}
-      disabled={disabled}
-    >
-      {control}
-    </ControlField>
   );
 });
 Switch.displayName = "Switch";

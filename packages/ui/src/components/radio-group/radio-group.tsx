@@ -4,8 +4,7 @@ import {RadioGroup as RadioGroupPrimitive} from "@base-ui/react/radio-group";
 import {Circle} from "lucide-react";
 import {cn} from "../../lib/cn";
 import {indicatorPop, selectionControl} from "../../lib/classes";
-import {useWarnUnnamedControl} from "../../lib/warn-missing-name";
-import {ControlField} from "../label/control-field";
+import {useControlField} from "../label/control-field";
 import {ControlGroup} from "../label/control-group";
 
 /**
@@ -53,16 +52,12 @@ const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(function Rad
 });
 RadioGroup.displayName = "RadioGroup";
 
-const RadioGroupItem = forwardRef<HTMLElement, RadioGroupItemProps>(function RadioGroupItem(
-  {className, label, controlFirst, variant, disabled, ...props},
-  ref
-) {
-  useWarnUnnamedControl({component: "RadioGroupItem", label, ariaLabel: props["aria-label"], ariaLabelledBy: props["aria-labelledby"]});
-  const control = (
+const RadioGroupItem = forwardRef<HTMLElement, RadioGroupItemProps>(function RadioGroupItem({className, variant, ...props}, ref) {
+  const {wrap, control} = useControlField("RadioGroupItem", props, true);
+  return wrap(
     <RadioPrimitive.Root
       ref={ref}
       data-slot="radio-group-item"
-      disabled={disabled}
       aria-invalid={variant === "error" ? true : undefined}
       className={cn(
         selectionControl,
@@ -71,19 +66,13 @@ const RadioGroupItem = forwardRef<HTMLElement, RadioGroupItemProps>(function Rad
         "data-disabled:focus-visible:opacity-100 data-disabled:focus-visible:not-aria-invalid:border-rixl-fg-muted data-disabled:focus-visible:[&_svg]:opacity-50",
         className
       )}
-      {...props}
+      {...control}
     >
       <RadioPrimitive.Indicator data-slot="radio-group-indicator" className={cn("flex items-center justify-center", indicatorPop)}>
         {/* A dot, not a ring: fill with no stroke, so it stays the size the dot was drawn at. */}
         <Circle strokeWidth={0} className="fill-rixl-primary size-2" />
       </RadioPrimitive.Indicator>
     </RadioPrimitive.Root>
-  );
-  if (!label) return control;
-  return (
-    <ControlField component="RadioGroupItem" label={label} controlFirst={controlFirst} disabled={disabled} inGroup>
-      {control}
-    </ControlField>
   );
 });
 RadioGroupItem.displayName = "RadioGroupItem";

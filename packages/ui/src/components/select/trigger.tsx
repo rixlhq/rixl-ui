@@ -2,6 +2,7 @@ import {forwardRef} from "react";
 import {Select as SelectPrimitive} from "@base-ui/react/select";
 import {cva, type VariantProps} from "class-variance-authority";
 import {ChevronDown} from "lucide-react";
+import {withTouchPress} from "../../lib/classes";
 import {cn} from "../../lib/cn";
 import {controlSizes, controlSurface} from "../input/input-variants";
 
@@ -31,7 +32,7 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(f
       data-slot="select-trigger"
       data-size={size}
       className={cn(selectTriggerVariants({size}), className)}
-      {...props}
+      {...withTouchPress(props)}
     >
       {children}
       {/* Chevron flips when the popup is open (ancestor carries data-popup-open). */}
