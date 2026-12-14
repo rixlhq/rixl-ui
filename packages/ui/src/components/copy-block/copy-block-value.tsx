@@ -18,7 +18,8 @@ type CopyBlockValueProps = {
 /** The scrolling area of a `CopyBlock`: its value, custom children, or bullets while masked. */
 export function CopyBlockValue({titleId, text, children, textSize, masked}: CopyBlockValueProps) {
   const {ref, isOverflowing: scrollable} = useOverflowDetect(!masked);
-  const line = cn("whitespace-nowrap font-mono", textSize);
+  // Inline text lets the scroll container paint the ellipsis.
+  const line = cn("inline whitespace-nowrap font-mono", textSize);
   return (
     <div
       ref={ref}
@@ -29,11 +30,11 @@ export function CopyBlockValue({titleId, text, children, textSize, masked}: Copy
       className="min-w-0 flex-1 overflow-x-auto text-ellipsis [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-within:text-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rixl-focus-ring"
     >
       {masked ? (
-        <span aria-hidden="true" className={line}>
+        <p aria-hidden="true" className={line}>
           {MASK}
-        </span>
+        </p>
       ) : (
-        (children ?? <span className={line}>{text}</span>)
+        (children ?? <p className={line}>{text}</p>)
       )}
     </div>
   );
