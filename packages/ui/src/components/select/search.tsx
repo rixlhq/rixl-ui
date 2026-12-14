@@ -9,7 +9,7 @@ import {controlSurface} from "../input/input-variants";
 export type SelectOption = {value: string; label: string; disabled?: boolean};
 
 type ChoiceProps<Multiple extends boolean> = Pick<
-  Combobox.Root.Props<string, Multiple, SelectOption>,
+  Combobox.Root.Props<string, Multiple>,
   "value" | "defaultValue" | "onValueChange" | "name" | "onInputValueChange" | "inputValue"
 >;
 
@@ -25,12 +25,14 @@ export type SearchSelectProps = Omit<FieldProps, "children"> & {
     | (ChoiceProps<true> & {multiple: true; searchable?: true; removeLabel: (label: string) => string})
   );
 
-function SelectedValues({items, removeLabel}: Pick<SearchSelectProps, "items"> & {removeLabel: (label: string) => string}) {
+type Options = ReadonlyMap<string, SelectOption>;
+
+function SelectedValues({options, removeLabel}: {options: Options; removeLabel: (label: string) => string}) {
   return (
     <Combobox.Value>
       {(values: string[]) =>
         values.map((value) => {
-          const label = items.find((item) => item.value === value)?.label ?? value;
+          const label = options.get(value)?.label ?? value;
           return (
             <Combobox.Chip key={value} className="inline-flex max-w-full items-center rounded-full bg-rixl-surface-muted ps-2.5 text-sm">
               <span className="truncate">{label}</span>
@@ -48,16 +50,18 @@ function SelectedValues({items, removeLabel}: Pick<SearchSelectProps, "items"> &
   );
 }
 
-function SearchPopup({anchor, message}: {anchor: React.RefObject<HTMLDivElement | null>; message: ReactNode}) {
+type SearchParts = {anchor: React.RefObject<HTMLDivElement | null>; options: Options};
+
+function SearchPopup({anchor, options, message}: SearchParts & {message: ReactNode}) {
   return (
     <Combobox.Portal>
       <Combobox.Positioner anchor={anchor} sideOffset={4} className="isolate z-50">
         <Combobox.Popup className={cn(popupSurface, "w-(--anchor-width) p-1")}>
           <Combobox.Empty className="text-sm text-rixl-fg-muted not-empty:p-2">{message}</Combobox.Empty>
           <Combobox.List>
-            {(item: SelectOption) => (
-              <Combobox.Item key={item.value} value={item.value} disabled={item.disabled} className={cn(menuItem, "justify-between")}>
-                {item.label}
+            {(value: string) => (
+              <Combobox.Item key={value} value={value} disabled={options.get(value)?.disabled} className={cn(menuItem, "justify-between")}>
+                {options.get(value)?.label}
                 <Combobox.ItemIndicator>
                   <Check aria-hidden="true" className="size-4" />
                 </Combobox.ItemIndicator>
@@ -70,8 +74,8 @@ function SearchPopup({anchor, message}: {anchor: React.RefObject<HTMLDivElement 
   );
 }
 
-function SearchControl({anchor, props}: {anchor: React.RefObject<HTMLDivElement | null>; props: SearchSelectProps}) {
-  const {items, placeholder, "aria-label": ariaLabel} = props;
+function SearchControl({anchor, options, props}: SearchParts & {props: SearchSelectProps}) {
+  const {placeholder, "aria-label": ariaLabel} = props;
   const input = (
     <Combobox.Input
       aria-label={ariaLabel}
@@ -85,7 +89,7 @@ function SearchControl({anchor, props}: {anchor: React.RefObject<HTMLDivElement 
   );
   return props.multiple ? (
     <Combobox.Chips ref={anchor} className={surface}>
-      <SelectedValues items={items} removeLabel={props.removeLabel} />
+      <SelectedValues options={options} removeLabel={props.removeLabel} />
       {input}
     </Combobox.Chips>
   ) : (
@@ -98,7 +102,9 @@ function SearchControl({anchor, props}: {anchor: React.RefObject<HTMLDivElement 
 export function SearchSelect(props: SearchSelectProps) {
   const {items, loading, empty, required, disabled} = props;
   const anchor = useRef<HTMLDivElement>(null);
-  const collection = useMemo(() => Combobox.createItems(items, {getValue: (item) => item.value, getLabel: (item) => item.label}), [items]);
+  // Primitive IDs work across the supported Base UI versions, including 1.7.
+  const options = useMemo(() => new Map(items.map((item) => [item.value, item])), [items]);
+  const values = useMemo(() => [...options.keys()], [options]);
   return (
     <Field
       label={props.label}
@@ -110,8 +116,9 @@ export function SearchSelect(props: SearchSelectProps) {
       required={required}
       disabled={disabled}
     >
-      <Combobox.Root<string, boolean, SelectOption>
-        items={collection}
+      <Combobox.Root<string, boolean>
+        items={values}
+        itemToStringLabel={(value) => options.get(value)?.label ?? value}
         filteredItems={loading ? [] : undefined}
         name={props.name}
         required={required}
@@ -123,8 +130,8 @@ export function SearchSelect(props: SearchSelectProps) {
         inputValue={props.inputValue}
         onInputValueChange={props.onInputValueChange}
       >
-        <SearchControl anchor={anchor} props={props} />
-        <SearchPopup anchor={anchor} message={loading || empty} />
+        <SearchControl anchor={anchor} options={options} props={props} />
+        <SearchPopup anchor={anchor} options={options} message={loading || empty} />
       </Combobox.Root>
     </Field>
   );
