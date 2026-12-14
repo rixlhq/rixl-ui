@@ -41,7 +41,7 @@ it.each([
   ["light", "black"],
   ["dark", "black"],
   ["light", "white"],
-])("keeps all %s primary glass gradient stops legible over %s footage", (theme, backdrop) => {
+])("keeps all %s glass gradient stops legible over %s footage", (theme, backdrop) => {
   const {getByText, getByTestId} = render(
     <div className={theme} style={{backgroundColor: backdrop}}>
       <Button>Play</Button>
@@ -49,14 +49,17 @@ it.each([
       <span data-testid="stop" />
     </div>
   );
-  const button = getByText("Play");
-  expect(getComputedStyle(button).color).not.toBe(getComputedStyle(getByText("Cancel")).color);
+  const primary = getByText("Play");
+  const secondary = getByText("Cancel");
+  expect(getComputedStyle(primary).color).not.toBe(getComputedStyle(secondary).color);
   const stop = getByTestId("stop");
-  const colors = getComputedStyle(button).backgroundImage.match(/rgba?\([^)]+\)/g) ?? [];
-  expect(colors.length).toBeGreaterThanOrEqual(2);
-  for (const color of colors) {
-    stop.style.backgroundColor = color;
-    expect(contrastRatio(button, stop, button.parentElement!)).toBeGreaterThanOrEqual(4.5);
+  for (const button of [primary, secondary]) {
+    const colors = getComputedStyle(button).backgroundImage.match(/rgba?\([^)]+\)/g) ?? [];
+    expect(colors.length).toBeGreaterThanOrEqual(2);
+    for (const color of colors) {
+      stop.style.backgroundColor = color;
+      expect(contrastRatio(button, stop, button.parentElement!)).toBeGreaterThanOrEqual(4.5);
+    }
   }
 });
 
@@ -64,6 +67,7 @@ it.each(["light", "dark"])("keeps glass focus, square corners and pressed feedba
   const {getByRole} = render(
     <div className={theme}>
       <Button variant="secondary" shape="square" title="Save" icon={<svg aria-hidden="true" />} />
+      <Button>Continue</Button>
       <Button variant="secondary" disabled>
         Disabled
       </Button>
@@ -93,6 +97,10 @@ it.each(["light", "dark"])("keeps glass focus, square corners and pressed feedba
   } finally {
     await userEvent.keyboard("[/Space]");
   }
+  await userEvent.tab();
+  const primary = getByRole("button", {name: "Continue"});
+  expect(primary).toHaveFocus();
+  expect(getComputedStyle(primary).outlineStyle).toBe("solid");
 });
 
 it.each(["light", "dark"])("preserves glass and contrast through hover and press in %s", async (theme) => {

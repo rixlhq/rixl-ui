@@ -51,8 +51,8 @@ describe("Breadcrumb Browser Mode", () => {
     cleanup();
   });
 
-  it("shows the same focus ring on a link as on a focused Button", async () => {
-    const {getByText, unmount} = render(<Button>Save</Button>);
+  it("shows the same focus ring on a link as on a flat Button", async () => {
+    const {getByText, unmount} = render(<Button glass={false}>Save</Button>);
     const buttonRing = await focusedRing(getByText("Save"));
     unmount();
 
