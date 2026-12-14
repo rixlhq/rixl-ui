@@ -95,6 +95,11 @@
       "development": "./src/components/field/index.ts",
       "import": "./dist/field.js"
     },
+    "./file-picker": {
+      "types": "./dist/file-picker.d.ts",
+      "development": "./src/components/file-picker/index.ts",
+      "import": "./dist/file-picker.js"
+    },
     "./input": {
       "types": "./dist/input.d.ts",
       "development": "./src/components/input/index.ts",
