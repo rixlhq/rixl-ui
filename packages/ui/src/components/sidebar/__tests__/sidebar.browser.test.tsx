@@ -144,6 +144,11 @@ describe("Sidebar Browser Mode", () => {
     expect(style.scrollBehavior).toBe("auto");
   });
 
+  it("shows a hand on sidebar menu actions", () => {
+    render(<TestSidebar items={1} />);
+    expect(getComputedStyle(page.getByTestId("item-0").element()).cursor).toBe("pointer");
+  });
+
   it("keeps menu-button width stable when overflow appears", async () => {
     const {rerender} = await renderDesktop({items: 3});
     const before = document.querySelector("[data-testid='item-0']")?.getBoundingClientRect().width;

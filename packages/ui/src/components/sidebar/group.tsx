@@ -2,7 +2,7 @@ import * as React from "react";
 import {mergeProps} from "@base-ui/react/merge-props";
 import {useRender} from "@base-ui/react/use-render";
 import {cn} from "../../lib/cn";
-import {focusRingSidebar} from "../../lib/classes";
+import {actionCursor, focusRingSidebar} from "../../lib/classes";
 
 export const SidebarGroup = React.forwardRef<HTMLDivElement, SidebarGroupProps>(function SidebarGroup({className, ...props}, ref) {
   return <div ref={ref} data-slot="sidebar-group" className={cn("relative flex w-full min-w-0 flex-col p-2", className)} {...props} />;
@@ -43,6 +43,7 @@ export const SidebarGroupAction = React.forwardRef<HTMLButtonElement, SidebarGro
     props: mergeProps<"button">(
       {
         className: cn(
+          actionCursor,
           focusRingSidebar,
           "text-rixl-sidebar-fg hover:bg-rixl-sidebar-accent hover:text-rixl-sidebar-accent-fg absolute top-3.5 end-3 flex aspect-square w-5 items-center justify-center rounded-md p-0 outline-hidden [&>svg]:size-4 [&>svg]:shrink-0",
           // Increases the hit area of the button on mobile.

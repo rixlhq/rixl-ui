@@ -1,5 +1,6 @@
 import type {ReactNode} from "react";
 import {InfoIcon} from "lucide-react";
+import {actionCursor} from "../../lib/classes";
 import {Tooltip} from "../tooltip";
 
 type LabelAddonsProps = {
@@ -17,7 +18,7 @@ export function LabelAddons({optional, tooltip, tooltipAriaLabel}: LabelAddonsPr
       {tooltip ? (
         <Tooltip
           content={tooltip}
-          render={<button type="button" aria-label={tooltipAriaLabel} />}
+          render={<button type="button" aria-label={tooltipAriaLabel} className={actionCursor} />}
           className="inline-flex items-center text-rixl-fg-muted transition-colors duration-(--rixl-motion-fast) ease-out hover:text-rixl-fg [&_svg]:size-3.5"
         >
           <InfoIcon aria-hidden="true" />
