@@ -13,8 +13,7 @@ import {popupSurface} from "../../lib/classes";
  *   placement, `w-72` width, border, and soft shadow. Positioning props
  *   (side/align/offset) are pass-through.
  *
- * Class names swapped to `--rixl-*` tokens; the popup surface uses the
- * `bg-rixl-surface` / `text-rixl-fg` panel pattern.
+ * The popup shares its glass surface with Select and DropdownMenu.
  */
 const Popover = PopoverPrimitive.Root;
 
