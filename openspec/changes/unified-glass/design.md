@@ -6,6 +6,8 @@ Text inputs match `:focus-visible` after a pointer click as well as keyboard nav
 
 ## Decisions
 
+- Switch previews the drag directly on its thumb. The checked value changes only after release so a user can drag back or scroll without changing a form. Three pixels of movement count as tap tolerance. The thumb travels one width in the inline direction, matching the checked transform. Base UI handles activation because touch browsers can omit the click after a drag.
+
 - Apply the same material directly to the glass class in the nearest theme. Use a neutral gray dark fill and theme-aware ink.
 - Use light and shadow on opposing edges. Keep reflection motion optional and separate from the fill.
 - Shade inputs vertically, including groups, text areas and digit slots. Clip the shared rim to the border area so native inputs can paint it without a wrapper. Use a solid boundary for opaque surfaces and browsers without border-area clipping.
