@@ -29,9 +29,9 @@ describe("InputArea", () => {
     render(<InputArea placeholder="Message" />);
     const cls = screen.getByPlaceholderText("Message").className;
     expect(cls).toContain("focus-visible:outline-rixl-focus-ring");
-    expect(cls).toContain("focus-visible:outline-offset-2");
+    expect(cls).toContain("bg-rixl-glass");
     expect(cls).toContain("hover:border-rixl-fg-muted");
-    expect(cls).toContain("read-only:bg-rixl-surface-muted");
+    expect(cls).toContain("read-only:text-rixl-fg-muted");
     expect(cls).toContain("aria-invalid:border-rixl-danger");
     expect(cls).not.toContain("aria-invalid:ring-");
   });

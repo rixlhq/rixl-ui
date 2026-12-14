@@ -35,7 +35,7 @@ describe("text field variants", () => {
   it("keep the read-only look that the shared surface leaves out", () => {
     for (const variants of [inputVariants(), inputAreaVariants()]) {
       const classes = classSet(variants);
-      expect(classes).toContain("read-only:bg-rixl-surface-muted");
+      expect(classes).toContain("read-only:text-rixl-fg-muted");
       expect(classes).toContain("read-only:cursor-default");
       expect(classes).toContain("read-only:hover:border-rixl-control-border");
     }

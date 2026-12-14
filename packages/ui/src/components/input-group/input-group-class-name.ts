@@ -10,7 +10,6 @@ export function inputGroupClassName(size: VariantProps<typeof inputVariants>["si
     // end as from the top and bottom; children own the inner spacing.
     "items-center gap-0 p-0.5",
     "has-[[data-slot=input-group-input]:focus-visible]:outline-2",
-    "has-[[data-slot=input-group-input]:focus-visible]:outline-offset-2",
     "has-[[data-slot=input-group-input]:focus-visible]:outline-rixl-focus-ring",
     "has-[[data-slot=input-group-input][aria-invalid=true]]:border-rixl-danger",
     "has-[[data-slot=input-group-input][aria-invalid=true]]:hover:border-rixl-danger",

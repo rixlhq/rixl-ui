@@ -45,8 +45,8 @@
     --rixl-warning: oklch(0.5 0.11 80);
 
     --rixl-control-border: oklch(0.64 0.014 260);
-    --rixl-control-shadow: inset 0 1px 2px oklch(0.2 0.01 265 / 0.055), 0 1px 0 oklch(1 0 0 / 0.8);
-    --rixl-focus-ring: #424247;
+    --rixl-control-shadow: inset 0 1px 0 oklch(1 0 0 / 0.58);
+    --rixl-focus-ring: #555965;
 
     --rixl-ring: oklch(0.21 0 0 / 0.8);
 
@@ -122,8 +122,8 @@
     --rixl-warning: oklch(0.78 0.16 80);
 
     --rixl-control-border: oklch(0.56 0.015 260);
-    --rixl-control-shadow: inset 0 1px 2px oklch(0 0 0 / 0.24), 0 1px 0 oklch(1 0 0 / 0.06);
-    --rixl-focus-ring: #ceced4;
+    --rixl-control-shadow: inset 0 1px 0 oklch(1 0 0 / 0.12);
+    --rixl-focus-ring: #9499aa;
 
     --rixl-ring: oklch(0.95 0 0 / 0.8);
 
@@ -446,7 +446,7 @@
 .rixl-glass[data-contrast] {
   --rixl-fill: rgb(0 0 0 / 56%);
 }
-.rixl-glass[data-surface="pearl"] {
+.rixl-glass:is([data-surface="pearl"], .rixl-field) {
   --rixl-solid: var(--rixl-pearl-solid);
   --rixl-filter: blur(22px) saturate(145%);
   --rixl-fill: var(--rixl-pearl);
@@ -468,7 +468,7 @@
   --rixl-solid: var(--rixl-secondary-active);
   --rixl-fill: var(--rixl-solid);
 }
-.rixl-glass:focus-visible {
+.rixl-glass:not(.rixl-field):focus-visible {
   outline: 2px solid var(--rixl-fg);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px var(--rixl-surface);
@@ -493,7 +493,8 @@
 }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   @media not ((prefers-reduced-transparency: reduce) or (forced-colors: active)) {
-    .rixl-glass:where(:not([data-opaque], [data-opaque] *)) {
+    /* A replaced fill (including the transparent input in a group) needs no second blur. */
+    .rixl-glass:where(:not(.rixl-control), .bg-rixl-glass):where(:not([data-opaque], [data-opaque] *)) {
       --rixl-paint: var(--rixl-fill);
       -webkit-backdrop-filter: var(--rixl-filter);
       backdrop-filter: var(--rixl-filter);

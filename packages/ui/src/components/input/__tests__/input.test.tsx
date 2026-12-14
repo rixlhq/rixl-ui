@@ -34,7 +34,7 @@ describe("Input", () => {
     render(<Input placeholder="Email" />);
     const cls = screen.getByPlaceholderText("Email").className;
     expect(cls).toContain("focus-visible:outline-rixl-focus-ring");
-    expect(cls).toContain("focus-visible:outline-offset-2");
+    expect(cls).toContain("bg-rixl-glass");
   });
 
   it("applies aria-invalid classes", () => {
@@ -70,7 +70,7 @@ describe("Input", () => {
     render(<Input placeholder="Email" readOnly />);
     const cls = screen.getByPlaceholderText("Email").className;
     expect(cls).toContain("hover:border-rixl-fg-muted");
-    expect(cls).toContain("read-only:bg-rixl-surface-muted");
+    expect(cls).toContain("read-only:text-rixl-fg-muted");
   });
 
   it("merges className last-write-wins over the default padding", () => {

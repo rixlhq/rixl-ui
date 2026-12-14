@@ -11,7 +11,7 @@ export const selectTriggerVariants = cva(
     "data-[placeholder]:text-rixl-fg-muted [&_svg:not([class*='text-'])]:text-rixl-fg-muted",
     "items-center justify-between gap-2 whitespace-nowrap select-none touch-manipulation",
     // Press feedback must not change the rectangle used to position the listbox.
-    "active:bg-rixl-surface-muted",
+    "active:border-rixl-focus-ring",
     // Opening the popup keeps the hover emphasis on the border.
     "data-[popup-open]:border-rixl-fg-muted data-[popup-open]:aria-invalid:border-rixl-danger",
     "*:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2",

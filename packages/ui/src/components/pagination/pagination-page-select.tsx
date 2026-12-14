@@ -10,7 +10,7 @@ export function PaginationPageSelect({totalPages}: {totalPages: number}) {
         data-slot="pagination-page-select"
         aria-label={labels.pageNumber}
         aria-description={labels.pageCount?.(totalPages)}
-        className="h-11 w-16 min-w-11 justify-center gap-1 rounded-full bg-rixl-surface px-1 font-medium"
+        className="h-11 w-16 min-w-11 justify-center gap-1 rounded-full px-1 font-medium"
       >
         <SelectValue />
       </SelectTrigger>

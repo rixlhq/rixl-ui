@@ -1,18 +1,21 @@
 import {cva} from "class-variance-authority";
 import {cn} from "../../lib/cn";
+import {pearlControl} from "../../lib/glass";
 
 /**
  * Border, hover, focus, disabled and invalid states shared by every bordered form control (Input, InputArea, InputGroup, the Select trigger, OTP slots).
  * The read-only look is not here: `read-only:` is `:read-only`, which matches buttons and divs too.
  */
 export const controlSurface = cn(
-  "placeholder:text-rixl-fg-muted selection:bg-rixl-primary selection:text-rixl-primary-fg",
-  "border-rixl-control-border flex w-full min-w-0 rounded-md border bg-transparent shadow-(--rixl-control-shadow)",
+  pearlControl,
+  "rixl-field",
+  "placeholder:text-rixl-fg-muted selection:bg-rixl-primary/20",
+  "border-rixl-control-border flex w-full min-w-0 rounded-md border shadow-(--rixl-control-shadow)",
   "transition-[border-color] duration-(--rixl-motion-fast) ease-out motion-reduce:transition-none",
-  "hover:border-rixl-fg-muted focus-within:border-rixl-ring",
+  "hover:border-rixl-fg-muted",
   "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
   // Focus lands immediately, even while the border is changing or showing an error.
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rixl-focus-ring",
+  "focus-visible:outline-2 focus-visible:outline-rixl-focus-ring",
   "aria-invalid:border-rixl-danger aria-invalid:hover:border-rixl-danger"
 );
 
@@ -24,8 +27,8 @@ export const controlSizes = {
   lg: "h-10 px-3.5 text-base",
 } as const;
 
-/** The muted background and default cursor of a text field the user can read but not edit. */
-const readOnlyTextField = "read-only:bg-rixl-surface-muted read-only:cursor-default read-only:hover:border-rixl-control-border";
+/** Read-only values stay selectable with quieter ink. */
+const readOnlyTextField = "read-only:text-rixl-fg-muted read-only:cursor-default read-only:hover:border-rixl-control-border";
 
 export const inputVariants = cva(
   cn(

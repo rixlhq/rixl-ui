@@ -1,6 +1,5 @@
 import {forwardRef, useId} from "react";
 import {cn} from "../../lib/cn";
-import {pearlControl} from "../../lib/glass";
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue, type SelectTriggerProps} from "../select";
 import {usePaginationContext} from "./use-pagination-context";
 
@@ -34,12 +33,7 @@ export const PaginationPageSize = forwardRef<HTMLButtonElement, PaginationPageSi
           ref={ref}
           id={triggerId}
           data-surface="pearl"
-          className={cn(
-            pearlControl,
-            "w-20 shrink-0 rounded-full border-transparent font-medium tabular-nums",
-            !props.size && "h-11",
-            className
-          )}
+          className={cn("w-20 shrink-0 rounded-full border-transparent font-medium tabular-nums", !props.size && "h-11", className)}
           {...props}
         >
           <SelectValue />

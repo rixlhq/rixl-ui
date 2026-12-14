@@ -51,7 +51,7 @@ describe("Select", () => {
     expect(cls).toContain("border-rixl-control-border");
     expect(cls).toContain("rounded-md");
     expect(cls).toContain("shadow-(--rixl-control-shadow)");
-    expect(cls).toContain("focus-within:border-rixl-ring");
+    expect(cls).toContain("bg-rixl-glass");
     expect(cls).toContain("focus-visible:outline-rixl-focus-ring");
   });
 
@@ -59,7 +59,7 @@ describe("Select", () => {
     render(<Basic />);
     const cls = screen.getByTestId("trigger").className;
     expect(cls).not.toContain("active:scale-");
-    expect(cls).toContain("active:bg-rixl-surface-muted");
+    expect(cls).toContain("active:border-rixl-focus-ring");
     expect(cls).toContain("data-[popup-open]:border-rixl-fg-muted");
   });
 

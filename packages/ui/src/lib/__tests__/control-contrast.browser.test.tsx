@@ -58,6 +58,8 @@ describe.each(["light", "dark"])("%s field boundaries", (theme) => {
     );
     const host = getByTestId("host");
     for (const field of getAllByTestId("field")) {
+      expect(getComputedStyle(field).backgroundImage).toContain("linear-gradient");
+      expect(getComputedStyle(field).backdropFilter).toContain("blur");
       expect(getComputedStyle(field).borderTopWidth).toBe("1px");
       expect(edgeContrast(field, host, "borderTopColor"), field.dataset.slot).toBeGreaterThanOrEqual(3);
       // The native code input covers the digit slots and receives their pointer events.
@@ -66,6 +68,25 @@ describe.each(["light", "dark"])("%s field boundaries", (theme) => {
       await Promise.all(field.getAnimations().map((animation) => animation.finished));
       expect(edgeContrast(field, host, "borderTopColor"), field.dataset.slot).toBeGreaterThanOrEqual(3);
     }
+  });
+
+  it("uses the Pearl fallback under data-opaque and respects custom fills", () => {
+    const {getByLabelText} = render(
+      <div className={theme}>
+        <Input aria-label="Custom" className="bg-rixl-danger" />
+        <div data-opaque>
+          <Input aria-label="Opaque" />
+        </div>
+      </div>
+    );
+    const opaque = getComputedStyle(getByLabelText("Opaque"));
+    const custom = getComputedStyle(getByLabelText("Custom"));
+    expect(opaque.backgroundImage).toBe("none");
+    expect(opaque.backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
+    expect(opaque.backdropFilter).toBe("none");
+    expect(custom.backgroundImage).toBe("none");
+    expect(custom.backgroundColor).not.toBe(opaque.backgroundColor);
+    expect(custom.backdropFilter).toBe("none");
   });
 
   it("scopes control overrides without recolouring separators or card borders", async () => {
