@@ -29,7 +29,7 @@ function Cover({frame, onPlay}: {frame: Frame; onPlay: () => void}) {
       <Badge className="absolute start-4 top-4 border-0 px-3 py-1 font-mono" glass>
         00:18
       </Badge>
-      <Button className="absolute bottom-4 start-4 h-11 px-5" glass onClick={onPlay}>
+      <Button className="absolute bottom-4 start-4 h-11 px-5" glass rim="glow" onClick={onPlay}>
         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
           <path d="M3 2.8a1 1 0 0 1 1.5-.86l9 5.2a1 1 0 0 1 0 1.72l-9 5.2a1 1 0 0 1-1.5-.86Z" />
         </svg>
@@ -82,7 +82,7 @@ function Glass() {
   }
   return (
     <Guide title="Glass" description="See how the same glass controls read over dark streets, bright snow and moving water.">
-      <div>
+      <div data-rim="hover">
         {view === "reel" ? (
           <video
             className="aspect-video w-full rounded-xl bg-black"
@@ -133,8 +133,13 @@ function Glass() {
         <p>The preset draws a static reflection around the edge. For motion, import the optional stylesheet after the preset.</p>
         <CopyBlock text={'@import "@rixl/ui/glass-motion.css";'} />
         <p>
-          Hover to sweep the light across the edge once, or choose Glow to steer it around the rim. Button, Badge and Tabs add the hover
-          regions automatically.
+          Set <code>data-rim="hover"</code> on a section to sweep each glass edge once on hover. Try Reset cover above. Native inputs and
+          text areas need browser support for <code>background-clip: border-area</code>.
+        </p>
+        <CopyBlock text={'<section data-rim="hover">{controls}</section>'} />
+        <p>
+          Move across Play reel to steer Glow around the button. Button, Badge and Tabs add the hover regions automatically. Use{" "}
+          <code>rim="static"</code> to keep an individual edge still.
         </p>
         <CopyBlock text={'<Button glass rim="glow">Play</Button>\n<Badge glass rim="sweep">Live</Badge>\n<Tabs rim="glow">{tabs}</Tabs>'} />
         <p>
