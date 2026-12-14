@@ -143,7 +143,7 @@ function Glass() {
         <p>
           Glow rotates the static rim. Move the pointer around Reset cover to steer it. Hold still and the reflection pauses when it reaches
           you. Sweep makes one pass on hover. Button, Badge and Tabs add the hover regions automatically. The docs header lets you preview
-          pointer tracking on fields or a page-wide light across all examples.
+          pointer tracking on fields. Page-wide also turns nearby reflections toward the pointer and lets them settle as you move away.
         </p>
         <CopyBlock text={'<Button glass rim="glow">Play</Button>\n<Badge glass rim="sweep">Live</Badge>\n<Tabs rim="glow">{tabs}</Tabs>'} />
         <p>

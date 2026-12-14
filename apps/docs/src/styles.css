@@ -572,6 +572,23 @@ body {
 [data-glass-direction="Vertical"] .light {
   --rixl-direction: 180deg;
 }
+/* Taper both highlights along the existing rim, even on very wide fields. */
+[data-glass-direction="Vertical"] :is(.rixl-glass, .rixl-rim, .rixl-clear) {
+  --docs-x: calc(50% * sin(var(--rixl-turn)));
+  --docs-y: calc(50% * cos(var(--rixl-turn)));
+  --docs-clip: border-box;
+  --rixl-edge:
+    radial-gradient(ellipse 46% 46% at calc(50% + var(--docs-x)) calc(50% - var(--docs-y)), var(--rixl-shine) 5%, transparent)
+      var(--docs-clip),
+    radial-gradient(
+      ellipse 46% 46% at calc(50% - var(--docs-x)) calc(50% + var(--docs-y)),
+      color-mix(in srgb, var(--rixl-shine) 75%, var(--rixl-shade)),
+      var(--rixl-shade)
+    );
+}
+[data-glass-direction="Vertical"] .rixl-field {
+  --docs-clip: border-area;
+}
 @supports (backdrop-filter: blur(1px)) and (width: abs(-1px)) {
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (not (prefers-reduced-transparency: reduce)) and (forced-colors: none) {
     [data-docs-steer] {

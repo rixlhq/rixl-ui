@@ -121,10 +121,11 @@ describe("showcase navigation", () => {
     await page.getByRole("tab", {name: "Page-wide"}).click();
     await page.getByRole("button", {name: "Search components"}).click();
     const field = page.getByRole("textbox", {name: "Search components"});
-    await field.hover({position: {x: 10, y: 10}});
     const group = field.element().closest('[data-slot="input-group"]')!;
+    const resting = getComputedStyle(group).backgroundImage;
+    await field.hover({position: {x: 10, y: 10}});
     expect(getComputedStyle(group).getPropertyValue("--rixl-direction")).toBe("180deg");
-    await expect.poll(() => getComputedStyle(group).backgroundImage).toMatch(/^linear-gradient\([\d.]+deg,/);
+    await expect.poll(() => getComputedStyle(group).backgroundImage).not.toBe(resting);
     await page.getByRole("navigation", {name: "Component results"}).getByRole("link", {name: "Button", exact: true}).click();
     await expect.element(page.getByRole("heading", {name: "Button", exact: true})).toBeVisible();
     await expect.element(page.getByRole("tab", {name: "Page-wide"})).toHaveAttribute("aria-selected", "true");
@@ -172,7 +173,8 @@ describe("showcase navigation", () => {
     await page.getByRole("tab", {name: "Vertical"}).click();
     const edge = getComputedStyle(play, "::after");
     const vertical = edge.backgroundImage;
-    expect(vertical).toContain("linear-gradient");
+    expect(vertical).toContain("radial-gradient");
+    expect(getComputedStyle(field.element()).backgroundClip).toBe("border-area, border-area, border-box");
     expect(getComputedStyle(field.element()).backgroundImage.startsWith(vertical)).toBe(true);
     await page.getByRole("tab", {name: "Diagonal"}).click();
     expect(edge.backgroundImage).not.toBe(vertical);
