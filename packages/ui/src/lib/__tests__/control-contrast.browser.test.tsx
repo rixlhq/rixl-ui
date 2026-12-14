@@ -80,10 +80,10 @@ describe.each(["light", "dark"])("%s field boundaries", (theme) => {
       await Promise.all(field.getAnimations().map((animation) => animation.finished));
       expect(style.borderTopColor).toBe("rgba(0, 0, 0, 0)");
       expect(style.backgroundImage).toBe(paint);
-      host.setAttribute("data-opaque", "");
+      field.setAttribute("data-opaque", "");
+      await Promise.all(field.getAnimations().map((animation) => animation.finished));
       expect(style.backgroundImage).toBe("none");
       expect(edgeContrast(field, host, "borderTopColor"), field.dataset.slot).toBeGreaterThanOrEqual(3);
-      host.removeAttribute("data-opaque");
     }
   });
 

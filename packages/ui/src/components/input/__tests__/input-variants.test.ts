@@ -39,10 +39,12 @@ describe("text field variants", () => {
     }
   });
 
-  it("keeps the rim steady on hover", () => {
+  it("keeps the rim steady on hover and limits validation transitions to the border", () => {
     for (const variants of [inputVariants(), inputAreaVariants()]) {
       const classes = classSet(variants);
       expect(classes).not.toContain("hover:border-rixl-fg-muted");
+      expect(classes).toContain("transition-[border-color]");
+      expect(classes).toContain("motion-reduce:transition-none");
     }
   });
 });

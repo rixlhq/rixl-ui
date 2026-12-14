@@ -10,6 +10,7 @@ export const controlSurface = cn(
   glassField,
   "placeholder:text-rixl-fg-muted selection:bg-rixl-primary/20",
   "border-rixl-field flex w-full min-w-0 rounded-md border shadow-(--rixl-control-shadow)",
+  "transition-[border-color] duration-(--rixl-motion-fast) ease-out motion-reduce:transition-none",
   "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
   "focus-visible:outline-2 focus-visible:outline-rixl-focus-ring",
   "aria-invalid:border-rixl-danger"
