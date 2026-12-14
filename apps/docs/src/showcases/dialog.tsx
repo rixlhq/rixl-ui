@@ -62,7 +62,7 @@ function ProfileExample({compact = false}: {compact?: boolean}): ReactElement {
       <Dialog open={open} onOpenChange={changeOpen} onOpenChangeComplete={announceSave}>
         <DialogTrigger
           render={
-            <Button variant="outline" size={compact ? "sm" : "base"}>
+            <Button variant="secondary" size={compact ? "sm" : "base"}>
               Edit profile
             </Button>
           }
@@ -286,7 +286,7 @@ export function ProfileExample() {
   return (
     <div className="grid w-fit justify-items-center gap-2">
       <Dialog open={open} onOpenChange={changeOpen} onOpenChangeComplete={announceSave}>
-        <DialogTrigger render={<Button variant="outline">Edit profile</Button>} />
+        <DialogTrigger render={<Button variant="secondary">Edit profile</Button>} />
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Edit profile</DialogTitle>

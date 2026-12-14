@@ -27,7 +27,7 @@ export const notes =
 export function Showcase() {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="outline">Open</Button>} />
+      <DropdownMenuTrigger render={<Button variant="secondary">Open</Button>} />
       <DropdownMenuContent>
         <DropdownMenuLabel>My Account</DropdownMenuLabel>
         <DropdownMenuSeparator />
@@ -45,7 +45,7 @@ function BasicExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Basic">
       <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="outline">Open</Button>} />
+        <DropdownMenuTrigger render={<Button variant="secondary">Open</Button>} />
         <DropdownMenuContent>
           <DropdownMenuLabel>My Account</DropdownMenuLabel>
           <DropdownMenuSeparator />

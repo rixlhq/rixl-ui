@@ -25,6 +25,19 @@ async function mount(width: number) {
 
 afterEach(() => unmount?.());
 
+it("uses glass for overview actions and popup triggers", async () => {
+  await mount(1280);
+  for (const name of ["Continue", "Cancel", "Toggle section", "Pick a date", "Edit profile", "Open popover", "Hover me", "Trigger toast"]) {
+    const button = page.getByRole("button", {name}).first().element();
+    expect(getComputedStyle(button).backdropFilter, name).toContain("blur");
+  }
+  for (const slot of ["select-trigger", "dropdown-menu-trigger"]) {
+    const triggers = document.querySelectorAll(`.docs-demo-cell [data-slot="${slot}"]`);
+    expect(triggers.length).toBeGreaterThan(0);
+    for (const trigger of triggers) expect(getComputedStyle(trigger).backdropFilter, slot).toContain("blur");
+  }
+});
+
 function position(control: Element) {
   const tile = control.closest(".docs-demo-cell")!;
   const frame = tile.getBoundingClientRect();

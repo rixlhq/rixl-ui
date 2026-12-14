@@ -11,7 +11,7 @@ export const notes =
 
 export function Showcase() {
   return (
-    <Button size="sm" variant="outline" onClick={() => toast("Event has been created")}>
+    <Button size="sm" variant="secondary" onClick={() => toast("Event has been created")}>
       Trigger toast
     </Button>
   );

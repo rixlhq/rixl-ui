@@ -22,7 +22,7 @@ export function Showcase() {
     <Popover>
       <PopoverTrigger
         render={
-          <Button variant="outline" className="w-40 justify-between tabular-nums">
+          <Button variant="secondary" className="w-40 justify-between tabular-nums">
             <span className="truncate">
               {value ? value.toLocaleDateString(undefined, {month: "short", day: "numeric", year: "numeric"}) : "Pick a date"}
             </span>
