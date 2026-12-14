@@ -37,6 +37,16 @@ Field SHALL associate labels, descriptions and errors with controls. Select SHAL
 - **THEN** the list filters by label, distinguishes loading and empty states and commits only listed choices
 - **AND** multiple selection allows individual removals
 
+#### Scenario: Cancel a search
+
+- **WHEN** the user clears a query and dismisses the list or presses Escape with the list closed
+- **THEN** committed choices and submitted IDs are preserved
+
+#### Scenario: Refresh selected options
+
+- **WHEN** loading starts with a selected option and previous results still supplied
+- **THEN** the selected label remains visible and the popup shows the loading message without stale choices
+
 ### Requirement: Table interaction
 
 Table SHALL expose sortable headers, sticky columns and selectable rows.
