@@ -12,7 +12,6 @@ export function inputGroupClassName(size: VariantProps<typeof inputVariants>["si
     "has-[[data-slot=input-group-input]:focus-visible]:outline-2",
     "has-[[data-slot=input-group-input]:focus-visible]:outline-rixl-focus-ring",
     "has-[[data-slot=input-group-input][aria-invalid=true]]:border-rixl-danger",
-    "has-[[data-slot=input-group-input][aria-invalid=true]]:hover:border-rixl-danger",
     "has-[[data-slot=input-group-input]:disabled]:opacity-50",
     className
   );

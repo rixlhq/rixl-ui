@@ -147,7 +147,6 @@
   }
 }
 
-/* Inline utilities resolve tokens locally, including inside a nested theme. */
 @theme inline {
   --color-rixl-flare-pink: var(--rixl-flare-pink);
   --color-rixl-flare-red: var(--rixl-flare-red);
@@ -187,6 +186,7 @@
   --color-rixl-warning: var(--rixl-warning);
 
   --color-rixl-control-border: var(--rixl-control-border);
+  --color-rixl-field: var(--rixl-stroke, var(--rixl-control-border));
   --color-rixl-focus-ring: var(--rixl-focus-ring);
   --color-rixl-ring: var(--rixl-ring);
 
@@ -408,13 +408,13 @@
   --rixl-enter-translate-x: 0.5rem;
 }
 
-/* Leave positioning to utilities, including absolute media controls. */
 @layer components {
   .rixl-glass,
   .rixl-rim,
   .rixl-clear {
     position: relative;
     isolation: isolate;
+    --rixl-edge: linear-gradient(152deg, var(--rixl-shine) 9%, #fff3 38%, var(--rixl-shade) 64%, var(--rixl-shine) 92%);
   }
   .rixl-glass {
     border-radius: var(--rixl-radius-full);
@@ -426,7 +426,7 @@
     --rixl-corner: var(--rixl-radius-xl);
     border-radius: var(--rixl-corner);
     overflow: clip;
-    /* Establish a backdrop root so the blur cannot sample the page through rounded corners. */
+    /* Isolate the corner blur from the page. */
     filter: opacity(1);
     box-shadow: 0 2px 8px #0002;
   }
@@ -452,7 +452,7 @@
 .rixl-ccw {
   display: none;
 }
-/* A gradient switches instantly. Fading the background color would flash transparent on press. */
+/* Avoid a transparent flash on press. */
 .rixl-glass[data-button-filled] {
   transition-property: scale, box-shadow, border-color, color;
 }
@@ -487,11 +487,21 @@
 }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   @media not ((prefers-reduced-transparency: reduce) or (forced-colors: active)) {
-    /* A replaced fill (including the transparent input in a group) needs no second blur. */
     .rixl-glass:where(:not(.rixl-control), .bg-rixl-glass):where(:not([data-opaque], [data-opaque] *)) {
-      --rixl-paint: linear-gradient(var(--rixl-angle), var(--rixl-glass-stops));
+      --rixl-fill: linear-gradient(var(--rixl-angle), var(--rixl-glass-stops));
+      --rixl-paint: var(--rixl-fill);
       -webkit-backdrop-filter: blur(18px) saturate(175%);
       backdrop-filter: blur(18px) saturate(175%);
+
+      /* Native inputs have no ::after. */
+      @supports (background-clip: border-area) {
+        @media not (prefers-contrast: more) {
+          &.border-rixl-field {
+            --rixl-stroke: transparent;
+            --rixl-paint: var(--rixl-edge) border-area, var(--rixl-fill);
+          }
+        }
+      }
     }
     .rixl-clear:where(:not([data-opaque], [data-opaque] *))::before {
       /* Sample the full rectangle before the parent clips its rounded corners. */
@@ -511,13 +521,12 @@
         radial-gradient(circle farthest-side at top right, var(--far)) bottom left / var(--quarter),
         radial-gradient(circle farthest-side at top left, var(--far)) bottom right / var(--quarter);
     }
-    /* Only draw the gradient when the browser can cut out its center. */
     @supports (mask-composite: exclude) {
       :is(.rixl-clear, .rixl-glass, .rixl-rim):where(:not(.rixl-field, [data-opaque], [data-opaque] *))::after {
         border: 0;
         padding: 1px;
         box-shadow: none;
-        background: linear-gradient(152deg, var(--rixl-shine) 9%, #fff3 38%, var(--rixl-shade) 64%, var(--rixl-shine) 92%);
+        background: var(--rixl-edge);
         backdrop-filter: saturate(330%) contrast(130%);
         mask:
           linear-gradient(white, white) content-box,

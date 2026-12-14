@@ -4,6 +4,7 @@ import {userEvent} from "vitest/browser";
 import {cleanup, render} from "@testing-library/react";
 import {axeViolations} from "../../../test/a11y";
 import {edgeContrast} from "../../../test/contrast";
+import {Button} from "../../components/button";
 import {Card} from "../../components/card";
 import {Checkbox} from "../../components/checkbox";
 import {Input, InputArea} from "../../components/input";
@@ -40,10 +41,13 @@ function Fields() {
 afterEach(cleanup);
 
 describe.each(["light", "dark"])("%s field boundaries", (theme) => {
-  it.each(["page", "card"])("fields meet 3:1 at rest and hover on %s", async (surface) => {
+  it.each(["page", "card"])("keeps a single glass rim on hover and a 3:1 opaque boundary on %s", async (surface) => {
     const {getByTestId, getAllByTestId} = render(
       <div className={theme === "light" ? "dark" : "light"}>
         <div className={theme}>
+          <Button variant="secondary" data-testid="reference">
+            Save
+          </Button>
           {surface === "page" ? (
             <div className="bg-rixl-bg p-4" data-testid="host">
               <Fields />
@@ -57,18 +61,29 @@ describe.each(["light", "dark"])("%s field boundaries", (theme) => {
       </div>
     );
     const host = getByTestId("host");
+    const rim = getComputedStyle(getByTestId("reference"), "::after").backgroundImage;
+    expect(rim).toContain("linear-gradient");
     for (const field of getAllByTestId("field")) {
-      const fill = getComputedStyle(field).backgroundImage;
-      expect(fill).toContain("linear-gradient");
-      expect(fill).not.toMatch(/deg|to (left|right)/);
-      expect(getComputedStyle(field).backdropFilter).toContain("blur");
-      expect(getComputedStyle(field).borderTopWidth).toBe("1px");
-      expect(edgeContrast(field, host, "borderTopColor"), field.dataset.slot).toBeGreaterThanOrEqual(3);
+      const style = getComputedStyle(field);
+      const paint = style.backgroundImage;
+      expect(style.backgroundClip).toBe("border-area, border-box");
+      expect(paint.startsWith(rim)).toBe(true);
+      expect(paint.match(/linear-gradient/g)).toHaveLength(2);
+      expect(paint.slice(paint.lastIndexOf("linear-gradient"))).not.toMatch(/deg|to (left|right)/);
+      expect(style.backdropFilter).toContain("blur");
+      expect(style.borderTopWidth).toBe("1px");
+      expect(style.borderTopColor).toBe("rgba(0, 0, 0, 0)");
+      expect(getComputedStyle(field, "::after").backgroundImage).toBe("none");
       // The native code input covers the digit slots and receives their pointer events.
       const target = field.closest("[data-input-otp-container]") ?? field;
       await userEvent.hover(target);
       await Promise.all(field.getAnimations().map((animation) => animation.finished));
+      expect(style.borderTopColor).toBe("rgba(0, 0, 0, 0)");
+      expect(style.backgroundImage).toBe(paint);
+      host.setAttribute("data-opaque", "");
+      expect(style.backgroundImage).toBe("none");
       expect(edgeContrast(field, host, "borderTopColor"), field.dataset.slot).toBeGreaterThanOrEqual(3);
+      host.removeAttribute("data-opaque");
     }
   });
 
@@ -93,7 +108,7 @@ describe.each(["light", "dark"])("%s field boundaries", (theme) => {
 
   it("scopes control overrides without recolouring separators or card borders", async () => {
     const {getByTestId} = render(
-      <Card className={theme} data-testid="card">
+      <Card className={theme} data-testid="card" data-opaque>
         <Separator data-testid="line" />
         <Input aria-label="Name" data-testid="field" className="transition-none" />
         <Input aria-label="Custom" data-testid="custom" className="border-rixl-danger shadow-none" />

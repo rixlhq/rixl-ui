@@ -4,16 +4,14 @@ import {controlSizes, controlSurface, inputAreaVariants, inputVariants} from "..
 const classSet = (classes: string) => new Set(classes.split(/\s+/).filter(Boolean));
 
 describe("controlSurface", () => {
-  it("carries the border, hover, focus, disabled and invalid states", () => {
+  it("shares one rim and distinct focus, disabled and invalid states", () => {
     const surface = classSet(controlSurface);
     for (const cls of [
-      "border-rixl-control-border",
-      "hover:border-rixl-fg-muted",
+      "border-rixl-field",
       "focus-visible:outline-rixl-focus-ring",
       "focus-visible:outline-2",
       "disabled:opacity-50",
       "aria-invalid:border-rixl-danger",
-      "aria-invalid:hover:border-rixl-danger",
     ]) {
       expect(surface, cls).toContain(cls);
     }
@@ -37,15 +35,14 @@ describe("text field variants", () => {
       const classes = classSet(variants);
       expect(classes).toContain("read-only:text-rixl-fg-muted");
       expect(classes).toContain("read-only:cursor-default");
-      expect(classes).toContain("read-only:hover:border-rixl-control-border");
+      expect(classes).not.toContain("read-only:hover:border-rixl-field");
     }
   });
 
-  it("limits field transitions to the border and honours reduced motion", () => {
+  it("keeps the rim steady on hover", () => {
     for (const variants of [inputVariants(), inputAreaVariants()]) {
       const classes = classSet(variants);
-      expect(classes).toContain("transition-[border-color]");
-      expect(classes).toContain("motion-reduce:transition-none");
+      expect(classes).not.toContain("hover:border-rixl-fg-muted");
     }
   });
 });

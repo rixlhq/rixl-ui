@@ -24,7 +24,7 @@ describe("Input", () => {
   it("applies base classes by default", () => {
     render(<Input placeholder="Email" />);
     const cls = screen.getByPlaceholderText("Email").className;
-    expect(cls).toContain("border-rixl-control-border");
+    expect(cls).toContain("border-rixl-field");
     expect(cls).toContain("rounded-md");
     expect(cls).toContain("shadow-(--rixl-control-shadow)");
     expect(cls).toContain("placeholder:text-rixl-fg-muted");
@@ -49,7 +49,7 @@ describe("Input", () => {
     render(<Input placeholder="Email" className="w-64" />);
     const cls = screen.getByPlaceholderText("Email").className;
     expect(cls).toContain("w-64");
-    expect(cls).toContain("border-rixl-control-border");
+    expect(cls).toContain("border-rixl-field");
   });
 
   it("passes native attributes through", () => {
@@ -69,7 +69,7 @@ describe("Input", () => {
   it("applies hover and read-only state classes", () => {
     render(<Input placeholder="Email" readOnly />);
     const cls = screen.getByPlaceholderText("Email").className;
-    expect(cls).toContain("hover:border-rixl-fg-muted");
+    expect(cls).not.toContain("hover:border-");
     expect(cls).toContain("read-only:text-rixl-fg-muted");
   });
 

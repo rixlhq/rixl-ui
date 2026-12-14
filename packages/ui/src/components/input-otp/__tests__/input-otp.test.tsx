@@ -37,7 +37,7 @@ describe("InputOTP", () => {
   it("applies base classes and tabular-nums to a slot", () => {
     render(<Basic />);
     const cls = screen.getByTestId("s0").className;
-    expect(cls).toContain("border-rixl-control-border");
+    expect(cls).toContain("border-rixl-field");
     expect(cls).toContain("shadow-(--rixl-control-shadow)");
     expect(cls).toContain("tabular-nums");
     expect(cls).toContain("font-mono");
@@ -97,13 +97,13 @@ describe("InputOTP", () => {
     const cls = screen.getByTestId("s0").className;
     expect(cls).toContain("h-12");
     expect(cls).toContain("w-12");
-    expect(cls).toContain("border-rixl-control-border");
+    expect(cls).toContain("border-rixl-field");
   });
 
   it("shares Input's control surface: hover and a border-only error", () => {
     render(<Basic />);
     const cls = screen.getByTestId("s0").className;
-    expect(cls).toContain("hover:border-rixl-fg-muted");
+    expect(cls).not.toContain("hover:border-");
     expect(cls).not.toContain("aria-invalid:bg-");
     expect(cls).not.toContain("aria-invalid:ring-");
   });

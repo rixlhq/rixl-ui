@@ -18,7 +18,7 @@ describe("InputArea", () => {
   it("applies the shared control surface and grows with its content", () => {
     render(<InputArea placeholder="Message" />);
     const cls = screen.getByPlaceholderText("Message").className;
-    expect(cls).toContain("border-rixl-control-border");
+    expect(cls).toContain("border-rixl-field");
     expect(cls).toContain("rounded-md");
     expect(cls).toContain("shadow-(--rixl-control-shadow)");
     expect(cls).toContain("placeholder:text-rixl-fg-muted");
@@ -30,7 +30,7 @@ describe("InputArea", () => {
     const cls = screen.getByPlaceholderText("Message").className;
     expect(cls).toContain("focus-visible:outline-rixl-focus-ring");
     expect(cls).toContain("bg-rixl-glass");
-    expect(cls).toContain("hover:border-rixl-fg-muted");
+    expect(cls).not.toContain("hover:border-");
     expect(cls).toContain("read-only:text-rixl-fg-muted");
     expect(cls).toContain("aria-invalid:border-rixl-danger");
     expect(cls).not.toContain("aria-invalid:ring-");

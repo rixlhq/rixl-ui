@@ -129,7 +129,7 @@ describe("Pagination composition", () => {
     );
     const input = screen.getByRole("textbox", {name: "Go to page"});
     expect(input).toHaveAttribute("data-slot", "pagination-page-input");
-    expect(input).toHaveClass("border", "border-rixl-control-border", "h-11", "text-center", "tabular-nums", "w-16");
+    expect(input).toHaveClass("border", "border-rixl-field", "h-11", "text-center", "tabular-nums", "w-16");
     expect(screen.getByRole("textbox", {name: "Wide"})).toHaveClass("w-40");
     expect(screen.getByRole("textbox", {name: "Wide"})).not.toHaveClass("w-16");
   });
