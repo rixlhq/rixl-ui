@@ -1,4 +1,5 @@
 import {cn} from "./cn";
+import {pearlField} from "./glass";
 
 /**
  * Class strings that several components repeat. Compose them with `cn` so a
@@ -50,8 +51,11 @@ export const toggleControl = cn(
 
 /** Keep unselected marks readable on tinted rows and cards. */
 export const selectionControl = cn(
+  pearlField,
   toggleControl,
-  "bg-rixl-surface data-unchecked:not-data-disabled:hover:bg-rixl-surface-muted data-unchecked:not-data-disabled:hover:border-rixl-fg-muted"
+  invalidRing,
+  "size-4 justify-center data-checked:border-rixl-primary data-unchecked:not-data-disabled:hover:border-rixl-fg-muted",
+  "aria-invalid:data-checked:border-rixl-danger aria-invalid:not-data-disabled:hover:data-unchecked:border-rixl-danger"
 );
 
 /**

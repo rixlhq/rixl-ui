@@ -27,6 +27,9 @@ export function glassAttributes(glass: GlassProps["glass"], rim?: GlassRim) {
 // A bg-* utility lets cn remove the entire gradient when a consumer supplies a fill.
 export const pearlControl = "rixl-glass rixl-control bg-rixl-glass text-(color:--rixl-ink) shadow-none";
 
+/** Pearl with focus handled by the field or its enclosing control. */
+export const pearlField = `${pearlControl} rixl-field`;
+
 export function glassClass(glass: GlassProps["glass"], rim?: GlassRim) {
   if (glass === "pearl") return pearlControl;
   if (glass) return "rixl-glass";

@@ -3,7 +3,7 @@ import {Radio as RadioPrimitive} from "@base-ui/react/radio";
 import {RadioGroup as RadioGroupPrimitive} from "@base-ui/react/radio-group";
 import {Circle} from "lucide-react";
 import {cn} from "../../lib/cn";
-import {indicatorPop, invalidRing, selectionControl} from "../../lib/classes";
+import {indicatorPop, selectionControl} from "../../lib/classes";
 import {useWarnUnnamedControl} from "../../lib/warn-missing-name";
 import {ControlField} from "../label/control-field";
 import {ControlGroup} from "../label/control-group";
@@ -66,12 +66,9 @@ const RadioGroupItem = forwardRef<HTMLElement, RadioGroupItemProps>(function Rad
       aria-invalid={variant === "error" ? true : undefined}
       className={cn(
         selectionControl,
-        "text-rixl-primary flex justify-center aspect-square size-4 rounded-full",
-        "data-checked:border-rixl-primary",
+        "text-rixl-primary flex aspect-square rounded-full",
         // A disabled composite radio can still receive Tab focus. Dim its parts, leaving the outline opaque.
         "data-disabled:focus-visible:opacity-100 data-disabled:focus-visible:not-aria-invalid:border-rixl-fg-muted data-disabled:focus-visible:[&_svg]:opacity-50",
-        invalidRing,
-        "aria-invalid:data-checked:border-rixl-danger aria-invalid:not-data-disabled:hover:data-unchecked:border-rixl-danger",
         className
       )}
       {...props}

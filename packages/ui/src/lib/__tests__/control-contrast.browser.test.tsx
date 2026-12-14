@@ -133,9 +133,18 @@ function expectIndicator(toggle: HTMLElement, state: string) {
   if (toggle.dataset.slot === "switch") {
     const thumb = toggle.querySelector('[data-slot="switch-thumb"]')!;
     expect(thumb).toBeVisible();
+    expect(getComputedStyle(thumb).backgroundImage).toContain("linear-gradient");
     const offset = thumb.getBoundingClientRect().left - toggle.getBoundingClientRect().left;
     expect(offset > toggle.getBoundingClientRect().width / 4).toBe(state === "true");
     return;
+  }
+  const fill = getComputedStyle(toggle);
+  if (toggle.dataset.slot === "checkbox" && state !== "false") {
+    expect(fill.backgroundImage).toBe("none");
+    expect(fill.backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
+    expect(fill.backgroundColor).not.toBe(fill.color);
+  } else {
+    expect(fill.backgroundImage).toContain("linear-gradient");
   }
   const glyphs = [...toggle.querySelectorAll("svg")].filter((icon) => icon.checkVisibility({opacityProperty: true}));
   if (state === "false") {

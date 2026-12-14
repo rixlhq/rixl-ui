@@ -2,6 +2,7 @@ import {forwardRef, type ReactNode} from "react";
 import {Switch as SwitchPrimitive} from "@base-ui/react/switch";
 import {cn} from "../../lib/cn";
 import {toggleControl} from "../../lib/classes";
+import {pearlField} from "../../lib/glass";
 import {useWarnUnnamedControl} from "../../lib/warn-missing-name";
 import {ControlField} from "../label/control-field";
 
@@ -29,7 +30,7 @@ const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
       data-slot="switch"
       className={cn(
         toggleControl,
-        "peer inline-flex h-5 w-9 p-px rounded-full border-transparent",
+        "rixl-rim peer inline-flex h-5 w-9 p-px rounded-full border-transparent",
         "data-checked:bg-rixl-primary data-unchecked:bg-rixl-control-border",
         "data-checked:not-data-disabled:hover:bg-rixl-primary-hover data-unchecked:not-data-disabled:hover:bg-rixl-fg-muted",
         className
@@ -39,7 +40,9 @@ const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
         className={cn(
-          "bg-rixl-surface pointer-events-none block size-4 rounded-full shadow-sm ring-0 transition-transform duration-(--rixl-motion-fast) ease-out motion-reduce:transition-none data-checked:translate-x-full rtl:data-checked:-translate-x-full data-unchecked:translate-x-0"
+          pearlField,
+          "pointer-events-none block size-4 rounded-full shadow-sm transition-transform duration-(--rixl-motion-fast) ease-out motion-reduce:transition-none",
+          "data-checked:translate-x-full rtl:data-checked:-translate-x-full"
         )}
       />
     </SwitchPrimitive.Root>

@@ -49,7 +49,7 @@ describe("Switch", () => {
     const {container} = render(<Switch />);
     const thumb = container.querySelector("[data-slot='switch-thumb']");
     expect(thumb).not.toBeNull();
-    expect(thumb!.className).toContain("bg-rixl-surface");
+    expect(thumb!.className).toContain("bg-rixl-glass");
     expect(thumb!.className).toContain("rounded-full");
     expect(thumb!.className).toContain("shadow-sm");
   });
