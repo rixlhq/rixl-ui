@@ -29,8 +29,7 @@ export const PaginationPageSize = forwardRef<HTMLButtonElement, PaginationPageSi
       <label htmlFor={triggerId} className="wrap-anywhere">
         {label ?? labels.pageSize}
       </label>
-      {/* Base UI keys items by string, so the number crosses the Select as text. */}
-      <Select value={String(value)} onValueChange={(next) => onChange(Number(next))}>
+      <Select value={value} onValueChange={(next) => onChange(next)}>
         <SelectTrigger
           ref={ref}
           id={triggerId}
@@ -47,7 +46,7 @@ export const PaginationPageSize = forwardRef<HTMLButtonElement, PaginationPageSi
         </SelectTrigger>
         <SelectContent>
           {options.map((option) => (
-            <SelectItem key={option} value={String(option)}>
+            <SelectItem key={option} value={option}>
               {option}
             </SelectItem>
           ))}

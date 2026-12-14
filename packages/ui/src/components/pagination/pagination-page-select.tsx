@@ -5,8 +5,7 @@ import {usePaginationContext} from "./use-pagination-context";
 export function PaginationPageSelect({totalPages}: {totalPages: number}) {
   const {page, setPage, labels} = usePaginationContext();
   return (
-    // Base UI keys items by string, so the page number crosses the Select as text.
-    <Select value={String(page)} onValueChange={(next) => setPage(Number(next))}>
+    <Select value={page} onValueChange={(next) => setPage(next)}>
       <SelectTrigger
         data-slot="pagination-page-select"
         aria-label={labels.pageNumber}
@@ -17,7 +16,7 @@ export function PaginationPageSelect({totalPages}: {totalPages: number}) {
       </SelectTrigger>
       <SelectContent>
         {Array.from({length: totalPages}, (_, index) => (
-          <SelectItem key={index + 1} value={String(index + 1)}>
+          <SelectItem key={index + 1} value={index + 1}>
             {index + 1}
           </SelectItem>
         ))}

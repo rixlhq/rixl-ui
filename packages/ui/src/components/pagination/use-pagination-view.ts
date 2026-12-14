@@ -30,7 +30,6 @@ export function usePaginationView({
   text,
   ...navProps
 }: PaginationProps): PaginationView {
-  const mergedLabels = useTranslations("pagination", DEFAULT_PAGINATION_LABELS, labels);
   return {
     className,
     children,
@@ -41,7 +40,7 @@ export function usePaginationView({
     text,
     normalized: normalizePagination({page, perPage, totalCount, hasNextPage}),
     setPage,
-    labels: mergedLabels,
+    labels: useTranslations("pagination", DEFAULT_PAGINATION_LABELS, labels),
     navProps,
   };
 }
