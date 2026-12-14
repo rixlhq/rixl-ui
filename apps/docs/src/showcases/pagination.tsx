@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {Pagination, PaginationControls, PaginationInfo, PaginationPageSize} from "@rixl/ui/pagination";
+import {Pagination} from "@rixl/ui/pagination";
 import type {Example} from "./registry";
 
 export const path = "pagination";
@@ -34,7 +34,7 @@ function EmptyExample() {
 }
 
 function PageSizeExample() {
-  const [page, setPage] = useState(3);
+  const [page, setPage] = useState(1);
   const [perPage, setPerPage] = useState(25);
   return (
     <Pagination
@@ -44,7 +44,7 @@ function PageSizeExample() {
       perPage={perPage}
       setPerPage={setPerPage}
       pageSizeOptions={[10, 25, 50, 100]}
-      labels={{pageSize: "Per page"}}
+      labels={{pageSize: "Per page:"}}
     />
   );
 }
@@ -53,17 +53,16 @@ function DropdownExample() {
   const [page, setPage] = useState(3);
   const [perPage, setPerPage] = useState(25);
   return (
-    <Pagination page={page} setPage={setPage} perPage={perPage} totalCount={200}>
-      <PaginationInfo>{({page, totalPages}) => `Page ${page} of ${totalPages}`}</PaginationInfo>
-      <PaginationControls pageSelector="dropdown" />
-      <PaginationPageSize
-        value={perPage}
-        onChange={(size) => {
-          setPerPage(size);
-          setPage(1);
-        }}
-      />
-    </Pagination>
+    <Pagination
+      page={page}
+      setPage={setPage}
+      perPage={perPage}
+      setPerPage={setPerPage}
+      totalCount={200}
+      pageSelector="dropdown"
+      labels={{pageSize: "Per page:"}}
+      text={({page, totalPages}) => `Page ${page} of ${totalPages}`}
+    />
   );
 }
 
@@ -104,7 +103,7 @@ export const examples: Example[] = [
     title: "Page-size selector",
     description: "Changing the number of results per page takes you back to the first page.",
     render: PageSizeExample,
-    code: `const [page, setPage] = useState(3);
+    code: `const [page, setPage] = useState(1);
 const [perPage, setPerPage] = useState(25);
 
 <Pagination
@@ -114,13 +113,13 @@ const [perPage, setPerPage] = useState(25);
   perPage={perPage}
   setPerPage={setPerPage}
   pageSizeOptions={[10, 25, 50, 100]}
-  labels={{pageSize: "Per page"}}
+  labels={{pageSize: "Per page:"}}
 />`,
   },
   {
     id: "dropdown",
     title: "Page dropdown",
-    description: 'Use pageSelector="dropdown" for short lists. Here a custom layout puts the page size after navigation.',
+    description: 'Use pageSelector="dropdown" for short lists. The text prop shows the current page and total beside the size picker.',
     render: DropdownExample,
   },
   {id: "simple", title: "Simple controls", render: SimpleExample},
