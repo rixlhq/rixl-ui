@@ -31,12 +31,8 @@
         [data-opaque],
         [data-opaque] *
       ) {
-      --rixl-turn: 0deg;
-      --rixl-target: 0deg;
-
-      &::after,
-      &[data-slot="tabs-list"] > .rixl-glass::after {
-        /* The moving mask lights the inset edge instead of the static gradient. */
+      &[data-rim="sweep"]::after,
+      &[data-rim="sweep"][data-slot="tabs-list"] > .rixl-glass::after {
         background: none;
         backdrop-filter: none;
         padding: 0;
@@ -44,13 +40,12 @@
         opacity: 0.45;
         mask-composite: add;
         /* Project two opposing reflections onto a rectangle or capsule. */
-        --ray: calc(270deg + var(--rixl-turn) + var(--rixl-sweep));
+        --ray: calc(270deg + var(--rixl-sweep));
         --dx: cos(var(--ray));
         --dy: sin(var(--ray));
         --reach: max(abs(var(--dx)), abs(var(--dy)), 0.84);
         --x: calc(49% * var(--dx) / var(--reach));
         --y: calc(49% * var(--dy) / var(--reach));
-        --rixl-sweep: var(--rixl-target);
         mask-image:
           radial-gradient(ellipse 24% 31%, white 6%, #fffc 26%, #fff4 63%, transparent),
           radial-gradient(ellipse 24% 28%, #fff9, #fff5 32%, transparent 94%);
@@ -64,22 +59,10 @@
           opacity 210ms;
       }
 
-      &[data-rim="glow"]::after,
-      &[data-rim="glow"][data-slot="tabs-list"] > .rixl-glass::after {
-        transition:
-          mask-position 105ms ease-out,
-          opacity 170ms;
-      }
-
-      &:is(.rixl-glass, .rixl-rim, .rixl-clear):hover,
-      &[data-slot="tabs-list"]:has(> [data-active]:hover) {
-        &[data-rim="sweep"] {
-          --rixl-target: 112deg;
-        }
-        &::after,
-        &[data-slot="tabs-list"] > .rixl-glass::after {
-          opacity: 0.8;
-        }
+      &[data-rim="sweep"]:is(.rixl-glass, .rixl-rim, .rixl-clear):hover::after,
+      &[data-rim="sweep"][data-slot="tabs-list"]:has(> [data-active]:hover) > .rixl-glass::after {
+        --rixl-sweep: 112deg;
+        opacity: 0.8;
       }
 
       /* Two hover regions drive opposite clocks. Both pause in the gap around the ray. */
@@ -88,6 +71,10 @@
           rixl-forward 820ms linear infinite paused,
           rixl-reverse 820ms linear infinite paused;
         --rixl-turn: calc(var(--rixl-forward) - var(--rixl-reverse));
+
+        &[data-slot="tabs-list"] > .rixl-glass {
+          --rixl-turn: inherit;
+        }
 
         &:has(> .rixl-cw:hover, > [data-active] > .rixl-cw:hover) {
           animation-play-state: running, paused;
@@ -98,7 +85,8 @@
         & > :is(.rixl-cw, .rixl-ccw),
         & > [data-active] > :is(.rixl-cw, .rixl-ccw) {
           --sign: 1;
-          --ray: calc(270deg + var(--rixl-turn));
+          /* The leading highlight sits at the start of the linear gradient. */
+          --ray: calc(90deg + var(--rixl-direction) + var(--rixl-turn));
           --near: calc(var(--ray) + var(--sign) * 7deg);
           --side: calc(var(--ray) + var(--sign) * 90deg);
           --far: calc(var(--ray) + var(--sign) * 181deg);

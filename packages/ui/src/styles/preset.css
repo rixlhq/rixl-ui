@@ -1,4 +1,4 @@
-/* Import after Tailwind. The closest .light or .dark wins. Unlayered overrides take precedence. */
+/* Import after Tailwind. The closest theme wins. */
 @layer rixl-tokens {
   :root,
   .light {
@@ -8,6 +8,7 @@
     --rixl-flare-amber: #ffab37;
     --rixl-glass-stops: #ffffffbf, #ebedefa0 38%, #c6cad0a8 80%, #fefeffbf;
     --rixl-shine: white;
+    --rixl-direction: 152deg;
     --rixl-shade: #1a263c59;
     --rixl-glass-shadow: inset 0 2px 2px #fffd, inset 0 -2px 4px #5960702d, 0 2px 3px #151c291a, 0 6px 12px -4px #161c3028;
     --rixl-glass-solid: #dbdbdb;
@@ -415,7 +416,14 @@
   .rixl-clear {
     position: relative;
     isolation: isolate;
-    --rixl-edge: linear-gradient(152deg, var(--rixl-shine) 9%, #fff3 38%, var(--rixl-shade) 64%, var(--rixl-shine) 92%);
+    --rixl-turn: 0deg;
+    --rixl-edge: linear-gradient(
+      calc(var(--rixl-direction) + var(--rixl-turn)),
+      var(--rixl-shine) 9%,
+      #fff3 38%,
+      var(--rixl-shade) 64%,
+      var(--rixl-shine) 92%
+    );
   }
   .rixl-glass {
     border-radius: var(--rixl-radius-full);
@@ -534,7 +542,7 @@
           linear-gradient(white, white);
         mask-composite: exclude;
       }
-      /* Absolute insets start inside the border. Place the reflection on the same pixel. */
+      /* Align with the border. */
       .rixl-glass.border::after {
         inset: -1px;
       }

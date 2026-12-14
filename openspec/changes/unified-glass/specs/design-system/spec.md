@@ -35,6 +35,12 @@ The preset SHALL apply one theme-aware glass material to controls and media over
 - **THEN** the field keeps one directional rim with no additional solid outline or change in border emphasis
 - **AND** keyboard focus and validation remain distinct, with a solid boundary in opaque mode
 
+#### Scenario: Glow steers the static reflection
+
+- **WHEN** a pointer moves around an element with Glow enabled
+- **THEN** the existing rim rotates with the two steering clocks, preserving its theme colors, mask and thickness
+- **AND** it returns to the static angle on exit and leaves nested static controls still
+
 #### Scenario: One verification code
 
 - **WHEN** a code is contiguous or split into groups

@@ -12,6 +12,7 @@ function scene() {
   const {getByRole, getByTestId, getByText} = render(
     <div className="p-8">
       <div data-testid="frame" className="rixl-clear h-32 w-64" data-rim="glow">
+        <span className="rixl-glass" data-testid="nested" />
         <Button className="rixl-glass absolute start-3 bottom-3" data-rim="sweep" onClick={click}>
           Play
         </Button>
@@ -26,27 +27,40 @@ function scene() {
       </Tabs>
     </div>
   );
-  return {frame: getByTestId("frame"), play: getByText("Play"), clips: getByRole("tab", {name: "Clips"}), click};
+  return {
+    frame: getByTestId("frame"),
+    nested: getByTestId("nested"),
+    play: getByText("Play"),
+    clips: getByRole("tab", {name: "Clips"}),
+    click,
+  };
 }
 
-it("steers Glow from either edge and keeps the nested action clickable", async () => {
-  const {frame, play, click, clips} = scene();
+it.each(["light", "dark"])("rotates the static %s rim and keeps nested controls independent", async (theme) => {
+  const {frame, nested, play, click, clips} = scene();
+  frame.classList.add(theme);
   await userEvent.hover(clips);
   const rim = getComputedStyle(frame, "::after");
   expect(getComputedStyle(frame).animationName).toBe("none");
-  // The pointer can start over the frame. Wait for its exit transition before sampling the vertical rim.
-  await Promise.all(frame.getAnimations({subtree: true}).map((animation) => animation.finished));
-  const idle = rim.maskPosition;
+  const idle = getComputedStyle(nested, "::after").backgroundImage;
+  expect(idle).toContain("linear-gradient");
+  expect(rim.backgroundImage).toBe(idle);
+  const mask = rim.maskImage;
   await userEvent.hover(frame, {position: {x: 240, y: 64}});
-  await expect.poll(() => rim.maskPosition).not.toBe(idle);
+  await expect.poll(() => rim.backgroundImage).not.toBe(idle);
   await expect.poll(() => getComputedStyle(frame).animationPlayState).toBe("paused, paused");
-  const right = rim.maskPosition;
+  const right = rim.backgroundImage;
+  expect(right.slice(right.indexOf("rgb"))).toBe(idle.slice(idle.indexOf("rgb")));
+  expect(rim.maskImage).toBe(mask);
+  expect(rim.paddingTop).toBe("1px");
+  expect(rim.boxShadow).toBe("none");
+  expect(getComputedStyle(nested, "::after").backgroundImage).toBe(idle);
   await userEvent.hover(frame, {position: {x: 10, y: 20}});
-  await expect.poll(() => rim.maskPosition).not.toBe(right);
+  await expect.poll(() => rim.backgroundImage).not.toBe(right);
   await userEvent.click(play);
   expect(click).toHaveBeenCalledTimes(1);
   await userEvent.hover(clips);
-  await expect.poll(() => rim.maskPosition).toBe(idle);
+  await expect.poll(() => rim.backgroundImage).toBe(idle);
 });
 
 it("sweeps the rim once through a press and preserves the active tab's hit area", async () => {
