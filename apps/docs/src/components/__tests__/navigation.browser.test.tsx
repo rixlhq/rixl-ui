@@ -26,6 +26,8 @@ afterEach(() => {
   window.history.replaceState(null, "", "/");
   localStorage.removeItem("rixl-ui-playground-direction");
   localStorage.removeItem("rixl-ui-playground-theme");
+  localStorage.removeItem("rixl-ui-playground-motion");
+  localStorage.removeItem("rixl-ui-playground-angle");
 });
 
 describe("showcase navigation", () => {
@@ -98,23 +100,46 @@ describe("showcase navigation", () => {
     expect(document.querySelector("video")).toBeNull();
   });
 
+  it("applies the navbar rim settings across routes and portalled controls", async () => {
+    await page.viewport(1280, 900);
+    await page.getByRole("tab", {name: "Vertical"}).click();
+    await page.getByRole("tab", {name: "Static"}).click();
+    const sample = page.getByRole("region", {name: "Glass rim"});
+    expect(sample.element().querySelector('[data-rim="glow"],[data-rim="sweep"]')).toBeNull();
+    await page.getByRole("link", {name: "Glass", exact: true}).click();
+    const play = page.getByRole("button", {name: "Play reel"});
+    await expect.element(play).toBeVisible();
+    expect(play.element().querySelector(".rixl-cw")).toBeNull();
+    await page.getByRole("tab", {name: "Page-wide"}).click();
+    await page.getByRole("button", {name: "Search components"}).click();
+    const field = page.getByRole("textbox", {name: "Search components"});
+    await field.hover();
+    const group = field.element().closest('[data-slot="input-group"]')!;
+    expect(getComputedStyle(group).getPropertyValue("--rixl-direction")).toBe("180deg");
+    await expect.poll(() => getComputedStyle(group).backgroundImage.match(/radial-gradient/g)).toHaveLength(1);
+    await page.getByRole("navigation", {name: "Component results"}).getByRole("link", {name: "Button", exact: true}).click();
+    await expect.element(page.getByRole("heading", {name: "Button", exact: true})).toBeVisible();
+    await expect.element(page.getByRole("tab", {name: "Page-wide"})).toHaveAttribute("aria-selected", "true");
+    await expect.element(page.getByRole("tab", {name: "Vertical"})).toHaveAttribute("aria-selected", "true");
+  });
+
   it("compares rim positions on the live controls and media without losing edits", async () => {
     await page.viewport(1280, 900);
     await page.getByRole("link", {name: "Glass", exact: true}).click();
     const field = page.getByRole("textbox", {name: "Workspace"});
     await field.fill("Second studio");
     const play = page.getByRole("button", {name: "Play reel"}).element();
-    await page.getByRole("button", {name: "Vertical"}).click();
+    await page.getByRole("tab", {name: "Vertical"}).click();
     const edge = getComputedStyle(play, "::after");
     const vertical = edge.backgroundImage;
     expect(vertical).toContain("linear-gradient");
     expect(getComputedStyle(field.element()).backgroundImage.startsWith(vertical)).toBe(true);
-    await page.getByRole("button", {name: "Diagonal"}).click();
+    await page.getByRole("tab", {name: "Diagonal"}).click();
     expect(edge.backgroundImage).not.toBe(vertical);
     expect(getComputedStyle(field.element()).backgroundImage.startsWith(edge.backgroundImage)).toBe(true);
-    await page.getByRole("button", {name: "Static", exact: true}).click();
+    await page.getByRole("tab", {name: "Static", exact: true}).click();
     expect(play.querySelector(".rixl-cw")).toBeNull();
-    await page.getByRole("button", {name: "Glow", exact: true}).click();
+    await page.getByRole("tab", {name: "Glow", exact: true}).click();
     expect(play.querySelector(".rixl-cw")).not.toBeNull();
     await expect.element(field).toHaveValue("Second studio");
   });

@@ -51,3 +51,9 @@ The preset SHALL apply one theme-aware glass material to controls and media over
 - **WHEN** a slider thumb changes size
 - **THEN** the reflection follows its diameter while the pointer and keyboard retain control of the value
 - **AND** the dark switch distinguishes the on and off tracks and the glass thumb
+
+#### Scenario: Compare glass across docs pages
+
+- **WHEN** a visitor selects Static, Glow or Page-wide and a vertical or diagonal starting direction in the docs header
+- **THEN** the choices apply across navigation, including portalled controls, without remounting edited examples
+- **AND** Page-wide replaces the edge with one shared light and respects motion and transparency preferences

@@ -1,10 +1,10 @@
-import {useEffect, useRef, useState} from "react";
+import {useState} from "react";
 import {createFileRoute} from "@tanstack/react-router";
 import {Badge} from "@rixl/ui/badge";
 import {Button, GlassLayers} from "@rixl/ui/button";
 import {CopyBlock} from "@rixl/ui/copy-block";
 import {GlassControls} from "../components/glass-controls";
-import {steerFields} from "../hooks/steer-fields";
+import {useGlow} from "../hooks/use-glass";
 import {Artwork, Guide, Usage} from "../components/guide";
 import {guidePage, pageHead} from "../seo";
 
@@ -79,42 +79,8 @@ function focusReel(video: HTMLVideoElement | null) {
   video?.focus({preventScroll: true});
 }
 
-function RimOptions({
-  label,
-  options,
-  value,
-  onChange,
-}: {
-  label: string;
-  options: string[];
-  value: string;
-  onChange: (value: string) => void;
-}) {
-  return (
-    <fieldset aria-label={label} className="inline-flex gap-0.5 rounded-full bg-rixl-surface-muted p-1">
-      {options.map((name) => (
-        <Button
-          key={name}
-          size="sm"
-          variant={value === name ? "secondary" : "ghost"}
-          aria-pressed={value === name}
-          onClick={() => onChange(name)}
-        >
-          {name}
-        </Button>
-      ))}
-    </fieldset>
-  );
-}
-
 function Glass() {
-  const [mode, setMode] = useState("Glow");
-  const [direction, setDirection] = useState("Diagonal");
-  const rim = mode === "Glow" ? "glow" : undefined;
-  const stage = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (mode === "Glow" && stage.current) return steerFields(stage.current);
-  }, [mode]);
+  const rim = useGlow() ? "glow" : undefined;
   const [frame, setFrame] = useState(frames[0]);
   const [view, setView] = useState<"cover" | "reel" | "error">("cover");
   function selectCover(next: Frame) {
@@ -122,59 +88,37 @@ function Glass() {
     setView("cover");
   }
   return (
-    <Guide
-      title="Glass"
-      description="Compare the rim on form controls, pagination and media."
-      actions={
-        <div className="flex flex-wrap gap-3">
-          <RimOptions label="Rim motion" options={["Static", "Glow", "Page-wide"]} value={mode} onChange={setMode} />
-          <RimOptions label="Static rim direction" options={["Vertical", "Diagonal"]} value={direction} onChange={setDirection} />
-        </div>
-      }
-    >
-      <div
-        ref={stage}
-        className={mode === "Page-wide" ? "docs-glass-light" : undefined}
-        data-glass-direction={direction}
-        onPointerMoveCapture={
-          mode === "Page-wide"
-            ? (event) => {
-                event.currentTarget.style.setProperty("--rixl-pointer", event.clientX + "px " + event.clientY + "px");
-              }
-            : undefined
-        }
-      >
-        <GlassControls />
-        <div className="mt-8">
-          {view === "reel" ? (
-            <video
-              className="aspect-video w-full rounded-xl bg-black"
-              aria-label="Silent reel of the six cover scenes"
-              src="/return/glass-reel.mp4"
-              ref={focusReel}
-              controls
-              muted
-              playsInline
-              autoPlay
-              onError={() => setView("error")}
-            />
-          ) : (
-            <Cover rim={rim} frame={frame} onPlay={() => setView("reel")} />
-          )}
-          {view === "error" && (
-            <p role="alert" className="mt-3 text-sm text-rixl-danger">
-              The reel could not load. Try playing it again.
-            </p>
-          )}
-          <Frames rim={rim} selected={frame} onSelect={selectCover} />
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-rixl-fg-muted">
-              Cover · <strong className="text-rixl-fg">{frame.name}</strong>
-            </p>
-            <Button variant="secondary" rim={rim} onClick={() => selectCover(frames[0])}>
-              Reset cover
-            </Button>
-          </div>
+    <Guide title="Glass" description="Compare the rim on form controls, pagination and media.">
+      <GlassControls />
+      <div className="mt-8">
+        {view === "reel" ? (
+          <video
+            className="aspect-video w-full rounded-xl bg-black"
+            aria-label="Silent reel of the six cover scenes"
+            src="/return/glass-reel.mp4"
+            ref={focusReel}
+            controls
+            muted
+            playsInline
+            autoPlay
+            onError={() => setView("error")}
+          />
+        ) : (
+          <Cover rim={rim} frame={frame} onPlay={() => setView("reel")} />
+        )}
+        {view === "error" && (
+          <p role="alert" className="mt-3 text-sm text-rixl-danger">
+            The reel could not load. Try playing it again.
+          </p>
+        )}
+        <Frames rim={rim} selected={frame} onSelect={selectCover} />
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-rixl-fg-muted">
+            Cover · <strong className="text-rixl-fg">{frame.name}</strong>
+          </p>
+          <Button variant="secondary" rim={rim} onClick={() => selectCover(frames[0])}>
+            Reset cover
+          </Button>
         </div>
       </div>
       <Usage title="Controls">
@@ -198,8 +142,8 @@ function Glass() {
         <CopyBlock text={'@import "@rixl/ui/glass-motion.css";'} />
         <p>
           Glow rotates the static rim. Move the pointer around Reset cover to steer it. Hold still and the reflection pauses when it reaches
-          you. Sweep makes one pass on hover. Button, Badge and Tabs add the hover regions automatically. The guide also previews pointer
-          tracking on fields and a page-wide light.
+          you. Sweep makes one pass on hover. Button, Badge and Tabs add the hover regions automatically. The docs header lets you preview
+          pointer tracking on fields or a page-wide light across all examples.
         </p>
         <CopyBlock text={'<Button glass rim="glow">Play</Button>\n<Badge glass rim="sweep">Live</Badge>\n<Tabs rim="glow">{tabs}</Tabs>'} />
         <p>
