@@ -1,7 +1,7 @@
 import {forwardRef} from "react";
 import {Popover as PopoverPrimitive} from "@base-ui/react/popover";
 import {cn} from "../../lib/cn";
-import {popupSurface} from "../../lib/classes";
+import {popupSurface, withActionCursor} from "../../lib/classes";
 
 /**
  * Rixl Popover — a floating, dismissible surface anchored to a trigger.
@@ -18,7 +18,7 @@ import {popupSurface} from "../../lib/classes";
 const Popover = PopoverPrimitive.Root;
 
 const PopoverTrigger = forwardRef<HTMLButtonElement, PopoverPrimitive.Trigger.Props>(function PopoverTrigger(props, ref) {
-  return <PopoverPrimitive.Trigger ref={ref} data-slot="popover-trigger" {...props} />;
+  return <PopoverPrimitive.Trigger ref={ref} data-slot="popover-trigger" {...props} className={withActionCursor(props.className)} />;
 });
 PopoverTrigger.displayName = "PopoverTrigger";
 

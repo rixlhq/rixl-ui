@@ -43,9 +43,19 @@ describe("DropdownMenu Browser Mode", () => {
     const trigger = page.getByTestId("menu-trigger");
     await expect.element(trigger).toBeVisible();
     await expect.element(trigger).toHaveAttribute("data-slot", "dropdown-menu-trigger");
+    expect(getComputedStyle(trigger.element()).cursor).toBe("pointer");
 
     const content = page.getByTestId("menu-content");
     await expect.element(content).not.toBeInTheDocument();
+  });
+
+  it("preserves a state-based trigger cursor override", () => {
+    render(
+      <DropdownMenu>
+        <DropdownMenuTrigger className={({open}) => (open ? undefined : "cursor-help")}>Options</DropdownMenuTrigger>
+      </DropdownMenu>
+    );
+    expect(getComputedStyle(page.getByRole("button", {name: "Options"}).element()).cursor).toBe("help");
   });
 
   it("opens menu on click and lists action items", async () => {

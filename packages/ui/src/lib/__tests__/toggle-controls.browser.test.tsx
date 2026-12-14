@@ -31,10 +31,10 @@ describe.each(controls)("%s states in a browser", (_name, slot, field) => {
     expect({opacity: style.opacity, cursor: style.cursor}).toEqual({opacity: "0.5", cursor: "not-allowed"});
   });
 
-  it("stays at full opacity with the default cursor when enabled", () => {
+  it("stays at full opacity with the pointer hand when enabled", () => {
     render(field(false));
     const style = getComputedStyle(root());
-    expect({opacity: style.opacity, cursor: style.cursor}).toEqual({opacity: "1", cursor: "auto"});
+    expect({opacity: style.opacity, cursor: style.cursor}).toEqual({opacity: "1", cursor: "pointer"});
   });
 
   it("strengthens the unchecked border or track on hover only while enabled", async () => {
@@ -56,4 +56,11 @@ describe.each(controls)("%s states in a browser", (_name, slot, field) => {
     await new Promise((resolve) => setTimeout(resolve, 250));
     expect(look(disabled!)).toBe(rest);
   });
+});
+
+it("keeps the hand off a read-only toggle and its label", () => {
+  render(<Checkbox label="Read only" readOnly />);
+  const control = document.querySelector('[data-slot="checkbox"]')!;
+  expect(getComputedStyle(control).cursor).toBe("default");
+  expect(getComputedStyle(control.closest("label")!).cursor).toBe("default");
 });

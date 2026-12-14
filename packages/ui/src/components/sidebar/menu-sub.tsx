@@ -2,7 +2,7 @@ import * as React from "react";
 import {mergeProps} from "@base-ui/react/merge-props";
 import {useRender} from "@base-ui/react/use-render";
 import {cn} from "../../lib/cn";
-import {focusRingSidebar, pressFeedback, touchPress} from "../../lib/classes";
+import {actionCursor, focusRingSidebar, pressFeedback, touchPress} from "../../lib/classes";
 
 export const SidebarMenuSub = React.forwardRef<HTMLUListElement, SidebarMenuSubProps>(function SidebarMenuSub({className, ...props}, ref) {
   return (
@@ -51,7 +51,7 @@ export const SidebarMenuSubButton = React.forwardRef<HTMLAnchorElement, SidebarM
           size === "sm" && "text-xs",
           size === "md" && "text-sm",
           "group-data-[collapsible=icon]:hidden",
-          "cursor-pointer",
+          actionCursor,
           className
         ),
       },

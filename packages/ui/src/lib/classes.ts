@@ -24,6 +24,12 @@ export const focusRingSidebar = "ring-rixl-sidebar-ring focus-visible:ring-2";
 export const actionCursor =
   "cursor-pointer data-readonly:cursor-default disabled:cursor-not-allowed data-disabled:cursor-not-allowed aria-disabled:cursor-not-allowed";
 
+/** Base UI triggers accept a class string or a function of their current state. */
+export function withActionCursor<State>(className: string | ((state: State) => string | undefined) | undefined) {
+  if (typeof className === "function") return (state: State) => cn(actionCursor, className(state));
+  return cn(actionCursor, className);
+}
+
 /**
  * Press feedback shared by every pressable component through `--rixl-press-scale`. `motion-reduce` drops
  * the transform only, so a colour or shadow change still shows the press. The scale is plain `active:`
@@ -57,6 +63,7 @@ export function withTouchPress<Props extends DOMAttributes<HTMLElement>>(props: 
 
 /** Press feedback plus the transition that animates it, for a pressable whose surface also changes colour or shadow (Button, Tabs trigger). */
 export const pressable = cn(
+  actionCursor,
   pressFeedback,
   "transition-[scale,background-color,box-shadow,border-color,color] duration-(--rixl-motion-fast) ease-out"
 );
@@ -71,10 +78,11 @@ export const invalidRing = "aria-invalid:ring-rixl-danger/20 aria-invalid:border
  * adds its display, size, radius and checked colours; Switch replaces the border colour.
  */
 export const toggleControl = cn(
+  actionCursor,
   "shrink-0 items-center border border-rixl-control-border shadow-xs touch-manipulation",
   "transition-[scale,border-color,background-color] duration-(--rixl-motion-fast) ease-out motion-reduce:transition-none",
   pressFeedback,
-  "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:active:scale-100",
+  "data-disabled:opacity-50 data-disabled:active:scale-100",
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rixl-focus-ring"
 );
 

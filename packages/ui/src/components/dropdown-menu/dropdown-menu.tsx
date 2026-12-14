@@ -1,4 +1,5 @@
 import {forwardRef} from "react";
+import {withActionCursor} from "../../lib/classes";
 import {Menu as MenuPrimitive} from "@base-ui/react/menu";
 
 import {DropdownMenuContent, type DropdownMenuContentProps} from "./content";
@@ -58,7 +59,7 @@ export function DropdownMenuPortal({...props}: DropdownMenuPortalProps) {
 }
 
 export const DropdownMenuTrigger = forwardRef<HTMLButtonElement, DropdownMenuTriggerProps>(function DropdownMenuTrigger(props, ref) {
-  return <MenuPrimitive.Trigger ref={ref} data-slot="dropdown-menu-trigger" {...props} />;
+  return <MenuPrimitive.Trigger ref={ref} data-slot="dropdown-menu-trigger" {...props} className={withActionCursor(props.className)} />;
 });
 DropdownMenuTrigger.displayName = "DropdownMenuTrigger";
 

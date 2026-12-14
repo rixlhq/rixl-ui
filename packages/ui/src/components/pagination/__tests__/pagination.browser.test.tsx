@@ -113,6 +113,7 @@ describe("Pagination Browser Mode", () => {
     }
     render(<Pager />);
     const size = page.getByRole("combobox", {name: "Rows per page"});
+    expect(getComputedStyle(size.element()).cursor).toBe("pointer");
     await size.click();
     await expect.element(page.getByRole("option", {name: "20"})).toBeVisible();
     expect(page.getByRole("option").all()).toHaveLength(2);
@@ -120,6 +121,7 @@ describe("Pagination Browser Mode", () => {
     await expect.element(size).toHaveFocus();
     await expect.element(page.getByText("Showing 1–20 of 80")).toBeVisible();
     const selector = page.getByRole("combobox", {name: "Page number"});
+    expect(getComputedStyle(selector.element()).cursor).toBe("pointer");
     await expect.element(selector).toHaveAccessibleDescription("4 pages");
     await selector.click();
     await expect.element(page.getByRole("option", {name: "4"})).toBeVisible();

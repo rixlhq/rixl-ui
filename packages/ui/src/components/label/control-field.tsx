@@ -2,7 +2,7 @@ import type {AriaAttributes, DOMAttributes, ReactNode} from "react";
 import {Field} from "@base-ui/react/field";
 import {cn} from "../../lib/cn";
 import {useWarnMissingName} from "../../lib/warn-missing-name";
-import {fieldLabel, touchPress, withTouchPress} from "../../lib/classes";
+import {actionCursor, fieldLabel, touchPress, withTouchPress} from "../../lib/classes";
 import {FieldLabelContent} from "./field-label-content";
 
 type ToggleProps = AriaAttributes &
@@ -44,7 +44,10 @@ export function useControlField<Props extends ToggleProps>(
     );
     return (
       <Root data-slot="control-field" disabled={props.disabled} className={cn("inline-flex min-h-6", !controlFirst && !inGroup && "pe-2")}>
-        <Field.Label {...touchPress} className={cn(fieldLabel, "group cursor-pointer data-disabled:cursor-not-allowed")}>
+        <Field.Label
+          {...touchPress}
+          className={cn(fieldLabel, actionCursor, "group has-data-readonly:cursor-default has-data-disabled:cursor-not-allowed")}
+        >
           {controlFirst ? children : text}
           {controlFirst ? text : children}
         </Field.Label>

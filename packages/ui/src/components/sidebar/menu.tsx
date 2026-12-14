@@ -3,7 +3,7 @@ import {mergeProps} from "@base-ui/react/merge-props";
 import {useRender} from "@base-ui/react/use-render";
 import {cva, type VariantProps} from "class-variance-authority";
 import {cn} from "../../lib/cn";
-import {focusRingSidebar, pressFeedback, touchPress} from "../../lib/classes";
+import {actionCursor, focusRingSidebar, pressFeedback, touchPress} from "../../lib/classes";
 import {glassControl} from "../../lib/glass";
 
 import {Skeleton} from "../skeleton";
@@ -24,6 +24,7 @@ export const sidebarMenuButtonVariants = cva(
   cn(
     "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-full px-3 py-2 text-start text-sm outline-hidden",
     focusRingSidebar,
+    actionCursor,
     "transition-[scale,background-color,color,box-shadow] duration-(--rixl-motion-fast) ease-out",
     "hover:bg-rixl-sidebar-accent hover:text-rixl-sidebar-accent-fg",
     pressFeedback,
@@ -102,6 +103,7 @@ export const SidebarMenuAction = React.forwardRef<HTMLButtonElement, SidebarMenu
       {
         className: cn(
           focusRingSidebar,
+          actionCursor,
           "text-rixl-sidebar-fg hover:bg-rixl-sidebar-accent hover:text-rixl-sidebar-accent-fg peer-hover/menu-button:text-rixl-sidebar-accent-fg absolute top-1.5 end-1 flex aspect-square w-5 items-center justify-center rounded-md p-0 outline-hidden transition-transform [&>svg]:size-4 [&>svg]:shrink-0",
           // Increases the hit area of the button on mobile.
           "after:absolute after:-inset-2 md:after:hidden",
