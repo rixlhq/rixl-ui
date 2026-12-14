@@ -1,0 +1,51 @@
+# Spec Delta
+
+## ADDED Requirements
+
+### Requirement: Dialog controls
+
+DialogContent SHALL support opt-in dismissal and logical panel placement.
+
+#### Scenario: Named dismissal
+
+- **WHEN** a caller passes a nonblank closeLabel
+- **THEN** the dialog offers a named icon button that closes through DialogClose and restores focus to the trigger
+- **AND** omitting the label leaves closing actions to the caller
+
+#### Scenario: Edge panel
+
+- **WHEN** a dialog requests start, end or bottom placement
+- **THEN** it attaches to the corresponding edge in LTR and RTL and an alertdialog stays centered
+
+### Requirement: Field and selection
+
+Field SHALL associate labels, descriptions and errors with controls. Select SHALL support searchable known values and multiple selections.
+
+#### Scenario: Field validation
+
+- **WHEN** a field has an active error
+- **THEN** the control exposes the error in place of its description
+
+#### Scenario: Filter options
+
+- **WHEN** a user types into searchable Select
+- **THEN** the list filters by label, distinguishes loading and empty states and commits only listed choices
+- **AND** multiple selection allows individual removals
+
+### Requirement: Table interaction
+
+Table SHALL expose sortable headers, sticky columns and selectable rows.
+
+#### Scenario: Sort and select
+
+- **WHEN** the user activates the sort button or the select-all checkbox
+- **THEN** the app receives the action and controls the displayed sort and checked states including partial selection
+
+### Requirement: File selection
+
+FilePicker SHALL handle native selection and drops with the same validation.
+
+#### Scenario: Mixed files
+
+- **WHEN** a user chooses or drops files
+- **THEN** accepted files reach the application and rejected files have reasons for type, size or excess count
