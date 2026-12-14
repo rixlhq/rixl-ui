@@ -124,7 +124,7 @@ describe.each(["light", "dark"])("%s field boundaries", (theme) => {
     await userEvent.tab();
     expect(getComputedStyle(field).borderTopColor).not.toBe(before);
     expect(field).toHaveFocus();
-    expect(getComputedStyle(field).outlineColor).toBe(custom);
+    expect(getComputedStyle(field).boxShadow).toContain(custom);
     expect(getComputedStyle(field).boxShadow).toContain("inset");
     expect(getComputedStyle(getByTestId("custom")).boxShadow).not.toContain("inset");
     expect(getComputedStyle(getByTestId("custom")).borderTopColor).toBe(custom);

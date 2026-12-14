@@ -66,16 +66,15 @@ describe("InputGroup", () => {
     expect(screen.getByRole("group")).toBe(screen.getByTestId("group"));
   });
 
-  it("shows the focus outline only for keyboard focus on the input", () => {
+  it("tracks focus on the input separately from adjacent buttons", () => {
     render(
       <InputGroup data-testid="group">
         <InputGroupInput placeholder="Search" />
       </InputGroup>
     );
     const cls = screen.getByTestId("group").className;
-    expect(cls).toContain("has-[[data-slot=input-group-input]:focus-visible]:outline-2");
-    expect(cls).toContain("has-[[data-slot=input-group-input]:focus-visible]:outline-rixl-focus-ring");
-    expect(cls).not.toContain("focus-within:outline");
+    expect(cls).toContain("field-focus:shadow-");
+    expect(cls).not.toContain("focus-within:");
   });
 
   it("mirrors the input's invalid state onto the group chrome", () => {
@@ -160,7 +159,7 @@ describe("InputGroupInput", () => {
     expect(cls).toContain("shadow-none");
     expect(cls).toContain("flex-1");
     expect(cls).toContain("h-full");
-    expect(cls).toContain("focus-visible:outline-0");
+    expect(cls).toContain("field-focus:shadow-none");
     expect(cls).not.toContain("px-3");
     expect(cls).not.toContain("h-9");
   });

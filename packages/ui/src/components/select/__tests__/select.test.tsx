@@ -52,7 +52,7 @@ describe("Select", () => {
     expect(cls).toContain("rounded-md");
     expect(cls).toContain("shadow-(--rixl-control-shadow)");
     expect(cls).toContain("bg-rixl-glass");
-    expect(cls).toContain("focus-visible:outline-rixl-focus-ring");
+    expect(cls).toContain("field-focus:shadow-");
   });
 
   it("keeps the trigger rim steady while pressed and open", () => {

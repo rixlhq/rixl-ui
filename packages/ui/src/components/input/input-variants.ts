@@ -3,17 +3,23 @@ import {cn} from "../../lib/cn";
 import {glassField} from "../../lib/glass";
 
 /**
- * Shared field rim, focus, disabled and invalid states.
+ * Shared field rim, disabled and invalid states.
  * The read-only look is not here: `read-only:` is `:read-only`, which matches buttons and divs too.
  */
-export const controlSurface = cn(
+export const controlBase = cn(
   glassField,
   "placeholder:text-rixl-fg-muted selection:bg-rixl-primary/20",
   "border-rixl-field flex w-full min-w-0 rounded-md border shadow-(--rixl-control-shadow)",
   "transition-[border-color] duration-(--rixl-motion-fast) ease-out motion-reduce:transition-none",
   "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
-  "focus-visible:outline-2 focus-visible:outline-rixl-focus-ring",
   "aria-invalid:border-rixl-danger"
+);
+
+/** The field or its embedded editor owns focus. Buttons alongside it keep their own indicator. */
+export const controlSurface = cn(
+  controlBase,
+  "field-focus:shadow-[0_2px_var(--rixl-focus-ring),var(--rixl-control-shadow)]",
+  "field-focus:outline-0 field-focus:outline-rixl-focus-ring contrast-more:field-focus:outline-2 forced-colors:field-focus:outline-2"
 );
 
 /** Height, padding and text size of single-line controls; Input and the Select trigger share them. */

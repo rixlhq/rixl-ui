@@ -45,8 +45,6 @@ export function captionClassNames(defaultClassNames: CalendarClassNames, caption
     dropdown_root: cn(
       controlSurface,
       "relative h-8 w-auto items-center",
-      // The select is a transparent overlay, so the focus ring belongs to the visible wrapper.
-      "has-focus-visible:outline-2 has-focus-visible:outline-rixl-focus-ring",
       "has-[select[class*=months]]:flex-1 has-[select[class*=years]]:shrink-0",
       defaultClassNames.dropdown_root
     ),

@@ -1,8 +1,9 @@
 import {afterEach, describe, expect, it} from "vitest";
-import {page, userEvent} from "vitest/browser";
+import {cdp, page, userEvent} from "vitest/browser";
 import {cleanup, render} from "@testing-library/react";
 import {axeViolations} from "../../../test/a11y";
 import {edgeContrast} from "../../../test/contrast";
+import {DatePicker} from "../../components/date-picker";
 import {Button} from "../../components/button";
 import {Card} from "../../components/card";
 import {Input, InputArea} from "../../components/input";
@@ -10,10 +11,17 @@ import {InputGroup, InputGroupInput} from "../../components/input-group";
 import {InputOTP, InputOTPGroup, InputOTPSlot} from "../../components/input-otp";
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "../../components/select";
 
-function expectFocus(field: Element, host: Element) {
+function expectDigitFocus(field: Element, host: Element) {
   const style = getComputedStyle(field);
   expect(style.outlineStyle).toBe("solid");
   expect(style.outlineWidth).toBe("2px");
+  expect(edgeContrast(field, host, "outlineColor")).toBeGreaterThanOrEqual(3);
+}
+
+function expectFieldFocus(field: Element, host: Element) {
+  const style = getComputedStyle(field);
+  expect(style.outlineWidth).toBe("0px");
+  expect(style.boxShadow).toContain(style.outlineColor + " 0px 2px 0px 0px");
   expect(edgeContrast(field, host, "outlineColor")).toBeGreaterThanOrEqual(3);
 }
 
@@ -44,6 +52,46 @@ afterEach(() => {
 });
 
 describe.each(["light", "dark"])("%s field focus", (theme) => {
+  it("marks the lower edge on click and clears it when focus moves to a searchable Select", async () => {
+    const {getByTestId, getByRole} = render(
+      <div className={theme + " grid gap-4 bg-rixl-bg p-4"} data-testid="host">
+        <Input label="Name" />
+        <Select searchable label="Region" items={[{value: "eu", label: "Europe"}]} />
+      </div>
+    );
+    const field = getByRole("textbox");
+    const style = getComputedStyle(field);
+    const rest = style.boxShadow;
+    const rim = style.backgroundImage;
+    await userEvent.click(field);
+    expect(field.matches(":focus-visible")).toBe(true);
+    expectFieldFocus(field, getByTestId("host"));
+    expect(style.backgroundImage).toBe(rim);
+    await userEvent.tab();
+    const search = getByRole("combobox");
+    expect(search).toHaveFocus();
+    expectFieldFocus(search.closest(".rixl-field")!, getByTestId("host"));
+    expect(style.boxShadow).toBe(rest);
+  });
+
+  it("moves focus between the visible month and year surfaces", async () => {
+    const {getByTestId, getAllByRole} = render(
+      <div className={theme + " bg-rixl-bg p-4"} data-testid="host">
+        <DatePicker mode="single" captionLayout="dropdown" />
+      </div>
+    );
+    const [month, year] = getAllByRole("combobox");
+    const monthSurface = month.closest(".rixl-field")!;
+    const rest = getComputedStyle(monthSurface).boxShadow;
+    await userEvent.tab();
+    month.focus();
+    expectFieldFocus(monthSurface, getByTestId("host"));
+    await userEvent.tab();
+    expect(year).toHaveFocus();
+    expectFieldFocus(year.closest(".rixl-field")!, getByTestId("host"));
+    expect(getComputedStyle(monthSurface).boxShadow).toBe(rest);
+  });
+
   it.each(["page", "card"])(
     "tabbing shows a 3:1 focus cue independent of error borders, normal fill and associated messages on %s",
     async (surface) => {
@@ -78,14 +126,17 @@ describe.each(["light", "dark"])("%s field focus", (theme) => {
           expect(getComputedStyle(input).backdropFilter).toBe("none");
         }
         expect(style.outlineStyle).toBe("none");
-        const shadow = style.boxShadow;
+        const fill = style.backgroundImage;
+        const inputShadow = getComputedStyle(input).boxShadow;
         await userEvent.tab();
         expect(input).toHaveFocus();
-        expectFocus(field, host);
-        expect(style.outlineOffset).toBe("0px");
+        expectFieldFocus(field, host);
         expect(style.borderTopColor).toBe(danger);
-        expect(style.boxShadow).toBe(shadow);
-        if (input !== field) expect(getComputedStyle(input).outlineWidth).toBe("0px");
+        expect(style.backgroundImage).toBe(fill);
+        if (input !== field) {
+          expect(getComputedStyle(input).outlineWidth).toBe("0px");
+          expect(getComputedStyle(input).boxShadow).toBe(inputShadow);
+        }
       }
       await userEvent.tab();
       await expect.element(page.getByRole("button", {name: "Next"})).toHaveFocus();
@@ -133,15 +184,39 @@ describe.each(["light", "dark"])("%s field focus", (theme) => {
     );
     const [first, second] = getAllByTestId("digit");
     const code = first.closest("[data-input-otp-container]")!;
+    const rest = getComputedStyle(code).boxShadow;
     const danger = getComputedStyle(getByTestId("danger")).color;
     await userEvent.tab();
     await expect.poll(() => getComputedStyle(first).outlineStyle).toBe("solid");
-    expectFocus(first, getByTestId("host"));
+    expectDigitFocus(first, getByTestId("host"));
+    expect(getComputedStyle(code).boxShadow).toBe(rest);
     expect(getComputedStyle(code).borderTopColor).toBe(danger);
     await userEvent.keyboard("2");
     await expect.poll(() => getComputedStyle(first).outlineStyle).toBe("none");
-    expectFocus(second, getByTestId("host"));
+    expectDigitFocus(second, getByTestId("host"));
     expect(getComputedStyle(code).borderTopColor).toBe(danger);
     expect(parseFloat(getComputedStyle(second).outlineOffset)).toBeLessThan(0);
   });
+});
+
+it.each([
+  ["prefers-contrast", "more"],
+  ["forced-colors", "active"],
+])("shows a full outline for %s", async (name, value) => {
+  const media = cdp();
+  await media.send("Emulation.setEmulatedMedia", {features: [{name, value}]});
+  try {
+    const {getByRole} = render(
+      <InputGroup>
+        <InputGroupInput aria-label="Site" />
+      </InputGroup>
+    );
+    await userEvent.tab();
+    const group = getComputedStyle(getByRole("group"));
+    expect(group.outlineStyle).toBe("solid");
+    expect(group.outlineWidth).toBe("2px");
+    expect(getComputedStyle(getByRole("textbox")).outlineWidth).toBe("0px");
+  } finally {
+    await media.send("Emulation.setEmulatedMedia", {features: []});
+  }
 });
