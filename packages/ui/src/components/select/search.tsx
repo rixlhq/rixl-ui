@@ -32,7 +32,7 @@ function SelectedValues({items, removeLabel}: Pick<SearchSelectProps, "items"> &
         values.map((value) => {
           const label = items.find((item) => item.value === value)?.label ?? value;
           return (
-            <Combobox.Chip key={value} className="inline-flex max-w-full items-center rounded-full bg-rixl-muted ps-2.5 text-sm">
+            <Combobox.Chip key={value} className="inline-flex max-w-full items-center rounded-full bg-rixl-surface-muted ps-2.5 text-sm">
               <span className="truncate">{label}</span>
               <Combobox.ChipRemove
                 aria-label={removeLabel(label)}
