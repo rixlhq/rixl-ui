@@ -38,6 +38,14 @@ The preset SHALL apply one theme-aware glass material to controls and media over
 - **THEN** it shows its press feedback while held and clears on release or cancellation, without blocking scroll or activation
 - **AND** Select triggers give feedback without shifting the popup anchor, disabled controls stay still and reduced motion suppresses scaling
 
+#### Scenario: Dragging a Switch
+
+- **WHEN** a user drags an enabled, editable Switch horizontally with a mouse, finger or pen
+- **THEN** the thumb follows the pointer within the track and settles at the nearer end on release, mirrored in RTL
+- **AND** the value changes at most once on release, through the same form and controlled state behavior as a click
+- **AND** dragging back, losing capture, cancelling or scrolling vertically leaves the value intact
+- **AND** clicks, taps, label activation and keyboard operation still toggle the switch
+
 #### Scenario: Wide field
 
 - **WHEN** a user expands a text area

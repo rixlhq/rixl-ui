@@ -4,7 +4,7 @@ import {Group} from "../components/showcase-layout";
 
 export const path = "switch";
 export const title = "Switch";
-export const description = "Turn a setting on or off.";
+export const description = "Click, tap or drag the switch to turn a setting on or off.";
 export const notes =
   "label wraps the control in a Base UI Field, so the text names the switch and a click on it toggles. controlFirst={false} puts the text before the switch; required={false} adds (optional); labelTooltip adds an info trigger, which needs labelTooltipAriaLabel. Without a label the bare switch needs an aria-label or aria-labelledby, and warns in development when it has none.";
 
@@ -48,6 +48,8 @@ export const examples: Example[] = [
   {
     id: "basic",
     title: "Basic",
+    description:
+      "Drag the thumb past the middle and release to change the setting. Drag back before releasing to keep it. With the switch focused, press Space to toggle.",
     render: BasicExample,
     code: `<Switch label="Enable notifications" defaultChecked />`,
   },

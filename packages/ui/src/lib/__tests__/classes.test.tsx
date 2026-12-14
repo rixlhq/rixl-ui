@@ -216,13 +216,18 @@ describe("toggleControl", () => {
   it.each([
     ["Checkbox", () => <Checkbox data-testid="el" />],
     ["RadioGroupItem", radio],
-    ["Switch", () => <Switch data-testid="el" />],
-  ])("%s carries it", (_name, ui) => {
+    ["Switch", () => <Switch data-testid="el" aria-label="Alerts" />],
+  ])("%s carries it", (name, ui) => {
     render(ui());
     const element = screen.getByTestId("el");
-    // Switch sets its own transparent border, which replaces the base border colour.
-    const base = tokens(toggleControl).filter((token) => token !== "border-rixl-control-border");
-    expect(hasEvery(element, base.join(" "))).toBe(true);
+    // Switch reserves horizontal touch movement for dragging the thumb.
+    const expected =
+      name === "Switch"
+        ? toggleControl
+            .replace("border-rixl-control-border", "border-transparent")
+            .replace("touch-manipulation", "touch-pan-y touch-pinch-zoom")
+        : toggleControl;
+    expect(hasEvery(element, expected)).toBe(true);
   });
 });
 
