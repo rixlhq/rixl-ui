@@ -80,6 +80,30 @@ async function renderedClasses(role: "dialog" | "alertdialog") {
 }
 
 describe("DialogContent placement", () => {
+  it("opts into a named close action and logical placement", async () => {
+    render(
+      <Dialog open>
+        <DialogContent placement="end" closeLabel="Fermer">
+          <DialogTitle>Title</DialogTitle>
+        </DialogContent>
+      </Dialog>
+    );
+    expect(await screen.findByRole("button", {name: "Fermer"})).toHaveAttribute("type", "button");
+    expect(screen.getByRole("dialog")).toHaveClass("end-0");
+  });
+
+  it("ignores blank labels and keeps alerts centered", async () => {
+    render(
+      <Dialog role="alertdialog" open>
+        <DialogContent placement="bottom" closeLabel=" ">
+          <DialogTitle>Confirm</DialogTitle>
+        </DialogContent>
+      </Dialog>
+    );
+    expect(await screen.findByRole("alertdialog")).toHaveClass("top-[50%]");
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
   it("a dialog is full-screen on small viewports and centered from sm up", async () => {
     expect(await renderedClasses("dialog")).toEqual(classSet([...SHARED, ...RESPONSIVE_ONLY].join(" ")));
   });

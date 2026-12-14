@@ -27,6 +27,32 @@ function TestDialog({defaultOpen = false}: {defaultOpen?: boolean} = {}) {
 }
 
 describe("Dialog Browser Mode", () => {
+  it.each(["start", "end", "bottom"] as const)("places a %s panel in RTL and restores focus after dismissal", async (placement) => {
+    render(
+      <Dialog>
+        <DialogTrigger>Open panel</DialogTrigger>
+        <DialogContent dir="rtl" placement={placement} closeLabel="Fermer">
+          <DialogHeader>
+            <DialogTitle>Preferences</DialogTitle>
+          </DialogHeader>
+        </DialogContent>
+      </Dialog>
+    );
+    const trigger = page.getByRole("button", {name: "Open panel"});
+    await trigger.click();
+    const panel = page.getByRole("dialog");
+    const close = page.getByRole("button", {name: "Fermer"});
+    await expect.element(close).toBeVisible();
+    const edge = () => {
+      const box = panel.element().getBoundingClientRect();
+      if (placement === "bottom") return innerHeight - box.bottom;
+      return placement === "start" ? document.documentElement.clientWidth - box.right : box.left;
+    };
+    await expect.poll(() => Math.abs(edge())).toBeLessThan(1);
+    expect(await axeViolations(panel.element())).toEqual([]);
+    await close.click();
+    await expect.element(trigger).toHaveFocus();
+  });
   afterEach(() => {
     cleanup();
   });

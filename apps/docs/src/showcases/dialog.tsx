@@ -19,7 +19,7 @@ export const path = "dialog";
 export const title = "Dialog";
 export const description = "Open a focused task above the current page.";
 export const notes =
-  'Fullscreen below 640px; centered with four size variants on larger screens. Long content scrolls within the dialog. Use Table for horizontally scrollable data and include an explicit close action after long content. `role="alertdialog"` gives a confirmation that ignores outside clicks. DialogContent draws no close button: render DialogClose yourself, and name an icon-only one with aria-label. Accessible names: the app supplies them (aria-label, aria-labelledby or a visible label) and the library warns in development when one is missing, the way Kumo asks for a label on every Input.';
+  'By default, dialogs fill small screens and center from 640px up. Use placement for a side or bottom panel. Pass a localized closeLabel for a corner button or compose DialogClose for custom actions. Keep an action after long content. A centered role="alertdialog" confirmation ignores outside clicks.';
 
 const initialProfile = {name: "Alex Morgan", username: "@alex"};
 
@@ -103,25 +103,19 @@ function ProfileExample({compact = false}: {compact?: boolean}): ReactElement {
 
 function CloseButtonExample(_props: {state: Record<string, ControlValue>}) {
   return (
-    <Dialog>
-      <DialogTrigger render={<Button variant="outline">Close button</Button>} />
-      <DialogContent>
-        <DialogHeader className="flex-row items-start justify-between gap-4">
-          <div className="flex flex-col gap-1.5">
-            <DialogTitle>Custom close</DialogTitle>
-            <DialogDescription>An icon-only close action needs a name from the app.</DialogDescription>
-          </div>
-          <DialogClose
-            aria-label="Close"
-            render={
-              <Button variant="ghost" shape="square">
-                <span aria-hidden="true">×</span>
-              </Button>
-            }
-          />
-        </DialogHeader>
-      </DialogContent>
-    </Dialog>
+    <Group label="Panel placement">
+      {(["responsive", "start", "end", "bottom"] as const).map((placement) => (
+        <Dialog key={placement}>
+          <DialogTrigger render={<Button variant="secondary">{placement}</Button>} />
+          <DialogContent placement={placement} closeLabel="Close details">
+            <DialogHeader>
+              <DialogTitle>Video details</DialogTitle>
+              <DialogDescription>Alpine reel · 01:28 · 1080p</DialogDescription>
+            </DialogHeader>
+          </DialogContent>
+        </Dialog>
+      ))}
+    </Group>
   );
 }
 
@@ -349,16 +343,14 @@ export function ProfileExample() {
   {
     id: "close-button",
     title: "Close button",
-    description: "DialogContent has no automatic close button. Render DialogClose and name it.",
+    description: "Pass closeLabel to add a named close button. Switch to RTL to compare the start and end edges.",
     render: CloseButtonExample,
-    code: `<DialogClose
-  aria-label="Close"
-  render={
-    <Button variant="ghost" shape="square">
-      <XIcon aria-hidden="true" />
-    </Button>
-  }
-/>`,
+    code: `<DialogContent placement="end" closeLabel="Close details">
+  <DialogHeader>
+    <DialogTitle>Video details</DialogTitle>
+    <DialogDescription>Alpine reel · 01:28 · 1080p</DialogDescription>
+  </DialogHeader>
+</DialogContent>`,
   },
   {id: "custom", title: "Custom content", render: CustomContentExample},
 ];

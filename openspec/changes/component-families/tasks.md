@@ -1,0 +1,12 @@
+# Tasks
+
+## 1. Component families
+
+- [x] 1.1 Add optional Dialog dismissal and placements with browser tests and examples. Dialog placement and browser tests cover RTL, focus and alerts.
+- [ ] 1.2 Expose Field and extend Select with searchable and multiple choices.
+- [ ] 1.3 Add sortable, sticky and selection table parts and demonstrate them with pagination.
+- [ ] 1.4 Add FilePicker with validation, subpath export and docs.
+
+## 2. Verification
+
+- [ ] 2.1 Run workspace checks, budget and OpenSpec validation.
