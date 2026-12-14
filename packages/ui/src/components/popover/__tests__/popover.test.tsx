@@ -49,9 +49,9 @@ describe("Popover", () => {
     render(<Basic defaultOpen />);
     await act(async () => {});
     const cls = screen.getByTestId("content").className;
-    expect(cls).toContain("bg-rixl-surface");
+    expect(cls).toContain("bg-rixl-glass");
     expect(cls).toContain("text-rixl-fg");
-    expect(cls).toContain("border-rixl-border");
+    expect(cls).toContain("border-rixl-field");
     expect(cls).toContain("rounded-lg");
     expect(cls).toContain("shadow-md");
     expect(cls).toContain("w-72");
@@ -73,7 +73,7 @@ describe("Popover", () => {
     await act(async () => {});
     const cls = screen.getByTestId("content").className;
     expect(cls).toContain("max-w-xs");
-    expect(cls).toContain("bg-rixl-surface");
+    expect(cls).toContain("bg-rixl-glass");
   });
 
   it("closes when controlled and Escape is pressed", async () => {
