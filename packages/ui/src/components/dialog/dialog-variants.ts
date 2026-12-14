@@ -1,6 +1,27 @@
 import {cva} from "class-variance-authority";
 import {cn} from "../../lib/cn";
-const sidePanel = "top-0 h-dvh max-w-sm content-start shadow-lg";
+const safeSides = "pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))]";
+const sidePanel = cn(
+  "top-0 h-dvh max-w-sm content-start shadow-lg",
+  "pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]",
+  safeSides
+);
+
+const safeTop = "top-[max(0.75rem,env(safe-area-inset-top))]";
+export const dialogCloseVariants = cva(
+  "absolute size-11 sm:size-9 end-[max(0.75rem,env(safe-area-inset-right))] rtl:end-[max(0.75rem,env(safe-area-inset-left))]",
+  {
+    variants: {
+      placement: {
+        start: safeTop,
+        end: safeTop,
+        responsive: cn(safeTop, "sm:top-3"),
+        centered: "top-3",
+        bottom: "top-3",
+      },
+    },
+  }
+);
 const dialogContentSizeClasses = {
   sm: "sm:max-w-sm",
   base: "sm:max-w-lg",
@@ -21,8 +42,10 @@ export const dialogContentVariants = cva(
       placement: {
         start: cn(sidePanel, "start-0 border-e"),
         end: cn(sidePanel, "end-0 border-s"),
-        bottom:
+        bottom: cn(
           "bottom-0 start-1/2 max-h-[90dvh] -translate-x-1/2 rtl:translate-x-1/2 rounded-t-lg border-t shadow-lg pb-[max(1.25rem,env(safe-area-inset-bottom))]",
+          safeSides
+        ),
         // Full-screen on small viewports, centered from sm up.
         responsive: cn(
           "top-0 left-0 h-dvh max-h-dvh max-w-full content-start sm:top-1/2 sm:left-1/2 sm:h-auto sm:max-h-[calc(100dvh-2rem)] sm:translate-x-[-50%] sm:translate-y-[-50%]",
