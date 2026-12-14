@@ -4,6 +4,9 @@ import {Check} from "lucide-react";
 import {cn} from "../../lib/cn";
 import {menuItem, menuItemIndicator} from "../../lib/classes";
 
+export const selectItemRow = cn(menuItem, "w-full ps-2 pe-8 [&_svg:not([class*='text-'])]:text-rixl-fg-muted");
+export const selectItemIndicator = cn(menuItemIndicator, "end-2");
+
 export type SelectItemProps = SelectPrimitive.Item.Props;
 
 export const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(function SelectItem({className, children, ...props}, ref) {
@@ -11,14 +14,10 @@ export const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(function S
     <SelectPrimitive.Item
       ref={ref}
       data-slot="select-item"
-      className={cn(
-        menuItem,
-        "[&_svg:not([class*='text-'])]:text-rixl-fg-muted w-full pe-8 ps-2 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
-        className
-      )}
+      className={cn(selectItemRow, "*:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2", className)}
       {...props}
     >
-      <span className={cn(menuItemIndicator, "end-2")}>
+      <span className={selectItemIndicator}>
         {/*
           Same scale and fade as the DropdownMenu indicators. Base UI mounts this
           indicator only while selected and mounts it already settled, so

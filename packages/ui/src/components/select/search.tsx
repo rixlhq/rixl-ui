@@ -1,10 +1,11 @@
 import {useMemo, useRef, type ReactNode} from "react";
 import {Combobox} from "@base-ui/react/combobox";
 import {Check, X} from "lucide-react";
-import {menuItem, popupSurface} from "../../lib/classes";
+import {popupSurface} from "../../lib/classes";
 import {cn} from "../../lib/cn";
 import {Field, type FieldProps} from "../field";
 import {controlSurface} from "../input/input-variants";
+import {selectItemIndicator, selectItemRow} from "./item";
 
 export type SelectOption = {value: string; label: string; disabled?: boolean};
 
@@ -60,9 +61,9 @@ function SearchPopup({anchor, options, message}: SearchParts & {message: ReactNo
           <Combobox.Empty className="text-sm text-rixl-fg-muted not-empty:p-2">{message}</Combobox.Empty>
           <Combobox.List>
             {(value: string) => (
-              <Combobox.Item key={value} value={value} disabled={options.get(value)?.disabled} className={cn(menuItem, "justify-between")}>
+              <Combobox.Item key={value} value={value} disabled={options.get(value)?.disabled} className={selectItemRow}>
                 {options.get(value)?.label}
-                <Combobox.ItemIndicator>
+                <Combobox.ItemIndicator className={selectItemIndicator}>
                   <Check aria-hidden="true" className="size-4" />
                 </Combobox.ItemIndicator>
               </Combobox.Item>

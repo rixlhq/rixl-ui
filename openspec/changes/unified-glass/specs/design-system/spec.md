@@ -14,6 +14,12 @@ The preset SHALL apply one theme-aware glass material to controls and media over
 - **WHEN** a visitor opens Popover, Select or DropdownMenu in the component overview
 - **THEN** the trigger and panel both use glass with a single rim and a readable opaque fallback
 
+#### Scenario: Searchable Select
+
+- **WHEN** a visitor opens a searchable or multiple Select
+- **THEN** the panel shows the Glass reflection and vertical shading with a lighter return at the bottom
+- **AND** labels line up with the field text and leave space for a trailing checkmark inside the highlighted row in either text direction
+
 #### Scenario: Controls over a photo
 
 - **WHEN** a consumer places a glass action over media and a secondary button beside it
