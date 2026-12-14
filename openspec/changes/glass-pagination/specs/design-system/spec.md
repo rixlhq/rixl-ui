@@ -15,6 +15,11 @@ Pagination SHALL show a range at the start and Pearl navigation at the end of a 
 
 Pagination SHALL offer a labelled size selector when given `perPage` and `setPerPage`. The default layout SHALL support custom size choices and the dropdown page selector.
 
+#### Scenario: Group the size selector with the result range
+
+- **WHEN** the default layout includes a size picker
+- **THEN** the range and picker sit together at the start of a wide row with a vertical separator between them, and stack without the separator in narrow panels
+
 #### Scenario: Change size from page three
 
 - **WHEN** a user selects 20 from sizes 10 and 20 on page three of 80 results

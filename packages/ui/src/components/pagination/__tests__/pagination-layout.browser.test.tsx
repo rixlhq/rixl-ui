@@ -90,11 +90,40 @@ it("aligns the range and controls at opposite ends and preserves a large page on
   expect(controls.getBoundingClientRect().right).toBe(pager.getBoundingClientRect().right);
   expect(getComputedStyle(controls).backdropFilter).toContain("blur");
   expect(controls).not.toHaveTextContent("/ 10000");
+  expect(pager.querySelector('[data-slot="pagination-separator"]')).toBeNull();
   field.focus();
   rerender(fixture(254));
   expect(field).toHaveFocus();
   expect(field).toHaveAccessibleDescription("10000 pages");
   expect(field.scrollWidth).toBeLessThanOrEqual(field.clientWidth);
+});
+
+it.for(["ltr", "rtl"] as const)("groups the range and size picker before navigation in %s", (dir) => {
+  const fixture = (width: number) => (
+    <div dir={dir} style={{width}}>
+      <Pagination perPage={25} totalCount={500} setPage={() => {}} setPerPage={() => {}} />
+    </div>
+  );
+  const {getByRole, getByText, rerender} = render(fixture(wide));
+  const pager = getByRole("navigation");
+  const range = getByText("Showing 1–25 of 500");
+  const divider = getByRole("separator");
+  const size = pager.querySelector('[data-slot="pagination-page-size"]')!;
+  const controls = pager.querySelector('[data-slot="pagination-controls"]')!;
+  const start = dir === "ltr" ? "left" : "right";
+  const end = dir === "ltr" ? "right" : "left";
+  const gap = (before: Element, after: Element) => Math.abs(after.getBoundingClientRect()[start] - before.getBoundingClientRect()[end]);
+  expect(divider).toHaveAttribute("aria-orientation", "vertical");
+  expect(divider).toBeVisible();
+  expect(range.getBoundingClientRect()[start]).toBe(pager.getBoundingClientRect()[start]);
+  expect(gap(range, divider)).toBe(gap(divider, size));
+  expect(gap(divider, size)).toBeLessThan(gap(size, controls));
+  expect(controls.getBoundingClientRect()[end]).toBe(pager.getBoundingClientRect()[end]);
+
+  rerender(fixture(254));
+  expect(divider).not.toBeVisible();
+  expect(size.getBoundingClientRect().top).toBeGreaterThanOrEqual(range.getBoundingClientRect().bottom);
+  expectWithinPager(pager, [range, size, controls]);
 });
 
 it.for(scenarios)(

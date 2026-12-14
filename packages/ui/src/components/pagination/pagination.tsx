@@ -4,6 +4,7 @@ import type {PaginationLabels} from "./pagination-labels";
 import {PaginationControls, type PaginationControlsProps} from "./pagination-controls";
 import {PaginationInfo, type PaginationInfoProps} from "./pagination-info";
 import {PaginationPageSize, type PaginationPageSizeProps} from "./pagination-page-size";
+import {PaginationSeparator} from "./pagination-separator";
 import type {PaginationTotals} from "./normalize-pagination";
 import {PaginationProvider} from "./pagination-provider";
 import {usePaginationView} from "./use-pagination-view";
@@ -34,35 +35,36 @@ export type PaginationProps = ComponentProps<"nav"> &
  * as children for a custom layout or page reset policy.
  */
 export const Pagination = forwardRef<HTMLElement, PaginationProps>((props, ref) => {
-  const view = usePaginationView(props);
-  const {normalized, setPage, labels, setPerPage} = view;
+  const {className, children, text, setPerPage, pageSizeOptions, controls, pageSelector, navProps, ...provider} = usePaginationView(props);
+  const {perPage} = provider.normalized;
   return (
     <nav
       ref={ref}
       data-slot="pagination"
-      aria-label={labels.navigation}
-      className={cn(
-        "flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-2",
-        view.children == null && "@container",
-        view.className
-      )}
-      {...view.navProps}
+      aria-label={provider.labels.navigation}
+      className={cn("flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-2", children == null && "@container", className)}
+      {...navProps}
     >
-      <PaginationProvider normalized={normalized} setPage={setPage} labels={labels}>
-        {view.children ?? (
+      <PaginationProvider {...provider}>
+        {children ?? (
           <>
-            <PaginationInfo className="@min-[26rem]:me-auto">{view.text}</PaginationInfo>
-            {setPerPage && normalized.perPage !== undefined && (
-              <PaginationPageSize
-                value={normalized.perPage}
-                options={view.pageSizeOptions}
-                onChange={(size) => {
-                  setPerPage(size);
-                  setPage(1);
-                }}
-              />
-            )}
-            <PaginationControls controls={view.controls} pageSelector={view.pageSelector} />
+            <div className="flex flex-col items-center gap-x-4 gap-y-2 @sm:me-auto @sm:flex-row">
+              <PaginationInfo>{text}</PaginationInfo>
+              {setPerPage && perPage !== undefined && (
+                <>
+                  <PaginationSeparator className="hidden @sm:block" />
+                  <PaginationPageSize
+                    value={perPage}
+                    options={pageSizeOptions}
+                    onChange={(size) => {
+                      setPerPage(size);
+                      provider.setPage(1);
+                    }}
+                  />
+                </>
+              )}
+            </div>
+            <PaginationControls controls={controls} pageSelector={pageSelector} />
           </>
         )}
       </PaginationProvider>
