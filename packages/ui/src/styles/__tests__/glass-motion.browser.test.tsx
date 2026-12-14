@@ -48,6 +48,7 @@ it.each(["light", "dark"])("rotates the static %s rim and keeps nested controls 
   const mask = rim.maskImage;
   await userEvent.hover(frame, {position: {x: 240, y: 64}});
   await expect.poll(() => rim.backgroundImage).not.toBe(idle);
+  expect(getComputedStyle(frame).animationDuration).toBe("1.4s, 1.4s");
   await expect.poll(() => getComputedStyle(frame).animationPlayState).toBe("paused, paused");
   const right = rim.backgroundImage;
   expect(right.slice(right.indexOf("rgb"))).toBe(idle.slice(idle.indexOf("rgb")));

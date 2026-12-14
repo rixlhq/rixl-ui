@@ -131,13 +131,16 @@ describe("showcase navigation", () => {
     await expect.element(page.getByRole("tab", {name: "Vertical"})).toHaveAttribute("aria-selected", "true");
   });
 
-  it.each(["Light", "Dark"])("steers the same %s rim on multiple surfaces in Page-wide", async (theme) => {
+  it.each(["Light", "Dark"])("steers only nearby %s rims in Page-wide", async (theme) => {
     await page.viewport(1280, 900);
     await page.getByRole("link", {name: "Glass", exact: true}).click();
     await page.getByRole("tab", {name: theme + " theme"}).click();
     const field = page.getByRole("textbox", {name: "Workspace"});
     const email = page.getByRole("textbox", {name: "Email"}).element();
     const copy = document.querySelector('[data-slot="copy-block"]')!;
+    const search = page.getByRole("button", {name: "Search components"});
+    const distant = getComputedStyle(search.element(), "::after");
+    const resting = distant.backgroundImage;
     const edge = getComputedStyle(copy, "::after");
     const input = getComputedStyle(field.element());
     const original = [input.backgroundImage, edge.backgroundImage];
@@ -148,10 +151,14 @@ describe("showcase navigation", () => {
     await page.getByRole("tab", {name: "Page-wide"}).click();
     await field.hover({position: {x: 24, y: 10}});
     await expect.poll(() => input.backgroundImage).not.toBe(original[0]);
-    await expect.poll(() => edge.backgroundImage).not.toBe(original[1]);
+    await expect.poll(() => distant.backgroundImage).toBe(resting);
+    expect(edge.backgroundImage).toBe(original[1]);
     expect([input.backgroundImage, edge.backgroundImage].map(withoutAngle)).toEqual(original.map(withoutAngle));
     expect(edge.padding).toBe(thickness);
     expect(getComputedStyle(email).borderColor).toBe(invalid);
+    await search.hover({position: {x: 8, y: 12}});
+    await expect.poll(() => distant.backgroundImage).not.toBe(resting);
+    await expect.poll(() => input.backgroundImage).toBe(original[0]);
     await page.getByRole("tab", {name: "Static"}).click();
     expect([input.backgroundImage, edge.backgroundImage]).toEqual(original);
   });

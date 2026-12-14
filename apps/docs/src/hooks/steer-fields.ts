@@ -35,41 +35,78 @@ function trackPointer(root: HTMLElement, move: (event: PointerEvent) => void, cl
   };
 }
 
-// Aim each visible rim toward the same pointer. Read all bounds before writing
-// angles so moving the light never alternates layout reads and style changes.
+const lightRadius = 112;
+
+// Measure from the closest edge so a wide field responds at either end.
+function nearby(box: DOMRect, pointer: PointerEvent) {
+  const dx = Math.max(box.left - pointer.clientX, 0, pointer.clientX - box.right);
+  const dy = Math.max(box.top - pointer.clientY, 0, pointer.clientY - box.bottom);
+  return Math.hypot(dx, dy) < lightRadius;
+}
+
+function shortestTurn(angle: number) {
+  return (((angle % 360) + 540) % 360) - 180;
+}
+
 export function steerPage(root: HTMLElement) {
   let pointer: PointerEvent | undefined;
   let frame = 0;
-  let lit = new Map<HTMLElement, number>();
+  let lastTime = 0;
+  let dirty = false;
+  const lit = new Map<HTMLElement, number>();
+  const targets = new Map<HTMLElement, number>();
 
-  function update() {
-    frame = 0;
-    if (!pointer) return;
-    const angles = new Map<HTMLElement, number>();
+  function measure(pointer: PointerEvent) {
+    targets.clear();
     for (const el of root.querySelectorAll<HTMLElement>(surfaces)) {
       const box = el.getBoundingClientRect();
-      if (!box.width || !box.height || el.matches(excluded)) continue;
+      if (!box.width || !box.height || !nearby(box, pointer) || el.matches(excluded)) continue;
       if (box.bottom < 0 || box.top > innerHeight || box.right < 0 || box.left > innerWidth) continue;
       const angle = pointerAngle(box, pointer);
-      if (angle !== undefined) angles.set(el, angle);
+      if (angle === undefined) continue;
+      targets.set(el, angle - parseFloat(getComputedStyle(el).getPropertyValue("--rixl-direction")));
+      if (!lit.has(el)) lit.set(el, 0);
     }
-    for (const el of lit.keys()) {
-      if (!angles.has(el)) el.style.removeProperty("--rixl-turn");
+  }
+
+  function update(time: number) {
+    frame = 0;
+    if (!pointer) return;
+    if (dirty) measure(pointer);
+    dirty = false;
+    // Ease in and out along the shorter arc, independent of display refresh rate.
+    const elapsed = lastTime ? time - lastTime : 16;
+    const step = 1 - Math.exp(-elapsed / 90);
+    let moving = false;
+    for (const [el, turn] of lit) {
+      const target = targets.get(el) ?? 0;
+      const delta = shortestTurn(target - turn);
+      const settled = Math.abs(delta) < 0.5;
+      if (settled && !targets.has(el)) {
+        el.style.removeProperty("--rixl-turn");
+        lit.delete(el);
+        continue;
+      }
+      moving ||= !settled;
+      const next = settled ? target : turn + delta * step;
+      if (turn !== next) el.style.setProperty("--rixl-turn", next + "deg");
+      lit.set(el, next);
     }
-    for (const [el, angle] of angles) {
-      if (lit.get(el) !== angle) el.style.setProperty("--rixl-turn", "calc(" + angle + "deg - var(--rixl-direction))");
-    }
-    lit = angles;
+    lastTime = moving ? time : 0;
+    if (moving) frame = requestAnimationFrame(update);
   }
 
   function schedule() {
+    dirty = true;
     if (pointer && !frame) frame = requestAnimationFrame(update);
   }
 
   function clear() {
     cancelAnimationFrame(frame);
     frame = 0;
+    lastTime = 0;
     pointer = undefined;
+    targets.clear();
     for (const el of lit.keys()) el.style.removeProperty("--rixl-turn");
     lit.clear();
   }
@@ -103,7 +140,7 @@ export function steerFields(root: HTMLElement) {
     if (!active || !active.isConnected) return clear();
     const style = getComputedStyle(active);
     const turn = parseFloat(style.getPropertyValue("--rixl-forward")) - parseFloat(style.getPropertyValue("--rixl-reverse"));
-    const delta = ((((aim - turn) % 360) + 540) % 360) - 180;
+    const delta = shortestTurn(aim - turn);
     if (Math.abs(delta) <= 7 || (lastDelta * delta < 0 && Math.abs(delta) < 60)) {
       active.dataset.docsSteer = "paused";
       return;
