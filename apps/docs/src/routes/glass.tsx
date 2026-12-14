@@ -122,8 +122,8 @@ function Glass() {
       </Usage>
       <Usage title="Clear">
         <p>
-          Apply Clear to the selected frame. Keep the photo rectangular inside it. The frame clips the corners and scales the inward fade
-          and rim with <code>--rixl-corner</code>.
+          Apply Clear to the selected frame. Keep the photo rectangular inside it. Set <code>--rixl-corner</code> to adjust the corner
+          radius and inward fade. The static rim stays one pixel wide.
         </p>
         <CopyBlock
           text={'<Button variant="ghost" size={null} className="rixl-clear [--rixl-corner:10px] p-0" aria-pressed>{cover}</Button>'}

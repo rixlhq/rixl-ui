@@ -48,7 +48,7 @@
     --rixl-warning: oklch(0.5 0.11 80);
 
     --rixl-control-border: #87888a;
-    --rixl-control-shadow: inset 0 1px 1px var(--rixl-shine), var(--rixl-glass-shadow);
+    --rixl-control-shadow: var(--rixl-glass-shadow);
     --rixl-focus-ring: #555965;
 
     --rixl-ring: oklch(0.21 0 0 / 0.8);
@@ -128,7 +128,7 @@
     --rixl-warning: oklch(0.78 0.16 80);
 
     --rixl-control-border: #777;
-    --rixl-control-shadow: inset 0 1px 1px var(--rixl-shine), var(--rixl-glass-shadow);
+    --rixl-control-shadow: var(--rixl-glass-shadow);
     --rixl-focus-ring: #9499aa;
 
     --rixl-ring: oklch(0.95 0 0 / 0.8);
@@ -524,8 +524,9 @@
           linear-gradient(white, white);
         mask-composite: exclude;
       }
-      .rixl-clear::after {
-        padding: clamp(2px, calc(var(--rixl-corner) / 5), 4px);
+      /* Absolute insets start inside the border. Place the reflection on the same pixel. */
+      .rixl-glass.border::after {
+        inset: -1px;
       }
     }
   }

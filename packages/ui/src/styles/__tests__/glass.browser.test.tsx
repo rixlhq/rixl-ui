@@ -4,6 +4,8 @@ import {cleanup, render} from "@testing-library/react";
 import {axeViolations} from "../../../test/a11y";
 import {contrastRatio} from "../../../test/contrast";
 import {Button} from "../../components/button";
+import {CopyBlock} from "../../components/copy-block";
+import {InputArea} from "../../components/input";
 import {SidebarMenuButton, SidebarProvider} from "../../components/sidebar";
 
 afterEach(cleanup);
@@ -133,6 +135,22 @@ it("lets consumer utilities replace the automatic glass fill, ink and shadow", a
   }
 });
 
+it("aligns the reflection with the border and avoids a second highlight on fields", () => {
+  const {getByTestId} = render(
+    <>
+      <CopyBlock text="One" data-testid="row" />
+      <CopyBlock text="Two" data-testid="plain" className="border-0" />
+      <InputArea aria-label="Notes" data-testid="field" />
+    </>
+  );
+  for (const row of [getByTestId("row"), getByTestId("plain")]) {
+    const edge = getComputedStyle(row, "::after");
+    expect(parseFloat(edge.top) + parseFloat(getComputedStyle(row).borderTopWidth)).toBe(0);
+  }
+  const field = getComputedStyle(getByTestId("field"));
+  expect(field.boxShadow.match(/inset/g)).toHaveLength(2);
+});
+
 it("feathers Clear inward without obstructing positioned controls", () => {
   const {frame, play} = scene();
   expect(getComputedStyle(frame).filter).toBe("opacity(1)");
@@ -142,9 +160,9 @@ it("feathers Clear inward without obstructing positioned controls", () => {
   expect(edge.borderTopLeftRadius).toBe("0px");
   const largeBlur = edge.backdropFilter;
   const rim = getComputedStyle(frame, "::after");
-  expect(parseFloat(rim.paddingTop)).toBeGreaterThanOrEqual(2);
+  expect(rim.paddingTop).toBe("1px");
   frame.style.setProperty("--rixl-corner", "10px");
-  expect(rim.paddingTop).toBe("2px");
+  expect(rim.paddingTop).toBe("1px");
   expect(edge.backdropFilter).toContain("blur");
   expect(edge.backdropFilter).not.toBe(largeBlur);
   expect(getComputedStyle(frame, "::after").pointerEvents).toBe("none");

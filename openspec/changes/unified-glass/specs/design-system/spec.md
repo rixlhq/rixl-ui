@@ -23,3 +23,8 @@ The preset SHALL apply one theme-aware glass material to controls and media over
 
 - **WHEN** a user views a wide CopyBlock
 - **THEN** the fill shades vertically along the entire single-line value
+
+#### Scenario: Single visible edge
+
+- **WHEN** a user zooms in on glass controls or a media preview
+- **THEN** a reflection on a bordered control occupies the same edge as its border, fields have no separate highlight line, and the static media rim stays one CSS pixel wide at any corner radius
