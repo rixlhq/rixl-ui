@@ -60,5 +60,21 @@ function Images() {
   </>;
 }`,
   },
-  {id: "single", title: "Single file", render: Showcase, code: `<FilePicker label="Choose file" onFilesChange={setFiles} />`},
+  {
+    id: "single",
+    title: "Single file",
+    render: Showcase,
+    code: `import {useState} from "react";
+import {FilePicker} from "@rixl/ui/file-picker";
+
+function Attachment() {
+  const [files, setFiles] = useState<File[]>([]);
+  return (
+    <div className="grid gap-2">
+      <FilePicker label="Choose file" onFilesChange={setFiles} />
+      <output>{files[0]?.name}</output>
+    </div>
+  );
+}`,
+  },
 ];
