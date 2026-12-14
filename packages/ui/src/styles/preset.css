@@ -7,7 +7,7 @@
     --rixl-flare-amber: #ffab37;
     --rixl-glass-stops: #ffffffbf, #ebedefa0 38%, #c6cad0a8 80%, #fefeffbf;
     --rixl-primary-stops: #39393dd9, #1c1c20db 48%, #111114dc 76%, #313136d9;
-    --rixl-popup-stops: #fffffff2, #f8f8f9dc;
+    --rixl-popup-stops: #ffffffda, #f4f5f6e0 38%, #e0e3e7f2 80%, #fefeffda;
     --rixl-shine: white;
     --rixl-direction: 152deg;
     --rixl-shade: #1a263c59;
@@ -90,7 +90,7 @@
     color-scheme: dark;
     --rixl-glass-stops: #414141bf, #3b3b3bbb 53%, #303030b8 76%, #404040bf;
     --rixl-primary-stops: #ffffffeb, #efeff2d9 48%, #c9c9cfd9 80%, #fafafaeb;
-    --rixl-popup-stops: #29292deb, #1c1c1fe6;
+    --rixl-popup-stops: #343436eb, #2f2f31e4 48%, #232326d9 78%, #333335eb;
     --rixl-shine: #ffffff80;
     --rixl-shade: #ffffff16;
     --rixl-glass-shadow: inset 0 2px 3px #fff1, inset 0 -2px 3px #0000002b, 0 2px 4px #0003, 0 5px 12px -4px #0004;

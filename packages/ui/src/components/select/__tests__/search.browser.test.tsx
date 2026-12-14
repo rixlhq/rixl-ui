@@ -1,10 +1,13 @@
 import {afterEach, expect, it, vi} from "vitest";
 import {page, userEvent} from "vitest/browser";
 import {cleanup, render} from "@testing-library/react";
+import {axeViolations} from "../../../../test/a11y";
+import {renderRtl, resetDirection} from "../../../../test/rtl";
 import {Field, FieldControl} from "../../field";
 import {Select} from "../index";
 
 afterEach(cleanup);
+afterEach(resetDirection);
 const items = [
   {value: "eu", label: "Europe"},
   {value: "us", label: "United States"},
@@ -23,6 +26,45 @@ it("connects custom fields to the active message", async () => {
   rerender(field("Missing title"));
   await expect.element(input).toHaveAccessibleDescription("Missing title");
   await expect.element(input).toHaveAttribute("aria-invalid", "true");
+});
+
+it("opens a shaded glass list with labels aligned to the search text", async () => {
+  render(
+    <div className="max-w-sm p-8">
+      <Select searchable label="Home region" items={items} placeholder="Search regions" />
+    </div>
+  );
+  const input = page.getByRole("combobox", {name: "Home region"});
+  await input.click();
+  const row = page.getByRole("option", {name: "Europe"});
+  await expect.element(row).toBeVisible();
+  const panel = row.element().closest(".rixl-popup")!;
+  await Promise.all(panel.getAnimations().map((animation) => animation.finished));
+  const style = getComputedStyle(panel);
+  expect(style.backdropFilter).toContain("blur");
+  const fill = style.backgroundImage.split("linear-gradient(").at(-1)!;
+  expect(fill.match(/rgba\(/g)?.length).toBeGreaterThan(2);
+  const text = document.createRange();
+  text.selectNodeContents(row.element());
+  expect(text.getBoundingClientRect().left).toBeCloseTo(input.element().getBoundingClientRect().left, 0);
+});
+
+it.each(["ltr", "rtl"])("keeps the Markets label and checkmark inside the highlighted row in %s", async (dir) => {
+  const mount = dir === "rtl" ? renderRtl : render;
+  mount(<Select multiple label="Markets" items={items} defaultValue={["eu"]} removeLabel={(name) => "Remove " + name} />);
+  await page.getByRole("combobox", {name: "Markets"}).click();
+  const row = page.getByRole("option", {name: "Europe"});
+  await expect.element(row).toBeVisible();
+  await row.hover();
+  await expect.element(row).toHaveAttribute("data-highlighted");
+  expect(await axeViolations(document.body)).toEqual([]);
+  const option = row.element();
+  const box = option.getBoundingClientRect();
+  const check = option.querySelector("svg")!.getBoundingClientRect();
+  expect(parseFloat(getComputedStyle(option).paddingInlineStart)).toBeGreaterThanOrEqual(8);
+  const inset = dir === "rtl" ? check.left - box.left : box.right - check.right;
+  expect(inset).toBeGreaterThanOrEqual(6);
+  expect(inset).toBeLessThan(check.width);
 });
 
 it("filters labels, ignores free text and submits the selected ID", async () => {
