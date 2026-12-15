@@ -22,7 +22,7 @@ export type SearchSelectProps = Omit<FieldProps, "children"> & {
   loading?: ReactNode;
   empty?: ReactNode;
 } & (
-    | (ChoiceProps<false> & {searchable: true; multiple?: false})
+    | (ChoiceProps<false> & {searchable: true; multiple?: false; clearLabel?: string})
     | (ChoiceProps<true> & {multiple: true; searchable?: true; removeLabel: (label: string) => string})
   );
 
@@ -96,6 +96,15 @@ function SearchControl({anchor, options, props}: SearchParts & {props: SearchSel
   ) : (
     <div ref={anchor} className={surface}>
       {input}
+      {props.clearLabel?.trim() && (
+        <Combobox.Clear
+          aria-label={props.clearLabel}
+          tabIndex={0}
+          className={cn(actionCursor, "grid size-7 shrink-0 place-items-center rounded-full hover:bg-rixl-fg/10")}
+        >
+          <X aria-hidden="true" className="size-4" />
+        </Combobox.Clear>
+      )}
     </div>
   );
 }

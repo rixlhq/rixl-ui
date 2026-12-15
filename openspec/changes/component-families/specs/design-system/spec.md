@@ -42,6 +42,11 @@ Field SHALL associate labels, descriptions and errors with controls. Select SHAL
 - **WHEN** the user clears a query and dismisses the list or presses Escape with the list closed
 - **THEN** committed choices and submitted IDs are preserved
 
+#### Scenario: Clear a single choice
+
+- **WHEN** the user activates the clear button enabled by a localized clearLabel on searchable Select
+- **THEN** the selected ID and displayed label clear and focus returns to the input
+
 #### Scenario: Refresh selected options
 
 - **WHEN** loading starts with a selected option and previous results still supplied
