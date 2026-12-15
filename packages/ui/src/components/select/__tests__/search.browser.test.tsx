@@ -86,6 +86,23 @@ it("filters labels, ignores free text and submits the selected ID", async () => 
   expect(new FormData(container.querySelector("form")!).get("region")).toBe("us");
 });
 
+it("clears a saved choice explicitly and returns focus to the search field", async () => {
+  const change = vi.fn();
+  const {container} = render(
+    <form>
+      <Select searchable label="Region" clearLabel="Clear region" items={items} name="region" defaultValue="eu" onValueChange={change} />
+    </form>
+  );
+  const clear = page.getByRole("button", {name: "Clear region"});
+  expect(clear.query()).toBeTruthy();
+  await clear.click();
+  expect(change).toHaveBeenCalledTimes(1);
+  expect(change.mock.calls[0][0]).toBeNull();
+  await expect.element(page.getByRole("combobox")).toHaveFocus();
+  await expect.element(page.getByRole("combobox")).toHaveValue("");
+  expect(new FormData(container.querySelector("form")!).get("region")).toBeFalsy();
+});
+
 it("removes individual values and skips disabled items", async () => {
   const change = vi.fn();
   render(
