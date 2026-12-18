@@ -73,7 +73,7 @@ describe("InputGroup", () => {
       </InputGroup>
     );
     const cls = screen.getByTestId("group").className;
-    expect(cls).toContain("field-focus:shadow-");
+    expect(cls).toContain("field-focus:outline-1");
     expect(cls).not.toContain("focus-within:");
   });
 
@@ -159,7 +159,7 @@ describe("InputGroupInput", () => {
     expect(cls).toContain("shadow-none");
     expect(cls).toContain("flex-1");
     expect(cls).toContain("h-full");
-    expect(cls).toContain("field-focus:shadow-none");
+    expect(cls).toContain("field-focus:outline-0");
     expect(cls).not.toContain("px-3");
     expect(cls).not.toContain("h-9");
   });

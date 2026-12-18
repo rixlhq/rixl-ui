@@ -44,7 +44,7 @@ describe.each(["ltr", "rtl"] as const)("InputOTP layout in %s", (dir) => {
     const slots = [...host.querySelectorAll("[data-slot='input-otp-slot']")];
     const container = host.querySelector("[data-input-otp-container]")!;
     expect(host.querySelectorAll(".rixl-glass")).toHaveLength(1);
-    expect(getComputedStyle(container).backgroundClip).toBe("border-area, border-box");
+    expect(getComputedStyle(container).backgroundClip).toBe("border-area, border-area, border-box");
     for (const slot of slots) {
       expect(getComputedStyle(slot).backgroundImage).toBe("none");
       expect(getComputedStyle(slot).boxShadow).toBe("none");

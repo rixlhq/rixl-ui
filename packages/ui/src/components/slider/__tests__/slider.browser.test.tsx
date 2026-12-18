@@ -21,7 +21,7 @@ describe("Slider Browser Mode", () => {
     render(<Slider label="Volume" size={size} defaultValue={50} />);
     const thumb = document.querySelector('[data-slot="slider-thumb"]')!;
     const rim = getComputedStyle(thumb, "::after");
-    expect(rim.backgroundImage).toContain("linear-gradient");
+    expect(rim.backgroundImage).toContain("radial-gradient");
     expect(parseFloat(rim.paddingTop)).toBeCloseTo(thumb.getBoundingClientRect().width * 0.05, 1);
     expect(getComputedStyle(thumb).borderWidth).toBe("0px");
   });

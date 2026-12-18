@@ -4,7 +4,7 @@ import {cva, type VariantProps} from "class-variance-authority";
 import {LoaderCircle} from "lucide-react";
 import {cn} from "../../lib/cn";
 import {focusRing, invalidRing, pressable, withTouchPress} from "../../lib/classes";
-import {glassClass, withGlassLayers, type GlassProps} from "../../lib/glass";
+import {glassClass, type GlassProps} from "../../lib/glass";
 import {Tooltip} from "../tooltip";
 
 /**
@@ -182,7 +182,6 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         data-slot="button"
         data-button-filled={filled}
-        data-rim={rim}
         data-loading={busy}
         aria-busy={busy}
         disabled={inert}
@@ -198,7 +197,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         aria-label={titleAsName(title, children, props["aria-labelledby"])}
         {...withTouchPress(props)}
       >
-        {withGlassLayers(buttonContent(icon, children, loading), rim)}
+        {buttonContent(icon, children, loading)}
       </ButtonPrimitive>
     );
     if (!title) return button;

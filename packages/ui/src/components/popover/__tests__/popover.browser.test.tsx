@@ -47,7 +47,7 @@ describe("Popover Browser Mode", () => {
     await expect.element(content).toHaveAttribute("data-slot", "popover-content");
     const style = getComputedStyle(content.element());
     expect(style.backdropFilter).toContain("blur");
-    expect(style.backgroundClip).toBe("border-area, border-box");
+    expect(style.backgroundClip).toBe("border-area, border-area, border-box");
     expect(getComputedStyle(content.element(), "::after").backgroundImage).toBe("none");
 
     const text = page.getByTestId("popover-text");

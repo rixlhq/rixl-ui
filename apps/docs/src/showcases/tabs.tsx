@@ -1,4 +1,3 @@
-import {useGlow} from "../hooks/use-glass";
 import {Badge} from "@rixl/ui/badge";
 import {Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator} from "@rixl/ui/breadcrumb";
 import {Button} from "@rixl/ui/button";
@@ -136,8 +135,7 @@ function SizesExample() {
 }
 
 function GlassRimExample() {
-  const glow = useGlow();
-  return <Row rim={glow ? "glow" : undefined} labels={["Videos", "Photos"]} />;
+  return <Row labels={["Videos", "Photos"]} />;
 }
 
 export const examples: Example[] = [
@@ -158,10 +156,9 @@ export const examples: Example[] = [
   {
     id: "glass-rim",
     title: "Glass rim",
-    description:
-      "Hover the selected tab to steer the reflection. Segmented and ghost tabs share the glass indicator. Import @rixl/ui/glass-motion.css after the preset.",
+    description: "Segmented and ghost tabs share a glass indicator with a fixed vertical reflection.",
     render: GlassRimExample,
-    code: `<Tabs rim="glow" defaultValue="videos">
+    code: `<Tabs defaultValue="videos">
   <TabsList aria-label="Media">
     <TabsTrigger value="videos">Videos</TabsTrigger>
     <TabsTrigger value="photos">Photos</TabsTrigger>

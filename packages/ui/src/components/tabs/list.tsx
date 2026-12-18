@@ -35,7 +35,7 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsL
   {className, children, scrollable = true, ...props},
   forwardedRef
 ) {
-  const {variant, size, rim} = useContext(TabsStyleContext);
+  const {variant, size} = useContext(TabsStyleContext);
   const {ref: listRef, isOverflowing, canScrollStart, canScrollEnd} = useOverflowDetect(scrollable);
   const dragHandlers = useHorizontalDragScroll(listRef, isOverflowing);
   const mergedRef = useMemo(() => mergeTabsListRefs(listRef, forwardedRef), [listRef, forwardedRef]);
@@ -47,7 +47,6 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsL
       <TabsPrimitive.List
         ref={mergedRef}
         data-slot="tabs-list"
-        data-rim={rim}
         data-overflowing={isOverflowing ? "" : undefined}
         data-overflow-start={canScrollStart ? "" : undefined}
         data-overflow-end={canScrollEnd ? "" : undefined}

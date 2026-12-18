@@ -1,6 +1,6 @@
 import {describe, expect, it} from "vitest";
 import {render} from "@testing-library/react";
-import {Button} from "../../components/button";
+import {Button, GlassLayers} from "../../components/button";
 import {Badge} from "../../components/badge";
 import {Tabs, TabsList, TabsTrigger} from "../../components/tabs";
 
@@ -25,7 +25,7 @@ describe("component glass", () => {
     for (const label of ["Solid", "Remove", "Delete", "Flat"]) expect(getByText(label)).not.toHaveClass("rixl-glass");
   });
 
-  it("adds a single pair of hidden regions without replacing icons, labels or polymorphic children", () => {
+  it("keeps legacy rim props static without replacing icons, labels or polymorphic children", () => {
     const {getByRole, getByText} = render(
       <>
         <Button rim="glow" glass title="Watch" shape="square" icon={<svg aria-hidden="true" />} />
@@ -45,12 +45,12 @@ describe("component glass", () => {
     expect(watch.firstElementChild?.tagName).toBe("svg");
     expect(badge.firstElementChild).toBe(getByText("Live"));
     expect(badge).toHaveClass("rixl-glass", "bg-rixl-glass");
-    expect(getByRole("tablist")).toHaveAttribute("data-rim", "glow");
+    expect(getByRole("tablist")).not.toHaveAttribute("data-rim");
     for (const control of [watch, badge, getByText("Photos"), getByText("Videos")]) {
       expect(control).not.toHaveAttribute("rim");
       expect(control).not.toHaveAttribute("glass");
-      for (const direction of ["cw", "ccw"])
-        expect(control.querySelectorAll(":scope > .rixl-" + direction + "[aria-hidden=true]")).toHaveLength(1);
+      expect(control.querySelector(".rixl-cw, .rixl-ccw")).toBeNull();
+      expect(control).not.toHaveAttribute("data-rim");
     }
   });
 
@@ -65,26 +65,16 @@ describe("component glass", () => {
     const selected = getByText("Selected");
     rerender(frame("glow"));
     expect(getByText("Selected")).toBe(selected);
-    expect(selected.querySelector(".rixl-cw")).not.toBeNull();
+    expect(selected).toHaveClass("rixl-rim");
   });
 
-  it("keeps static, sweep, and hand-authored Glow markup intact", () => {
+  it("keeps custom glass controls usable with the legacy layer helper", () => {
     const {getByText} = render(
-      <>
-        <Button glass rim="static">
-          Save
-        </Button>
-        <Badge rim="sweep">Beta</Badge>
-        <Button className="rixl-glass" data-rim="glow">
-          Play
-          <span className="rixl-cw" />
-          <span className="rixl-ccw" />
-        </Button>
-      </>
+      <Button className="rixl-clear" data-rim="glow">
+        Play
+        <GlassLayers rim="glow" />
+      </Button>
     );
-    expect(getByText("Save").children).toHaveLength(0);
-    expect(getByText("Beta")).toHaveAttribute("data-rim", "sweep");
-    expect(getByText("Beta").children).toHaveLength(0);
-    expect(getByText("Play").children).toHaveLength(2);
+    expect(getByText("Play").children).toHaveLength(0);
   });
 });

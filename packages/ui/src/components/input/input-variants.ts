@@ -18,8 +18,8 @@ export const controlBase = cn(
 /** The field or its embedded editor owns focus. Buttons alongside it keep their own indicator. */
 export const controlSurface = cn(
   controlBase,
-  "field-focus:shadow-[0_2px_var(--rixl-focus-ring),var(--rixl-control-shadow)]",
-  "field-focus:outline-0 field-focus:outline-rixl-focus-ring contrast-more:field-focus:outline-2 forced-colors:field-focus:outline-2"
+  "field-focus:outline-1 field-focus:outline-offset-0 field-focus:outline-rixl-focus-ring",
+  "contrast-more:field-focus:outline-2 forced-colors:field-focus:outline-2"
 );
 
 /** Height, padding and text size of single-line controls; Input and the Select trigger share them. */

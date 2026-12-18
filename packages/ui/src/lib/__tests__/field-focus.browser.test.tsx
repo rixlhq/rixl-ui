@@ -20,8 +20,9 @@ function expectDigitFocus(field: Element, host: Element) {
 
 function expectFieldFocus(field: Element, host: Element) {
   const style = getComputedStyle(field);
-  expect(style.outlineWidth).toBe("0px");
-  expect(style.boxShadow).toContain(style.outlineColor + " 0px 2px 0px 0px");
+  expect(style.outlineStyle).toBe("solid");
+  expect(style.outlineWidth).toBe("1px");
+  expect(style.outlineOffset).toBe("0px");
   expect(edgeContrast(field, host, "outlineColor")).toBeGreaterThanOrEqual(3);
 }
 
@@ -52,7 +53,7 @@ afterEach(() => {
 });
 
 describe.each(["light", "dark"])("%s field focus", (theme) => {
-  it("marks the lower edge on click and clears it when focus moves to a searchable Select", async () => {
+  it("outlines the field on click and clears it when focus moves to a searchable Select", async () => {
     const {getByTestId, getByRole} = render(
       <div className={theme + " grid gap-4 bg-rixl-bg p-4"} data-testid="host">
         <Input label="Name" />
@@ -67,10 +68,12 @@ describe.each(["light", "dark"])("%s field focus", (theme) => {
     expect(field.matches(":focus-visible")).toBe(true);
     expectFieldFocus(field, getByTestId("host"));
     expect(style.backgroundImage).toBe(rim);
+    expect(style.boxShadow).toBe(rest);
     await userEvent.tab();
     const search = getByRole("combobox");
     expect(search).toHaveFocus();
     expectFieldFocus(search.closest(".rixl-field")!, getByTestId("host"));
+    expect(style.outlineStyle).toBe("none");
     expect(style.boxShadow).toBe(rest);
   });
 
@@ -82,14 +85,14 @@ describe.each(["light", "dark"])("%s field focus", (theme) => {
     );
     const [month, year] = getAllByRole("combobox");
     const monthSurface = month.closest(".rixl-field")!;
-    const rest = getComputedStyle(monthSurface).boxShadow;
+    const rest = getComputedStyle(monthSurface).outlineWidth;
     await userEvent.tab();
     month.focus();
     expectFieldFocus(monthSurface, getByTestId("host"));
     await userEvent.tab();
     expect(year).toHaveFocus();
     expectFieldFocus(year.closest(".rixl-field")!, getByTestId("host"));
-    expect(getComputedStyle(monthSurface).boxShadow).toBe(rest);
+    expect(getComputedStyle(monthSurface).outlineWidth).toBe(rest);
   });
 
   it.each(["page", "card"])(
