@@ -266,7 +266,7 @@
     "@vitest/coverage-v8": "5.1.2",
     "@vitest/ui": "5.1.2",
     "axe-core": "^4.14.1",
-    "fast-check": "^4.11.1",
+    "fast-check": "^5.0.1",
     "happy-dom": "^21.0.4",
     "knip": "^6.56.2",
     "playwright": "^1.66.1",

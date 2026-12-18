@@ -1,6 +1,6 @@
 import {createRef} from "react";
 import {describe, it, expect, vi} from "vitest";
-import fc from "fast-check";
+import {assert, constantFrom, property} from "fast-check";
 import {render, screen} from "@testing-library/react";
 import {InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, type InputGroupProps} from "../input-group";
 
@@ -118,9 +118,9 @@ describe("InputGroup", () => {
     expect(ref.current?.tagName).toBe("DIV");
   });
 
-  it("[property] every size maps to exactly one height", () => {
-    fc.assert(
-      fc.property(fc.constantFrom(...sizes), (size: InputGroupProps["size"]) => {
+  it("[property] every size maps to exactly one height", async () => {
+    await assert(
+      property(constantFrom(...sizes), (size: InputGroupProps["size"]) => {
         const {unmount} = render(
           <InputGroup data-testid="group" size={size}>
             <InputGroupInput placeholder="Search" />

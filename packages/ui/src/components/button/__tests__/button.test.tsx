@@ -1,5 +1,5 @@
 import {describe, it, expect, vi} from "vitest";
-import fc from "fast-check";
+import {assert, constantFrom, integer, property, string} from "fast-check";
 import {render, screen} from "@testing-library/react";
 import {forwardRef, memo} from "react";
 import {Button, buttonVariants} from "../button";
@@ -313,9 +313,9 @@ describe("[property] Button class resolution", () => {
     return className;
   };
 
-  it("a native color attribute never changes the classes", {timeout: 10000}, () => {
-    fc.assert(
-      fc.property(fc.constantFrom(...variants), fc.string(), (variant, color) => {
+  it("a native color attribute never changes the classes", {timeout: 10000}, async () => {
+    await assert(
+      property(constantFrom(...variants), string(), (variant, color) => {
         const nativeProps = {type: "button", color} as const;
         expect(classOf(<Button variant={variant} {...nativeProps} />)).toBe(classOf(<Button variant={variant} />));
       }),
@@ -323,9 +323,9 @@ describe("[property] Button class resolution", () => {
     );
   });
 
-  it("a square is always exactly one size-<n> box", {timeout: 10000}, () => {
-    fc.assert(
-      fc.property(fc.constantFrom("xs", "sm", "base", "lg"), fc.constantFrom("square", "circle"), (size, shape) => {
+  it("a square is always exactly one size-<n> box", {timeout: 10000}, async () => {
+    await assert(
+      property(constantFrom("xs", "sm", "base", "lg"), constantFrom("square", "circle"), (size, shape) => {
         const boxes = classOf(<Button size={size} shape={shape} aria-label="Go" />)
           .split(" ")
           .filter((token) => /^size-\d/.test(token));
@@ -335,9 +335,9 @@ describe("[property] Button class resolution", () => {
     );
   });
 
-  it("a consumer height replaces the size's height", {timeout: 10000}, () => {
-    fc.assert(
-      fc.property(fc.constantFrom("xs", "sm", "base", "lg"), fc.integer({min: 1, max: 96}), (size, height) => {
+  it("a consumer height replaces the size's height", {timeout: 10000}, async () => {
+    await assert(
+      property(constantFrom("xs", "sm", "base", "lg"), integer({min: 1, max: 96}), (size, height) => {
         const heights = classOf(<Button size={size} className={`h-${height}`} />)
           .split(" ")
           .filter((token) => /^h-\d+$/.test(token));
