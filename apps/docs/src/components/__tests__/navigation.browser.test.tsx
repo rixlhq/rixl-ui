@@ -29,6 +29,16 @@ afterEach(() => {
 });
 
 describe("showcase navigation", () => {
+  it("shows the Rixl wordmark asset in the sidebar brand link", async () => {
+    await page.viewport(1280, 900);
+    const brand = page.getByRole("link", {name: /^Rixl UI\b/});
+    await expect.element(brand).toBeVisible();
+    const logo = brand.element().querySelector("img");
+    expect(logo?.getAttribute("src")).toBe("/logos/rixl-wordmark.svg");
+    expect(logo?.getAttribute("alt")).toBe("Rixl UI logo");
+    expect(logo?.className).toContain("dark:invert");
+  });
+
   it("highlights adjacent component labels without underlining the links", async () => {
     const links = page.getByRole("navigation", {name: "Adjacent components"}).getByRole("link");
     await expect.element(links.first()).toBeInTheDocument();
