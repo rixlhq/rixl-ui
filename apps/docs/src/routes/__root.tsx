@@ -1,5 +1,6 @@
 import type {ReactNode} from "react";
 import {createRootRoute, HeadContent, Scripts} from "@tanstack/react-router";
+import instrumentSansLatin from "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url";
 import {DocsLayout, NotFound} from "../components/layout";
 import appCss from "../styles.css?url";
 
@@ -23,6 +24,9 @@ export const Route = createRootRoute({
       {name: "theme-color", content: "#000000"},
     ],
     links: [
+      // Preload the primary Latin font ahead of CSS discovery so first paint can render without a swap.
+      {rel: "preload", href: instrumentSansLatin, as: "font", type: "font/woff2", crossOrigin: "anonymous"},
+      {rel: "stylesheet", href: appCss},
       {rel: "icon", href: "/favicon.ico", sizes: "any"},
       {rel: "icon", href: "/favicon.svg", type: "image/svg+xml"},
       {rel: "icon", href: "/favicon-32x32.png", type: "image/png", sizes: "32x32"},
@@ -32,7 +36,6 @@ export const Route = createRootRoute({
       {rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180"},
       {rel: "mask-icon", href: "/mask-icon.svg", color: "#000000"},
       {rel: "manifest", href: "/manifest.json"},
-      {rel: "stylesheet", href: appCss},
     ],
   }),
   shellComponent: RootDocument,
