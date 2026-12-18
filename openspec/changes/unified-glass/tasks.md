@@ -7,3 +7,4 @@
 - [x] 1.5 Track the Switch thumb during a drag and verify release, cancellation, scrolling and activation in Chromium.
 - [x] 1.6 Restore glass in Safari and use the static vertical rim throughout the preset and docs. Check opaque fallbacks and legacy imports.
 - [x] 1.7 Keep the field shadow unchanged on focus and check the thin outline on standalone and grouped controls.
+- [x] 1.8 Balance CopyBlock spacing, align dark sidebar states, retain destructive colors on glass and check fractional zoom.

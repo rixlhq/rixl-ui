@@ -5,17 +5,19 @@ import {Badge} from "../../components/badge";
 import {Tabs, TabsList, TabsTrigger} from "../../components/tabs";
 
 describe("component glass", () => {
-  it("defaults primary and secondary buttons to glass and allows opting out", () => {
+  it("lets filled buttons opt out of glass", () => {
     const {getByText} = render(
       <>
         <Button variant="secondary">Save</Button>
         <Button variant="secondary" glass={false}>
           Solid
         </Button>
-        <Button variant="secondary-destructive" rim="sweep">
+        <Button variant="secondary-destructive" glass={false}>
           Remove
         </Button>
-        <Button variant="destructive">Delete</Button>
+        <Button variant="destructive" glass={false}>
+          Delete
+        </Button>
         <Button>Send</Button>
         <Button glass={false}>Flat</Button>
       </>

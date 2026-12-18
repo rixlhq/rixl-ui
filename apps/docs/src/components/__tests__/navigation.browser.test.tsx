@@ -88,8 +88,9 @@ describe("showcase navigation", () => {
     if (name !== "Button") await page.getByRole("link", {name, exact: true}).click();
     const sample = page.getByRole("region", {name: "Glass rim", exact: true});
     await expect.element(sample).toBeVisible();
-    const glass = sample.element().querySelector(".rixl-glass")!;
-    expect(getComputedStyle(glass, "::after").backgroundImage).toContain("radial-gradient");
+    const glass = sample.element().querySelector(".docs-example-stage .rixl-glass")!;
+    const rim = name === "Button" ? getComputedStyle(glass, "::after") : getComputedStyle(glass);
+    expect(rim.backgroundImage).toContain("radial-gradient");
     expect(await axeViolations(sample.element())).toEqual([]);
   });
 

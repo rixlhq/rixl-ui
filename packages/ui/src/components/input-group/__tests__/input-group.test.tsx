@@ -451,7 +451,7 @@ describe("InputGroupButton", () => {
         <InputGroupButton variant="destructive">Delete</InputGroupButton>
       </InputGroup>
     );
-    expect(screen.getByRole("button", {name: "Delete"}).className).toContain("bg-rixl-danger");
+    expect(screen.getByRole("button", {name: "Delete"})).toHaveClass("bg-rixl-glass", "text-rixl-danger-fg", "h-full");
   });
 
   it("forwards the ref to the <button>", () => {

@@ -1,7 +1,7 @@
 export type GlassRim = "static" | "glow" | "sweep";
 
 export type GlassProps = {
-  /** Primary and secondary buttons use glass by default. Pass false for a flat fill. */
+  /** Filled buttons use glass by default. Pass false for a flat fill. */
   glass?: boolean;
   /** Use "static" to add a rim without a glass fill. Legacy motion values render the same rim. */
   rim?: GlassRim;

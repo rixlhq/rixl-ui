@@ -26,6 +26,18 @@ const primaryGlass = cn(
   "[--rixl-glass-hover:var(--rixl-primary-hover)] [--rixl-glass-active:var(--rixl-primary-active)]"
 );
 
+const destructiveGlass = cn(
+  "rixl-danger-glass text-rixl-danger-fg [--rixl-glass-ink:var(--rixl-danger-fg)]",
+  "[--rixl-glass-solid:var(--rixl-danger)] [--rixl-glass-hover:var(--rixl-danger-hover)] [--rixl-glass-active:var(--rixl-danger-active)]",
+  "[--rixl-glass-stops:var(--rixl-danger),color-mix(in_srgb,var(--rixl-danger-active)_88%,transparent)_76%,var(--rixl-danger)]"
+);
+
+const secondaryDestructiveGlass = cn(
+  "text-(color:--rixl-danger-label)",
+  "[--rixl-glass-solid:var(--rixl-surface)] [--rixl-glass-hover:var(--rixl-bg)] [--rixl-glass-active:var(--rixl-surface)]",
+  "[--rixl-glass-stops:var(--rixl-surface),color-mix(in_srgb,var(--rixl-bg)_94%,transparent)_76%,var(--rixl-surface)]"
+);
+
 const variantClasses = {
   primary: cn("bg-rixl-primary text-rixl-primary-fg hover:bg-rixl-primary-hover active:bg-rixl-primary-active", pressShadow),
   destructive: cn(
@@ -158,11 +170,16 @@ function nativeElement(render: ButtonProps["render"]) {
   return !isValidElement(render) || render.type === "button";
 }
 
-const glassVariants: Partial<Record<ButtonVariant, string>> = {primary: primaryGlass, outline: outlineBorder};
+const glassVariants: Partial<Record<ButtonVariant, string>> = {
+  primary: primaryGlass,
+  destructive: destructiveGlass,
+  "secondary-destructive": secondaryDestructiveGlass,
+  outline: "border border-rixl-field [--rixl-control-border:var(--rixl-border)] hover:border-rixl-border-strong",
+};
 
 function buttonAppearance(variant: ButtonVariant, glass: GlassProps["glass"]) {
-  const surface = glass ?? (variant === "primary" || variant === "secondary");
-  const filled = variant === "outline" || variant === "ghost" ? undefined : "";
+  const filled = variant !== "outline" && variant !== "ghost";
+  const surface = glass ?? filled;
   // Flat variants would paint opaque backgrounds under the gradient on hover and press.
   const paintVariant = surface ? null : variant;
   return {surface, filled, paintVariant, glassVariant: surface && glassVariants[variant]};
@@ -181,7 +198,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <ButtonPrimitive
         ref={ref}
         data-slot="button"
-        data-button-filled={filled}
+        data-button-filled={filled ? "" : undefined}
         data-loading={busy}
         aria-busy={busy}
         disabled={inert}

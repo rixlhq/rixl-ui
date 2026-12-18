@@ -9,6 +9,27 @@ The preset SHALL apply one theme-aware glass material to controls and media over
 - **WHEN** a consumer uses a primary or secondary button without a glass prop
 - **THEN** both use glass, primary has a contrasting tint and setting `glass={false}` restores the flat variant
 
+#### Scenario: Destructive actions
+
+- **WHEN** a destructive action renders in either theme
+- **THEN** the filled variant uses deep red glass with a white label and the secondary variant keeps its danger label on neutral glass
+- **AND** both retain 4.5:1 text contrast and support a flat fill through `glass={false}`
+
+#### Scenario: Sidebar hover
+
+- **WHEN** a visitor hovers another sidebar item in dark mode
+- **THEN** the hover fill shares the neutral tone of the selected item while the selection retains its rim and stronger label
+
+#### Scenario: Copy block spacing
+
+- **WHEN** a copy block displays a title or value in either reading direction
+- **THEN** the leading inset matches the space between the trailing icon and the edge at each size
+
+#### Scenario: Fractional zoom
+
+- **WHEN** the browser rounds a glass border to a fractional CSS pixel
+- **THEN** the rim follows the painted border without extending past the surface
+
 #### Scenario: Floating controls
 
 - **WHEN** a visitor opens Popover, Select or DropdownMenu in the component overview

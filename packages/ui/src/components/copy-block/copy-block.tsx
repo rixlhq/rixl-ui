@@ -13,11 +13,11 @@ export type {CopyBlockTooltip};
 
 export type CopyBlockSize = "sm" | "base" | "lg";
 
-/** `lg` keeps the original layout; the smaller sizes tighten the padding, the text and the buttons together. */
+// Match the leading inset to the icon inside the trailing button, including its hit area.
 const SIZES: Record<CopyBlockSize, {surface: string; text: string; button: ButtonProps["size"]}> = {
-  sm: {surface: "gap-1.5 p-1", text: "text-xs", button: "xs"},
-  base: {surface: "gap-2 p-1.5", text: "text-sm", button: "xs"},
-  lg: {surface: "gap-2 p-2", text: "text-sm", button: "sm"},
+  sm: {surface: "gap-1.5 p-1 ps-2.5", text: "text-xs", button: "xs"},
+  base: {surface: "gap-2 p-1.5 ps-3", text: "text-sm", button: "xs"},
+  lg: {surface: "gap-2 p-2 ps-4", text: "text-sm", button: "sm"},
 };
 
 export type CopyBlockProps = Omit<ComponentProps<"div">, "title"> & {
@@ -59,7 +59,12 @@ export const CopyBlock = forwardRef<HTMLDivElement, CopyBlockProps>(
         ref={ref}
         data-slot="copy-block"
         data-copied={copied || undefined}
-        className={cn(glassControl, "flex min-w-0 items-center rounded-lg border border-rixl-border", surface, className)}
+        className={cn(
+          glassControl,
+          "flex min-w-0 items-center rounded-lg border border-rixl-field [--rixl-control-border:var(--rixl-border)]",
+          surface,
+          className
+        )}
         {...props}
       >
         <CopyBlockTitle id={titleId}>{title}</CopyBlockTitle>

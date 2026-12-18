@@ -117,8 +117,8 @@ function Glass() {
       </div>
       <Usage title="Controls">
         <p>
-          Primary buttons use a contrasting glass tint. Secondary buttons, selected tabs and fields use neutral glass. Set{" "}
-          <code>glass={"{false}"}</code> on a button for a flat fill.
+          Primary buttons use a contrasting tint and destructive buttons use red glass. Secondary buttons, selected tabs and fields use
+          neutral glass. Set <code>glass={"{false}"}</code> on a button for a flat fill.
         </p>
         <CopyBlock text={"<Button glass>Play</Button>\n<Badge glass>Live</Badge>"} />
       </Usage>

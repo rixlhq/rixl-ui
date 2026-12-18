@@ -30,15 +30,19 @@ it.each(["light", "dark"])("keeps the %s rim centered above and below the contro
   expect(edge).toContain("at 50% 0%");
   expect(edge).toContain("at 50% 100%");
   await userEvent.hover(play);
-  for (const control of [frame, play, indicator]) {
+  for (const control of [frame, play]) {
     const rim = getComputedStyle(control, "::after");
     expect(rim.backgroundImage).toBe(edge);
     expect(rim.transitionDuration).toBe("0s");
     expect(rim.pointerEvents).toBe("none");
   }
+  const pill = getComputedStyle(indicator);
+  expect(pill.backgroundImage).toContain(edge);
+  expect(pill.backgroundClip).toBe("border-area, border-area, border-box");
+  expect(pill.borderTopColor).toBe("rgba(0, 0, 0, 0)");
   await userEvent.click(play);
   expect(click).toHaveBeenCalledTimes(1);
   await userEvent.click(getByRole("tab", {name: "Clips"}));
   expect(getByRole("tablist").getAnimations()).toHaveLength(0);
-  expect(getComputedStyle(indicator, "::after").backgroundImage).toBe(edge);
+  expect(pill.backgroundImage).toContain(edge);
 });
