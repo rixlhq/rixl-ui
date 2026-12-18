@@ -33,6 +33,15 @@ Shared lint rules live in the root `vite.config.ts`; UI-specific complexity caps
 - Every colour, radius, shadow and duration reads a `--rixl-*` token registered in `src/styles/preset.css`. A new token gets a light and a dark value.
 - Radii, shadows and easing are registered on Tailwind's standard theme keys (`--radius-md`, `--shadow-sm`, `--ease-out`), so plain `cn` merges them: write `rounded-md`, `shadow-sm`, `ease-out`. Durations and the drawer curve have no fitting standard key and are read as `duration-(--rixl-motion-fast)` and `ease-(--rixl-ease-drawer)`. Do not invent a custom radius, shadow, easing or duration theme key (a `rounded-<brand>-md` or `duration-<brand>-fast` utility): tailwind-merge cannot see keys outside the colour namespace, so those would not merge.
 
+### Shape and spacing
+
+Review the rendered control in its usual row or container at each affected size. Apply [Apple’s guidance on concentricity and optical balance](https://developer.apple.com/videos/play/wwdc2025/356/) with Rixl tokens.
+
+- Choose the corner radius and padding together. Where two rounded edges follow each other with a uniform inset, aim for a shared corner center. Subtract the edge-to-edge inset, including any border, from the outer radius. For example, a 12px radius with a 2px inset pairs with a 10px radius. For nested pills, use half of each pill’s rendered height.
+- Compare the space from each curved end to the visible letters or icon strokes. Allow for empty space inside icons and keep the full hit target. Give more rounded ends enough room that text clears the curve.
+- Line up the outer edges of same-size controls in a toolbar. Check the visible center of typed text, placeholders, labels and icons once fonts load. Preserve dashboard density by adjusting internal spacing before increasing row height.
+- Reserve room for the actual width of trailing content. In a narrow sidebar row, a long label should truncate before a three-digit count or action, with a visible gap in both LTR and RTL.
+
 ## Public API
 
 - Consumers import `@rixl/ui/<component>`, never `dist/` paths.
