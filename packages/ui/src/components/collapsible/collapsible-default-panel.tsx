@@ -1,17 +1,14 @@
 import {forwardRef} from "react";
-import {cn} from "../../lib/cn";
 import {CollapsiblePanel, type CollapsiblePanelProps} from "./collapsible-panel";
 
 export type CollapsibleDefaultPanelProps = CollapsiblePanelProps;
 export const CollapsibleDefaultPanel = forwardRef<HTMLDivElement, CollapsibleDefaultPanelProps>(function CollapsibleDefaultPanel(
-  {className, children, ...props},
+  {children, ...props},
   ref
 ) {
   return (
-    <CollapsiblePanel ref={ref} data-slot="collapsible-default-panel" className={cn(className)} {...props}>
-      <div data-slot="collapsible-default-panel-accent" className="ms-2 border-s-2 border-rixl-border ps-4">
-        {children}
-      </div>
+    <CollapsiblePanel ref={ref} data-slot="collapsible-default-panel" {...props}>
+      <div className="px-3 pb-2">{children}</div>
     </CollapsiblePanel>
   );
 });

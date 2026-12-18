@@ -8,7 +8,7 @@ import * as avatar from "./avatar";
 import * as skeleton from "./skeleton";
 import * as progress from "./progress";
 import * as slider from "./slider";
-import * as alert from "./alert";
+import * as banner from "./banner";
 import * as field from "./field";
 import * as filePicker from "./file-picker";
 import * as input from "./input";
@@ -102,7 +102,7 @@ export const showcases: Showcase[] = [
   skeleton,
   progress,
   slider,
-  alert,
+  banner,
   field,
   filePicker,
   input,

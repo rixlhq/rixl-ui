@@ -1,25 +1,25 @@
-import {Alert, AlertDescription, AlertTitle} from "@rixl/ui/alert";
+import {Banner, BannerDescription, BannerTitle} from "@rixl/ui/banner";
 import type {Example} from "./registry";
 
-export const path = "alert";
-export const title = "Alert";
+export const path = "banner";
+export const title = "Banner";
 export const description = "Draw attention to a status, warning, or important message.";
 export const notes =
-  'Inline banner for status and instructive messages. Supports default, success, warning, and destructive variants; optional leading icon aligns via grid. An Alert has no role of its own, so a banner shown at page load is not announced; pass role="alert" for an urgent message that appears later, or role="status" for a polite one. Long titles wrap.';
+  'Use Banner for a message that stays on the page. Use Toaster for a temporary notification. A static Banner has no default role. Set role="alert" for urgent updates or role="status" for polite announcements.';
 
 export function Showcase() {
   return (
-    <Alert>
+    <Banner>
       <InfoIcon />
-      <AlertTitle>New release available</AlertTitle>
-      <AlertDescription>v2.3.0 is ready to install.</AlertDescription>
-    </Alert>
+      <BannerTitle>New release available</BannerTitle>
+      <BannerDescription>v2.3.0 is ready to install.</BannerDescription>
+    </Banner>
   );
 }
 
 const VARIANTS = ["default", "success", "warning", "destructive"] as const;
 
-const ALERT_COPY: Record<(typeof VARIANTS)[number], {title: string; description: string; icon: () => React.JSX.Element}> = {
+const BANNER_COPY: Record<(typeof VARIANTS)[number], {title: string; description: string; icon: () => React.JSX.Element}> = {
   default: {
     title: "New release available",
     description: "v2.3.0 is ready to install. It includes performance improvements and bug fixes.",
@@ -45,17 +45,17 @@ const ALERT_COPY: Record<(typeof VARIANTS)[number], {title: string; description:
 function RoleExample() {
   return (
     <div className="grid max-w-xl gap-3">
-      <Alert variant="destructive" role="alert">
+      <Banner variant="destructive" role="alert">
         <XCircleIcon />
-        <AlertTitle>Upload failed</AlertTitle>
-        <AlertDescription>The file is larger than 10 MB. Announced immediately.</AlertDescription>
-      </Alert>
-      {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- Alert renders a div; the role is what this example shows */}
-      <Alert variant="success" role="status">
+        <BannerTitle>Upload failed</BannerTitle>
+        <BannerDescription>The file is larger than 10 MB. Announced immediately.</BannerDescription>
+      </Banner>
+      {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- Banner renders a div; the role is what this example shows */}
+      <Banner variant="success" role="status">
         <CheckCircleIcon />
-        <AlertTitle>Draft saved</AlertTitle>
-        <AlertDescription>Announced politely, after the current speech.</AlertDescription>
-      </Alert>
+        <BannerTitle>Draft saved</BannerTitle>
+        <BannerDescription>Announced politely, after the current speech.</BannerDescription>
+      </Banner>
     </div>
   );
 }
@@ -64,14 +64,14 @@ function AllVariantsExample() {
   return (
     <div className="grid max-w-xl gap-3">
       {VARIANTS.map((variant) => {
-        const copy = ALERT_COPY[variant];
+        const copy = BANNER_COPY[variant];
         const Icon = copy.icon;
         return (
-          <Alert key={variant} variant={variant}>
+          <Banner key={variant} variant={variant}>
             <Icon />
-            <AlertTitle>{copy.title}</AlertTitle>
-            <AlertDescription>{copy.description}</AlertDescription>
-          </Alert>
+            <BannerTitle>{copy.title}</BannerTitle>
+            <BannerDescription>{copy.description}</BannerDescription>
+          </Banner>
         );
       })}
     </div>
@@ -84,11 +84,11 @@ export const examples: Example[] = [
     title: "Variants",
     description: "Default, success, warning, and destructive status banners.",
     render: AllVariantsExample,
-    code: `<Alert variant="success">
+    code: `<Banner variant="success">
   <CheckCircleIcon />
-  <AlertTitle>Deployment succeeded</AlertTitle>
-  <AlertDescription>Production environment is live.</AlertDescription>
-</Alert>`,
+  <BannerTitle>Deployment succeeded</BannerTitle>
+  <BannerDescription>Production environment is live.</BannerDescription>
+</Banner>`,
   },
   {
     id: "role",
@@ -96,16 +96,16 @@ export const examples: Example[] = [
     description:
       'No role by default, so a banner on the page at load is not announced. Pass role="alert" for an urgent message that appears after load, role="status" for a polite one.',
     render: RoleExample,
-    code: `<Alert variant="destructive" role="alert">
+    code: `<Banner variant="destructive" role="alert">
   <XCircleIcon />
-  <AlertTitle>Upload failed</AlertTitle>
-  <AlertDescription>The file is larger than 10 MB.</AlertDescription>
-</Alert>
+  <BannerTitle>Upload failed</BannerTitle>
+  <BannerDescription>The file is larger than 10 MB.</BannerDescription>
+</Banner>
 
-<Alert variant="success" role="status">
+<Banner variant="success" role="status">
   <CheckCircleIcon />
-  <AlertTitle>Draft saved</AlertTitle>
-</Alert>`,
+  <BannerTitle>Draft saved</BannerTitle>
+</Banner>`,
   },
 ];
 

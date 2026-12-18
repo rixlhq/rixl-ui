@@ -29,8 +29,8 @@ export function HomeGrid({showcases}: {showcases: Showcase[]}) {
 const previews = [
   {title: "Colors", to: "/colors", image: "flare-light"},
   {title: "Glass", to: "/glass", image: "swell"},
-  {title: "Sizes", to: "/sizes", image: null},
-  {title: "Typography", to: "/typography", image: null},
+  {title: "Sizes", to: "/sizes", image: "alpine"},
+  {title: "Typography", to: "/typography", image: "sprint"},
 ] as const;
 
 function DesignGuides() {
@@ -42,19 +42,7 @@ function DesignGuides() {
           to={to}
           className="docs-guide-link relative h-32 overflow-hidden rounded-xl border border-rixl-border bg-rixl-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rixl-focus-ring lg:h-44"
         >
-          {image ? (
-            <Artwork name={image} alt="" thumbnail />
-          ) : to === "/sizes" ? (
-            <span aria-hidden="true" className="absolute end-5 top-5 flex items-end gap-1.5">
-              <span className="h-7 w-3 rounded-full bg-rixl-fg" />
-              <span className="h-9 w-3 rounded-full bg-rixl-fg" />
-              <span className="h-11 w-3 rounded-full bg-rixl-fg" />
-            </span>
-          ) : (
-            <span aria-hidden="true" className="absolute end-5 top-4 text-5xl font-semibold tracking-tighter lg:top-5 lg:text-7xl">
-              Aa
-            </span>
-          )}
+          <Artwork name={image} alt="" thumbnail />
           <span className="rixl-glass absolute start-3 bottom-3 inline-flex items-center gap-2 px-3 py-2 text-sm font-semibold">
             {title}
             <ArrowRightIcon />

@@ -3,6 +3,7 @@ import {getDefaultClassNames, type DayPicker} from "react-day-picker";
 import {cn} from "../../lib/cn";
 import {controlSurface} from "../input/input-variants";
 import {buttonVariants} from "../button";
+import {glassField} from "../../lib/glass";
 
 type CalendarClassNames = ReturnType<typeof getDefaultClassNames>;
 type CaptionLayout = ComponentProps<typeof DayPicker>["captionLayout"];
@@ -11,7 +12,12 @@ type CaptionLayout = ComponentProps<typeof DayPicker>["captionLayout"];
  * `nav` spans the whole calendar but its empty middle must not cover the caption, so only the buttons take
  * pointer events. Each button is one `--cell-size` square above the first or last column.
  */
-const NAV_BUTTON = "size-(--cell-size) pointer-events-auto p-0 select-none aria-disabled:opacity-50";
+const NAV_BUTTON = cn(
+  buttonVariants({variant: null}),
+  glassField,
+  "size-(--cell-size) pointer-events-auto p-0 select-none aria-disabled:opacity-50 border border-rixl-field shadow-xs",
+  "hover:border-rixl-border-strong"
+);
 
 /**
  * The caption leaves a cell on each side for the nav buttons. `w-0 min-w-full` gives it no intrinsic width, so a
@@ -37,8 +43,8 @@ export function captionClassNames(defaultClassNames: CalendarClassNames, caption
       "pointer-events-none absolute inset-x-0 top-0 col-span-full flex h-(--cell-size) items-center justify-between",
       defaultClassNames.nav
     ),
-    button_previous: cn(buttonVariants({variant: "ghost"}), NAV_BUTTON, defaultClassNames.button_previous),
-    button_next: cn(buttonVariants({variant: "ghost"}), NAV_BUTTON, defaultClassNames.button_next),
+    button_previous: cn(NAV_BUTTON, defaultClassNames.button_previous),
+    button_next: cn(NAV_BUTTON, defaultClassNames.button_next),
     month_caption: cn(CAPTION_ROW, defaultClassNames.month_caption),
     // The month select takes the width the year select leaves, so a longer month name never moves the year or the nav buttons.
     dropdowns: cn("flex h-(--cell-size) min-w-0 flex-1 items-center justify-center gap-1", STATIC_PART, defaultClassNames.dropdowns),

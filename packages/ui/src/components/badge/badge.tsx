@@ -3,8 +3,8 @@ import {mergeProps} from "@base-ui/react/merge-props";
 import {useRender} from "@base-ui/react/use-render";
 import {cva, type VariantProps} from "class-variance-authority";
 import {cn} from "../../lib/cn";
-import {glassClass, type GlassProps} from "../../lib/glass";
-import {feedbackTint, focusRing} from "../../lib/classes";
+import {glassControl, glassField, primaryGlass, type GlassProps} from "../../lib/glass";
+import {focusRing, statusGlass, statusText} from "../../lib/classes";
 
 /**
  * Rixl Badge — a compact status / count label.
@@ -30,8 +30,8 @@ const badgeVariants = cva(
         default: "border-transparent bg-rixl-primary text-rixl-primary-fg [a&]:hover:bg-rixl-primary-hover",
         secondary: "border-transparent bg-rixl-secondary text-rixl-secondary-fg [a&]:hover:bg-rixl-secondary-hover",
         destructive: "border-transparent bg-rixl-danger text-rixl-danger-fg [a&]:hover:bg-rixl-danger-hover",
-        success: cn(feedbackTint.success, "[a&]:hover:bg-rixl-success/20"),
-        warning: cn(feedbackTint.warning, "[a&]:hover:bg-rixl-warning/20"),
+        success: cn(statusText.success, "border-rixl-success/30 bg-rixl-success/10 [a&]:hover:border-rixl-success/60"),
+        warning: cn(statusText.warning, "border-rixl-warning/30 bg-rixl-warning/10 [a&]:hover:border-rixl-warning/60"),
         outline: "text-rixl-fg [a&]:hover:bg-rixl-surface-muted [a&]:hover:text-rixl-fg",
       },
     },
@@ -41,12 +41,32 @@ const badgeVariants = cva(
   }
 );
 
+const badgeGlass = cn(
+  statusGlass,
+  "rixl-rim [--rixl-glaze:transparent]",
+  "bg-[color:light-dark(transparent,color-mix(in_srgb,var(--rixl-status)_10%,transparent))]",
+  "border-[color:light-dark(transparent,color-mix(in_srgb,var(--rixl-status)_30%,transparent))]",
+  "bg-[image:linear-gradient(var(--rixl-glass-stops))]",
+  "[&:is([data-opaque],[data-opaque]_*)]:[background:var(--rixl-glass-solid)]",
+  "[@media(prefers-reduced-transparency:reduce)]:[background:var(--rixl-glass-solid)] forced-colors:bg-none"
+);
+
+function badgeSurface(variant: BadgeProps["variant"], glass: GlassProps["glass"], rim: GlassProps["rim"]) {
+  if (rim && !glass) return "rixl-rim";
+  if (glass === false) return;
+  if (variant === "destructive") return "rixl-rim";
+  if (variant === "success" || variant === "warning") return badgeGlass;
+  if (glass) return glassControl;
+  if (variant === "default") return cn(glassField, primaryGlass);
+  if (variant === "secondary") return cn(glassField, "shadow-sm");
+}
+
 const Badge = forwardRef<HTMLSpanElement, BadgeProps>(({className, variant = "default", render, glass, rim, children, ...props}, ref) =>
   useRender({
     defaultTagName: "span",
     props: mergeProps<"span">(
       {
-        className: cn(badgeVariants({variant}), glassClass(glass, rim), className),
+        className: cn(badgeVariants({variant}), badgeSurface(variant, glass, rim), className),
         children,
       },
       props

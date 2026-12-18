@@ -378,7 +378,7 @@ describe("DatePicker caption layout (Browser Mode)", () => {
   });
 });
 
-type SurfaceStyle = {border: string; background: string; shadowed: boolean; padding: string; radius: string};
+type SurfaceStyle = {border: string; background: string; image: string; blur: string; shadowed: boolean; padding: string; radius: string};
 
 /** `shadow-none` computes to Tailwind's stack of transparent zero-size shadows, not to `none`. */
 function isShadowed(boxShadow: string): boolean {
@@ -390,13 +390,23 @@ function surfaceOf(root: Element): SurfaceStyle {
   return {
     border: style.borderTopWidth,
     background: style.backgroundColor,
+    image: style.backgroundImage,
+    blur: style.backdropFilter,
     shadowed: isShadowed(style.boxShadow),
     padding: style.paddingTop,
     radius: style.borderTopLeftRadius,
   };
 }
 
-const NO_SURFACE: SurfaceStyle = {border: "0px", background: "rgba(0, 0, 0, 0)", shadowed: false, padding: "0px", radius: "0px"};
+const NO_SURFACE: SurfaceStyle = {
+  border: "0px",
+  background: "rgba(0, 0, 0, 0)",
+  image: "none",
+  blur: "none",
+  shadowed: false,
+  padding: "0px",
+  radius: "0px",
+};
 
 describe("DatePicker surface (Browser Mode)", () => {
   afterEach(() => {
@@ -409,7 +419,13 @@ describe("DatePicker surface (Browser Mode)", () => {
     const surface = surfaceOf(calendarRoot());
     expect(surface.border).toBe("1px");
     expect(surface.padding).toBe("12px");
-    expect(surface.background).not.toBe(NO_SURFACE.background);
+    expect(surface.image).toContain("linear-gradient");
+    expect(surface.blur).toContain("blur");
+    const navigation = calendarRoot().querySelectorAll("nav button");
+    expect(navigation).toHaveLength(2);
+    for (const button of navigation) {
+      expect(getComputedStyle(button).backgroundImage).toContain("linear-gradient");
+    }
     expect(surface.shadowed).toBe(true);
     expect(surface.radius).not.toBe("0px");
   });
@@ -451,14 +467,9 @@ describe("DatePicker surface (Browser Mode)", () => {
     expect(calendarRoot().getBoundingClientRect().width).toBeLessThanOrEqual(inner);
   });
 
-  it("draws nothing of its own inside a card", async () => {
-    render(
-      <Card>
-        <CardContent>
-          <DatePicker mode="single" defaultMonth={SEPTEMBER_2026} />
-        </CardContent>
-      </Card>
-    );
+  it.each([true, false])("draws nothing inside a card with CardContent=%s", async (withContent) => {
+    const calendar = <DatePicker mode="single" defaultMonth={SEPTEMBER_2026} />;
+    render(<Card>{withContent ? <CardContent>{calendar}</CardContent> : calendar}</Card>);
     await expect.element(page.getByRole("grid")).toBeVisible();
     expect(surfaceOf(calendarRoot())).toEqual(NO_SURFACE);
     expect(await axeViolations(document.body)).toEqual([]);
@@ -534,7 +545,8 @@ describe("DatePicker cells (Browser Mode)", () => {
     render(<DatePicker mode="single" defaultMonth={SEPTEMBER_2026} today={TODAY} selected={TODAY} />);
     await expect.element(page.getByRole("grid")).toBeVisible();
     const style = getComputedStyle(dayButtonFor(15));
-    expect(style.backgroundColor).toBe(tokenColor("bg-rixl-primary"));
+    expect(style.backgroundImage).toContain("linear-gradient");
+    expect(style.color).toBe(tokenColor("text-rixl-primary-fg", "color"));
     expect(style.borderTopColor).toBe("rgba(0, 0, 0, 0)");
   });
 
@@ -546,8 +558,10 @@ describe("DatePicker cells (Browser Mode)", () => {
     expect(cells.map((cell) => getComputedStyle(cell).backgroundColor)).toEqual(Array(5).fill(muted));
     const boxes = cells.map((cell) => cell.getBoundingClientRect());
     expect(boxes.slice(1).map((box, index) => box.left - boxes[index].right)).toEqual([0, 0, 0, 0]);
-    expect(getComputedStyle(dayButtonFor(8)).backgroundColor).toBe(tokenColor("bg-rixl-primary"));
-    expect(getComputedStyle(dayButtonFor(12)).backgroundColor).toBe(tokenColor("bg-rixl-primary"));
+    for (const day of [8, 12]) {
+      expect(getComputedStyle(dayButtonFor(day)).backgroundImage).toContain("linear-gradient");
+      expect(getComputedStyle(dayButtonFor(day)).color).toBe(tokenColor("text-rixl-primary-fg", "color"));
+    }
     expect(getComputedStyle(dayButtonFor(10)).backgroundColor).toBe("rgba(0, 0, 0, 0)");
   });
 

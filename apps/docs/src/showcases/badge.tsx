@@ -6,7 +6,7 @@ export const path = "badge";
 export const title = "Badge";
 export const description = "Label an item with a short status or count.";
 export const notes =
-  "Compact status and count label. Six variants (default, secondary, success, warning, destructive, outline); polymorphic via Base UI useRender.";
+  'Default and secondary badges use glass. Success and warning badges have a translucent tint, and destructive badges use a solid fill. Pass `glass={false}` for a flat fill or `rim="static"` for an edge highlight.';
 
 export function Showcase() {
   return (
@@ -52,8 +52,9 @@ function AsLinkExample() {
 function GlassRimExample() {
   return (
     <Group>
-      <Badge glass>4K</Badge>
-      <Badge glass>Dolby Vision</Badge>
+      <Badge>Glass</Badge>
+      <Badge rim="static">Rim</Badge>
+      <Badge glass={false}>Flat</Badge>
     </Group>
   );
 }
@@ -74,10 +75,11 @@ export const examples: Example[] = [
   {
     id: "glass-rim",
     title: "Glass rim",
-    description: "Use glass on plain backgrounds or over footage.",
+    description: "Compare the three finishes on the default badge.",
     render: GlassRimExample,
-    code: `<Badge glass>4K</Badge>
-<Badge glass>Dolby Vision</Badge>`,
+    code: `<Badge>Glass</Badge>
+<Badge rim="static">Rim</Badge>
+<Badge glass={false}>Flat</Badge>`,
   },
   {
     id: "link",

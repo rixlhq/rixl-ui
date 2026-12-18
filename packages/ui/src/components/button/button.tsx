@@ -4,7 +4,7 @@ import {cva, type VariantProps} from "class-variance-authority";
 import {LoaderCircle} from "lucide-react";
 import {cn} from "../../lib/cn";
 import {focusRing, invalidRing, pressable, withTouchPress} from "../../lib/classes";
-import {glassClass, type GlassProps} from "../../lib/glass";
+import {glassClass, primaryGlass, type GlassProps} from "../../lib/glass";
 import {Tooltip} from "../tooltip";
 
 /**
@@ -19,12 +19,6 @@ import {Tooltip} from "../tooltip";
 const pressShadow = "shadow-xs active:shadow-none";
 
 const outlineBorder = "border border-rixl-border hover:border-rixl-border-strong";
-
-const primaryGlass = cn(
-  "text-rixl-primary-fg shadow-sm [--rixl-glass-stops:var(--rixl-primary-stops)]",
-  "[--rixl-glass-solid:var(--rixl-primary)] [--rixl-glass-ink:var(--rixl-primary-fg)]",
-  "[--rixl-glass-hover:var(--rixl-primary-hover)] [--rixl-glass-active:var(--rixl-primary-active)]"
-);
 
 const destructiveGlass = cn(
   "rixl-danger-glass text-rixl-danger-fg [--rixl-glass-ink:var(--rixl-danger-fg)]",

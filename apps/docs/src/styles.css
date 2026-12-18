@@ -291,6 +291,10 @@ body {
 ) {
   unicode-bidi: plaintext;
 }
+/* Plaintext gives English sentences their own start edge. Align them with the RTL trigger. */
+[data-slot="collapsible-default-panel"] p:dir(rtl) {
+  text-align: right;
+}
 .docs-example-controls {
   border-top: 1px solid var(--rixl-border);
   padding: 0.875rem 1rem;

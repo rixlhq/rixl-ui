@@ -19,7 +19,7 @@ const DatePickerDayButton = React.forwardRef<HTMLButtonElement, DatePickerDayBut
   return (
     <Button
       ref={React.useMemo(() => mergeDatePickerRefs(setButtonElement, ref), [ref])}
-      variant="ghost"
+      variant={modifiers.selected && !modifiers.range_middle ? "primary" : "ghost"}
       shape="square"
       data-slot="calendar-day-button"
       data-day={day.date.toLocaleDateString()}
@@ -34,9 +34,6 @@ const DatePickerDayButton = React.forwardRef<HTMLButtonElement, DatePickerDayBut
         // Positioned and raised so the focus ring is not covered by the neighbouring cells.
         "focus-visible:relative focus-visible:z-10",
         "[&>span]:text-xs [&>span]:opacity-70",
-        "data-[selected-single=true]:bg-rixl-primary data-[selected-single=true]:text-rixl-primary-fg data-[selected-single=true]:hover:bg-rixl-primary-hover",
-        "data-[range-start=true]:bg-rixl-primary data-[range-start=true]:text-rixl-primary-fg data-[range-start=true]:hover:bg-rixl-primary-hover",
-        "data-[range-end=true]:bg-rixl-primary data-[range-end=true]:text-rixl-primary-fg data-[range-end=true]:hover:bg-rixl-primary-hover",
         // The band is drawn on the cell so it stays continuous; the hover has to be darker than the band to show.
         "data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-transparent data-[range-middle=true]:hover:bg-rixl-secondary-hover",
         // Today is an outline: a fill is the ghost button's hover colour, and a selected today must not show a halo.

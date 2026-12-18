@@ -8,6 +8,7 @@ import type {ControlValue, Example} from "./registry";
 export const path = "collapsible";
 export const title = "Collapsible";
 export const description = "Show or hide a section of content.";
+export const notes = "Use `glass` on Collapsible to give the trigger and panel one shared surface.";
 
 export function Showcase() {
   return (
@@ -98,10 +99,10 @@ function MultipleItemsExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <div className="grid gap-2">
       {multipleItems.map((item) => (
-        <Collapsible key={item.title} className="w-full max-w-sm rounded-md border border-rixl-border px-1 py-1">
+        <Collapsible key={item.title} glass className="w-full max-w-sm">
           <CollapsibleDefaultTrigger>{item.title}</CollapsibleDefaultTrigger>
           <CollapsibleDefaultPanel>
-            <p className="py-2 text-sm text-rixl-fg-muted">{item.body}</p>
+            <p className="text-sm text-rixl-fg-muted">{item.body}</p>
           </CollapsibleDefaultPanel>
         </Collapsible>
       ))}
@@ -118,11 +119,12 @@ function AccordionExample(_props: {state: Record<string, ControlValue>}) {
           key={item.title}
           open={activeIndex === index}
           onOpenChange={(open: boolean) => setActiveIndex(open ? index : null)}
-          className="w-full max-w-sm rounded-md border border-rixl-border px-1 py-1"
+          glass
+          className="w-full max-w-sm"
         >
           <CollapsibleDefaultTrigger>{item.title}</CollapsibleDefaultTrigger>
           <CollapsibleDefaultPanel keepMounted>
-            <p className="py-2 text-sm text-rixl-fg-muted">{item.body}</p>
+            <p className="text-sm text-rixl-fg-muted">{item.body}</p>
           </CollapsibleDefaultPanel>
         </Collapsible>
       ))}

@@ -14,6 +14,7 @@
     --rixl-flare-pink: #ff1481;
     --rixl-flare-red: #ff4026;
     --rixl-flare-amber: #ffab37;
+    --rixl-flare-green: #00ae60;
     --rixl-glass-stops: #ffffffbf, #ebedefa0 38%, #c6cad0a8 80%, #fefeffbf;
     --rixl-primary-stops: #39393dd9, #1c1c20db 48%, #111114dc 76%, #313136d9;
     --rixl-popup-stops: #ffffffda, #f4f5f6e0 38%, #e0e3e7f2 80%, #fefeffda;
@@ -53,6 +54,8 @@
 
     --rixl-success: oklch(0.48 0.12 145);
     --rixl-warning: oklch(0.5 0.11 80);
+    --rixl-warning-label: #954d00;
+    --rixl-success-label: #006e3d;
 
     --rixl-control-border: #87888a;
     --rixl-control-shadow: var(--rixl-glass-shadow);
@@ -97,7 +100,8 @@
     --rixl-primary-stops: #ffffffeb, #efeff2d9 48%, #c9c9cfd9 80%, #fafafaeb;
     --rixl-popup-stops: #343436eb, #2f2f31e4 48%, #232326d9 78%, #333335eb;
     --rixl-shine: #ffffff80;
-    --rixl-shade: #ffffff16;
+    --rixl-dark-shade: #ffffff16;
+    --rixl-shade: var(--rixl-dark-shade);
     --rixl-glass-shadow: inset 0 2px 3px #fff1, inset 0 -2px 3px #0000002b, 0 2px 4px #0003, 0 5px 12px -4px #0004;
     --rixl-glass-solid: #454545;
     --rixl-glass-ink: #fcfcff;
@@ -277,24 +281,14 @@
   }
 }
 
-@keyframes rixl-cal-weeks-in-right {
+@keyframes rixl-cal-weeks-in {
   from {
-    transform: translateX(100%);
+    transform: translateX(var(--rixl-cal-slide));
   }
 }
-@keyframes rixl-cal-weeks-out-left {
+@keyframes rixl-cal-weeks-out {
   to {
-    transform: translateX(-100%);
-  }
-}
-@keyframes rixl-cal-weeks-in-left {
-  from {
-    transform: translateX(-100%);
-  }
-}
-@keyframes rixl-cal-weeks-out-right {
-  to {
-    transform: translateX(100%);
+    transform: translateX(var(--rixl-cal-slide));
   }
 }
 @keyframes rixl-cal-caption-in {
@@ -308,36 +302,33 @@
   }
 }
 
-.rixl-anim-weeks-after-enter {
-  animation: rixl-cal-weeks-in-right var(--rixl-cal-slide-duration, 300ms) cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-.rixl-anim-weeks-after-exit {
-  animation: rixl-cal-weeks-out-right var(--rixl-cal-slide-duration, 300ms) cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-.rixl-anim-weeks-before-enter {
-  animation: rixl-cal-weeks-in-left var(--rixl-cal-slide-duration, 300ms) cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
+.rixl-anim-weeks-after-enter,
 .rixl-anim-weeks-before-exit {
-  animation: rixl-cal-weeks-out-left var(--rixl-cal-slide-duration, 300ms) cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  --rixl-cal-slide: 100%;
+  &:dir(rtl) {
+    --rixl-cal-slide: -100%;
+  }
+}
+.rixl-anim-weeks-before-enter,
+.rixl-anim-weeks-after-exit {
+  --rixl-cal-slide: -100%;
+  &:dir(rtl) {
+    --rixl-cal-slide: 100%;
+  }
+}
+.rixl-anim-weeks-before-enter,
+.rixl-anim-weeks-after-enter {
+  animation: rixl-cal-weeks-in var(--rixl-cal-slide-duration, 300ms) var(--rixl-ease-in-out) forwards;
+}
+.rixl-anim-weeks-before-exit,
+.rixl-anim-weeks-after-exit {
+  animation: rixl-cal-weeks-out var(--rixl-cal-slide-duration, 300ms) var(--rixl-ease-in-out) forwards;
 }
 .rixl-anim-caption-enter {
-  animation: rixl-cal-caption-in var(--rixl-cal-slide-duration, 300ms) cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: rixl-cal-caption-in var(--rixl-cal-slide-duration, 300ms) var(--rixl-ease-in-out) forwards;
 }
 .rixl-anim-caption-exit {
-  animation: rixl-cal-caption-out var(--rixl-cal-slide-duration, 300ms) cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-:where([dir="rtl"]) .rixl-anim-weeks-after-enter {
-  animation-name: rixl-cal-weeks-in-left;
-}
-:where([dir="rtl"]) .rixl-anim-weeks-after-exit {
-  animation-name: rixl-cal-weeks-out-left;
-}
-:where([dir="rtl"]) .rixl-anim-weeks-before-enter {
-  animation-name: rixl-cal-weeks-in-right;
-}
-:where([dir="rtl"]) .rixl-anim-weeks-before-exit {
-  animation-name: rixl-cal-weeks-out-right;
+  animation: rixl-cal-caption-out var(--rixl-cal-slide-duration, 300ms) var(--rixl-ease-in-out) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -497,8 +488,10 @@
   .rixl-glass:where(:not(.rixl-control), .bg-rixl-glass):where(:not([data-opaque], [data-opaque] *)) {
     --rixl-fill: linear-gradient(var(--rixl-glass-stops));
     --rixl-paint: var(--rixl-fill) var(--rixl-tint,);
-    -webkit-backdrop-filter: blur(18px) saturate(175%);
-    backdrop-filter: blur(18px) saturate(175%);
+    @layer components {
+      -webkit-backdrop-filter: blur(18px) saturate(175%);
+      backdrop-filter: blur(18px) saturate(175%);
+    }
     &.rixl-popup {
       --rixl-fill: linear-gradient(var(--rixl-popup-stops));
     }

@@ -1,30 +1,34 @@
 import {afterEach, describe, expect, it} from "vitest";
 import {userEvent} from "vitest/browser";
 import {render, cleanup} from "@testing-library/react";
-import {Alert, AlertDescription, AlertTitle} from "../../components/alert";
+import {Banner, BannerDescription, BannerTitle} from "../../components/banner";
 import {Badge} from "../../components/badge";
 import {Toaster, toast} from "../../components/toaster";
 import {contrastRatio, paintedBackground} from "../../../test/contrast";
 
 const THEMES = ["light", "dark"] as const;
 const WCAG_AA_TEXT = 4.5;
-// Rounding: Toaster mixes over an opaque surface, the others blend alpha at paint time.
-const TINT_TOLERANCE = 1;
-
 type Theme = (typeof THEMES)[number];
 
-async function renderFeedback(theme: Theme) {
+async function renderFeedback(theme: Theme, host = "bg-rixl-surface") {
   document.documentElement.classList.add(theme);
   const view = render(
-    <div data-testid="backdrop" className="bg-rixl-surface h-96 p-4">
+    <div data-testid="backdrop" className={`${host} h-96 p-4`}>
       {(["destructive", "success", "warning"] as const).map((variant) => (
-        <Alert key={variant} variant={variant} data-variant={variant}>
-          <AlertTitle>Title</AlertTitle>
-          <AlertDescription>Description</AlertDescription>
-        </Alert>
+        <Banner key={variant} variant={variant} data-variant={variant}>
+          <BannerTitle>Title</BannerTitle>
+          <BannerDescription>Description</BannerDescription>
+        </Banner>
       ))}
       <Badge variant="success">Live</Badge>
       <Badge variant="warning">Pending</Badge>
+      <Badge variant="destructive">Failed</Badge>
+      <Badge variant="success" glass={false}>
+        Flat success
+      </Badge>
+      <Badge variant="warning" rim="static">
+        Warning with rim
+      </Badge>
       <Toaster closeButton duration={Infinity} />
     </div>
   );
@@ -35,10 +39,27 @@ async function renderFeedback(theme: Theme) {
   return view.getByTestId("backdrop");
 }
 
-const alertFor = (backdrop: Element, variant: string) => backdrop.querySelector(`[data-slot=alert][data-variant=${variant}]`)!;
+const bannerFor = (backdrop: Element, variant: string) => backdrop.querySelector(`[data-slot=banner][data-variant=${variant}]`)!;
 const toastFor = (type: string) => document.querySelector(`[data-sonner-toast][data-type=${type}]`)!;
 
-describe("feedback tints", () => {
+// Skip the rim layers and sample each stop of the glass fill.
+function glassStops(element: Element) {
+  const gradient = getComputedStyle(element).backgroundImage.split("linear-gradient(").at(-1)!;
+  return gradient.match(/color\(srgb [^)]+\)/g) ?? [];
+}
+
+function checkBadgeContrast(badge: Element, backdrop: Element) {
+  const sample = document.createElement("div");
+  backdrop.append(sample);
+  const stops = glassStops(badge);
+  for (const color of stops.length ? stops : [getComputedStyle(badge).backgroundColor]) {
+    sample.style.backgroundColor = color;
+    expect(contrastRatio(badge, sample, backdrop), badge.textContent ?? "").toBeGreaterThanOrEqual(WCAG_AA_TEXT);
+  }
+  sample.remove();
+}
+
+describe("feedback fills", () => {
   afterEach(() => {
     toast.dismiss();
     cleanup();
@@ -47,21 +68,55 @@ describe("feedback tints", () => {
 
   for (const theme of THEMES) {
     describe(`in the ${theme} theme`, () => {
-      it("keeps Alert text at 4.5:1 on its tint", async () => {
-        const backdrop = await renderFeedback(theme);
+      it.each(["bg-rixl-surface", "bg-rixl-surface-muted"])("keeps Banner text at 4.5:1 across glass stops over %s", async (host) => {
+        const backdrop = await renderFeedback(theme, host);
+        const sample = document.createElement("div");
+        backdrop.append(sample);
+        const descriptions = new Set<string>();
         for (const variant of ["destructive", "success", "warning"]) {
-          const alert = alertFor(backdrop, variant);
-          for (const slot of ["alert-title", "alert-description"]) {
-            const text = alert.querySelector(`[data-slot=${slot}]`)!;
-            expect(contrastRatio(text, alert, backdrop), `${variant} ${slot}`).toBeGreaterThanOrEqual(WCAG_AA_TEXT);
+          const banner = bannerFor(backdrop, variant);
+          const style = getComputedStyle(banner);
+          expect(style.backgroundColor).toBe("rgba(0, 0, 0, 0)");
+          const stops = glassStops(banner);
+          expect(stops.map((stop) => parseFloat(stop.split("/")[1]))).toEqual(theme === "light" ? [0.93, 0.09, 0.88] : [0.14, 0.07, 0.13]);
+          const title = banner.querySelector("[data-slot=banner-title]")!;
+          const description = banner.querySelector("[data-slot=banner-description]")!;
+          descriptions.add(getComputedStyle(description).color);
+          expect(getComputedStyle(title).color).not.toBe(getComputedStyle(description).color);
+          for (const stop of stops) {
+            sample.style.backgroundColor = stop;
+            expect(contrastRatio(title, sample, backdrop), variant + " title " + stop).toBeGreaterThanOrEqual(WCAG_AA_TEXT);
+            expect(contrastRatio(description, sample, backdrop), variant + " body " + stop).toBeGreaterThanOrEqual(WCAG_AA_TEXT);
+          }
+        }
+        expect(descriptions.size).toBe(1);
+      });
+
+      it("keeps status colour and contrast when the host disables transparency", async () => {
+        const backdrop = await renderFeedback(theme);
+        backdrop.setAttribute("data-opaque", "");
+        for (const badge of backdrop.querySelectorAll("[data-slot=badge]")) {
+          expect(getComputedStyle(badge).backgroundImage).toBe("none");
+          checkBadgeContrast(badge, backdrop);
+        }
+        for (const [variant, type] of [
+          ["destructive", "error"],
+          ["success", "success"],
+          ["warning", "warning"],
+        ]) {
+          const banner = bannerFor(backdrop, variant);
+          expect(getComputedStyle(banner).backgroundImage).toBe("none");
+          expect(paintedBackground(banner, backdrop)).toEqual(paintedBackground(toastFor(type), backdrop));
+          for (const text of banner.children) {
+            expect(contrastRatio(text, banner, backdrop), variant).toBeGreaterThanOrEqual(WCAG_AA_TEXT);
           }
         }
       });
 
-      it("keeps Badge text at 4.5:1 on its tint", async () => {
-        const backdrop = await renderFeedback(theme);
+      it.each(["bg-rixl-surface", "bg-rixl-surface-muted"])("keeps Badge text at 4.5:1 over %s", async (host) => {
+        const backdrop = await renderFeedback(theme, host);
         for (const badge of backdrop.querySelectorAll("[data-slot=badge]")) {
-          expect(contrastRatio(badge, badge, backdrop), badge.textContent ?? "").toBeGreaterThanOrEqual(WCAG_AA_TEXT);
+          checkBadgeContrast(badge, backdrop);
         }
       });
 
@@ -71,17 +126,18 @@ describe("feedback tints", () => {
           <div data-testid="backdrop" className="bg-rixl-surface p-4">
             <Badge variant="success" className="transition-none" render={<a href="#live">Live</a>} />
             <Badge variant="warning" className="transition-none" render={<a href="#pending">Pending</a>} />
+            <Badge variant="destructive" className="transition-none" render={<a href="#failed">Failed</a>} />
           </div>
         );
         const backdrop = getByTestId("backdrop");
-        for (const label of ["Live", "Pending"]) {
+        for (const label of ["Live", "Pending", "Failed"]) {
           const badge = getByText(label);
           await userEvent.hover(badge);
-          expect(contrastRatio(badge, badge, backdrop), label).toBeGreaterThanOrEqual(WCAG_AA_TEXT);
+          checkBadgeContrast(badge, backdrop);
         }
       });
 
-      it("keeps Toaster title and description at 4.5:1 on their tint", async () => {
+      it("keeps Toaster title and description at 4.5:1 on their fill", async () => {
         const backdrop = await renderFeedback(theme);
         for (const type of ["success", "error", "warning"]) {
           const element = toastFor(type);
@@ -92,24 +148,18 @@ describe("feedback tints", () => {
         }
       });
 
-      it("draws the same fill for a feedback colour in Alert, Badge and Toaster", async () => {
+      it("uses light reflections or a dark status tint for success and warning badges", async () => {
         const backdrop = await renderFeedback(theme);
         const badges = backdrop.querySelectorAll("[data-slot=badge]");
-        const pairs = [
-          {alert: alertFor(backdrop, "success"), badge: badges[0], toast: toastFor("success")},
-          {alert: alertFor(backdrop, "warning"), badge: badges[1], toast: toastFor("warning")},
-        ];
-        for (const {alert, badge, toast: toastElement} of pairs) {
-          const fill = paintedBackground(alert, backdrop);
-          expect(paintedBackground(badge, backdrop)).toEqual(fill);
-          paintedBackground(toastElement, backdrop).forEach((channel, index) => {
-            expect(Math.abs(channel - fill[index]!)).toBeLessThanOrEqual(TINT_TOLERANCE);
-          });
+        for (const [index, type] of ["success", "warning"].entries()) {
+          if (theme === "light") {
+            expect(glassStops(badges[index])).toEqual(glassStops(bannerFor(backdrop, type)));
+            continue;
+          }
+          const fill = paintedBackground(badges[index], backdrop);
+          const toastFill = paintedBackground(toastFor(type), backdrop);
+          fill.forEach((channel, i) => expect(Math.abs(channel - toastFill[i])).toBeLessThanOrEqual(1));
         }
-        const danger = alertFor(backdrop, "destructive");
-        paintedBackground(toastFor("error"), backdrop).forEach((channel, index) => {
-          expect(Math.abs(channel - paintedBackground(danger, backdrop)[index]!)).toBeLessThanOrEqual(TINT_TOLERANCE);
-        });
       });
     });
   }
