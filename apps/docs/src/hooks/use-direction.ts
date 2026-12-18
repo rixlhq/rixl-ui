@@ -1,4 +1,4 @@
-import {useEffect, useSyncExternalStore} from "react";
+import {useLayoutEffect, useSyncExternalStore} from "react";
 
 export type Direction = "ltr" | "rtl";
 
@@ -24,7 +24,7 @@ export function useDirection(): [Direction, (next: Direction) => void] {
     for (const onChange of listeners) onChange();
   };
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.dir = direction;
   }, [direction]);
 

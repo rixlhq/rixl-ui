@@ -7,6 +7,17 @@ describe("Checkbox Browser Mode", () => {
     cleanup();
   });
 
+  it.each([false, true])("paints the selected fill behind the mark (mixed=%s)", (indeterminate) => {
+    const {getByRole} = render(<Checkbox aria-label="Select" defaultChecked={!indeterminate} indeterminate={indeterminate} />);
+    const box = getByRole("checkbox");
+    const mark = box.querySelectorAll("svg")[indeterminate ? 1 : 0]!;
+    const style = getComputedStyle(box);
+    expect(mark).toBeVisible();
+    expect(style.backgroundImage).toBe("none");
+    expect(style.backgroundClip).toBe("border-box");
+    expect(style.backgroundColor).not.toBe(getComputedStyle(mark).color);
+  });
+
   it("renders a 16px box with its check centred when nothing styles its parent", () => {
     render(
       <p>

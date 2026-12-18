@@ -2,7 +2,7 @@ import {forwardRef, useContext} from "react";
 import {Tabs as TabsPrimitive} from "@base-ui/react/tabs";
 import {cva} from "class-variance-authority";
 import {cn} from "../../lib/cn";
-import {focusRingBorderless, pressable, withTouchPress} from "../../lib/classes";
+import {actionCursor, focusRingBorderless, withTouchPress} from "../../lib/classes";
 
 import {getScrollBehavior} from "./get-scroll-behavior";
 import {TabsStyleContext} from "./context";
@@ -16,8 +16,9 @@ const triggerVariants = cva(
     // Hover changes text intensity only (no background wash or scale), so the
     // travelling indicator pill is the only surface that moves across the bar.
     "text-rixl-fg-muted hover:text-rixl-fg data-active:text-rixl-fg",
-    // Press feedback shared with Button; the indicator still owns the glide.
-    pressable
+    // Base UI measures this box on selection. Scaling it during a press leaves the pill off center after release.
+    actionCursor,
+    "active:opacity-75 transition-[color,opacity] duration-(--rixl-motion-fast) ease-out"
   ),
   {
     variants: {

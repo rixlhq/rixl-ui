@@ -43,10 +43,9 @@ function PressExample() {
       </Group>
 
       <p className="text-sm text-rixl-fg-muted">
-        Press scale comes from <code className="text-rixl-fg">--rixl-press-scale</code>, shared by every pressable component so a button,
-        tab and checkbox depress by the same amount. Change it once and the whole system follows. Under{" "}
-        <code className="text-rixl-fg">prefers-reduced-motion</code> the transform is dropped and the colour and shadow changes remain, so
-        the press stays legible without movement.
+        Standard buttons and checkboxes use <code className="text-rixl-fg">--rixl-press-scale</code> when pressed. Tabs dim to keep the
+        selected pill aligned. Under <code className="text-rixl-fg">prefers-reduced-motion</code> the transform is dropped and the colour
+        and shadow changes remain, so the press stays legible without movement.
       </p>
     </div>
   );
@@ -226,7 +225,7 @@ export const examples: Example[] = [
     title: "Press & motion",
     description: "Hover, then hold Remove. Its red text stays distinct as the secondary fill darkens or lightens.",
     render: PressExample,
-    code: `/* preset.css — shared by every pressable component */
+    code: `/* preset.css */
 --rixl-press-scale: 0.97;
 --rixl-press-scale-lg: 0.98;
 

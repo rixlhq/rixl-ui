@@ -42,9 +42,9 @@ export function ComponentSearch() {
         render={
           <Button ref={triggerRef} variant="secondary" className="docs-search-trigger">
             <SearchIcon />
-            <span className="max-[1441px]:sr-only">Search components</span>
+            <span className="me-auto max-[1441px]:sr-only">Search components</span>
             <kbd aria-hidden="true" dir="ltr">
-              <svg className="size-[11px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg className="size-[0.6875rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M9 9H5.5A3.5 3.5 0 1 1 9 5.5V18.5A3.5 3.5 0 1 1 5.5 15H18.5A3.5 3.5 0 1 1 15 18.5V5.5A3.5 3.5 0 1 1 18.5 9Z" />
               </svg>
               K

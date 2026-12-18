@@ -5,7 +5,7 @@ const codeTokens =
 export function CodePreview({code, hidden = false}: {code: string; hidden?: boolean}) {
   const parts = code.split(codeTokens);
   return (
-    <pre className="docs-code" hidden={hidden}>
+    <pre dir="ltr" className="docs-code" hidden={hidden}>
       <code>
         {parts.map((part, index) => {
           let className: string | undefined;

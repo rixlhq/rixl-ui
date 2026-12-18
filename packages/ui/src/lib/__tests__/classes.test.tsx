@@ -109,18 +109,6 @@ describe("pressFeedback", () => {
     ["Switch", () => <Switch data-testid="el" />],
     ["Button", () => <Button data-testid="el">Save</Button>],
     [
-      "TabsTrigger",
-      () => (
-        <Tabs defaultValue="a">
-          <TabsList>
-            <TabsTrigger value="a" data-testid="el">
-              A
-            </TabsTrigger>
-          </TabsList>
-        </Tabs>
-      ),
-    ],
-    [
       "SidebarMenuButton",
       () => (
         <SidebarProvider>

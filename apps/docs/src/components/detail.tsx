@@ -23,7 +23,11 @@ export const Detail = memo(function Detail({showcase}: {showcase: Showcase}) {
       <div className="min-w-0">
         <div className="docs-page-heading">
           <h1 tabIndex={-1}>{showcase.title}</h1>
-          {showcase.description ? <p>{showcase.description}</p> : null}
+          {showcase.description ? (
+            <p>
+              <bdi>{showcase.description}</bdi>
+            </p>
+          ) : null}
         </div>
         <div className="docs-import">
           <code dir="ltr">{showcaseImport(showcase)}</code>
@@ -62,21 +66,30 @@ export const Detail = memo(function Detail({showcase}: {showcase: Showcase}) {
         {showcase.notes ? (
           <section className="docs-notes">
             <h2>Implementation notes</h2>
-            <p>{showcase.notes}</p>
+            <p>
+              <bdi>{showcase.notes}</bdi>
+            </p>
           </section>
         ) : null}
         <nav aria-label="Adjacent components" className="docs-pagination">
           {previous ? (
             <Link to="/$path" params={{path: previous.path}}>
-              <span>Previous</span>← {previous.title}
+              <span>Previous</span>
+              <bdi aria-hidden="true" className="inline-block rtl:scale-x-[-1]">
+                ←
+              </bdi>{" "}
+              {previous.title}
             </Link>
           ) : (
             <span />
           )}
           {next ? (
-            <Link to="/$path" params={{path: next.path}} className="text-right">
+            <Link to="/$path" params={{path: next.path}} className="text-end">
               <span>Next</span>
-              {next.title} →
+              {next.title}{" "}
+              <bdi aria-hidden="true" className="inline-block rtl:scale-x-[-1]">
+                →
+              </bdi>
             </Link>
           ) : null}
         </nav>
@@ -94,7 +107,12 @@ export const Detail = memo(function Detail({showcase}: {showcase: Showcase}) {
             {example.title}
           </button>
         ))}
-        <Link to="/">← All components</Link>
+        <Link to="/">
+          <bdi aria-hidden="true" className="inline-block rtl:scale-x-[-1]">
+            ←
+          </bdi>{" "}
+          All components
+        </Link>
       </aside>
     </div>
   );
@@ -110,7 +128,11 @@ function ExampleCard({example}: {example: Example}) {
     <section id={`example-${example.id}`} className="docs-example" tabIndex={-1} aria-labelledby={`heading-${example.id}`}>
       <div className="docs-example-heading">
         <h2 id={`heading-${example.id}`}>{example.title}</h2>
-        {example.description ? <p>{example.description}</p> : null}
+        {example.description ? (
+          <p>
+            <bdi>{example.description}</bdi>
+          </p>
+        ) : null}
       </div>
       <div className="docs-example-frame">
         <div className="docs-example-toolbar">

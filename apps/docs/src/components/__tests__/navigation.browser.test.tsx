@@ -76,6 +76,36 @@ describe("showcase navigation", () => {
     expect(await axeViolations(main)).toEqual([]);
   });
 
+  it("scales fields, actions and the theme inset with the root font", async () => {
+    await page.viewport(1800, 1000);
+    const rootStyle = document.documentElement.style;
+    const previous = rootStyle.fontSize;
+    try {
+      rootStyle.fontSize = "20px";
+      await page.getByRole("link", {name: "Sizes", exact: true}).click();
+      await expect.element(page.getByRole("heading", {name: "Sizes", level: 1})).toHaveFocus();
+      for (const [size, height] of Object.entries({xs: 35, sm: 40, base: 45, lg: 50})) {
+        const field = page.getByRole("textbox", {name: `Project name, ${size}`}).element();
+        const select = page.getByRole("combobox", {name: `Status, ${size}`}).element();
+        const reset = field.closest("form")!.querySelector("button[type=reset]")!;
+        for (const control of [field, select, reset]) {
+          expect(control.getBoundingClientRect().height, size).toBe(height);
+        }
+      }
+      const theme = page.getByRole("tablist", {name: "Theme"}).element();
+      await expect
+        .poll(() => {
+          const track = theme.getBoundingClientRect();
+          const pill = theme.querySelector("[data-slot=tabs-indicator]")!.getBoundingClientRect();
+          return [track.height, pill.top - track.top, track.bottom - pill.bottom];
+        })
+        .toEqual([45, 2.5, 2.5]);
+      expect(document.querySelector(".docs-search-trigger kbd svg")!.getBoundingClientRect().height).toBe(13.75);
+    } finally {
+      rootStyle.fontSize = previous;
+    }
+  });
+
   it("replaces every specimen with the typed sample and restores defaults when cleared", async () => {
     await page.viewport(1280, 900);
     await page.getByRole("link", {name: "Typography", exact: true}).click();
@@ -274,13 +304,36 @@ describe("showcase navigation", () => {
     await expect.element(page.getByRole("dialog", {name: "Component search"})).not.toBeInTheDocument();
     await expect.element(page.getByRole("heading", {name: "Button", exact: true})).toBeVisible();
   });
+  it("keeps sentence punctuation after the last English word in RTL previews", async () => {
+    await page.viewport(1600, 900);
+    await page.getByRole("switch", {name: "Right-to-left layout", exact: true}).click();
+    const paragraph = page.getByText(/the press stays legible without movement\./).element();
+    const ending = paragraph.lastChild!;
+    const period = ending.textContent!.lastIndexOf(".");
+    const range = document.createRange();
+    range.setStart(ending, period - 1);
+    range.setEnd(ending, period);
+    const letter = range.getBoundingClientRect();
+    range.setStart(ending, period);
+    range.setEnd(ending, period + 1);
+    expect(range.getBoundingClientRect().left).toBeGreaterThan(letter.left);
+  });
   it("mirrors the whole page when the direction toggle is set to RTL", async () => {
-    await page.viewport(1440, 900);
+    await page.viewport(1600, 900);
     const toggle = page.getByRole("switch", {name: "Right-to-left layout", exact: true});
     await expect.element(toggle).not.toBeChecked();
+    const search = page.getByRole("button", {name: "Search components", exact: true}).element();
+    const shortcut = search.querySelector("kbd")!;
+    const inset = search.getBoundingClientRect().right - shortcut.getBoundingClientRect().right;
     await toggle.click();
     await expect.element(toggle).toBeChecked();
     expect(document.documentElement.dir).toBe("rtl");
+    expect(shortcut.getBoundingClientRect().left - search.getBoundingClientRect().left).toBeCloseTo(inset);
+    expect(getComputedStyle(document.querySelector(".docs-outline button")!).paddingInlineStart).toBe("16px");
+    expect(getComputedStyle(document.querySelector(".docs-import")!).paddingInlineStart).toBe("16px");
+    const preview = document.querySelector(".docs-example-toolbar [aria-selected=true]")!;
+    const pill = document.querySelector(".docs-example-toolbar [data-slot=tabs-indicator]")!;
+    await expect.poll(() => Math.round(Math.abs(preview.getBoundingClientRect().left - pill.getBoundingClientRect().left))).toBe(0);
     const sidebar = document.querySelector("[data-slot='sidebar-container']")!.getBoundingClientRect();
     expect(Math.round(sidebar.right)).toBe(window.innerWidth);
     // axe on the whole page takes over 10 s.

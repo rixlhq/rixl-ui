@@ -40,8 +40,8 @@ const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox({class
       className={cn(
         selectionControl,
         "peer inline-flex rounded-xs",
-        // The glass gradient would cover the selected background colour.
-        "data-checked:bg-none data-indeterminate:bg-none",
+        // The preset clips its glass rim outside Tailwind's layers. The solid fill needs the whole box.
+        "data-checked:bg-none data-checked:bg-clip-border! data-indeterminate:bg-none data-indeterminate:bg-clip-border!",
         "data-checked:bg-rixl-primary data-checked:text-rixl-primary-fg",
         "data-indeterminate:bg-rixl-primary data-indeterminate:text-rixl-primary-fg data-indeterminate:border-rixl-primary",
         "data-checked:not-data-disabled:hover:bg-rixl-primary-hover data-indeterminate:not-data-disabled:hover:bg-rixl-primary-hover",

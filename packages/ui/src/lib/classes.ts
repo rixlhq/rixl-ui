@@ -31,7 +31,7 @@ export function withActionCursor<State>(className: string | ((state: State) => s
 }
 
 /**
- * Press feedback shared by every pressable component through `--rixl-press-scale`. `motion-reduce` drops
+ * Press feedback for controls that scale through `--rixl-press-scale`. `motion-reduce` drops
  * the transform only, so a colour or shadow change still shows the press. The scale is plain `active:`
  * so a consumer `active:scale-100` merges over it; a native disabled button cannot be pressed, and
  * `toggleControl` cancels it for the span roots Base UI renders.
@@ -61,7 +61,7 @@ export function withTouchPress<Props extends DOMAttributes<HTMLElement>>(props: 
   return mergeProps(props, touchPress) as Props;
 }
 
-/** Press feedback plus the transition that animates it, for a pressable whose surface also changes colour or shadow (Button, Tabs trigger). */
+/** Press feedback for a control whose surface also changes colour or shadow. */
 export const pressable = cn(
   actionCursor,
   pressFeedback,
