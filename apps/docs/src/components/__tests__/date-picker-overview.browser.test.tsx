@@ -2,7 +2,8 @@ import {flushSync} from "react-dom";
 import {createRoot} from "react-dom/client";
 import {afterEach, describe, expect, it} from "vite-plus/test";
 import {page, userEvent} from "vite-plus/test/browser";
-import {Showcase} from "../../showcases/date-picker";
+import {DirectionProvider} from "@rixl/ui/direction-provider";
+import {examples, Showcase} from "../../showcases/date-picker";
 import "../../styles.css";
 
 let container: HTMLDivElement;
@@ -12,9 +13,49 @@ afterEach(() => {
   unmount?.();
   container?.remove();
   document.documentElement.removeAttribute("dir");
+  document.documentElement.style.removeProperty("font-size");
 });
 
 describe.each(["ltr", "rtl"] as const)("date picker overview in %s", (direction) => {
+  it.each([16, 20])("keeps the open range calendar stationary at a %ipx root", async (fontSize) => {
+    document.documentElement.dir = direction;
+    document.documentElement.style.fontSize = `${fontSize}px`;
+    await page.viewport(1600, 1000);
+    container = document.createElement("div");
+    container.className = "mx-auto max-w-xl";
+    document.body.append(container);
+    const root = createRoot(container);
+    unmount = () => flushSync(() => root.unmount());
+    const Range = examples.find(({id}) => id === "range-popover")!.render;
+    flushSync(() =>
+      root.render(
+        <DirectionProvider direction={direction}>
+          <Range state={{}} />
+        </DirectionProvider>
+      )
+    );
+    await page.getByRole("button", {name: "Select dates"}).click();
+    const popup = page.getByRole("dialog");
+    const grid = popup.getByRole("grid").first();
+    await expect.element(grid).toBeVisible();
+    const calendar = popup.element();
+    const settle = async () => {
+      await new Promise(requestAnimationFrame);
+      await Promise.all(calendar.getAnimations().map((animation) => animation.finished));
+      await new Promise(requestAnimationFrame);
+    };
+    await settle();
+    const left = calendar.getBoundingClientRect().left;
+    for (const day of [4, 17, 8]) {
+      await grid
+        .getByRole("button")
+        .nth(day - 1)
+        .click();
+      await settle();
+      expect(calendar.getBoundingClientRect().left).toBe(left);
+    }
+  });
+
   it("keeps its centered caret and trigger width after selecting a date", async () => {
     document.documentElement.dir = direction;
     await page.viewport(390, 900);

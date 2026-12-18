@@ -64,6 +64,21 @@ function TestAccordion() {
 }
 
 describe("Collapsible accordion pattern in browser", () => {
+  it.each(["ltr", "rtl"])("aligns the panel with its trigger in %s", (dir) => {
+    const {getByText} = render(
+      <Collapsible glass defaultOpen dir={dir}>
+        <CollapsibleDefaultTrigger>Shipping</CollapsibleDefaultTrigger>
+        <CollapsibleDefaultPanel>
+          <p>Orders leave tomorrow.</p>
+        </CollapsibleDefaultPanel>
+      </Collapsible>
+    );
+    const label = getByText("Shipping").getBoundingClientRect();
+    const body = getByText("Orders leave tomorrow.").getBoundingClientRect();
+    const start = dir === "ltr" ? "left" : "right";
+    expect(body[start]).toBe(label[start]);
+  });
+
   afterEach(() => {
     cleanup();
   });

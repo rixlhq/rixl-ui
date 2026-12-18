@@ -13,6 +13,20 @@ function Basic({defaultOpen}: {defaultOpen?: boolean} = {}) {
 }
 
 describe("Collapsible", () => {
+  it("shares one optional glass surface across the expanded row", () => {
+    render(
+      <Collapsible glass defaultOpen className={(state) => (state.open ? "p-2" : "p-1")}>
+        <CollapsibleDefaultTrigger>Shipping</CollapsibleDefaultTrigger>
+        <CollapsibleDefaultPanel>Two days</CollapsibleDefaultPanel>
+      </Collapsible>
+    );
+    const row = document.querySelector("[data-slot=collapsible]")!;
+    expect(row).toHaveClass("bg-rixl-glass", "p-2");
+    expect(row).not.toHaveAttribute("glass");
+    expect(row.querySelector(".rixl-glass")).toBeNull();
+    expect(row).toHaveTextContent("Two days");
+  });
+
   it("sets data-slot markers on all three parts", () => {
     render(<Basic defaultOpen />);
     expect(document.querySelector("[data-slot='collapsible']")).toHaveAttribute("data-slot", "collapsible");
@@ -104,7 +118,7 @@ describe("CollapsibleDefaultTrigger", () => {
 });
 
 describe("CollapsibleDefaultPanel", () => {
-  it("marks its slot with a border-s accent and the height/opacity animation", () => {
+  it("keeps the height and opacity animation without an inset rule", () => {
     render(
       <Collapsible defaultOpen>
         <CollapsibleTrigger>toggle</CollapsibleTrigger>
@@ -115,10 +129,7 @@ describe("CollapsibleDefaultPanel", () => {
     expect(panel).toHaveAttribute("data-slot", "collapsible-default-panel");
     expect(panel.className).toContain("transition-[height,opacity]");
     expect(panel.className).toContain("duration-(--rixl-motion-base)");
-    const accent = panel.querySelector("[data-slot='collapsible-default-panel-accent']");
-    expect(accent).not.toBeNull();
-    expect(accent?.className ?? "").toContain("border-s-2");
-    expect(accent?.className ?? "").toContain("border-rixl-border");
+    expect(panel.querySelector("[data-slot='collapsible-default-panel-accent']")).toBeNull();
   });
 
   it("keeps content mounted when keepMounted while closed", () => {

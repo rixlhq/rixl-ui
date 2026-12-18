@@ -1,7 +1,9 @@
+import {cn} from "./cn";
+
 export type GlassRim = "static" | "glow" | "sweep";
 
 export type GlassProps = {
-  /** Filled buttons use glass by default. Pass false for a flat fill. */
+  /** Filled buttons and badges use glass by default. Pass false for a flat fill. */
   glass?: boolean;
   /** Use "static" to add a rim without a glass fill. Legacy motion values render the same rim. */
   rim?: GlassRim;
@@ -18,6 +20,12 @@ export const glassControl = `${glassSurface} shadow-(--rixl-glass-shadow)`;
 
 /** Glass with focus handled by the field or its enclosing control. */
 export const glassField = `${glassSurface} rixl-field shadow-none`;
+
+export const primaryGlass = cn(
+  "text-rixl-primary-fg shadow-sm [--rixl-glass-stops:var(--rixl-primary-stops)]",
+  "[--rixl-glass-solid:var(--rixl-primary)] [--rixl-glass-ink:var(--rixl-primary-fg)]",
+  "[--rixl-glass-hover:var(--rixl-primary-hover)] [--rixl-glass-active:var(--rixl-primary-active)]"
+);
 
 export function glassClass(glass: GlassProps["glass"], rim?: GlassRim) {
   if (glass) return glassControl;

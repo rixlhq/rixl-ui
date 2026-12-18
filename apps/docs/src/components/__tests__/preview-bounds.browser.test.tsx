@@ -4,6 +4,7 @@ import {RouterProvider} from "@tanstack/react-router";
 import {afterEach, beforeEach, expect, it, vi} from "vite-plus/test";
 import {page, userEvent} from "vite-plus/test/browser";
 import {loadDocsRouter} from "../../__tests__/render-docs";
+import {examples as disclosures} from "../../showcases/collapsible";
 import "../../styles.css";
 
 let container: HTMLDivElement;
@@ -21,6 +22,7 @@ afterEach(() => {
   flushSync(() => root.unmount());
   container.remove();
   document.documentElement.removeAttribute("dir");
+  document.documentElement.style.removeProperty("font-size");
   window.history.replaceState(null, "", "/");
   localStorage.removeItem("rixl-ui-playground-direction");
 });
@@ -53,6 +55,26 @@ function relativeRect(element: Element, ancestor: Element) {
   const bounds = ancestor.getBoundingClientRect();
   return {left: rect.left - bounds.left, top: rect.top - bounds.top, width: rect.width, height: rect.height};
 }
+
+it.for(["ltr", "rtl"])("aligns the visible accordion text with its heading (%s)", async (direction) => {
+  document.documentElement.dir = direction;
+  const Accordion = disclosures.find(({id}) => id === "accordion")!.render;
+  flushSync(() => root.render(<Accordion state={{}} />));
+  await page.getByRole("button", {name: "Returns"}).click();
+  const label = page.getByText("Returns", {exact: true}).element();
+  const body = page.getByText("Unused items can be returned within 30 days.");
+  await expect.element(body).toBeVisible();
+  await document.fonts.ready;
+  const start = direction === "rtl" ? "right" : "left";
+  const range = document.createRange();
+  for (const size of [16, 20]) {
+    document.documentElement.style.fontSize = `${size}px`;
+    range.selectNodeContents(label);
+    const edge = range.getBoundingClientRect()[start];
+    range.selectNodeContents(body.element());
+    for (const line of range.getClientRects()) expect(Math.abs(line[start] - edge)).toBeLessThan(1);
+  }
+});
 
 it.for(["ltr", "rtl"])("page controls stay inside their own tile and frame (%s)", async (direction) => {
   localStorage.setItem("rixl-ui-playground-direction", direction);

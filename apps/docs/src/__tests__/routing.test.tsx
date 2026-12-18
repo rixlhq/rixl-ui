@@ -1,5 +1,13 @@
 import {describe, expect, it} from "vite-plus/test";
 import {legacyHashPath} from "../routing";
+import {findShowcase, showcaseImport} from "../showcases/registry";
+
+it("lists Banner as the only inline message component", () => {
+  const banner = findShowcase("banner");
+  expect(banner?.title).toBe("Banner");
+  expect(showcaseImport(banner!)).toBe("@rixl/ui/banner");
+  expect(findShowcase("alert")).toBeUndefined();
+});
 
 describe("legacyHashPath", () => {
   it("turns an old hash link into its path", () => {

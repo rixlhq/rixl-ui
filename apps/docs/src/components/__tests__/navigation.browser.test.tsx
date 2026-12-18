@@ -226,6 +226,9 @@ describe("showcase navigation", () => {
     await expect.element(guides).toBeVisible();
     for (const name of ["Colors", "Glass", "Sizes", "Typography"]) {
       await expect.element(guides.getByRole("link", {name})).toHaveAttribute("href", `/${name.toLowerCase()}`);
+      const artwork = guides.getByRole("link", {name}).element().querySelector("img");
+      expect(artwork?.alt).toBe("");
+      await expect.poll(() => artwork?.naturalWidth).toBeGreaterThan(0);
     }
     for (const width of [1440, 768, 390]) {
       await page.viewport(width, 900);

@@ -85,10 +85,10 @@
       "development": "./src/components/slider/index.ts",
       "import": "./dist/slider.js"
     },
-    "./alert": {
-      "types": "./dist/alert.d.ts",
-      "development": "./src/components/alert/index.ts",
-      "import": "./dist/alert.js"
+    "./banner": {
+      "types": "./dist/banner.d.ts",
+      "development": "./src/components/banner/index.ts",
+      "import": "./dist/banner.js"
     },
     "./field": {
       "types": "./dist/field.d.ts",

@@ -95,22 +95,36 @@ export const selectionControl = cn(
   "aria-invalid:data-checked:border-rixl-danger aria-invalid:not-data-disabled:hover:data-unchecked:border-rixl-danger"
 );
 
-/**
- * The tint of a feedback colour (Alert, Badge): a 10% fill, a 30% border and the colour itself as text,
- * which `--rixl-success`, `--rixl-warning` and `--rixl-danger` are tuned to keep at 4.5:1 on that fill.
- * Toaster mixes the same shares in `color-mix`, because sonner reads its colours from CSS variables.
- */
-export const feedbackTint = {
-  danger: "border-rixl-danger/30 bg-rixl-danger/10 text-rixl-danger",
-  success: "border-rixl-success/30 bg-rixl-success/10 text-rixl-success",
-  warning: "border-rixl-warning/30 bg-rixl-warning/10 text-rixl-warning",
+/** Light glass reflects a brighter accent than the colour used for small text. */
+const statusInk = "text-[color:light-dark(var(--rixl-label),color-mix(in_oklab,var(--rixl-status)_92%,var(--rixl-fg)))]";
+export const statusText = {
+  success: cn(
+    "[--rixl-status:var(--rixl-success)] [--rixl-glint:var(--rixl-flare-green)] [--rixl-label:var(--rixl-success-label)]",
+    statusInk
+  ),
+  warning: cn(
+    "[--rixl-status:var(--rixl-warning)] [--rixl-glint:var(--rixl-flare-amber)] [--rixl-label:var(--rixl-warning-label)]",
+    statusInk
+  ),
 } as const;
+
+export const statusGlass = cn(
+  "[--rixl-glass-solid:color-mix(in_srgb,var(--rixl-status)_10%,var(--rixl-surface))]",
+  "[--rixl-shade:light-dark(color-mix(in_srgb,var(--rixl-glint)_55%,transparent),var(--rixl-dark-shade,transparent))]",
+  "[--rixl-top:light-dark(color-mix(in_srgb,var(--rixl-surface)_93%,transparent),color-mix(in_srgb,var(--rixl-glaze)_14%,transparent))]",
+  "[--rixl-middle:light-dark(color-mix(in_srgb,var(--rixl-glint)_9%,transparent),color-mix(in_srgb,var(--rixl-glaze)_7%,transparent))]",
+  "[--rixl-bottom:light-dark(color-mix(in_srgb,var(--rixl-surface)_88%,transparent),color-mix(in_srgb,var(--rixl-glaze)_13%,transparent))]",
+  "[--rixl-glass-stops:var(--rixl-top),var(--rixl-middle)_76%,var(--rixl-bottom)]"
+);
 
 /** The text style of a form label (`Label`, and the label a field renders around its control). */
 export const fieldLabel = "flex items-center gap-2 text-sm leading-tight font-semibold select-none";
 
 /** Mirrors a directional icon (chevron, arrow) under `dir="rtl"`. Not for icons that point up or down. */
 export const rtlFlip = "rtl:-scale-x-100";
+
+/** Popup glass with a quieter shadow for surfaces that sit in the layout. */
+export const inlineSurface = cn(glassField, "rixl-popup text-rixl-fg rounded-lg border border-rixl-field shadow-xs");
 
 /**
  * Surface of a floating popup (Popover, DropdownMenu, Select) with its scale-and-fade

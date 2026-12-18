@@ -13,12 +13,18 @@ describe("Badge", () => {
 
   it("applies the default variant classes", () => {
     render(<Badge>New</Badge>);
-    expect(screen.getByText("New").className).toContain("bg-rixl-primary");
+    expect(screen.getByText("New")).toHaveClass("bg-rixl-glass", "text-rixl-primary-fg");
   });
 
   it("respects the secondary variant", () => {
     render(<Badge variant="secondary">Beta</Badge>);
-    expect(screen.getByText("Beta").className).toContain("bg-rixl-secondary");
+    expect(screen.getByText("Beta")).toHaveClass("bg-rixl-glass");
+  });
+
+  it("lets consumers choose a flat fill", () => {
+    render(<Badge glass={false}>New</Badge>);
+    expect(screen.getByText("New")).toHaveClass("bg-rixl-primary");
+    expect(screen.getByText("New")).not.toHaveClass("rixl-glass");
   });
 
   it("respects the destructive variant", () => {
@@ -28,9 +34,9 @@ describe("Badge", () => {
 
   it("respects the success and warning variants", () => {
     const {rerender} = render(<Badge variant="success">Live</Badge>);
-    expect(screen.getByText("Live").className).toContain("text-rixl-success");
+    expect(screen.getByText("Live")).toHaveClass("rixl-rim", "[--rixl-status:var(--rixl-success)]");
     rerender(<Badge variant="warning">Pending</Badge>);
-    expect(screen.getByText("Pending").className).toContain("text-rixl-warning");
+    expect(screen.getByText("Pending")).toHaveClass("rixl-rim", "[--rixl-status:var(--rixl-warning)]");
   });
 
   it("respects the outline variant", () => {
@@ -44,7 +50,7 @@ describe("Badge", () => {
     render(<Badge className="ms-2">New</Badge>);
     const cls = screen.getByText("New").className;
     expect(cls).toContain("ms-2");
-    expect(cls).toContain("bg-rixl-primary");
+    expect(cls).toContain("bg-rixl-glass");
   });
 
   it("last-write-wins on conflicting Tailwind utilities via cn", () => {

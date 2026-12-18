@@ -4,7 +4,7 @@ import {Toaster as SonnerToaster, toast, type ExternalToast} from "sonner";
 
 import {cn} from "../../lib/cn";
 
-// The fill and border shares of `feedbackTint` (lib/classes.ts), so a toast tints like an Alert or a Badge.
+// Match the translucent success and warning badges over a standard surface.
 const FEEDBACK_BACKGROUND_SHARE = "10%";
 const FEEDBACK_BORDER_SHARE = "30%";
 // Raw success and warning colours miss 4.5:1 as text on a light surface; mixing toward the foreground darkens them on light and lightens them on dark.
@@ -12,8 +12,7 @@ const FEEDBACK_TEXT_SHARE = "55%";
 
 /**
  * Background, border and text for one feedback colour, all derived from tokens so they follow the `.dark` / `.light` theme classes.
- * The fill and border mix in srgb, the space a Tailwind alpha tint blends in, so they match Alert and
- * Badge; the text mixes in oklab, where a darker shade keeps the hue.
+ * Mix the fill and border in sRGB to match Badge. Use Oklab to preserve hue when adjusting text contrast.
  */
 function feedbackColors(name: "success" | "error" | "warning", token: string) {
   return {

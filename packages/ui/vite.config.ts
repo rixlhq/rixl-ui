@@ -41,7 +41,7 @@ export default defineConfig({
       skeleton: "src/components/skeleton/index.ts",
       progress: "src/components/progress/index.ts",
       slider: "src/components/slider/index.ts",
-      alert: "src/components/alert/index.ts",
+      banner: "src/components/banner/index.ts",
       field: "src/components/field/index.ts",
       "file-picker": "src/components/file-picker/index.ts",
       input: "src/components/input/index.ts",

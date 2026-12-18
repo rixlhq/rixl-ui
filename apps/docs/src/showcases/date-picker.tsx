@@ -11,7 +11,7 @@ export const path = "date-picker";
 export const title = "Date Picker";
 export const description = "Choose a date, several dates, or a date range.";
 export const notes =
-  'Calendar grid with single, multiple and range modes. The grid owns the number of months, disabled matchers, min/max, dropdown captions and footers. One standard month needs 252px for its seven 36px columns. When multiple months cannot fit side by side, they stack. A standalone calendar draws its own surface with 12px padding. Inside a `Popover`, `Card` or `Dialog`, the container supplies both. Compose a popover with a trigger button and give its content `className="w-auto p-2 sm:p-3"` to leave room at narrow widths. With limited height, scroll the popover to reach the remaining days. Previous and next flank the caption, and the month select truncates names to stay inside the grid. Set `mode` and control selection with `selected` and `onChange`. Other props go to react-day-picker. Multi-month views hide outside days unless you set `showOutsideDays`. Set `locale={fr}` with `fr` from `react-day-picker/locale` to localize month and weekday names, navigation and day-button labels. Use `labels` to override individual labels.';
+  'Calendar grid with single, multiple and range modes. The grid owns the number of months, disabled matchers, min/max, dropdown captions and footers. One standard month needs 15.75rem for its seven 2.25rem columns. When multiple months cannot fit side by side, they stack. A standalone calendar draws its own glass surface with 0.75rem padding. Inside a `Popover`, `Card` or `Dialog`, the container supplies both. Compose a popover with a trigger button and give its content `className="w-auto p-2 sm:p-3"` to leave room at narrow widths. Use `align="start"` when a range label changes width so the calendar stays in place. With limited height, scroll the popover to reach the remaining days. Previous and next flank the caption, and the month select truncates names to stay inside the grid. Set `mode` and control selection with `selected` and `onChange`. Other props go to react-day-picker. Multi-month views hide outside days unless you set `showOutsideDays`. Set `locale={fr}` with `fr` from `react-day-picker/locale` to localize month and weekday names, navigation and day-button labels. Use `labels` to override individual labels.';
 
 const inlineCalendar = "px-1 sm:px-3";
 const calendarPopover = "w-auto p-2 sm:p-3";
@@ -175,7 +175,7 @@ function RangePopoverExample() {
     <Group label="Range in a popover (two months)">
       <Popover>
         <PopoverTrigger render={<Button variant="outline">{formatRangeLabel(range, "Select dates")}</Button>} />
-        <PopoverContent className={calendarPopover}>
+        <PopoverContent align="start" className={calendarPopover}>
           <DatePicker mode="range" numberOfMonths={2} selected={range} onChange={setRange} />
         </PopoverContent>
       </Popover>

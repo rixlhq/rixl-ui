@@ -3,7 +3,7 @@ import {render} from "@testing-library/react";
 import {DatePicker} from "../date-picker";
 
 const JUNE_2026 = new Date(2026, 5, 1);
-const HOSTS = ["popover-content", "card-content", "dialog-content"];
+const HOSTS = ["popover-content", "card", "card-content", "dialog-content"];
 
 function calendarRoot(): HTMLElement {
   return document.querySelector<HTMLElement>("[data-slot='calendar']")!;
@@ -13,7 +13,7 @@ describe("DatePicker surface", () => {
   it("draws the surface tokens standalone", () => {
     render(<DatePicker mode="single" defaultMonth={JUNE_2026} />);
     const classes = calendarRoot().className.split(" ");
-    expect(classes).toEqual(expect.arrayContaining(["bg-rixl-surface", "border", "border-rixl-border", "rounded-md", "shadow-xs", "p-3"]));
+    expect(classes).toEqual(expect.arrayContaining(["bg-rixl-glass", "rixl-popup", "border", "rounded-lg", "shadow-xs", "p-3"]));
   });
 
   it("does not paint the page background, which is the surface's shade", () => {
