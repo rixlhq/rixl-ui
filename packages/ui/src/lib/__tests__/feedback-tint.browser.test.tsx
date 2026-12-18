@@ -49,14 +49,10 @@ function glassStops(element: Element) {
 }
 
 function checkBadgeContrast(badge: Element, backdrop: Element) {
-  const sample = document.createElement("div");
-  backdrop.append(sample);
   const stops = glassStops(badge);
-  for (const color of stops.length ? stops : [getComputedStyle(badge).backgroundColor]) {
-    sample.style.backgroundColor = color;
-    expect(contrastRatio(badge, sample, backdrop), badge.textContent ?? "").toBeGreaterThanOrEqual(WCAG_AA_TEXT);
+  for (const stop of stops.length ? stops : ["transparent"]) {
+    expect(contrastRatio(badge, badge, backdrop, stop), badge.textContent ?? "").toBeGreaterThanOrEqual(WCAG_AA_TEXT);
   }
-  sample.remove();
 }
 
 describe("feedback fills", () => {
@@ -70,8 +66,6 @@ describe("feedback fills", () => {
     describe(`in the ${theme} theme`, () => {
       it.each(["bg-rixl-surface", "bg-rixl-surface-muted"])("keeps Banner text at 4.5:1 across glass stops over %s", async (host) => {
         const backdrop = await renderFeedback(theme, host);
-        const sample = document.createElement("div");
-        backdrop.append(sample);
         const descriptions = new Set<string>();
         for (const variant of ["destructive", "success", "warning"]) {
           const banner = bannerFor(backdrop, variant);
@@ -84,9 +78,8 @@ describe("feedback fills", () => {
           descriptions.add(getComputedStyle(description).color);
           expect(getComputedStyle(title).color).not.toBe(getComputedStyle(description).color);
           for (const stop of stops) {
-            sample.style.backgroundColor = stop;
-            expect(contrastRatio(title, sample, backdrop), variant + " title " + stop).toBeGreaterThanOrEqual(WCAG_AA_TEXT);
-            expect(contrastRatio(description, sample, backdrop), variant + " body " + stop).toBeGreaterThanOrEqual(WCAG_AA_TEXT);
+            expect(contrastRatio(title, banner, backdrop, stop), variant + " title " + stop).toBeGreaterThanOrEqual(WCAG_AA_TEXT);
+            expect(contrastRatio(description, banner, backdrop, stop), variant + " body " + stop).toBeGreaterThanOrEqual(WCAG_AA_TEXT);
           }
         }
         expect(descriptions.size).toBe(1);
@@ -106,9 +99,14 @@ describe("feedback fills", () => {
         ]) {
           const banner = bannerFor(backdrop, variant);
           expect(getComputedStyle(banner).backgroundImage).toBe("none");
+          expect(getComputedStyle(toastFor(type)).backgroundImage).toBe("none");
           expect(paintedBackground(banner, backdrop)).toEqual(paintedBackground(toastFor(type), backdrop));
           for (const text of banner.children) {
             expect(contrastRatio(text, banner, backdrop), variant).toBeGreaterThanOrEqual(WCAG_AA_TEXT);
+          }
+          const toast = toastFor(type);
+          for (const text of toast.querySelectorAll("[data-title], [data-description]")) {
+            expect(contrastRatio(text, toast, backdrop), type).toBeGreaterThanOrEqual(WCAG_AA_TEXT);
           }
         }
       });
@@ -137,13 +135,18 @@ describe("feedback fills", () => {
         }
       });
 
-      it("keeps Toaster title and description at 4.5:1 on their fill", async () => {
+      it.each(["black", "white"])("keeps toast text at 4.5:1 across the glass over %s", async (background) => {
         const backdrop = await renderFeedback(theme);
+        backdrop.style.backgroundColor = background;
         for (const type of ["success", "error", "warning"]) {
           const element = toastFor(type);
+          const stops = glassStops(element);
+          expect(stops).toEqual(glassStops(bannerFor(backdrop, type === "error" ? "destructive" : type)));
           for (const part of ["data-title", "data-description"]) {
             const text = element.querySelector(`[${part}]`)!;
-            expect(contrastRatio(text, element, backdrop), `${type} ${part}`).toBeGreaterThanOrEqual(WCAG_AA_TEXT);
+            for (const stop of stops) {
+              expect(contrastRatio(text, element, backdrop, stop), `${type} ${part} ${stop}`).toBeGreaterThanOrEqual(WCAG_AA_TEXT);
+            }
           }
         }
       });
@@ -156,6 +159,7 @@ describe("feedback fills", () => {
             expect(glassStops(badges[index])).toEqual(glassStops(bannerFor(backdrop, type)));
             continue;
           }
+          toastFor(type).setAttribute("data-opaque", "");
           const fill = paintedBackground(badges[index], backdrop);
           const toastFill = paintedBackground(toastFor(type), backdrop);
           fill.forEach((channel, i) => expect(Math.abs(channel - toastFill[i])).toBeLessThanOrEqual(1));

@@ -66,5 +66,11 @@ Banner, Badge and rich Toaster messages SHALL use the theme status tokens. Banne
 
 - **WHEN** a reader compares status messages and badges with transparency enabled
 - **THEN** light status banners and success and warning badges use a clear highlight with colour concentrated at the rim and lower edge
-- **AND** dark status banners use a 14%, 7%, 13% opacity gradient and dark success and warning badges use a 10% tint matching rich toasts on a standard surface
+- **AND** dark status banners use a 14%, 7%, 13% opacity gradient and dark success and warning badges use a 10% tint
 - **AND** the destructive badge has a solid fill
+
+#### Scenario: Toast glass
+
+- **WHEN** a styled toast appears with transparency enabled
+- **THEN** its card blurs the page and uses popup glass for neutral messages and matching Banner reflections for rich messages
+- **AND** the close button keeps its own solid fill

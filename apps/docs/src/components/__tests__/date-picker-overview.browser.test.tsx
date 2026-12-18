@@ -38,6 +38,9 @@ describe.each(["ltr", "rtl"] as const)("date picker overview in %s", (direction)
     const popup = page.getByRole("dialog");
     const grid = popup.getByRole("grid").first();
     await expect.element(grid).toBeVisible();
+    // Base UI can keep the popup at its initial 95% scale until focus moves inside.
+    await expect.element(popup).not.toHaveAttribute("data-starting-style");
+    await expect.poll(() => popup.element().contains(document.activeElement)).toBe(true);
     const calendar = popup.element();
     const settle = async () => {
       await new Promise(requestAnimationFrame);

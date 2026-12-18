@@ -96,16 +96,17 @@ export const selectionControl = cn(
 );
 
 /** Light glass reflects a brighter accent than the colour used for small text. */
+export const statusColors = {
+  success: "[--rixl-status:var(--rixl-success)] [--rixl-glint:var(--rixl-flare-green)] [--rixl-label:var(--rixl-success-label)]",
+  warning: "[--rixl-status:var(--rixl-warning)] [--rixl-glint:var(--rixl-flare-amber)] [--rixl-label:var(--rixl-warning-label)]",
+  destructive: "[--rixl-status:var(--rixl-danger)] [--rixl-glint:var(--rixl-flare-red)] [--rixl-label:var(--rixl-danger-on-secondary)]",
+} as const;
+
 const statusInk = "text-[color:light-dark(var(--rixl-label),color-mix(in_oklab,var(--rixl-status)_92%,var(--rixl-fg)))]";
 export const statusText = {
-  success: cn(
-    "[--rixl-status:var(--rixl-success)] [--rixl-glint:var(--rixl-flare-green)] [--rixl-label:var(--rixl-success-label)]",
-    statusInk
-  ),
-  warning: cn(
-    "[--rixl-status:var(--rixl-warning)] [--rixl-glint:var(--rixl-flare-amber)] [--rixl-label:var(--rixl-warning-label)]",
-    statusInk
-  ),
+  success: cn(statusColors.success, statusInk),
+  warning: cn(statusColors.warning, statusInk),
+  destructive: cn(statusColors.destructive, "text-rixl-danger-on-secondary"),
 } as const;
 
 export const statusGlass = cn(

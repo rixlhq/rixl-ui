@@ -3,22 +3,21 @@ import type {ToasterProps, ToastT} from "sonner";
 import {Toaster as SonnerToaster, toast, type ExternalToast} from "sonner";
 
 import {cn} from "../../lib/cn";
+import {statusColors, statusGlass} from "../../lib/classes";
 
-// Match the translucent success and warning badges over a standard surface.
+// The opaque fallback and close button use the same tint as a flat badge.
 const FEEDBACK_BACKGROUND_SHARE = "10%";
 const FEEDBACK_BORDER_SHARE = "30%";
-// Raw success and warning colours miss 4.5:1 as text on a light surface; mixing toward the foreground darkens them on light and lightens them on dark.
-const FEEDBACK_TEXT_SHARE = "55%";
 
 /**
  * Background, border and text for one feedback colour, all derived from tokens so they follow the `.dark` / `.light` theme classes.
  * Mix the fill and border in sRGB to match Badge. Use Oklab to preserve hue when adjusting text contrast.
  */
-function feedbackColors(name: "success" | "error" | "warning", token: string) {
+function feedbackColors(name: "success" | "error" | "warning", token: string, label: string) {
   return {
     [`--${name}-bg`]: `color-mix(in srgb, var(${token}) ${FEEDBACK_BACKGROUND_SHARE}, var(--rixl-surface))`,
     [`--${name}-border`]: `color-mix(in srgb, var(${token}) ${FEEDBACK_BORDER_SHARE}, var(--rixl-surface))`,
-    [`--${name}-text`]: `color-mix(in oklab, var(${token}) ${FEEDBACK_TEXT_SHARE}, var(--rixl-fg))`,
+    [`--${name}-text`]: `light-dark(color-mix(in oklab, var(${label}) 94%, var(--rixl-fg)), color-mix(in oklab, var(${token}) 68%, var(--rixl-fg)))`,
   };
 }
 
@@ -37,9 +36,9 @@ const toasterVariables = {
   "--info-bg": "var(--rixl-surface)",
   "--info-border": "var(--rixl-border)",
   "--info-text": "var(--rixl-fg)",
-  ...feedbackColors("success", "--rixl-success"),
-  ...feedbackColors("error", "--rixl-danger"),
-  ...feedbackColors("warning", "--rixl-warning"),
+  ...feedbackColors("success", "--rixl-success", "--rixl-success-label"),
+  ...feedbackColors("error", "--rixl-danger", "--rixl-danger-on-secondary"),
+  ...feedbackColors("warning", "--rixl-warning", "--rixl-warning-label"),
   // Sonner's close-button hover and loading spinner read its grey scale.
   "--gray2": "var(--rixl-surface-muted)",
   "--gray5": "var(--rixl-border-strong)",
@@ -55,9 +54,28 @@ const toasterVariables = {
 const focusRing = "focus-visible:ring-[3px]! focus-visible:ring-rixl-ring/50!";
 const buttonShape = "h-8! rounded-full! px-3! text-sm! font-semibold!";
 
+// Sonner uses its background variables for both the toast and close button.
+// Paint only styled cards, leaving custom toasts and Sonner's stack pseudo-elements alone.
+const toastGlass = cn(
+  "[--rixl-toast-base:color-mix(in_srgb,var(--rixl-surface)_88%,transparent)]",
+  "[--rixl-toast-image:linear-gradient(var(--rixl-toast-stops,var(--rixl-popup-stops)))]",
+  "[@media_not_(prefers-reduced-transparency:reduce)]:[&:where([data-styled=true]:not([data-opaque],[data-opaque]_*,[style*=background]))]:[background:var(--rixl-toast-image)_var(--rixl-toast-base)]!",
+  "[@media_not_(prefers-reduced-transparency:reduce)]:[&:where([data-styled=true]:not([data-opaque],[data-opaque]_*,[style*=background]))]:backdrop-blur-lg",
+  "forced-colors:data-[styled=true]:bg-none! forced-colors:data-[styled=true]:backdrop-blur-none!"
+);
+
+const richGlass = cn(
+  statusGlass,
+  "[--rixl-glaze:var(--rixl-status)]",
+  "data-[rich-colors=true]:[--rixl-toast-stops:var(--rixl-glass-stops)]"
+);
+
 const defaultClassNames = {
-  toast: cn("shadow-lg!", focusRing),
-  description: "text-current/75!",
+  toast: cn(toastGlass, "shadow-lg!", focusRing),
+  success: cn(richGlass, statusColors.success),
+  warning: cn(richGlass, statusColors.warning),
+  error: cn(richGlass, statusColors.destructive),
+  description: "text-[color:color-mix(in_oklab,var(--rixl-fg-muted)_80%,var(--rixl-fg))]!",
   actionButton: cn(buttonShape, "bg-rixl-primary! text-rixl-primary-fg! hover:bg-rixl-primary-hover!", focusRing),
   cancelButton: cn(buttonShape, "bg-rixl-secondary! text-rixl-secondary-fg! hover:bg-rixl-secondary-hover!", focusRing),
   closeButton: focusRing,

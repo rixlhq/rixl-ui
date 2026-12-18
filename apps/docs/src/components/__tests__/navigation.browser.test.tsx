@@ -64,6 +64,14 @@ describe("showcase navigation", () => {
     await page.viewport(320, 740);
     await expect.poll(() => document.querySelector("[data-slot=sidebar-container]")).toBeNull();
     const main = document.querySelector("main#docs-main")!;
+    // CopyBlock updates tab order from ResizeObserver after the phone layout takes effect.
+    await expect
+      .poll(() =>
+        Array.from(main.querySelectorAll<HTMLElement>("[data-slot=copy-block] [tabindex]")).filter(
+          (value) => value.scrollWidth > value.clientWidth + 1 && value.tabIndex < 0
+        )
+      )
+      .toHaveLength(0);
     expect(main.scrollWidth).toBeLessThanOrEqual(main.clientWidth);
     expect(await axeViolations(main)).toEqual([]);
     await page.getByRole("tab", {name: "Dark theme"}).click();

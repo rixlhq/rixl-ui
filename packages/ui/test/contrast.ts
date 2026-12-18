@@ -29,14 +29,9 @@ function luminance([r, g, b]: Rgb) {
  * WCAG contrast ratio of `text`'s computed colour on `surface`'s computed background, where the surface
  * (often a translucent tint) is composited over `backdrop`'s background. Colours are 8-bit sRGB, as painted.
  */
-export function contrastRatio(text: Element, surface: Element, backdrop: Element): number {
-  const surfaceRgb = paintedBackground(surface, backdrop);
-  const textRgb = pixel([
-    getComputedStyle(backdrop).backgroundColor,
-    getComputedStyle(surface).backgroundColor,
-    getComputedStyle(text).color,
-  ]);
-  return ratio(surfaceRgb, textRgb);
+export function contrastRatio(text: Element, surface: Element, backdrop: Element, gradientStop = "transparent"): number {
+  const layers = [getComputedStyle(backdrop).backgroundColor, getComputedStyle(surface).backgroundColor, gradientStop];
+  return ratio(pixel(layers), pixel([...layers, getComputedStyle(text).color]));
 }
 
 /** An opaque host behind a control, with the border or focus outline painted over it. */
