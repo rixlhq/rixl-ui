@@ -1,5 +1,38 @@
 # Changelog
 
+## [0.10.0](https://github.com/rixlhq/rixl-ui/compare/@rixl/ui-v0.9.0...@rixl/ui-v0.10.0) (2026-12-18)
+
+
+### Features
+
+* **button:** give primary actions contrasting glass by default ([607b088](https://github.com/rixlhq/rixl-ui/commit/607b088fc3dff192ae8d5f9a47e7b1b423bd555d))
+* **glass:** share a translucent rim across scrollable popups ([1a188a8](https://github.com/rixlhq/rixl-ui/commit/1a188a852382d059d2071f13c32653dfd4ef2c82))
+* **switch:** follow horizontal drags and settle on release ([9647cef](https://github.com/rixlhq/rixl-ui/commit/9647cefed17978d85761b58231299ec7a32bf4a5))
+* **toaster:** share Banner glass and keep floating messages readable ([cca413a](https://github.com/rixlhq/rixl-ui/commit/cca413af8505b2008908ed8f7913fd97ea5c3086))
+* **ui:** rename Alert to Banner and refresh feedback surfaces ([66e8e30](https://github.com/rixlhq/rixl-ui/commit/66e8e30826d076802b6c0c8c121bf3d35c0a9ee0))
+
+
+### Bug Fixes
+
+* **controls:** align single-line controls and reserve sidebar label space ([bb9f22c](https://github.com/rixlhq/rixl-ui/commit/bb9f22ca0cf9694e154b42fd287c5d2eaffa2c57))
+* **controls:** keep checkbox marks visible and tab indicators aligned ([c17731b](https://github.com/rixlhq/rixl-ui/commit/c17731b53b053cc483a49becc351e61700fcf5f0))
+* **controls:** show a hand on slider and selection targets ([5eed447](https://github.com/rixlhq/rixl-ui/commit/5eed4475bac010eeca445b9848cee7c57fb95bf0))
+* **dialog:** keep dismissal controls clear of display cutouts ([6273585](https://github.com/rixlhq/rixl-ui/commit/6273585340175d55bb1b8a1acf7df8c00206759d))
+* **docs:** replace hover underlines with Glass tint and color feedback ([989e9d1](https://github.com/rixlhq/rixl-ui/commit/989e9d179fac435b00abbf55d37da49c5a238fd3))
+* **glass:** restore Safari rendering and simplify field focus ([2c6246b](https://github.com/rixlhq/rixl-ui/commit/2c6246bc4af1c4a11a375a59dedb4c16bcd6d718))
+* **glass:** slow Glow and ease nearby page reflections back to rest ([fdd6ef9](https://github.com/rixlhq/rixl-ui/commit/fdd6ef9389db94dcb8ae726f67540307d13335ec))
+* **input:** show Glass field focus along the lower edge ([fe2d62c](https://github.com/rixlhq/rixl-ui/commit/fe2d62cb82312348fb5dafbc3207a5ae064b5e31))
+* **select:** align searchable rows and bring out glass popup shading ([b57d177](https://github.com/rixlhq/rixl-ui/commit/b57d17728737759ad18cae74db29c178b75590f0))
+* **select:** let users explicitly clear a searchable choice ([c53e714](https://github.com/rixlhq/rixl-ui/commit/c53e714fa4ebf3c9264837c22de3abd9c8f07b97))
+* **select:** preserve choices during search and hide stale results ([9f2e086](https://github.com/rixlhq/rixl-ui/commit/9f2e0867dbb5d103d80bc34d21e7f80a4da68e6e))
+* **ui:** balance glass control spacing, contrast and rim alignment ([a9a63a8](https://github.com/rixlhq/rixl-ui/commit/a9a63a8471d54e44d5bb0ea7a52b19e9ff5594d6))
+* **ui:** share action cursors across toggles, triggers and sidebar controls ([60bfbd1](https://github.com/rixlhq/rixl-ui/commit/60bfbd1b416c9f3bcb43b5e60385fbe1f8882e74))
+
+
+### Performance Improvements
+
+* **tokens:** add metric-matched system fallbacks for webfonts ([e9a3a53](https://github.com/rixlhq/rixl-ui/commit/e9a3a538efa080174f827e2a9c66d6f0c345497f))
+
 ## [0.9.0](https://github.com/rixlhq/rixl-ui/compare/@rixl/ui-v0.8.0...@rixl/ui-v0.9.0) (2026-12-14)
 
 
