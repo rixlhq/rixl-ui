@@ -13,10 +13,10 @@ export const Route = createFileRoute("/sizes")({
 });
 
 const scale = [
-  {size: "xs", height: 28, use: "Inline edits and row actions"},
-  {size: "sm", height: 32, use: "Filters and dense toolbars"},
-  {size: "base", height: 36, use: "Forms and navigation (default)"},
-  {size: "lg", height: 40, use: "Standalone actions and spacious forms"},
+  {size: "xs", rem: 1.75, use: "Inline edits and row actions"},
+  {size: "sm", rem: 2, use: "Filters and dense toolbars"},
+  {size: "base", rem: 2.25, use: "Forms and navigation (default)"},
+  {size: "lg", rem: 2.5, use: "Standalone actions and spacious forms"},
 ] as const;
 
 function SizeExample({size}: {size: (typeof scale)[number]["size"]}) {
@@ -44,15 +44,17 @@ function Sizes() {
   return (
     <Guide
       title="Sizes"
-      description="Start with 36px controls. Use 32px for dense dashboard rows and match the size of controls that sit together."
+      description="Start with base for forms and sm for dense dashboard rows. Heights scale with the root font size. Pixel examples assume a 16px root."
     >
       <div className="divide-y divide-rixl-border rounded-xl border border-rixl-border bg-rixl-surface px-4 sm:px-6">
-        {scale.map(({size, height, use}) => (
+        {scale.map(({size, rem, use}) => (
           <section key={size} className="grid items-center gap-4 py-5 xl:grid-cols-[2fr_3fr]">
             <div>
               <h2 className="flex items-baseline gap-3 font-semibold">
                 <code>{size}</code>
-                <span className="text-sm font-normal text-rixl-fg-muted">{height}px</span>
+                <span className="text-sm font-normal text-rixl-fg-muted">
+                  {rem}rem · {rem * 16}px
+                </span>
               </h2>
               <p className="mt-1 text-sm text-rixl-fg-muted">{use}</p>
             </div>
@@ -60,26 +62,37 @@ function Sizes() {
           </section>
         ))}
       </div>
+      <Usage title="Spacing">
+        <p>
+          One Tailwind step is 0.25rem. Use <code>gap-1</code> between related icons, <code>gap-2</code> between controls and{" "}
+          <code>gap-4</code> between groups. A half step works for tight insets.
+        </p>
+      </Usage>
       <Usage title="Segmented tabs">
-        <p>Match the whole switcher to its neighbors. The selected pill sits 2px inside the track. Taller content can expand the row.</p>
-        {(["sm", "base"] as const).map((size) => (
-          <div key={size} className="flex flex-wrap items-center gap-3 text-rixl-fg">
-            <Tabs size={size} defaultValue="grid">
-              <TabsList aria-label={`View, ${size}`}>
-                <TabsTrigger value="grid">Grid</TabsTrigger>
-                <TabsTrigger value="list">List</TabsTrigger>
-              </TabsList>
-            </Tabs>
-            <code>
-              {size} · {size === "sm" ? 32 : 36}px
-            </code>
-          </div>
-        ))}
+        <p>
+          Match the whole switcher to its neighbors. The pill sits 0.125rem inside the track on each side. Taller content can expand the
+          row.
+        </p>
+        {scale
+          .filter((entry) => entry.size === "sm" || entry.size === "base")
+          .map(({size, rem}) => (
+            <div key={size} className="flex flex-wrap items-center gap-3 text-rixl-fg">
+              <Tabs size={size} defaultValue="grid">
+                <TabsList aria-label={`View, ${size}`}>
+                  <TabsTrigger value="grid">Grid</TabsTrigger>
+                  <TabsTrigger value="list">List</TabsTrigger>
+                </TabsList>
+              </Tabs>
+              <code>
+                {size} · {rem}rem
+              </code>
+            </div>
+          ))}
       </Usage>
       <Usage title="Text and touch">
         <p>
-          Desktop fields and buttons use 12px text at xs and 14px at larger sizes. Fields use 16px text on narrow screens. Leave space
-          around compact actions so touch targets can grow without overlapping.
+          Desktop fields and buttons use 0.75rem text at xs and 0.875rem at larger sizes. Fields use 1rem text on narrow screens. Leave
+          space around compact actions so touch targets can grow without overlapping.
         </p>
       </Usage>
     </Guide>
