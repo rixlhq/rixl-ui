@@ -10,6 +10,20 @@ afterEach(() => {
 });
 
 describe("CopyBlock Browser Mode", () => {
+  it.each(["sm", "base", "lg"] as const)("balances the %s text and copy icon in both directions", (size) => {
+    const {getByTestId, rerender} = render(<CopyBlock data-testid="row" text="Token" size={size} />);
+    const row = getByTestId("row");
+    for (const dir of ["ltr", "rtl"]) {
+      rerender(<CopyBlock data-testid="row" dir={dir} text="Token" size={size} title={dir === "rtl" ? "Key" : undefined} />);
+      const frame = row.getBoundingClientRect();
+      const start = row.firstElementChild!.getBoundingClientRect();
+      const icon = row.querySelector('[data-slot="copy-icon"]')!.getBoundingClientRect();
+      const leading = dir === "rtl" ? frame.right - start.right : start.left - frame.left;
+      const trailing = dir === "rtl" ? icon.left - frame.left : frame.right - icon.right;
+      expect(leading).toBeCloseTo(trailing);
+    }
+  });
+
   it.each(["sm", "base", "lg"] as const)("keeps long %s values centered on one line and copies every character", async (size) => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     vi.stubGlobal("navigator", {...navigator, clipboard: {writeText}});

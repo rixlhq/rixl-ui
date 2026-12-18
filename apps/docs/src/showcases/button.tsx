@@ -156,14 +156,14 @@ function StatesExample({state}: {state: Record<string, ControlValue>}) {
           Outline
         </Button>
       </Group>
-      <Group label="Focus — tab into these, the ring is a 3px token-coloured halo">
+      <Group label="Focus — tab between these buttons">
         <Button>Tab to me</Button>
         <Button variant="destructive">Then me</Button>
         <Button variant="outline">And me</Button>
       </Group>
       <p className="text-sm text-rixl-fg-muted">
         Keyboard focus is drawn with <code className="text-rixl-fg">focus-visible</code>, so it appears for keyboard users without ringing
-        on every mouse click. Destructive carries its own ring colour.
+        on every mouse click.
       </p>
     </div>
   );
@@ -190,6 +190,7 @@ function GlassRimExample() {
     <Group>
       <Button>Save</Button>
       <Button variant="secondary">Cancel</Button>
+      <Button variant="destructive">Delete</Button>
       <Button variant="secondary" glass={false}>
         Flat
       </Button>
@@ -213,10 +214,11 @@ export const examples: Example[] = [
   {
     id: "glass-rim",
     title: "Glass rim",
-    description: "Primary and secondary buttons use glass by default. Set glass={false} for a flat fill.",
+    description: "Filled buttons, including destructive actions, use glass by default. Set glass={false} for a flat fill.",
     render: GlassRimExample,
     code: `<Button>Save</Button>
 <Button variant="secondary">Cancel</Button>
+<Button variant="destructive">Delete</Button>
 <Button variant="secondary" glass={false}>Flat</Button>`,
   },
   {

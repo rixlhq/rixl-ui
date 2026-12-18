@@ -26,9 +26,9 @@ describe("Button", () => {
     expect(screen.getByRole("button")).toHaveClass("bg-rixl-glass", "text-rixl-primary-fg");
   });
 
-  it("respects an explicit variant", () => {
+  it("keeps danger ink on destructive glass", () => {
     render(<Button variant="destructive">Delete</Button>);
-    expect(screen.getByRole("button").className).toContain("bg-rixl-danger");
+    expect(screen.getByRole("button")).toHaveClass("bg-rixl-glass", "text-rixl-danger-fg");
   });
 
   it("applies the primary variant when asked for it by name", () => {
@@ -39,8 +39,8 @@ describe("Button", () => {
   it("styles secondary-destructive as danger text on the secondary surface", () => {
     render(<Button variant="secondary-destructive">Remove</Button>);
     const cls = screen.getByRole("button").className;
-    expect(cls).toContain("text-rixl-danger-on-secondary");
-    expect(cls).toContain("bg-rixl-secondary");
+    expect(cls).toContain("text-(color:--rixl-danger-label)");
+    expect(cls).toContain("bg-rixl-glass");
     expect(cls).not.toContain("bg-rixl-danger");
   });
 

@@ -89,7 +89,7 @@ describe("Tabs", () => {
     it("borders the pill rather than relying on fill alone", () => {
       render(<Basic />);
       const cls = indicator()!.className;
-      expect(cls).toContain("border-rixl-border-strong");
+      expect(indicator()).toHaveClass("border", "border-rixl-field", "[--rixl-control-border:var(--rixl-border-strong)]");
       expect(cls).not.toContain("shadow-sm");
     });
 

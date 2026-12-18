@@ -8,11 +8,13 @@ import {Button} from "../button";
 afterEach(cleanup);
 
 describe.each(["light", "dark"])("%s secondary destructive Button", (theme) => {
-  it("secondary destructive text meets 4.5:1 at rest, hover and hold", async () => {
+  it.each([false, true])("keeps 4.5:1 contrast on opaque surfaces at rest, hover and hold with glass=%s", async (glass) => {
     const {getByRole} = render(
       <main className={theme}>
-        <div className="bg-rixl-bg p-4">
-          <Button variant="secondary-destructive">Remove</Button>
+        <div data-opaque="" className="bg-rixl-bg p-4">
+          <Button variant="secondary-destructive" glass={glass}>
+            Remove
+          </Button>
         </div>
       </main>
     );

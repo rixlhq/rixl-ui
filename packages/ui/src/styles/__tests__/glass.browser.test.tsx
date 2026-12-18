@@ -10,6 +10,12 @@ import {SidebarMenuButton, SidebarProvider} from "../../components/sidebar";
 
 afterEach(cleanup);
 
+// Only the linear fill sits behind the text. The radial highlights are clipped to the border.
+function fillColors(background: string) {
+  const fill = background.slice(background.indexOf("linear-gradient"));
+  return fill.match(/(?:rgba?|oklch|color)\([^)]+\)/g) ?? [];
+}
+
 function scene() {
   const {getByText, getByTestId} = render(
     <div className="dark">
@@ -46,15 +52,19 @@ it.each([
     <div className={theme} style={{backgroundColor: backdrop}}>
       <Button>Play</Button>
       <Button variant="secondary">Cancel</Button>
+      <Button variant="destructive">Delete</Button>
+      <Button variant="secondary-destructive">Remove</Button>
       <span data-testid="stop" />
     </div>
   );
   const primary = getByText("Play");
   const secondary = getByText("Cancel");
+  const destructive = getByText("Delete");
+  expect(getComputedStyle(destructive).color).toBe("oklch(1 0 0)");
   expect(getComputedStyle(primary).color).not.toBe(getComputedStyle(secondary).color);
   const stop = getByTestId("stop");
-  for (const button of [primary, secondary]) {
-    const colors = getComputedStyle(button).backgroundImage.match(/rgba?\([^)]+\)/g) ?? [];
+  for (const button of [primary, secondary, destructive, getByText("Remove")]) {
+    const colors = fillColors(getComputedStyle(button).backgroundImage);
     expect(colors.length).toBeGreaterThanOrEqual(2);
     for (const color of colors) {
       stop.style.backgroundColor = color;
@@ -80,6 +90,7 @@ it.each(["light", "dark"])("keeps glass focus, square corners and pressed feedba
   const edge = getComputedStyle(button, "::after");
   expect(edge.backgroundImage).toContain("radial-gradient");
   expect(edge.maskComposite).toContain("exclude");
+  expect(edge.backdropFilter).toBe("none");
   expect(edge.pointerEvents).toBe("none");
   expect(style.boxShadow).toContain("inset");
   expect(style.borderRadius).toBe("10px");
@@ -108,6 +119,8 @@ it.each(["light", "dark"])("preserves glass and contrast through hover and press
     <div className={theme} style={{backgroundColor: theme === "light" ? "black" : "white"}}>
       <Button>Play</Button>
       <Button variant="secondary">Save</Button>
+      <Button variant="destructive">Delete</Button>
+      <Button variant="secondary-destructive">Remove</Button>
       <Button glass variant="outline">
         Edit
       </Button>
@@ -136,7 +149,7 @@ it.each(["light", "dark"])("preserves glass and contrast through hover and press
       base.style.backgroundColor = theme === "light" ? "white" : "black";
       expect(paintedBackground(button, base)).not.toEqual(tinted);
       base.style.backgroundColor = "rgb(" + tinted.join(",") + ")";
-      for (const color of gradient.match(/rgba?\([^)]+\)/g) ?? []) {
+      for (const color of fillColors(gradient)) {
         stop.style.backgroundColor = color;
         expect(contrastRatio(button, stop, base)).toBeGreaterThanOrEqual(4.5);
       }
@@ -181,18 +194,23 @@ it("lets consumer utilities replace the automatic glass fill, ink and shadow", a
   }
 });
 
-it("aligns the reflection with the border and avoids a second highlight on fields", () => {
+it.each([0.9, 1, 1.25])("keeps the rim on the painted border at %s zoom", (zoom) => {
   const {getByTestId} = render(
     <>
-      <CopyBlock text="One" data-testid="row" />
+      <CopyBlock text="One" data-testid="row" style={{zoom}} />
       <CopyBlock text="Two" data-testid="plain" className="border-0" />
-      <InputArea aria-label="Notes" data-testid="field" />
+      <InputArea aria-label="Notes" data-testid="field" style={{zoom}} />
+      <Button variant="outline" glass data-testid="button" style={{zoom}}>
+        Edit
+      </Button>
     </>
   );
-  for (const row of [getByTestId("row"), getByTestId("plain")]) {
-    const edge = getComputedStyle(row, "::after");
-    expect(parseFloat(edge.top) + parseFloat(getComputedStyle(row).borderTopWidth)).toBe(0);
+  for (const id of ["row", "field", "button"]) {
+    const control = getByTestId(id);
+    expect(getComputedStyle(control).backgroundClip).toBe("border-area, border-area, border-box");
+    expect(getComputedStyle(control, "::after").backgroundImage).toBe("none");
   }
+  expect(getComputedStyle(getByTestId("plain"), "::after").backgroundImage).toContain("radial-gradient");
   const field = getComputedStyle(getByTestId("field"));
   expect(field.boxShadow.match(/inset/g)).toHaveLength(2);
 });

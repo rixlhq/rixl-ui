@@ -15,7 +15,7 @@ const indicatorVariants = cva(
   {
     variants: {
       variant: {
-        segmented: "rixl-glass rounded-full border border-rixl-border-strong",
+        segmented: "rixl-glass rounded-full border border-rixl-field [--rixl-control-border:var(--rixl-border-strong)]",
         underline: "border-rixl-primary border-b-2",
         ghost: "rixl-glass rounded-full",
       },

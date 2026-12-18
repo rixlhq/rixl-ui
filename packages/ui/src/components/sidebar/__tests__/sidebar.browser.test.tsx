@@ -123,6 +123,25 @@ describe("Sidebar Browser Mode", () => {
     expect(projects).toBeVisible();
   });
 
+  it("keeps dark hover neutral while reserving the glass rim for the selection", async () => {
+    setTheme("dark");
+    const {getByText} = render(
+      <SidebarProvider>
+        <SidebarMenuButton isActive>Library</SidebarMenuButton>
+        <SidebarMenuButton>Activity</SidebarMenuButton>
+      </SidebarProvider>
+    );
+    const hover = getByText("Activity");
+    const selected = getByText("Library");
+    await userEvent.hover(hover);
+    await Promise.all(hover.getAnimations().map((animation) => animation.finished));
+    const style = getComputedStyle(hover);
+    expect(style.backgroundColor).toMatch(/^rgb\((\d+), \1, \1\)$/);
+    expect(style.color).toBe(getComputedStyle(selected).color);
+    expect(getComputedStyle(hover, "::after").backgroundImage).toBe("none");
+    expect(getComputedStyle(selected, "::after").backgroundImage).toContain("radial-gradient");
+  });
+
   it("resolves the edge token differently per theme", async () => {
     await renderDesktop();
     setTheme("light");
