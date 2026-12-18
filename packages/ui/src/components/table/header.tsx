@@ -54,7 +54,7 @@ export const TableHead = forwardRef<HTMLTableCellElement, TableHeadProps>(
             type="button"
             size="sm"
             variant="ghost"
-            className="-mx-1 min-h-11 px-1 text-inherit"
+            className="-mx-1 min-h-11 px-1 text-inherit text-[length:inherit] leading-[inherit]"
             onClick={() => onSortChange(sort === "ascending" ? "descending" : "ascending")}
           >
             {children}

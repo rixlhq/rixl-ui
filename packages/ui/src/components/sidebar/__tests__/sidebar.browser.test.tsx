@@ -125,14 +125,14 @@ describe("Sidebar Browser Mode", () => {
 
   it("keeps dark hover neutral while reserving the glass rim for the selection", async () => {
     setTheme("dark");
-    const {getByText} = render(
+    const {getByRole} = render(
       <SidebarProvider>
         <SidebarMenuButton isActive>Library</SidebarMenuButton>
         <SidebarMenuButton>Activity</SidebarMenuButton>
       </SidebarProvider>
     );
-    const hover = getByText("Activity");
-    const selected = getByText("Library");
+    const hover = getByRole("button", {name: "Activity"});
+    const selected = getByRole("button", {name: "Library"});
     await userEvent.hover(hover);
     await Promise.all(hover.getAnimations().map((animation) => animation.finished));
     const style = getComputedStyle(hover);

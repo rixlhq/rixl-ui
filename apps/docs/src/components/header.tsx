@@ -1,11 +1,9 @@
 import {Link} from "@tanstack/react-router";
 import {Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator} from "@rixl/ui/breadcrumb";
-import {Button} from "@rixl/ui/button";
 import {Separator} from "@rixl/ui/separator";
 import {SidebarTrigger} from "@rixl/ui/sidebar";
 import {Tabs, TabsList, TabsTrigger} from "@rixl/ui/tabs";
 import {ComponentSearch} from "./component-search";
-import type {Direction} from "../hooks/use-direction";
 import type {Theme} from "../hooks/use-theme";
 import type {Showcase} from "../showcases/registry";
 import {MonitorIcon, MoonIcon, SunIcon} from "./icons";
@@ -13,14 +11,12 @@ import {MonitorIcon, MoonIcon, SunIcon} from "./icons";
 type HeaderProps = {
   theme: Theme;
   onThemeChange: (next: Theme) => void;
-  direction: Direction;
-  onDirectionChange: (next: Direction) => void;
   active: Pick<Showcase, "title"> | null;
   /** True on the overview, where the "Components" crumb is the current page. */
   home: boolean;
 };
 
-export function Header({theme, onThemeChange, direction, onDirectionChange, active, home}: HeaderProps) {
+export function Header({theme, onThemeChange, active, home}: HeaderProps) {
   return (
     <header className="docs-header">
       <div className="flex min-w-0 items-center gap-3">
@@ -45,14 +41,6 @@ export function Header({theme, onThemeChange, direction, onDirectionChange, acti
 
       <div className="flex items-center gap-2 sm:gap-3">
         <ComponentSearch />
-        <Button
-          variant={direction === "rtl" ? "secondary" : "ghost"}
-          aria-label="RTL layout"
-          aria-pressed={direction === "rtl"}
-          onClick={() => onDirectionChange(direction === "rtl" ? "ltr" : "rtl")}
-        >
-          RTL
-        </Button>
         <ThemeToggle theme={theme} onChange={onThemeChange} />
       </div>
     </header>
@@ -67,7 +55,6 @@ function ThemeToggle({theme, onChange}: {theme: Theme; onChange: (next: Theme) =
         if (value === "light" || value === "dark" || value === "system") onChange(value);
       }}
       variant="segmented"
-      size="sm"
     >
       <TabsList aria-label="Theme">
         <TabsTrigger value="system" aria-label="System theme">

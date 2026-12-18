@@ -24,7 +24,6 @@ export function MonitorIcon() {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="size-3.5"
       aria-hidden="true"
     >
       <rect x="2" y="3" width="20" height="14" rx="2" />
@@ -42,7 +41,6 @@ export function SunIcon() {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="size-3.5"
       aria-hidden="true"
     >
       <circle cx="12" cy="12" r="4" />
@@ -60,7 +58,6 @@ export function MoonIcon() {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="size-3.5"
       aria-hidden="true"
     >
       <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />

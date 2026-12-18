@@ -18,6 +18,7 @@ import { Route as LlmsDottxtRouteImport } from "./routes/llms[.]txt"
 import { Route as PatternsRouteImport } from "./routes/patterns"
 import { Route as RobotsDottxtRouteImport } from "./routes/robots[.]txt"
 import { Route as SitemapDotxmlRouteImport } from "./routes/sitemap[.]xml"
+import { Route as SizesRouteImport } from "./routes/sizes"
 import { Route as TypographyRouteImport } from "./routes/typography"
 
 const IndexRoute = IndexRouteImport.update({
@@ -65,6 +66,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: "/sitemap.xml",
   getParentRoute: () => rootRouteImport,
 } as any)
+const SizesRoute = SizesRouteImport.update({
+  id: "/sizes",
+  path: "/sizes",
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TypographyRoute = TypographyRouteImport.update({
   id: "/typography",
   path: "/typography",
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   "/patterns": typeof PatternsRoute
   "/robots.txt": typeof RobotsDottxtRoute
   "/sitemap.xml": typeof SitemapDotxmlRoute
+  "/sizes": typeof SizesRoute
   "/typography": typeof TypographyRoute
 }
 export interface FileRoutesByTo {
@@ -93,6 +100,7 @@ export interface FileRoutesByTo {
   "/patterns": typeof PatternsRoute
   "/robots.txt": typeof RobotsDottxtRoute
   "/sitemap.xml": typeof SitemapDotxmlRoute
+  "/sizes": typeof SizesRoute
   "/typography": typeof TypographyRoute
 }
 export interface FileRoutesById {
@@ -106,6 +114,7 @@ export interface FileRoutesById {
   "/patterns": typeof PatternsRoute
   "/robots.txt": typeof RobotsDottxtRoute
   "/sitemap.xml": typeof SitemapDotxmlRoute
+  "/sizes": typeof SizesRoute
   "/typography": typeof TypographyRoute
 }
 export interface FileRouteTypes {
@@ -120,6 +129,7 @@ export interface FileRouteTypes {
     | "/patterns"
     | "/robots.txt"
     | "/sitemap.xml"
+    | "/sizes"
     | "/typography"
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -132,6 +142,7 @@ export interface FileRouteTypes {
     | "/patterns"
     | "/robots.txt"
     | "/sitemap.xml"
+    | "/sizes"
     | "/typography"
   id:
     | "__root__"
@@ -144,6 +155,7 @@ export interface FileRouteTypes {
     | "/patterns"
     | "/robots.txt"
     | "/sitemap.xml"
+    | "/sizes"
     | "/typography"
   fileRoutesById: FileRoutesById
 }
@@ -157,6 +169,7 @@ export interface RootRouteChildren {
   PatternsRoute: typeof PatternsRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SizesRoute: typeof SizesRoute
   TypographyRoute: typeof TypographyRoute
 }
 
@@ -225,6 +238,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    "/sizes": {
+      id: "/sizes"
+      path: "/sizes"
+      fullPath: "/sizes"
+      preLoaderRoute: typeof SizesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     "/typography": {
       id: "/typography"
       path: "/typography"
@@ -245,6 +265,7 @@ const rootRouteChildren: RootRouteChildren = {
   PatternsRoute: PatternsRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SizesRoute: SizesRoute,
   TypographyRoute: TypographyRoute,
 }
 export const routeTree = rootRouteImport

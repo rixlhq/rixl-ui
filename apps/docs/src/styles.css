@@ -76,9 +76,14 @@ body {
   font-weight: 400;
 }
 .docs-search-trigger kbd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  height: 1.25rem;
   margin-inline-start: auto;
   font: inherit;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
+  line-height: 1;
   border: 1px solid var(--rixl-border);
   border-radius: var(--rixl-radius-xs);
   padding: 0 0.25rem;
@@ -515,6 +520,8 @@ body {
   .docs-header {
     padding-inline: 1rem;
   }
+}
+@media (max-width: 960px) {
   .docs-header [data-slot="breadcrumb-list"] > :not(:last-child) {
     display: none;
   }

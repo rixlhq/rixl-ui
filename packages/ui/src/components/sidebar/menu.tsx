@@ -16,7 +16,21 @@ export const SidebarMenu = React.forwardRef<HTMLUListElement, SidebarMenuProps>(
 SidebarMenu.displayName = "SidebarMenu";
 
 export const SidebarMenuItem = React.forwardRef<HTMLLIElement, SidebarMenuItemProps>(function SidebarMenuItem({className, ...props}, ref) {
-  return <li ref={ref} data-slot="sidebar-menu-item" className={cn("group/menu-item relative", className)} {...props} />;
+  return (
+    <li
+      ref={ref}
+      data-slot="sidebar-menu-item"
+      className={cn(
+        "group/menu-item relative",
+        // Share the badge's intrinsic width with the full-width button, including when it has a leading icon.
+        "has-[>[data-slot=sidebar-menu-badge]]:grid grid-cols-[minmax(0,1fr)_auto] gap-x-2",
+        "has-[>[data-slot=sidebar-menu-button]>:nth-child(2)]:grid-cols-[auto_minmax(0,1fr)_auto]",
+        "[&>[data-slot=sidebar-menu-sub]]:col-span-full",
+        className
+      )}
+      {...props}
+    />
+  );
 });
 SidebarMenuItem.displayName = "SidebarMenuItem";
 
@@ -31,6 +45,7 @@ export const sidebarMenuButtonVariants = cva(
     "active:bg-rixl-sidebar-accent active:text-rixl-sidebar-accent-fg",
     "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
     "group-has-data-[slot=sidebar-menu-action]/menu-item:pe-8",
+    "[&:has(~[data-slot=sidebar-menu-badge])]:grid grid-cols-subgrid col-span-full row-start-1",
     "data-active:font-semibold",
     "data-popup-open:hover:bg-rixl-sidebar-accent data-popup-open:hover:text-rixl-sidebar-accent-fg",
     "group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2!",
@@ -45,7 +60,7 @@ export const sidebarMenuButtonVariants = cva(
       size: {
         default: "h-8 text-sm",
         sm: "h-7 text-xs",
-        lg: "h-12 text-sm group-data-[collapsible=icon]:p-0!",
+        lg: "h-12 px-4 text-sm group-has-data-[slot=sidebar-menu-action]/menu-item:pe-11 group-data-[collapsible=icon]:p-0!",
       },
     },
     defaultVariants: {
@@ -61,6 +76,8 @@ export const SidebarMenuButton = React.forwardRef<HTMLButtonElement, SidebarMenu
 ) {
   const {isMobile, state} = useSidebar();
   const side = React.useContext(SidebarSideContext);
+  // Give bare text its own truncation box, including labels after a leading icon.
+  const children = React.Children.map(props.children, (child) => (typeof child === "string" ? <span>{child}</span> : child));
 
   const button = useRender({
     defaultTagName: "button",
@@ -68,7 +85,7 @@ export const SidebarMenuButton = React.forwardRef<HTMLButtonElement, SidebarMenu
     props: mergeProps<"button">(
       touchPress,
       {className: cn(sidebarMenuButtonVariants({variant, size}), isActive && glassControl, className)},
-      props
+      {...props, children}
     ),
     render,
     state: {slot: "sidebar-menu-button", size, active: isActive},
@@ -109,7 +126,7 @@ export const SidebarMenuAction = React.forwardRef<HTMLButtonElement, SidebarMenu
           "after:absolute after:-inset-2 md:after:hidden",
           "peer-data-[size=sm]/menu-button:top-1",
           "peer-data-[size=default]/menu-button:top-1.5",
-          "peer-data-[size=lg]/menu-button:top-2.5",
+          "peer-data-[size=lg]/menu-button:top-2 peer-data-[size=lg]/menu-button:end-1.5 peer-data-[size=lg]/menu-button:size-8 peer-data-[size=lg]/menu-button:after:-inset-1.5",
           "group-data-[collapsible=icon]:hidden",
           showOnHover &&
             "peer-data-active/menu-button:text-rixl-sidebar-accent-fg group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 aria-expanded:opacity-100 md:opacity-0",
@@ -133,11 +150,10 @@ export const SidebarMenuBadge = React.forwardRef<HTMLDivElement, SidebarMenuBadg
       ref={ref}
       data-slot="sidebar-menu-badge"
       className={cn(
-        "text-rixl-sidebar-fg pointer-events-none absolute end-1 flex h-5 min-w-5 items-center justify-center rounded-md px-1 text-xs font-medium tabular-nums select-none",
+        "text-rixl-sidebar-fg pointer-events-none relative col-start-[-2] row-start-1 me-2 flex h-5 min-w-5 items-center justify-center self-center rounded-md px-1 text-xs font-medium tabular-nums select-none",
         "peer-hover/menu-button:text-rixl-sidebar-accent-fg peer-data-active/menu-button:text-rixl-sidebar-accent-fg",
-        "peer-data-[size=sm]/menu-button:top-1",
-        "peer-data-[size=default]/menu-button:top-1.5",
-        "peer-data-[size=lg]/menu-button:top-2.5",
+        "peer-data-[size=lg]/menu-button:me-3",
+        "group-has-data-[slot=sidebar-menu-action]/menu-item:me-8 group-has-data-[slot=sidebar-menu-action]/menu-item:peer-data-[size=lg]/menu-button:me-11",
         "group-data-[collapsible=icon]:hidden",
         className
       )}

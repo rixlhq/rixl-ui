@@ -32,6 +32,7 @@ export const guides = [
     description: "Compare Flare artwork and neutral interface colors in light and dark themes. Copy Rixl color tokens.",
   },
   {path: "glass", title: "Glass", description: "Preview glass controls over media and inspect the selection frame."},
+  {path: "sizes", title: "Sizes", description: "Compare control heights and choose a size for forms, filters and dashboard toolbars."},
   {path: "typography", title: "Typography", description: "Try Instrument Sans and IBM Plex Mono at Rixl interface sizes."},
 ] as const;
 

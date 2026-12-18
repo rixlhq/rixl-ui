@@ -1,6 +1,8 @@
 import {Link} from "@tanstack/react-router";
 import {memo, useMemo} from "react";
 import {Badge} from "@rixl/ui/badge";
+import {Switch} from "@rixl/ui/switch";
+import type {Direction} from "../hooks/use-direction";
 import {
   Sidebar,
   useSidebar,
@@ -19,7 +21,17 @@ import {guides} from "../seo";
 import {byTitle, type Showcase} from "../showcases/registry";
 
 /** `activePath` is the current showcase's path, `""` on the overview, or undefined on the 404 page. */
-export const AppSidebar = memo(function AppSidebar({showcases, activePath}: {showcases: Showcase[]; activePath?: string}) {
+export const AppSidebar = memo(function AppSidebar({
+  showcases,
+  activePath,
+  direction,
+  onDirectionChange,
+}: {
+  showcases: Showcase[];
+  activePath?: string;
+  direction: Direction;
+  onDirectionChange: (next: Direction) => void;
+}) {
   const {setOpenMobile} = useSidebar();
   const [components, providers] = useMemo(() => {
     const sorted = [...showcases].sort(byTitle);
@@ -80,7 +92,12 @@ export const AppSidebar = memo(function AppSidebar({showcases, activePath}: {sho
       </SidebarContent>
 
       <SidebarFooter className="docs-sidebar-footer">
-        <p className="text-xs text-rixl-fg-muted">React · Base UI · Tailwind CSS</p>
+        <Switch
+          label="Right-to-left layout"
+          controlFirst={false}
+          checked={direction === "rtl"}
+          onCheckedChange={(checked) => onDirectionChange(checked ? "rtl" : "ltr")}
+        />
       </SidebarFooter>
       <SidebarRail aria-label="Toggle sidebar" />
     </Sidebar>

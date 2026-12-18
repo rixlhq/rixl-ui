@@ -21,6 +21,7 @@ describe("page metadata", () => {
       "/patterns",
       "/colors",
       "/glass",
+      "/sizes",
       "/typography",
       ...showcases.map((s) => `/${s.path}`),
     ]);
@@ -34,7 +35,7 @@ describe("crawler files", () => {
 
   it("lists the overview, guides and every showcase in the sitemap", () => {
     const sitemap = renderSitemap(pages);
-    expect(sitemap.match(/<loc>/g)).toHaveLength(showcases.length + 5);
+    expect(sitemap.match(/<loc>/g)).toHaveLength(pages.length);
     expect(sitemap).toContain("<loc>https://ui.rixl.com/dialog</loc>");
     expect(sitemap).not.toContain("404");
   });

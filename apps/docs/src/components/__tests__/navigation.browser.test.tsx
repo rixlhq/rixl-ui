@@ -47,7 +47,7 @@ describe("showcase navigation", () => {
     await userEvent.click(label!);
     await expect.element(toggle).not.toBeChecked();
   });
-  it.each(["Colors", "Glass", "Typography"])("opens %s from the sidebar and fits a phone", async (name) => {
+  it.each(["Colors", "Glass", "Typography", "Sizes"])("opens %s from the sidebar and fits a phone", async (name) => {
     await page.viewport(1280, 900);
     await page.getByRole("link", {name, exact: true}).click();
     await expect.element(page.getByRole("heading", {name, level: 1})).toHaveFocus();
@@ -57,7 +57,10 @@ describe("showcase navigation", () => {
     expect(main.scrollWidth).toBeLessThanOrEqual(main.clientWidth);
     expect(await axeViolations(main)).toEqual([]);
     await page.getByRole("tab", {name: "Dark theme"}).click();
-    await page.getByRole("button", {name: "RTL layout"}).click();
+    await page.getByRole("button", {name: "Toggle sidebar", exact: true}).click();
+    await page.getByRole("switch", {name: "Right-to-left layout"}).click();
+    await userEvent.keyboard("{Escape}");
+    await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
     await expect.poll(() => document.documentElement.dir).toBe("rtl");
     expect(main.scrollWidth).toBeLessThanOrEqual(main.clientWidth);
     expect(await axeViolations(main)).toEqual([]);
@@ -161,7 +164,7 @@ describe("showcase navigation", () => {
     await expect.element(page.getByRole("heading", {name: "Components", exact: true})).toBeVisible();
     const guides = page.getByRole("navigation", {name: "Design guides"});
     await expect.element(guides).toBeVisible();
-    for (const name of ["Colors", "Glass", "Typography"]) {
+    for (const name of ["Colors", "Glass", "Sizes", "Typography"]) {
       await expect.element(guides.getByRole("link", {name})).toHaveAttribute("href", `/${name.toLowerCase()}`);
     }
     for (const width of [1440, 768, 390]) {
@@ -207,7 +210,7 @@ describe("showcase navigation", () => {
     await expect.element(trigger).toHaveFocus();
     await expect.element(popup).not.toBeInTheDocument();
   });
-  it("keeps Search glass across header sizes and highlights RTL when selected", async () => {
+  it("aligns Search and Theme across header sizes", async () => {
     const trigger = page.getByRole("button", {name: "Search components", exact: true});
     for (const width of [1441, 1440, 320]) {
       await page.viewport(width, 900);
@@ -217,6 +220,7 @@ describe("showcase navigation", () => {
       expect(style.backgroundImage).toContain("linear-gradient");
       expect(style.backdropFilter).toContain("blur");
       const box = search.getBoundingClientRect();
+      expect(page.getByRole("tablist", {name: "Theme"}).element().getBoundingClientRect().height).toBe(box.height);
       if (width === 1441) expect(box.width).toBeGreaterThan(box.height);
       else expect(box.width).toBe(box.height);
     }
@@ -228,11 +232,6 @@ describe("showcase navigation", () => {
     }
     const sidebar = header.querySelector("[data-slot=sidebar-trigger]")!;
     expect(getComputedStyle(sidebar).backgroundImage).toBe("none");
-    const rtl = page.getByRole("button", {name: "RTL layout"});
-    expect(getComputedStyle(rtl.element()).backgroundImage).toBe("none");
-    await rtl.click();
-    await expect.element(rtl).toHaveAttribute("aria-pressed", "true");
-    expect(getComputedStyle(rtl.element()).backgroundImage).toContain("linear-gradient");
   });
   it("names the search trigger from its visible text", async () => {
     await page.viewport(1441, 900);
@@ -267,10 +266,10 @@ describe("showcase navigation", () => {
   });
   it("mirrors the whole page when the direction toggle is set to RTL", async () => {
     await page.viewport(1440, 900);
-    const toggle = page.getByRole("button", {name: "RTL layout", exact: true});
-    await expect.element(toggle).toHaveAttribute("aria-pressed", "false");
+    const toggle = page.getByRole("switch", {name: "Right-to-left layout", exact: true});
+    await expect.element(toggle).not.toBeChecked();
     await toggle.click();
-    await expect.element(toggle).toHaveAttribute("aria-pressed", "true");
+    await expect.element(toggle).toBeChecked();
     expect(document.documentElement.dir).toBe("rtl");
     const sidebar = document.querySelector("[data-slot='sidebar-container']")!.getBoundingClientRect();
     expect(Math.round(sidebar.right)).toBe(window.innerWidth);
@@ -280,9 +279,10 @@ describe("showcase navigation", () => {
     await toggle.click();
     expect(document.documentElement.dir).toBe("ltr");
   });
-  it("keeps the header inside a phone viewport with the direction toggle", async () => {
+  it("keeps the direction toggle in the phone sidebar", async () => {
     await page.viewport(390, 900);
-    await expect.element(page.getByRole("button", {name: "RTL layout", exact: true})).toBeVisible();
+    await page.getByRole("button", {name: "Toggle sidebar", exact: true}).click();
+    await expect.element(page.getByRole("dialog").getByRole("switch", {name: "Right-to-left layout"})).toBeVisible();
     expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
   });
   it("jumps to an example from the compact selector", async () => {
