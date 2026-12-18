@@ -1,5 +1,5 @@
 import {describe, it, expect} from "vitest";
-import fc from "fast-check";
+import {array, assert, constantFrom, dictionary, option, property, string} from "fast-check";
 import {mergeTranslations} from "../merge-translations";
 import type {RixlTranslationsPartial} from "../translations";
 
@@ -18,11 +18,11 @@ describe("mergeTranslations", () => {
     expect(mergeTranslations(undefined, {label: {optional: "X"}}, undefined)).toEqual({label: {optional: "X"}});
   });
 
-  it("[property] each key takes the last layer that defines it, and no other key appears", () => {
-    const group = fc.dictionary(fc.constantFrom("a", "b", "c"), fc.option(fc.string(), {nil: undefined}));
-    const layer = fc.dictionary(fc.constantFrom("g1", "g2"), group);
-    fc.assert(
-      fc.property(fc.array(fc.option(layer, {nil: undefined}), {maxLength: 5}), (layers) => {
+  it("[property] each key takes the last layer that defines it, and no other key appears", async () => {
+    const group = dictionary(constantFrom("a", "b", "c"), option(string(), {nil: undefined}));
+    const layer = dictionary(constantFrom("g1", "g2"), group);
+    await assert(
+      property(array(option(layer, {nil: undefined}), {maxLength: 5}), (layers) => {
         // as: the generated dictionaries use arbitrary group and key names, not the real translation keys.
         const merged = mergeTranslations(...(layers as (RixlTranslationsPartial | undefined)[])) as Record<string, Record<string, string>>;
         for (const g of ["g1", "g2"]) {

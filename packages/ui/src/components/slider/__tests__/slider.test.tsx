@@ -1,6 +1,6 @@
 import {afterEach, describe, it, expect, vi} from "vitest";
 import {render, screen, fireEvent} from "@testing-library/react";
-import * as fc from "fast-check";
+import {array, assert, integer, property} from "fast-check";
 import {Slider} from "../slider";
 
 // 100 generated renders take about 3s alone, and the default 5s limit fails when the unit and browser projects run together.
@@ -132,9 +132,9 @@ describe("Slider", () => {
 
   it(
     "[property] renders one slider per value in a range",
-    () => {
-      fc.assert(
-        fc.property(fc.array(fc.integer({min: 0, max: 100}), {minLength: 1, maxLength: 3}), (values) => {
+    async () => {
+      await assert(
+        property(array(integer({min: 0, max: 100}), {minLength: 1, maxLength: 3}), (values) => {
           const sorted = [...values].sort((a, b) => a - b);
           const {unmount} = render(<Slider label="Thumbs" defaultValue={sorted.length === 1 ? sorted[0] : sorted} />);
           expect(screen.getAllByRole("slider")).toHaveLength(sorted.length);

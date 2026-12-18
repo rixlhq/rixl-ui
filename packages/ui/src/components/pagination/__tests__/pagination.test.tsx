@@ -1,5 +1,5 @@
 import {describe, expect, it, vi} from "vitest";
-import fc from "fast-check";
+import {assert, integer, property} from "fast-check";
 import {fireEvent, render, screen} from "@testing-library/react";
 import {Pagination} from "../pagination";
 import {PaginationInfo} from "../pagination-info";
@@ -274,13 +274,13 @@ describe("Pagination parts", () => {
 });
 
 describe("[property] Pagination navigation", () => {
-  const pages = fc
-    .integer({min: 3, max: 50})
-    .chain((totalPages) => fc.integer({min: 2, max: totalPages - 1}).map((page) => [totalPages, page] as const));
+  const pages = integer({min: 3, max: 50}).chain((totalPages) =>
+    integer({min: 2, max: totalPages - 1}).map((page) => [totalPages, page] as const)
+  );
 
-  it("first goes to 1 and last goes to the last page from any middle page", {timeout: 10000}, () => {
-    fc.assert(
-      fc.property(pages, ([totalPages, page]) => {
+  it("first goes to 1 and last goes to the last page from any middle page", {timeout: 10000}, async () => {
+    await assert(
+      property(pages, ([totalPages, page]) => {
         const setPage = vi.fn();
         const {unmount} = render(<Pagination page={page} setPage={setPage} perPage={10} totalCount={totalPages * 10} />);
         screen.getByRole("button", {name: "Go to first page"}).click();
@@ -293,9 +293,9 @@ describe("[property] Pagination navigation", () => {
     );
   });
 
-  it("previous and next step exactly one page within bounds", {timeout: 10000}, () => {
-    fc.assert(
-      fc.property(pages, ([totalPages, page]) => {
+  it("previous and next step exactly one page within bounds", {timeout: 10000}, async () => {
+    await assert(
+      property(pages, ([totalPages, page]) => {
         const setPage = vi.fn();
         const {unmount} = render(<Pagination page={page} setPage={setPage} perPage={10} totalCount={totalPages * 10} />);
         screen.getByRole("button", {name: "Go to previous page"}).click();
