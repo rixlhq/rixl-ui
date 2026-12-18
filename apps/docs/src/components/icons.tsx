@@ -67,7 +67,7 @@ export function MoonIcon() {
 
 export function ArrowRightIcon() {
   return (
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden="true" className="size-3.5">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden="true" className="size-3.5 rtl:scale-x-[-1]">
       <path d="M3 8h10M9 4l4 4-4 4" />
     </svg>
   );

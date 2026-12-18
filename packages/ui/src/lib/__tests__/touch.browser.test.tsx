@@ -61,7 +61,13 @@ it("presses buttons, tabs and sidebar links while held and releases on cancellat
     </div>
   );
   await expectPress(getByRole("button", {name: "Save"}));
-  await expectPress(getByRole("tab", {name: "Next"}));
+  const tab = getByRole("tab", {name: "Next"});
+  const style = getComputedStyle(tab);
+  await hold(tab, async () => {
+    await expect.poll(() => Number(style.opacity)).toBeLessThan(1);
+    expect(style.scale).toBe("none");
+  });
+  await expect.poll(() => style.opacity).toBe("1");
   expect(getByRole("tab", {name: "First"})).toHaveAttribute("aria-selected", "true");
   await expectPress(getByRole("button", {name: "Settings"}));
   await expectPress(getByRole("link", {name: "Profile"}));

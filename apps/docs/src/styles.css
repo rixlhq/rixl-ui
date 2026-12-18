@@ -80,7 +80,6 @@ body {
   align-items: center;
   gap: 0.125rem;
   height: 1.25rem;
-  margin-inline-start: auto;
   font: inherit;
   font-size: 0.75rem;
   line-height: 1;
@@ -211,7 +210,8 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.5rem 0.75rem 0.5rem 1rem;
+  padding-block: 0.5rem;
+  padding-inline: 1rem 0.75rem;
   margin-bottom: 3rem;
   border: 1px solid var(--rixl-border);
   border-radius: var(--rixl-radius-md);
@@ -285,6 +285,12 @@ body {
 .docs-example-stage > * {
   min-width: 0;
 }
+/* Read each paragraph in its own language while the controls follow the page direction. */
+:where(p, caption, [data-slot$="-description"], [data-slot="dialog-title"], [data-slot="tabs-content"], [data-slot="card-content"]):dir(
+  rtl
+) {
+  unicode-bidi: plaintext;
+}
 .docs-example-controls {
   border-top: 1px solid var(--rixl-border);
   padding: 0.875rem 1rem;
@@ -319,7 +325,8 @@ body {
   display: block;
   width: 100%;
   border-inline-start: 1px solid var(--rixl-border);
-  padding: 0.5rem 0 0.5rem 1rem;
+  padding-block: 0.5rem;
+  padding-inline-start: 1rem;
   color: var(--rixl-fg-muted);
 }
 .docs-outline button:hover,

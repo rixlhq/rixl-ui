@@ -59,6 +59,41 @@ describe("Tabs Browser Mode", () => {
     expect(parseFloat(nextLeft)).toBeGreaterThan(parseFloat(initialLeft));
   });
 
+  it("keeps the pill centered after a held press", async () => {
+    render(
+      <Tabs defaultValue="light">
+        <TabsList aria-label="Theme">
+          <TabsTrigger value="light" aria-label="Light">
+            <svg />
+          </TabsTrigger>
+          <TabsTrigger value="dark" aria-label="Dark">
+            <svg />
+          </TabsTrigger>
+        </TabsList>
+      </Tabs>
+    );
+    const tab = page.getByRole("tab", {name: "Dark"});
+    const target = tab.element().getBoundingClientRect();
+    let pressed: DOMRect | undefined;
+    tab.element().addEventListener(
+      "pointerup",
+      () => {
+        pressed = tab.element().getBoundingClientRect();
+      },
+      {once: true}
+    );
+    await tab.click({delay: 200});
+    await expect.element(tab).toHaveAttribute("aria-selected", "true");
+    expect(pressed?.width).toBe(target.width);
+    expect(pressed?.height).toBe(target.height);
+    await expect
+      .poll(() => {
+        const pill = document.querySelector("[data-slot='tabs-indicator']")!.getBoundingClientRect();
+        return Math.max(Math.abs(pill.x - target.x), Math.abs(pill.y - target.y));
+      })
+      .toBeLessThan(0.1);
+  });
+
   it("fades a newly activated panel in with no slide, and leaves the first panel still", async () => {
     render(<TestTabs />);
     const initial = getComputedStyle(page.getByTestId("panel-overview").element());

@@ -11,7 +11,7 @@ export const notes =
 
 export function Showcase() {
   return (
-    <InputGroup className="w-full max-w-sm">
+    <InputGroup dir="ltr" className="w-full max-w-sm">
       <InputGroupAddon>https://</InputGroupAddon>
       <InputGroupInput placeholder="example.com" aria-label="Website address" />
       <InputGroupButton>Go</InputGroupButton>
@@ -22,7 +22,7 @@ export function Showcase() {
 function AddonsExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Text addons">
-      <InputGroup className="w-full max-w-sm">
+      <InputGroup dir="ltr" className="w-full max-w-sm">
         <InputGroupAddon>https://</InputGroupAddon>
         <InputGroupInput placeholder="example.com" aria-label="Website address" />
       </InputGroup>
@@ -88,7 +88,7 @@ function SizesExample(_props: {state: Record<string, ControlValue>}) {
 function InvalidExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Invalid">
-      <InputGroup className="w-full max-w-sm">
+      <InputGroup dir="ltr" className="w-full max-w-sm">
         <InputGroupAddon>https://</InputGroupAddon>
         <InputGroupInput placeholder="example.com" aria-label="Website address" aria-invalid="true" />
       </InputGroup>
@@ -118,11 +118,11 @@ function IconExample(_props: {state: Record<string, ControlValue>}) {
 function FieldExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Group label="Built-in field">
-      <InputGroup label="Website" description="Your public site address." className="w-full max-w-sm">
+      <InputGroup dir="ltr" label="Website" description="Your public site address." className="w-full max-w-sm">
         <InputGroupAddon>https://</InputGroupAddon>
         <InputGroupInput placeholder="example.com" />
       </InputGroup>
-      <InputGroup label="Website" error="Enter a valid hostname." className="w-full max-w-sm">
+      <InputGroup dir="ltr" label="Website" error="Enter a valid hostname." className="w-full max-w-sm">
         <InputGroupAddon>https://</InputGroupAddon>
         <InputGroupInput defaultValue="not a host" />
       </InputGroup>
@@ -153,7 +153,7 @@ export const examples: Example[] = [
     title: "Built-in field",
     description: "label, description, error and required wire through the group like they do on Input.",
     render: FieldExample,
-    code: `<InputGroup label="Website" description="Your public site address.">
+    code: `<InputGroup dir="ltr" label="Website" description="Your public site address.">
   <InputGroupAddon>https://</InputGroupAddon>
   <InputGroupInput placeholder="example.com" />
 </InputGroup>
@@ -164,7 +164,7 @@ export const examples: Example[] = [
     id: "addons",
     title: "Text addons",
     render: AddonsExample,
-    code: `<InputGroup>
+    code: `<InputGroup dir="ltr">
   <InputGroupAddon>https://</InputGroupAddon>
   <InputGroupInput placeholder="example.com" />
 </InputGroup>`,
@@ -198,7 +198,7 @@ export const examples: Example[] = [
     title: "Invalid",
     description: "Tab into the input to see the focus indicator alongside the red error border.",
     render: InvalidExample,
-    code: `<InputGroup>
+    code: `<InputGroup dir="ltr">
   <InputGroupAddon>https://</InputGroupAddon>
   <InputGroupInput placeholder="example.com" aria-invalid="true" />
 </InputGroup>`,

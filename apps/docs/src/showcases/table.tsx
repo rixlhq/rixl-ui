@@ -15,7 +15,7 @@ export function Showcase() {
         <TableRow>
           <TableHead>Invoice</TableHead>
           <TableHead>Status</TableHead>
-          <TableHead className="text-right">Amount</TableHead>
+          <TableHead className="text-end">Amount</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -24,7 +24,7 @@ export function Showcase() {
           <TableCell>
             <Badge variant="success">Paid</Badge>
           </TableCell>
-          <TableCell className="text-right">$250.00</TableCell>
+          <TableCell className="text-end">$250.00</TableCell>
         </TableRow>
       </TableBody>
     </Table>
@@ -40,7 +40,7 @@ function BasicExample(_props: {state: Record<string, ControlValue>}) {
           <TableHead>Invoice</TableHead>
           <TableHead>Method</TableHead>
           <TableHead>Status</TableHead>
-          <TableHead className="text-right">Amount</TableHead>
+          <TableHead className="text-end">Amount</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -50,7 +50,7 @@ function BasicExample(_props: {state: Record<string, ControlValue>}) {
           <TableCell>
             <Badge variant="success">Paid</Badge>
           </TableCell>
-          <TableCell className="text-right">$250.00</TableCell>
+          <TableCell className="text-end">$250.00</TableCell>
         </TableRow>
         <TableRow>
           <TableCell className="font-medium">INV-002</TableCell>
@@ -58,7 +58,7 @@ function BasicExample(_props: {state: Record<string, ControlValue>}) {
           <TableCell>
             <Badge variant="warning">Pending</Badge>
           </TableCell>
-          <TableCell className="text-right">$150.00</TableCell>
+          <TableCell className="text-end">$150.00</TableCell>
         </TableRow>
         <TableRow>
           <TableCell className="font-medium">INV-003</TableCell>
@@ -66,13 +66,13 @@ function BasicExample(_props: {state: Record<string, ControlValue>}) {
           <TableCell>
             <Badge variant="success">Paid</Badge>
           </TableCell>
-          <TableCell className="text-right">$350.00</TableCell>
+          <TableCell className="text-end">$350.00</TableCell>
         </TableRow>
       </TableBody>
       <TableFooter>
         <TableRow>
           <TableCell colSpan={3}>Total</TableCell>
-          <TableCell className="text-right font-semibold">$750.00</TableCell>
+          <TableCell className="text-end font-semibold">$750.00</TableCell>
         </TableRow>
       </TableFooter>
     </Table>
@@ -85,17 +85,17 @@ function SelectedRowExample() {
       <TableHeader>
         <TableRow>
           <TableHead>Invoice</TableHead>
-          <TableHead className="text-right">Amount</TableHead>
+          <TableHead className="text-end">Amount</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         <TableRow aria-selected="true">
           <TableCell className="font-medium">INV-001</TableCell>
-          <TableCell className="text-right">$250.00</TableCell>
+          <TableCell className="text-end">$250.00</TableCell>
         </TableRow>
         <TableRow>
           <TableCell className="font-medium">INV-002</TableCell>
-          <TableCell className="text-right">$150.00</TableCell>
+          <TableCell className="text-end">$150.00</TableCell>
         </TableRow>
       </TableBody>
     </Table>
