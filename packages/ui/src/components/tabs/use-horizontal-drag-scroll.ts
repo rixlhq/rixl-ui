@@ -11,7 +11,7 @@ export function useHorizontalDragScroll(ref: RefObject<HTMLElement | null>, enab
     const state = dragState.current;
     if (!el || !state || state.pointerId !== event.pointerId) return;
     dragState.current = null;
-    if (el.hasPointerCapture?.(event.pointerId)) {
+    if (el.hasPointerCapture(event.pointerId)) {
       el.releasePointerCapture(event.pointerId);
     }
     if (suppressClick.current) {
@@ -37,7 +37,7 @@ export function useHorizontalDragScroll(ref: RefObject<HTMLElement | null>, enab
         if (Math.abs(deltaX) <= 3) return;
         state.dragging = true;
         suppressClick.current = true;
-        el.setPointerCapture?.(event.pointerId);
+        el.setPointerCapture(event.pointerId);
       }
       event.preventDefault();
       el.scrollLeft = state.scrollLeft - deltaX;

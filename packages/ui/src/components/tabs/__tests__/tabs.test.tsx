@@ -257,9 +257,10 @@ describe("Tabs", () => {
       expect(controls.length).toBe(2);
     });
 
-    it("scrolls when clicking the overflow controls", () => {
+    it("scrolls toward each logical edge by three quarters of the visible row", () => {
       render(<Basic />);
       const listEl = document.querySelector("[data-slot='tabs-list']") as HTMLElement;
+      Object.defineProperty(listEl, "clientWidth", {value: 200, configurable: true});
       const scrollBySpy = vi.fn();
       listEl.scrollBy = scrollBySpy;
 
@@ -270,12 +271,12 @@ describe("Tabs", () => {
       act(() => {
         endControl.click();
       });
-      expect(scrollBySpy).toHaveBeenCalledWith(expect.objectContaining({behavior: "smooth"}));
+      expect(scrollBySpy).toHaveBeenLastCalledWith({left: 150, behavior: "smooth"});
 
       act(() => {
         startControl.click();
       });
-      expect(scrollBySpy).toHaveBeenCalledTimes(2);
+      expect(scrollBySpy).toHaveBeenLastCalledWith({left: -150, behavior: "smooth"});
     });
 
     it("handles drag-to-scroll gestures on mouse pointer events", () => {

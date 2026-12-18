@@ -8,7 +8,7 @@ export type CopyState = "idle" | "pending" | "copied";
 export function useCopyState(value?: string) {
   const [state, setState] = useState<CopyState>("idle");
   const [prevValue, setPrevValue] = useState(value);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const request = useRef(0);
   const pending = useRef(false);
   if (prevValue !== value) {
@@ -19,14 +19,14 @@ export function useCopyState(value?: string) {
     return () => {
       pending.current = false;
       request.current += 1;
-      if (timer.current) clearTimeout(timer.current);
+      clearTimeout(timer.current);
     };
   }, [value]);
   const handleCopy = async () => {
     if (!value || pending.current) return;
     const id = ++request.current;
     pending.current = true;
-    if (timer.current) clearTimeout(timer.current);
+    clearTimeout(timer.current);
     setState("pending");
     try {
       await copyToClipboard(value);
