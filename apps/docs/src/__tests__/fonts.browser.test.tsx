@@ -12,7 +12,7 @@ function measure(family: string, text: string, fontSize: number, fontWeight: num
 }
 
 describe("docs webfont stability Browser Mode", () => {
-  it("loads Instrument Sans Variable and IBM Plex Mono with font-display: fallback", async () => {
+  it("loads Instrument Sans Variable and IBM Plex Mono with font-display: swap", async () => {
     await Promise.all([
       document.fonts.load('400 16px "Instrument Sans Variable"'),
       document.fonts.load('600 16px "Instrument Sans Variable"'),
@@ -27,7 +27,7 @@ describe("docs webfont stability Browser Mode", () => {
 
     expect(webFonts.length).toBeGreaterThanOrEqual(4);
     for (const face of webFonts) {
-      expect(face.display).toBe("fallback");
+      expect(face.display).toBe("swap");
     }
     expect(webFonts.some((face) => face.family.includes("Instrument Sans Variable") && face.status === "loaded")).toBe(true);
     expect(webFonts.some((face) => face.family.includes("IBM Plex Mono") && face.weight === "400" && face.status === "loaded")).toBe(true);
