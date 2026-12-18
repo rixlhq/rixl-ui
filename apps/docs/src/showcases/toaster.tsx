@@ -7,7 +7,7 @@ export const path = "toaster";
 export const title = "Toaster";
 export const description = "Give brief feedback after an action.";
 export const notes =
-  "The region and close-button names are sonner's own props, containerAriaLabel and toastOptions.closeButtonAriaLabel; sonner's English defaults apply until you set them, so pass your translated strings there.";
+  "Toasts use popup glass. Success, warning and error messages use the same reflections as Banner. Pass `richColors={false}` for neutral glass. Translate the region and close button with Sonner’s `containerAriaLabel` and `toastOptions.closeButtonAriaLabel` props.";
 
 export function Showcase() {
   return (

@@ -13,7 +13,8 @@ The range example centers the popup on a variable-width label. Presets already a
 - Share slide keyframes across directions and use the existing ease-in-out token for month changes.
 - Use Banner for persistent inline messages and Toaster for temporary notifications. The owner requested removal of Alert in this experimental package. Keep the optional live region roles.
 - Match the dark dashboard preview with 14%, 7% and 13% status opacity for Banner and a 10% tint for success and warning badges. Use a solid destructive badge in both themes.
-- On light surfaces the dark text colours produced muddy fills. Give the light glass a white highlight and colour the rim and lower reflection separately from the text. Use the nearest theme's colour scheme for nested previews. Keep the original Toaster palette and opaque fallback.
+- On light surfaces the dark text colours produced muddy fills. Give the light glass a white highlight and colour the rim and lower reflection separately from the text. Use the nearest theme's colour scheme for nested previews.
+- Use the Banner stops on rich toasts and popup stops on neutral ones. A translucent surface behind the gradient keeps text readable when the stack floats over page content. Limit the blur and gradient to Sonner's styled cards so actions, custom content and close buttons keep their own fills. Keep the original palette as the opaque fallback.
 - Remove the disclosure panel border and line up the body with the trigger using 0.75rem padding. Preserve flat and rim overrides for badges.
 - Measure the visible text in the docs too. In RTL the English paragraph followed its own writing direction and ended 60.79 CSS pixels short of the trigger. Match its alignment to the parent while retaining paragraph direction for punctuation.
 - Make glass optional on the Collapsible root since custom triggers and panels can draw their own cards.

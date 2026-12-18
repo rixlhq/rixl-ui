@@ -1,5 +1,5 @@
 import {describe, it, expect, afterEach} from "vitest";
-import {page, userEvent} from "vitest/browser";
+import {cdp, page, userEvent} from "vitest/browser";
 import {render, cleanup} from "@testing-library/react";
 import {axeViolations} from "../../../../test/a11y";
 import {Toaster, toast} from "../toaster";
@@ -63,25 +63,35 @@ describe("Toaster Browser Mode", () => {
 
   for (const theme of THEMES) {
     describe(`in the ${theme} theme`, () => {
-      it("colours a default toast from the surface, text and border tokens", async () => {
+      it("uses popup glass on neutral toast cards and a solid close button", async () => {
         renderToaster(theme);
-        const style = getComputedStyle(await openToast("default"));
-        expect(style.backgroundColor).toBe(resolveColor("--rixl-surface"));
-        expect(style.color).toBe(resolveColor("--rixl-fg", "color"));
-        expect(style.borderTopColor).toBe(resolveColor("--rixl-border", "borderTopColor"));
+        for (const type of ["default", "info"] as const) {
+          const card = await openToast(type);
+          const style = getComputedStyle(card);
+          expect(style.backgroundImage).toContain("linear-gradient");
+          expect(style.backdropFilter).toContain("blur(");
+          expect(style.color).toBe(resolveColor("--rixl-fg", "color"));
+          expect(style.borderTopColor).toBe(resolveColor("--rixl-border", "borderTopColor"));
+          const close = getComputedStyle(card.querySelector("[data-close-button]")!);
+          expect(close.backgroundImage).toBe("none");
+          expect(close.backgroundColor).toBe(resolveColor("--rixl-surface"));
+        }
       });
 
       it("gives success, error and warning toasts distinct non-default backgrounds", async () => {
         renderToaster(theme);
         const backgrounds = new Set<string>();
         for (const type of ["default", "success", "error", "warning"] as const) {
-          backgrounds.add(getComputedStyle(await openToast(type)).backgroundColor);
+          const style = getComputedStyle(await openToast(type));
+          expect(style.backdropFilter).toContain("blur(");
+          backgrounds.add(style.backgroundImage);
         }
         expect(backgrounds.size).toBe(4);
       });
 
-      it("tints success toward green and error toward red", async () => {
-        renderToaster(theme);
+      it("tints opaque success toward green and error toward red", async () => {
+        const view = renderToaster(theme);
+        view.getByTestId("theme-root").setAttribute("data-opaque", "");
         // color(srgb r g b): a green tint has g above r, a red tint r above g. A mix in oklch once dragged every hue toward the surface's.
         const channels = (type: string) =>
           /color\(srgb (\S+) (\S+) (\S+)\)/
@@ -90,6 +100,7 @@ describe("Toaster Browser Mode", () => {
             .map(Number);
         await openToast("success");
         await openToast("error");
+        expect(getComputedStyle(findToastOrThrow("success")).backdropFilter).toBe("none");
         const [successRed, successGreen] = channels("success");
         const [errorRed, errorGreen] = channels("error");
         expect(successGreen).toBeGreaterThan(successRed!);
@@ -118,29 +129,59 @@ describe("Toaster Browser Mode", () => {
       </div>
     );
     const style = getComputedStyle(await openToast("default"));
-    expect(style.backgroundColor).toBe(resolveColor("--rixl-surface"));
+    expect(style.backgroundImage).toContain("linear-gradient");
     expect(style.color).toBe(resolveColor("--rixl-fg", "color"));
     const probe = document.createElement("div");
-    probe.style.backgroundColor = "var(--rixl-surface)";
+    probe.style.backgroundImage = "linear-gradient(var(--rixl-popup-stops))";
+    document.querySelector("[data-testid=theme-root]")!.append(probe);
+    expect(style.backgroundImage).toBe(getComputedStyle(probe).backgroundImage);
     document.body.append(probe);
-    const rootSurface = getComputedStyle(probe).backgroundColor;
+    expect(style.backgroundImage).not.toBe(getComputedStyle(probe).backgroundImage);
     probe.remove();
-    expect(style.backgroundColor).not.toBe(rootSurface);
   });
 
   it("follows a theme class change without remounting", async () => {
     renderToaster("light");
     const element = await openToast("default");
-    const light = getComputedStyle(element).backgroundColor;
+    const light = getComputedStyle(element).backgroundImage;
     document.documentElement.classList.remove("light");
     document.documentElement.classList.add("dark");
-    expect(getComputedStyle(element).backgroundColor).not.toBe(light);
+    expect(getComputedStyle(element).backgroundImage).not.toBe(light);
   });
 
   it("turns rich colours off when asked", async () => {
     renderToaster("light", {richColors: false});
-    const success = getComputedStyle(await openToast("success")).backgroundColor;
-    expect(success).toBe(resolveColor("--rixl-surface"));
+    const success = getComputedStyle(await openToast("success")).backgroundImage;
+    expect(success).toBe(getComputedStyle(await openToast("default")).backgroundImage);
+  });
+
+  it("leaves unstyled and explicitly painted toasts to the caller", async () => {
+    renderToaster("light");
+    toast("Custom", {unstyled: true});
+    await expect.poll(() => findToast("default")).not.toBeNull();
+    const custom = getComputedStyle(findToastOrThrow("default"));
+    expect(custom.backgroundImage).toBe("none");
+    expect(custom.backdropFilter).toBe("none");
+    toast.success("Painted", {style: {background: "var(--rixl-surface-muted)"}});
+    await expect.poll(() => findToast("success")).not.toBeNull();
+    const painted = getComputedStyle(findToastOrThrow("success"));
+    expect(painted.backgroundImage).toBe("none");
+    expect(painted.backgroundColor).toBe(resolveColor("--rixl-surface-muted"));
+  });
+
+  it("uses a solid status tint with reduced transparency", async () => {
+    renderToaster("light");
+    const card = await openToast("warning");
+    const media = cdp();
+    await media.send("Emulation.setEmulatedMedia", {features: [{name: "prefers-reduced-transparency", value: "reduce"}]});
+    try {
+      const style = getComputedStyle(card);
+      expect(style.backgroundImage).toBe("none");
+      expect(style.backdropFilter).toBe("none");
+      expect(style.backgroundColor).toBe(getComputedStyle(card.querySelector("[data-close-button]")!).backgroundColor);
+    } finally {
+      await media.send("Emulation.setEmulatedMedia", {features: []});
+    }
   });
 
   it.each(THEMES)("styles the action button like a small Button in the %s theme", async (theme) => {

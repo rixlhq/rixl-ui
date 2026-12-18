@@ -24,10 +24,7 @@ const bannerVariants = cva(
     variants: {
       variant: {
         default: inlineSurface,
-        destructive: cn(
-          bannerGlass,
-          "[--rixl-status:var(--rixl-danger)] [--rixl-glint:var(--rixl-flare-red)] text-rixl-danger-on-secondary"
-        ),
+        destructive: cn(bannerGlass, statusText.destructive),
         success: cn(bannerGlass, statusText.success),
         warning: cn(bannerGlass, statusText.warning),
       },
