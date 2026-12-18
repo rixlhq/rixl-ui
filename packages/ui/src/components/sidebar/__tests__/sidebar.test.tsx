@@ -1,5 +1,5 @@
-import {describe, it, expect} from "vitest";
-import {act, render, screen} from "@testing-library/react";
+import {describe, expect, it, vi} from "vitest";
+import {act, fireEvent, render, screen} from "@testing-library/react";
 import {
   Sidebar,
   SidebarContent,
@@ -70,6 +70,31 @@ function Outside() {
   );
 }
 
+function OpenStateControls() {
+  const {open, setOpen} = useSidebar();
+  return (
+    <>
+      <span data-testid="open-state">{String(open)}</span>
+      <button type="button" onClick={() => setOpen(false)} data-testid="close-sidebar">
+        close
+      </button>
+      <button type="button" onClick={() => setOpen(true)} data-testid="open-sidebar">
+        open
+      </button>
+    </>
+  );
+}
+
+function PlainSidebar() {
+  return (
+    <SidebarProvider>
+      <Sidebar>
+        <SidebarContent>Nav</SidebarContent>
+      </Sidebar>
+    </SidebarProvider>
+  );
+}
+
 describe("Sidebar", () => {
   it("still toggles when an uncontrolled provider reports changes", () => {
     const changes: boolean[] = [];
@@ -92,6 +117,23 @@ describe("Sidebar", () => {
     expect(screen.getByTestId("group-label")).toHaveAttribute("data-slot", "sidebar-group-label");
     expect(screen.getByTestId("menu-button")).toHaveAttribute("data-slot", "sidebar-menu-button");
     expect(screen.getByTestId("sub-button")).toHaveAttribute("data-slot", "sidebar-menu-sub-button");
+  });
+
+  it("keeps the provider wrapper a full-height flexible row", () => {
+    render(<Shell />);
+    const wrapper = document.querySelector("[data-slot='sidebar-wrapper']")!;
+
+    expect(wrapper.className).toContain("min-h-svh");
+    expect(wrapper.className).toContain("w-full");
+    expect(wrapper.className).toContain("flex");
+  });
+
+  it("exposes the desktop and icon sidebar widths as custom properties", () => {
+    render(<Shell />);
+    const wrapper = document.querySelector<HTMLElement>("[data-slot='sidebar-wrapper']")!;
+
+    expect(wrapper.style.getPropertyValue("--sidebar-width")).toBe("13rem");
+    expect(wrapper.style.getPropertyValue("--sidebar-width-icon")).toBe("3rem");
   });
 
   it("applies rixl sidebar tokens to the shell", () => {
@@ -157,6 +199,95 @@ describe("Sidebar", () => {
     );
     act(() => screen.getByTestId("trigger").click());
     expect(document.querySelector("[data-slot='sidebar']")).toHaveAttribute("data-state", "collapsed");
+  });
+
+  it("toggles with Control+B and Command+B", () => {
+    render(<PlainSidebar />);
+    const sidebar = document.querySelector("[data-slot='sidebar']");
+
+    expect(fireEvent.keyDown(window, {key: "b", ctrlKey: true})).toBe(false);
+    expect(sidebar).toHaveAttribute("data-state", "collapsed");
+    expect(fireEvent.keyDown(window, {key: "b", metaKey: true})).toBe(false);
+    expect(sidebar).toHaveAttribute("data-state", "expanded");
+  });
+
+  it("ignores the sidebar key without Control or Command", () => {
+    render(<PlainSidebar />);
+    const sidebar = document.querySelector("[data-slot='sidebar']");
+
+    fireEvent.keyDown(window, {key: "b"});
+
+    expect(sidebar).toHaveAttribute("data-state", "expanded");
+  });
+
+  it("ignores a different key with Control", () => {
+    render(<PlainSidebar />);
+    const sidebar = document.querySelector("[data-slot='sidebar']");
+
+    fireEvent.keyDown(window, {key: "x", ctrlKey: true});
+
+    expect(sidebar).toHaveAttribute("data-state", "expanded");
+  });
+
+  it("ignores the sidebar key with only another modifier", () => {
+    render(<PlainSidebar />);
+    const sidebar = document.querySelector("[data-slot='sidebar']");
+
+    fireEvent.keyDown(window, {key: "b", altKey: true});
+
+    expect(sidebar).toHaveAttribute("data-state", "expanded");
+  });
+
+  it("removes its keyboard shortcut listener on unmount", () => {
+    const removeEventListener = vi.spyOn(window, "removeEventListener");
+    const {unmount} = render(<PlainSidebar />);
+
+    unmount();
+
+    expect(removeEventListener).toHaveBeenCalledWith("keydown", expect.any(Function));
+  });
+
+  it("persists sidebar state in a one-week root cookie", () => {
+    const cookieSetter = vi.spyOn(document, "cookie", "set");
+    render(
+      <SidebarProvider>
+        <SidebarTrigger aria-label="Toggle" />
+      </SidebarProvider>
+    );
+
+    act(() => screen.getByRole("button").click());
+
+    expect(cookieSetter).toHaveBeenCalledWith("sidebar_state=false; path=/; max-age=604800");
+  });
+
+  it("accepts a boolean state update in an uncontrolled provider", () => {
+    render(
+      <SidebarProvider defaultOpen>
+        <OpenStateControls />
+      </SidebarProvider>
+    );
+
+    act(() => screen.getByTestId("close-sidebar").click());
+
+    expect(screen.getByTestId("open-state")).toHaveTextContent("false");
+  });
+
+  it("reports but does not adopt state updates in a controlled provider", () => {
+    const onOpenChange = vi.fn();
+    render(
+      <SidebarProvider open={false} onOpenChange={onOpenChange}>
+        <OpenStateControls />
+      </SidebarProvider>
+    );
+
+    act(() => screen.getByTestId("open-sidebar").click());
+
+    expect(onOpenChange).toHaveBeenCalledWith(true);
+    expect(screen.getByTestId("open-state")).toHaveTextContent("false");
+  });
+
+  it("throws when useSidebar is read outside a provider", () => {
+    expect(() => render(<Outside />)).toThrow("useSidebar must be used within a SidebarProvider.");
   });
 
   it("exposes sidebarMenuButtonVariants for className merging", () => {

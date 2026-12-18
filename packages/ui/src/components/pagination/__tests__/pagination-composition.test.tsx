@@ -78,6 +78,37 @@ describe("Pagination composition", () => {
     expect(setPage).toHaveBeenCalledWith(4);
   });
 
+  it("replaces an uncommitted draft when the parent page changes", () => {
+    const fixture = (page: number) => (
+      <Pagination page={page} setPage={() => {}} perPage={10} totalCount={50}>
+        <PaginationPageInput aria-label="Go to page" />
+      </Pagination>
+    );
+    const {rerender} = render(fixture(2));
+    const input = screen.getByRole("textbox", {name: "Go to page"});
+    fireEvent.change(input, {target: {value: "4"}});
+    expect(input).toHaveValue("4");
+
+    rerender(fixture(3));
+
+    expect(input).toHaveValue("3");
+  });
+
+  it("keeps an uncommitted draft when the parent page is unchanged", () => {
+    const fixture = (page: number) => (
+      <Pagination page={page} setPage={() => {}} perPage={10} totalCount={50}>
+        <PaginationPageInput aria-label="Go to page" />
+      </Pagination>
+    );
+    const {rerender} = render(fixture(2));
+    const input = screen.getByRole("textbox", {name: "Go to page"});
+    fireEvent.change(input, {target: {value: "4"}});
+
+    rerender(fixture(2));
+
+    expect(input).toHaveValue("4");
+  });
+
   it("describes the total without a visible fraction and merges glass controls overrides", () => {
     render(
       <Pagination page={2} setPage={() => {}} perPage={10} totalCount={73}>

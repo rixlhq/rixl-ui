@@ -137,6 +137,19 @@ describe("Pagination unknown totals", () => {
     expect(screen.getByRole("button", {name: "Go to next page"})).toBeDisabled();
   });
 
+  it("defaults an unknown total to no next page", () => {
+    render(<Pagination page={2} setPage={noop} />);
+    expect(screen.getByRole("button", {name: "Go to next page"})).toBeDisabled();
+  });
+
+  it("keeps an unknown total unknown when a page size is present", () => {
+    render(<Pagination page={2} setPage={noop} perPage={25} hasNextPage />);
+
+    expect(screen.getByText("Page 2")).toBeInTheDocument();
+    expect(screen.queryByRole("textbox")).toBeNull();
+    expect(screen.getByRole("button", {name: "Go to next page"})).not.toBeDisabled();
+  });
+
   it("steps one page at a time", () => {
     const setPage = vi.fn();
     render(<Pagination page={2} setPage={setPage} hasNextPage />);
