@@ -62,14 +62,14 @@ describe.each(["light", "dark"])("%s field boundaries", (theme) => {
     );
     const host = getByTestId("host");
     const rim = getComputedStyle(getByTestId("reference"), "::after").backgroundImage;
-    expect(rim).toContain("linear-gradient");
+    expect(rim.match(/radial-gradient/g)).toHaveLength(2);
     const code = host.querySelector<HTMLElement>("[data-input-otp-container]")!;
     for (const field of [...getAllByTestId("field"), code]) {
       const style = getComputedStyle(field);
       const paint = style.backgroundImage;
-      expect(style.backgroundClip).toBe("border-area, border-box");
+      expect(style.backgroundClip).toBe("border-area, border-area, border-box");
       expect(paint.startsWith(rim)).toBe(true);
-      expect(paint.match(/linear-gradient/g)).toHaveLength(2);
+      expect(paint.match(/linear-gradient/g)).toHaveLength(1);
       expect(paint.slice(paint.lastIndexOf("linear-gradient"))).not.toMatch(/deg|to (left|right)/);
       expect(style.backdropFilter).toContain("blur");
       expect(style.borderTopWidth).toBe("1px");
@@ -124,7 +124,7 @@ describe.each(["light", "dark"])("%s field boundaries", (theme) => {
     await userEvent.tab();
     expect(getComputedStyle(field).borderTopColor).not.toBe(before);
     expect(field).toHaveFocus();
-    expect(getComputedStyle(field).boxShadow).toContain(custom);
+    expect(getComputedStyle(field).outlineColor).toBe(custom);
     expect(getComputedStyle(field).boxShadow).toContain("inset");
     expect(getComputedStyle(getByTestId("custom")).boxShadow).not.toContain("inset");
     expect(getComputedStyle(getByTestId("custom")).borderTopColor).toBe(custom);

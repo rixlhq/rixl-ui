@@ -3,7 +3,7 @@ import {mergeProps} from "@base-ui/react/merge-props";
 import {useRender} from "@base-ui/react/use-render";
 import {cva, type VariantProps} from "class-variance-authority";
 import {cn} from "../../lib/cn";
-import {glassClass, withGlassLayers, type GlassProps} from "../../lib/glass";
+import {glassClass, type GlassProps} from "../../lib/glass";
 import {feedbackTint, focusRing} from "../../lib/classes";
 
 /**
@@ -47,13 +47,13 @@ const Badge = forwardRef<HTMLSpanElement, BadgeProps>(({className, variant = "de
     props: mergeProps<"span">(
       {
         className: cn(badgeVariants({variant}), glassClass(glass, rim), className),
-        children: withGlassLayers(children, rim),
+        children,
       },
       props
     ),
     ref,
     render,
-    state: {slot: "badge", variant, rim},
+    state: {slot: "badge", variant},
   })
 );
 Badge.displayName = "Badge";

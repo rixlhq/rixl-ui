@@ -78,7 +78,7 @@ it.each(["light", "dark"])("keeps glass focus, square corners and pressed feedba
   expect(style.backdropFilter).toContain("blur(18px)");
   expect(style.backgroundImage).toContain("linear-gradient");
   const edge = getComputedStyle(button, "::after");
-  expect(edge.backgroundImage).toContain("linear-gradient");
+  expect(edge.backgroundImage).toContain("radial-gradient");
   expect(edge.maskComposite).toContain("exclude");
   expect(edge.pointerEvents).toBe("none");
   expect(style.boxShadow).toContain("inset");
@@ -217,16 +217,24 @@ it("feathers Clear inward without obstructing positioned controls", () => {
   expect(document.elementFromPoint(x + 12, y + 12)).toBe(play);
 });
 
-it("retains an opaque selection edge and readable controls with reduced transparency", async () => {
+it.each([
+  ["prefers-reduced-transparency", "reduce"],
+  ["forced-colors", "active"],
+])("retains an opaque selection edge and readable controls with %s", async (name, value) => {
   const media = cdp();
-  await media.send("Emulation.setEmulatedMedia", {features: [{name: "prefers-reduced-transparency", value: "reduce"}]});
+  await media.send("Emulation.setEmulatedMedia", {features: [{name, value}]});
   try {
     const {upload, play, frame} = scene();
-    for (const control of [upload, play]) {
+    const {getByRole} = render(<InputArea aria-label="Notes" />);
+    const field = getByRole("textbox");
+    expect(getComputedStyle(field).borderTopColor).not.toBe("rgba(0, 0, 0, 0)");
+    for (const control of [upload, play, field]) {
       await userEvent.hover(control);
       const style = getComputedStyle(control);
       expect(style.backdropFilter).toBe("none");
-      expect(getComputedStyle(control, "::after").backgroundImage).toBe("none");
+      const rim = getComputedStyle(control, "::after");
+      expect(rim.backgroundImage).toBe("none");
+      expect(rim.backdropFilter).toBe("none");
       expect(style.backgroundColor).toMatch(/^rgb\(/);
       expect(style.backgroundImage).toBe("none");
     }

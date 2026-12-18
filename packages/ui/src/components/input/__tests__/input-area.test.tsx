@@ -28,7 +28,7 @@ describe("InputArea", () => {
   it("applies focus-visible, hover, read-only and invalid classes", () => {
     render(<InputArea placeholder="Message" />);
     const cls = screen.getByPlaceholderText("Message").className;
-    expect(cls).toContain("field-focus:shadow-");
+    expect(cls).toContain("field-focus:outline-1");
     expect(cls).toContain("bg-rixl-glass");
     expect(cls).not.toContain("hover:border-");
     expect(cls).toContain("read-only:text-rixl-fg-muted");

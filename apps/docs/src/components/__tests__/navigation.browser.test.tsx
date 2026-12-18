@@ -26,8 +26,6 @@ afterEach(() => {
   window.history.replaceState(null, "", "/");
   localStorage.removeItem("rixl-ui-playground-direction");
   localStorage.removeItem("rixl-ui-playground-theme");
-  localStorage.removeItem("rixl-ui-playground-motion");
-  localStorage.removeItem("rixl-ui-playground-angle");
 });
 
 describe("showcase navigation", () => {
@@ -85,12 +83,13 @@ describe("showcase navigation", () => {
     expect(art.element().closest(".dark")).not.toBeNull();
   });
 
-  it.each(["Button", "Badge", "Tabs"])("shows the %s rim API in a live example", async (name) => {
+  it.each(["Button", "Badge", "Tabs"])("shows the static %s rim in a live example", async (name) => {
     await page.viewport(1280, 900);
     if (name !== "Button") await page.getByRole("link", {name, exact: true}).click();
     const sample = page.getByRole("region", {name: "Glass rim", exact: true});
     await expect.element(sample).toBeVisible();
-    expect(sample.element().querySelector('[data-rim="glow"] .rixl-cw')).not.toBeNull();
+    const glass = sample.element().querySelector(".rixl-glass")!;
+    expect(getComputedStyle(glass, "::after").backgroundImage).toContain("radial-gradient");
     expect(await axeViolations(sample.element())).toEqual([]);
   });
 
@@ -107,92 +106,31 @@ describe("showcase navigation", () => {
       expect(getComputedStyle(item).backdropFilter).toBe(getComputedStyle(reset).backdropFilter);
     }
     for (const surface of [play.closest(".rixl-clear")!, play, check, time, reset]) {
-      expect(surface.getAttribute("data-rim")).toBe("glow");
-      expect(surface.querySelectorAll(":scope > :is(.rixl-cw, .rixl-ccw)")).toHaveLength(2);
+      expect(getComputedStyle(surface, "::after").backgroundImage).toContain("radial-gradient");
     }
     await page.getByRole("button", {name: "Reset cover"}).hover();
-    expect(getComputedStyle(reset).animationName).toBe("rixl-forward, rixl-reverse");
-    expect(getComputedStyle(play).animationName).toBe("none");
-    expect(page.getByRole("tablist", {name: "Surface"}).elements()).toHaveLength(0);
-    expect(page.getByRole("switch", {name: "Contrast"}).elements()).toHaveLength(0);
+    expect(getComputedStyle(reset).animationName).toBe("none");
+    expect(page.getByRole("tablist", {name: /rim/i}).elements()).toHaveLength(0);
     expect(document.querySelector("video")).toBeNull();
   });
 
-  it("applies the navbar rim settings across routes and portalled controls", async () => {
-    await page.viewport(1280, 900);
-    await page.getByRole("tab", {name: "Vertical"}).click();
-    await page.getByRole("tab", {name: "Static"}).click();
-    const sample = page.getByRole("region", {name: "Glass rim"});
-    expect(sample.element().querySelector('[data-rim="glow"],[data-rim="sweep"]')).toBeNull();
-    await page.getByRole("link", {name: "Glass", exact: true}).click();
-    const play = page.getByRole("button", {name: "Play reel"});
-    await expect.element(play).toBeVisible();
-    expect(play.element().querySelector(".rixl-cw")).toBeNull();
-    await page.getByRole("tab", {name: "Page-wide"}).click();
-    await page.getByRole("button", {name: "Search components"}).click();
-    const field = page.getByRole("textbox", {name: "Search components"});
-    const group = field.element().closest('[data-slot="input-group"]')!;
-    const resting = getComputedStyle(group).backgroundImage;
-    await field.hover({position: {x: 10, y: 10}});
-    expect(getComputedStyle(group).getPropertyValue("--rixl-direction")).toBe("180deg");
-    await expect.poll(() => getComputedStyle(group).backgroundImage).not.toBe(resting);
-    await page.getByRole("navigation", {name: "Component results"}).getByRole("link", {name: "Button", exact: true}).click();
-    await expect.element(page.getByRole("heading", {name: "Button", exact: true})).toBeVisible();
-    await expect.element(page.getByRole("tab", {name: "Page-wide"})).toHaveAttribute("aria-selected", "true");
-    await expect.element(page.getByRole("tab", {name: "Vertical"})).toHaveAttribute("aria-selected", "true");
-  });
-
-  it.each(["Light", "Dark"])("steers only nearby %s rims in Page-wide", async (theme) => {
+  it.each(["Light", "Dark"])("keeps the same vertical %s rim on fields, media and portalled search", async (theme) => {
     await page.viewport(1280, 900);
     await page.getByRole("link", {name: "Glass", exact: true}).click();
     await page.getByRole("tab", {name: theme + " theme"}).click();
-    const field = page.getByRole("textbox", {name: "Workspace"});
-    const email = page.getByRole("textbox", {name: "Email"}).element();
-    const copy = document.querySelector('[data-slot="copy-block"]')!;
-    const search = page.getByRole("button", {name: "Search components"});
-    const distant = getComputedStyle(search.element(), "::after");
-    const resting = distant.backgroundImage;
-    const edge = getComputedStyle(copy, "::after");
-    const input = getComputedStyle(field.element());
-    const original = [input.backgroundImage, edge.backgroundImage];
-    const withoutAngle = (image: string) => image.replace(/^linear-gradient\([\d.]+deg, /, "linear-gradient(");
-    const thickness = edge.padding;
-    await Promise.all(email.getAnimations().map((animation) => animation.finished));
-    const invalid = getComputedStyle(email).borderColor;
-    await page.getByRole("tab", {name: "Page-wide"}).click();
-    await field.hover({position: {x: 24, y: 10}});
-    await expect.poll(() => input.backgroundImage).not.toBe(original[0]);
-    await expect.poll(() => distant.backgroundImage).toBe(resting);
-    expect(edge.backgroundImage).toBe(original[1]);
-    expect([input.backgroundImage, edge.backgroundImage].map(withoutAngle)).toEqual(original.map(withoutAngle));
-    expect(edge.padding).toBe(thickness);
-    expect(getComputedStyle(email).borderColor).toBe(invalid);
-    await search.hover({position: {x: 8, y: 12}});
-    await expect.poll(() => distant.backgroundImage).not.toBe(resting);
-    await expect.poll(() => input.backgroundImage).toBe(original[0]);
-    await page.getByRole("tab", {name: "Static"}).click();
-    expect([input.backgroundImage, edge.backgroundImage]).toEqual(original);
-  });
-
-  it("compares rim positions on the live controls and media without losing edits", async () => {
-    await page.viewport(1280, 900);
-    await page.getByRole("link", {name: "Glass", exact: true}).click();
+    const play = page.getByRole("button", {name: "Play reel"}).element();
+    const rim = getComputedStyle(play, "::after").backgroundImage;
+    expect(rim).toContain("radial-gradient");
     const field = page.getByRole("textbox", {name: "Workspace"});
     await field.fill("Second studio");
-    const play = page.getByRole("button", {name: "Play reel"}).element();
-    await page.getByRole("tab", {name: "Vertical"}).click();
-    const edge = getComputedStyle(play, "::after");
-    const vertical = edge.backgroundImage;
-    expect(vertical).toContain("radial-gradient");
-    expect(getComputedStyle(field.element()).backgroundClip).toBe("border-area, border-area, border-box");
-    expect(getComputedStyle(field.element()).backgroundImage.startsWith(vertical)).toBe(true);
-    await page.getByRole("tab", {name: "Diagonal"}).click();
-    expect(edge.backgroundImage).not.toBe(vertical);
-    expect(getComputedStyle(field.element()).backgroundImage.startsWith(edge.backgroundImage)).toBe(true);
-    await page.getByRole("tab", {name: "Static", exact: true}).click();
-    expect(play.querySelector(".rixl-cw")).toBeNull();
-    await page.getByRole("tab", {name: "Glow", exact: true}).click();
-    expect(play.querySelector(".rixl-cw")).not.toBeNull();
+    await field.hover({position: {x: 24, y: 10}});
+    expect(getComputedStyle(field.element()).backgroundImage.startsWith(rim)).toBe(true);
+    await page.getByRole("button", {name: "Search components"}).click();
+    const search = page.getByRole("textbox", {name: "Search components"});
+    const group = search.element().closest('[data-slot="input-group"]')!;
+    await search.hover({position: {x: 10, y: 10}});
+    expect(getComputedStyle(group).backgroundImage.startsWith(rim)).toBe(true);
+    await userEvent.keyboard("{Escape}");
     await expect.element(field).toHaveValue("Second studio");
   });
 

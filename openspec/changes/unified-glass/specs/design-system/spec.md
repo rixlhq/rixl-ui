@@ -67,25 +67,25 @@ The preset SHALL apply one theme-aware glass material to controls and media over
 - **THEN** the field keeps one directional rim with no additional solid outline or change in border emphasis
 - **AND** keyboard focus and validation remain distinct, with a solid boundary in opaque mode
 
-#### Scenario: Field focus follows the lower edge
+#### Scenario: Field focus preserves the rim
 
 - **WHEN** Input, InputArea, InputGroup, Select or a DatePicker dropdown shows focus
-- **THEN** a 2px accent follows the lower edge at 3:1 contrast or better against the page and card in both themes
+- **THEN** a 1px outline follows the field without a bottom stripe at 3:1 contrast or better against the page and card in both themes
 - **AND** the glass rim and any validation border stay visible
 - **AND** the wrapper carries the cue for an embedded field, while adjacent buttons keep their own focus
-- **AND** increased contrast or forced colors show a full outline
+- **AND** increased contrast or forced colors show a 2px outline
 
-#### Scenario: Glow steers the static reflection
+#### Scenario: Static vertical reflection
 
-- **WHEN** a pointer moves around an element with Glow enabled
-- **THEN** the existing rim rotates with the two steering clocks, preserving its theme colors, mask and thickness
-- **AND** it returns to the static angle on exit and leaves nested static controls still
-- **AND** buttons and fields use the same slower rotation speed on entry
+- **WHEN** the pointer moves over a glass control, popup or media frame
+- **THEN** the highlights stay centered on the top and bottom edges and taper toward both ends
+- **AND** legacy rim options and stylesheet imports add no animations or hover regions
 
-#### Scenario: Vertical reflection
+#### Scenario: Unknown transparency preference
 
-- **WHEN** a visitor selects Vertical in the docs
-- **THEN** the highlight on wide fields tapers toward both ends, and rotating it preserves the single edge
+- **WHEN** a browser supports glass effects but does not recognize the reduced transparency preference
+- **THEN** it shows the translucent fill, backdrop blur and vertical rim
+- **AND** an explicit request for reduced transparency, forced colors or opaque controls keeps a solid boundary without blur
 
 #### Scenario: One verification code
 
@@ -103,9 +103,7 @@ The preset SHALL apply one theme-aware glass material to controls and media over
 - **WHEN** the header switches between a full Search pill and a compact icon
 - **THEN** Search keeps its glass surface and accessible name, the sidebar toggle stays a circular ghost action, and RTL uses glass while selected
 
-#### Scenario: Compare glass across docs pages
+#### Scenario: Glass across docs pages
 
-- **WHEN** a visitor selects Static, Glow or Page-wide and a vertical or diagonal starting direction in the docs header
-- **THEN** the choices apply across navigation, including portalled controls, without remounting edited examples
-- **AND** Page-wide steers nearby rims toward the pointer using the same gradient, brightness and thickness as Glow, respecting motion and transparency preferences
-- **AND** distant components keep their static rim and nearby controls return to rest when the pointer moves away
+- **WHEN** a visitor opens a guide, component example or portalled control
+- **THEN** it uses the preset's static rim without direction or motion settings, pointer tracking or animation frames for reflections

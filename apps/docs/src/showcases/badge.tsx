@@ -1,4 +1,3 @@
-import {useGlow} from "../hooks/use-glass";
 import {Badge} from "@rixl/ui/badge";
 import type {Example} from "./registry";
 import {Group} from "../components/showcase-layout";
@@ -51,15 +50,10 @@ function AsLinkExample() {
 }
 
 function GlassRimExample() {
-  const glow = useGlow();
   return (
     <Group>
-      <Badge glass rim={glow ? "glow" : undefined}>
-        4K
-      </Badge>
-      <Badge glass rim={glow ? "sweep" : undefined}>
-        Dolby Vision
-      </Badge>
+      <Badge glass>4K</Badge>
+      <Badge glass>Dolby Vision</Badge>
     </Group>
   );
 }
@@ -80,10 +74,10 @@ export const examples: Example[] = [
   {
     id: "glass-rim",
     title: "Glass rim",
-    description: "Use glass on plain backgrounds or over footage. Import @rixl/ui/glass-motion.css after the preset.",
+    description: "Use glass on plain backgrounds or over footage.",
     render: GlassRimExample,
-    code: `<Badge glass rim="glow">4K</Badge>
-<Badge glass rim="sweep">Dolby Vision</Badge>`,
+    code: `<Badge glass>4K</Badge>
+<Badge glass>Dolby Vision</Badge>`,
   },
   {
     id: "link",

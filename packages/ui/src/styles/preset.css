@@ -9,7 +9,6 @@
     --rixl-primary-stops: #39393dd9, #1c1c20db 48%, #111114dc 76%, #313136d9;
     --rixl-popup-stops: #ffffffda, #f4f5f6e0 38%, #e0e3e7f2 80%, #fefeffda;
     --rixl-shine: white;
-    --rixl-direction: 152deg;
     --rixl-shade: #1a263c59;
     --rixl-glass-shadow: inset 0 2px 2px #fffd, inset 0 -2px 4px #5960702d, 0 2px 3px #151c291a, 0 6px 12px -4px #161c3028;
     --rixl-glass-solid: #dbdbdb;
@@ -421,14 +420,9 @@
   .rixl-clear {
     position: relative;
     isolation: isolate;
-    --rixl-turn: 0deg;
-    --rixl-edge: linear-gradient(
-      calc(var(--rixl-direction) + var(--rixl-turn)),
-      var(--rixl-shine) 9%,
-      #fff3 38%,
-      var(--rixl-shade) 64%,
-      var(--rixl-shine) 92%
-    );
+    --rixl-edge:
+      radial-gradient(46% 46% at top, var(--rixl-shine) 5%, transparent),
+      radial-gradient(46% 46% at bottom, color-mix(in srgb, var(--rixl-shine) 75%, var(--rixl-shade)), var(--rixl-shade));
   }
   .rixl-glass {
     border-radius: var(--rixl-radius-full);
@@ -449,21 +443,13 @@
 }
 
 .rixl-glass {
-  --rixl-angle: 180deg;
   --rixl-paint: var(--rixl-glass-solid);
   font-variant-numeric: tabular-nums;
-}
-.rixl-glass:not(.rixl-field, [data-slot="copy-block"]) {
-  --rixl-angle: 174deg;
 }
 .rixl-glass:not(.rixl-control) {
   background: var(--rixl-paint);
   box-shadow: var(--rixl-glass-shadow);
   color: var(--rixl-glass-ink);
-}
-.rixl-cw,
-.rixl-ccw {
-  display: none;
 }
 @media (hover: hover) {
   .rixl-glass:is([data-button-filled], [data-slot="button"]):where(:hover:not(:disabled, [data-disabled])) {
@@ -501,57 +487,78 @@
   box-shadow: inset 0 0 0 1px black;
 }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  @media not ((prefers-reduced-transparency: reduce) or (forced-colors: active)) {
-    .rixl-glass:where(:not(.rixl-control), .bg-rixl-glass):where(:not([data-opaque], [data-opaque] *)) {
-      --rixl-fill: linear-gradient(var(--rixl-angle), var(--rixl-glass-stops));
-      --rixl-paint: var(--rixl-fill) var(--rixl-tint,);
-      -webkit-backdrop-filter: blur(18px) saturate(175%);
-      backdrop-filter: blur(18px) saturate(175%);
-      &.rixl-popup {
-        --rixl-fill: linear-gradient(var(--rixl-popup-stops));
-      }
+  .rixl-glass:where(:not(.rixl-control), .bg-rixl-glass):where(:not([data-opaque], [data-opaque] *)) {
+    --rixl-fill: linear-gradient(var(--rixl-glass-stops));
+    --rixl-paint: var(--rixl-fill) var(--rixl-tint,);
+    -webkit-backdrop-filter: blur(18px) saturate(175%);
+    backdrop-filter: blur(18px) saturate(175%);
+    &.rixl-popup {
+      --rixl-fill: linear-gradient(var(--rixl-popup-stops));
+    }
 
-      @supports (background-clip: border-area) {
-        @media not (prefers-contrast: more) {
-          &.border-rixl-field {
-            --rixl-stroke: transparent;
-            --rixl-paint: var(--rixl-edge) border-area, var(--rixl-fill) var(--rixl-tint,);
-          }
+    @supports (background-clip: border-area) {
+      @media not (prefers-contrast: more) {
+        &:where(.border-rixl-field) {
+          --rixl-stroke: transparent;
+          --rixl-paint: var(--rixl-edge), var(--rixl-fill) var(--rixl-tint,);
+          background-clip: border-area, border-area, border-box;
         }
       }
     }
-    .rixl-clear:where(:not([data-opaque], [data-opaque] *))::before {
-      --r: var(--rixl-corner);
-      --blur: blur(clamp(3px, calc(var(--r) * 0.35), 7px));
-      --span: calc(100% - 2 * var(--r));
-      --near: black, #000a calc(var(--r) * 0.25), #0003 calc(var(--r) * 0.5), transparent var(--r);
-      --far: transparent calc(100% - var(--r)), #0003 calc(100% - var(--r) * 0.5), #000a calc(100% - var(--r) * 0.25), black;
-      --quarter: var(--r) var(--r) no-repeat;
-      -webkit-backdrop-filter: var(--blur);
-      backdrop-filter: var(--blur);
+  }
+  .rixl-clear:where(:not([data-opaque], [data-opaque] *))::before {
+    --r: var(--rixl-corner);
+    --blur: blur(clamp(3px, calc(var(--r) * 0.35), 7px));
+    --span: calc(100% - 2 * var(--r));
+    --near: black, #000a calc(var(--r) * 0.25), #0003 calc(var(--r) * 0.5), transparent var(--r);
+    --far: transparent calc(100% - var(--r)), #0003 calc(100% - var(--r) * 0.5), #000a calc(100% - var(--r) * 0.25), black;
+    --quarter: var(--r) var(--r) no-repeat;
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    mask:
+      linear-gradient(var(--near), var(--far)) center / var(--span) 100% no-repeat,
+      linear-gradient(to right, var(--near), var(--far)) center / 100% var(--span) no-repeat,
+      radial-gradient(circle farthest-side at bottom right, var(--far)) top left / var(--quarter),
+      radial-gradient(circle farthest-side at bottom left, var(--far)) top right / var(--quarter),
+      radial-gradient(circle farthest-side at top right, var(--far)) bottom left / var(--quarter),
+      radial-gradient(circle farthest-side at top left, var(--far)) bottom right / var(--quarter);
+  }
+  @supports (mask-composite: exclude) {
+    :is(.rixl-clear, .rixl-glass, .rixl-rim):where(:not(.rixl-field, [data-opaque], [data-opaque] *))::after {
+      border: 0;
+      padding: min(1px, 5%);
+      box-shadow: none;
+      background: var(--rixl-edge);
+      backdrop-filter: saturate(330%) contrast(130%);
       mask:
-        linear-gradient(var(--near), var(--far)) center / var(--span) 100% no-repeat,
-        linear-gradient(to right, var(--near), var(--far)) center / 100% var(--span) no-repeat,
-        radial-gradient(circle farthest-side at bottom right, var(--far)) top left / var(--quarter),
-        radial-gradient(circle farthest-side at bottom left, var(--far)) top right / var(--quarter),
-        radial-gradient(circle farthest-side at top right, var(--far)) bottom left / var(--quarter),
-        radial-gradient(circle farthest-side at top left, var(--far)) bottom right / var(--quarter);
+        linear-gradient(white, white) content-box,
+        linear-gradient(white, white);
+      mask-composite: exclude;
     }
-    @supports (mask-composite: exclude) {
-      :is(.rixl-clear, .rixl-glass, .rixl-rim):where(:not(.rixl-field, [data-opaque], [data-opaque] *))::after {
-        border: 0;
-        padding: min(1px, 5%);
-        box-shadow: none;
-        background: var(--rixl-edge);
-        backdrop-filter: saturate(330%) contrast(130%);
-        mask:
-          linear-gradient(white, white) content-box,
-          linear-gradient(white, white);
-        mask-composite: exclude;
-      }
-      .rixl-glass.border::after {
-        inset: -1px;
-      }
+    .rixl-glass.border::after {
+      inset: -1px;
     }
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .rixl-glass {
+    --rixl-paint: var(--rixl-glass-solid);
+    --rixl-stroke: initial;
+    background-clip: border-box;
+  }
+  .rixl-glass,
+  .rixl-clear::before,
+  :is(.rixl-clear, .rixl-glass, .rixl-rim)::after {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  :is(.rixl-clear, .rixl-glass, .rixl-rim)::after {
+    background: none;
+    mask: none;
+  }
+  .rixl-clear::after {
+    border: 2px solid white;
+    box-shadow: inset 0 0 0 1px black;
   }
 }

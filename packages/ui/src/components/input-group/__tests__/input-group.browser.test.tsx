@@ -15,7 +15,7 @@ describe("InputGroup Browser Mode", () => {
     cleanup();
   });
 
-  it("marks the bottom edge only while the group input has focus", async () => {
+  it("outlines the group only while the group input has focus", async () => {
     render(
       <div className="p-8">
         <InputGroup data-testid="group">
@@ -30,12 +30,13 @@ describe("InputGroup Browser Mode", () => {
     const restingShadow = group.boxShadow;
     await userEvent.tab();
     await expect.element(page.getByPlaceholder("example.com")).toHaveFocus();
-    expect(group.outlineWidth).toBe("0px");
-    expect(group.boxShadow).not.toBe(restingShadow);
+    expect(group.outlineWidth).toBe("1px");
+    expect(group.boxShadow).toBe(restingShadow);
     await userEvent.tab();
     const button = page.getByRole("button", {name: "Go"});
     await expect.element(button).toHaveFocus();
     expect(getComputedStyle(button.element()).outlineStyle).toBe("solid");
+    expect(group.outlineStyle).toBe("none");
     expect(group.boxShadow).toBe(restingShadow);
   });
 
