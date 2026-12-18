@@ -25,9 +25,9 @@ export const controlSurface = cn(
 /** Height, padding and text size of single-line controls; Input and the Select trigger share them. */
 export const controlSizes = {
   xs: "h-7 px-2 text-base sm:text-xs",
-  sm: "h-8 px-2.5 text-base sm:text-xs",
+  sm: "h-8 px-2.5 text-base sm:text-sm",
   base: "h-9 px-3 text-base sm:text-sm",
-  lg: "h-10 px-3.5 text-base",
+  lg: "h-10 px-3.5 text-base sm:text-sm",
 } as const;
 
 /** Read-only values stay selectable with quieter ink. */
@@ -37,11 +37,13 @@ export const inputVariants = cva(
   cn(
     controlSurface,
     readOnlyTextField,
-    "file:text-rixl-fg py-1",
-    "file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium"
+    "file:text-rixl-fg",
+    "file:inline-flex file:h-full file:border-0 file:bg-transparent file:text-[length:inherit] file:font-medium"
   ),
   {
     variants: {size: controlSizes},
+    // Half a pixel of optical lift keeps 12px native text aligned when the row starts between pixels.
+    compoundVariants: [{size: "xs", className: "sm:[&:not([type=file])]:pb-px"}],
     defaultVariants: {size: "base"},
   }
 );

@@ -54,16 +54,9 @@ export function DocsLayout() {
         >
           Skip to content
         </a>
-        <AppSidebar showcases={showcases} activePath={home ? "" : active?.path} />
+        <AppSidebar showcases={showcases} activePath={home ? "" : active?.path} direction={direction} onDirectionChange={setDirection} />
         <SidebarInset>
-          <Header
-            theme={theme}
-            onThemeChange={setTheme}
-            direction={direction}
-            onDirectionChange={setDirection}
-            active={active}
-            home={home}
-          />
+          <Header theme={theme} onThemeChange={setTheme} active={active} home={home} />
           <main ref={mainRef} id="docs-main" className="docs-main" tabIndex={-1}>
             <Outlet />
           </main>

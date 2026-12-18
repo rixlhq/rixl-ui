@@ -171,7 +171,7 @@ it.each(["light", "dark"])("preserves glass and contrast through hover and press
 
 it("lets consumer utilities replace the automatic glass fill, ink and shadow", async () => {
   const custom = "bg-rixl-primary text-rixl-primary-fg shadow-md";
-  const {getByText} = render(
+  const {getByText, getByRole} = render(
     <SidebarProvider>
       <span className={custom}>Reference</span>
       <Button variant="secondary" className={custom}>
@@ -186,7 +186,7 @@ it("lets consumer utilities replace the automatic glass fill, ink and shadow", a
   await userEvent.hover(reference);
   const expected = getComputedStyle(reference);
   for (const name of ["Save", "Library"]) {
-    const style = getComputedStyle(getByText(name));
+    const style = getComputedStyle(getByRole("button", {name}));
     await expect.poll(() => style.backgroundColor).toBe(expected.backgroundColor);
     expect(style.backgroundImage).toBe("none");
     expect(style.color).toBe(expected.color);

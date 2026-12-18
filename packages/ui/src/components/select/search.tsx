@@ -86,7 +86,7 @@ function SearchControl({anchor, options, props}: SearchParts & {props: SearchSel
   );
   const surface = cn(
     controlSurface,
-    "min-h-9 flex-wrap items-center gap-1 px-3 py-1 text-base sm:text-sm has-aria-invalid:border-rixl-danger has-disabled:opacity-50"
+    "min-h-9 flex-wrap items-center gap-1 px-3 py-0.5 text-base sm:text-sm has-aria-invalid:border-rixl-danger has-disabled:opacity-50"
   );
   return props.multiple ? (
     <Combobox.Chips ref={anchor} className={surface}>

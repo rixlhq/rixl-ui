@@ -28,7 +28,7 @@ afterEach(() => unmount?.());
 it("keeps guide pills and component captions free of hover underlines", async () => {
   await mount(1280);
   const guides = page.getByRole("navigation", {name: "Design guides"});
-  for (const name of ["Colors", "Glass", "Typography"]) {
+  for (const name of ["Colors", "Glass", "Sizes", "Typography"]) {
     const link = guides.getByRole("link", {name});
     await link.hover();
     expect(getComputedStyle(link.element()).textDecorationLine, name).toBe("none");

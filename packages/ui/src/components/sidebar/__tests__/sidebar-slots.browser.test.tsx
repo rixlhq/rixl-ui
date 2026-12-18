@@ -72,6 +72,53 @@ async function renderEverything() {
 }
 
 describe("Sidebar slots", () => {
+  it.each(["ltr", "rtl"])("keeps large row labels clear of the count in %s", (dir) => {
+    const {getByText, getByLabelText} = render(
+      <SidebarProvider>
+        <div dir={dir} style={{width: 224}}>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton size="lg">Marketing performance reports</SidebarMenuButton>
+              <SidebarMenuBadge>128</SidebarMenuBadge>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton size="lg">Projects</SidebarMenuButton>
+              <SidebarMenuAction aria-label="Add" />
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton size="lg" isActive>
+                <svg aria-hidden="true" />
+                All subscription reports
+              </SidebarMenuButton>
+              <SidebarMenuBadge>1234</SidebarMenuBadge>
+              <SidebarMenuAction aria-label="Create" />
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </div>
+      </SidebarProvider>
+    );
+    const gap = (start: DOMRect, end: DOMRect) => (dir === "ltr" ? end.left - start.right : start.left - end.right);
+    for (const [name, count] of [
+      ["Marketing performance reports", "128"],
+      ["All subscription reports", "1234"],
+    ]) {
+      const label = getByText(name);
+      expect(label.scrollWidth).toBeGreaterThan(label.clientWidth);
+      expect(gap(label.getBoundingClientRect(), getByText(count).getBoundingClientRect())).toBeGreaterThanOrEqual(8);
+    }
+    const row = getByText("128").parentElement!.getBoundingClientRect();
+    const label = getByText("Marketing performance reports").getBoundingClientRect();
+    const count = getByText("128").getBoundingClientRect();
+    expect(dir === "ltr" ? label.left - row.left : row.right - label.right).toBe(16);
+    expect(dir === "ltr" ? row.right - count.right : count.left - row.left).toBe(12);
+    expect(gap(getByText("1234").getBoundingClientRect(), getByLabelText("Create").getBoundingClientRect())).toBeGreaterThanOrEqual(6);
+    for (const trailing of [getByText("128"), getByLabelText("Add")]) {
+      const box = trailing.getBoundingClientRect();
+      const row = trailing.parentElement!.getBoundingClientRect();
+      expect(box.top - row.top).toBe(row.bottom - box.bottom);
+    }
+  });
+
   it("marks every part with data-slot and none with data-sidebar", async () => {
     await renderEverything();
     expect(document.querySelectorAll("[data-sidebar]")).toHaveLength(0);

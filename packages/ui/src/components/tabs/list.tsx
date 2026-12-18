@@ -12,7 +12,7 @@ import {scrollTabsByPage, TabsOverflowControl, useHorizontalDragScroll, useOverf
 const listVariants = cva("relative isolate flex w-fit min-w-0 max-w-full items-stretch", {
   variants: {
     variant: {
-      segmented: "bg-rixl-surface-muted rounded-full gap-1 p-1",
+      segmented: "bg-rixl-surface-muted rounded-full gap-1 p-0.5",
       underline: "border-rixl-border gap-4 border-b",
       ghost: "gap-1",
     },
