@@ -1,7 +1,7 @@
 import {Link} from "@tanstack/react-router";
 import {Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator} from "@rixl/ui/breadcrumb";
 import {Separator} from "@rixl/ui/separator";
-import {SidebarTrigger} from "@rixl/ui/sidebar";
+import {SidebarTrigger, useSidebar} from "@rixl/ui/sidebar";
 import {Tabs, TabsList, TabsTrigger} from "@rixl/ui/tabs";
 import {ComponentSearch} from "./component-search";
 import type {Theme} from "../hooks/use-theme";
@@ -17,11 +17,18 @@ type HeaderProps = {
 };
 
 export function Header({theme, onThemeChange, active, home}: HeaderProps) {
+  const {open, isMobile} = useSidebar();
+  const showTrigger = !open || isMobile;
+
   return (
     <header className="docs-header">
       <div className="flex min-w-0 items-center gap-3">
-        <SidebarTrigger aria-label="Toggle sidebar" shape="circle" className="size-9" />
-        <Separator orientation="vertical" className="hidden h-4 md:block" />
+        {showTrigger ? (
+          <>
+            <SidebarTrigger aria-label="Toggle sidebar" shape="circle" className="size-9" />
+            {!isMobile ? <Separator orientation="vertical" className="hidden h-4 md:block" /> : null}
+          </>
+        ) : null}
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>

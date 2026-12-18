@@ -1,6 +1,5 @@
 import {Link} from "@tanstack/react-router";
 import {memo, useMemo} from "react";
-import {Badge} from "@rixl/ui/badge";
 import {Switch} from "@rixl/ui/switch";
 import type {Direction} from "../hooks/use-direction";
 import {
@@ -16,6 +15,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
+  SidebarTrigger,
 } from "@rixl/ui/sidebar";
 import {guides} from "../seo";
 import {byTitle, type Showcase} from "../showcases/registry";
@@ -41,10 +41,36 @@ export const AppSidebar = memo(function AppSidebar({
   return (
     <Sidebar collapsible="offcanvas" aria-label="Components">
       <SidebarHeader className="docs-brand">
-        <Link to="/" className="flex items-center justify-between gap-2 text-rixl-sidebar-fg">
-          <img src="/logos/rixl-wordmark.svg" alt="Rixl UI logo" className="h-6 w-auto dark:invert" />
-          <Badge variant="secondary">{components.length}</Badge>
-        </Link>
+        <div className="flex items-center justify-between gap-2">
+          <div dir="ltr" className="inline-flex items-center gap-2">
+            <a
+              href="https://rixl.com"
+              className="inline-flex items-center rounded-sm transition-opacity duration-(--rixl-motion-fast) hover:opacity-80"
+            >
+              <img src="/logos/rixl-wordmark.svg" alt="Rixl" className="h-5 w-auto shrink-0 dark:invert" />
+            </a>
+            <svg
+              viewBox="0 0 10 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.25"
+              strokeLinecap="round"
+              aria-hidden="true"
+              className="h-6 w-auto shrink-0 text-rixl-border-strong"
+            >
+              <path d="M8.5 1 1.5 23" />
+            </svg>
+            <Link
+              to="/"
+              aria-label="Rixl UI"
+              className="inline-flex items-center rounded-sm text-[1.6875rem] font-medium leading-none tracking-[-0.025em] text-rixl-fg-muted transition-colors duration-(--rixl-motion-fast) hover:text-rixl-fg"
+              onClick={() => setOpenMobile(false)}
+            >
+              UI
+            </Link>
+          </div>
+          <SidebarTrigger aria-label="Collapse sidebar" shape="circle" className="size-8 text-rixl-fg-muted hover:text-rixl-fg" />
+        </div>
       </SidebarHeader>
 
       <SidebarContent className="px-2 py-2">

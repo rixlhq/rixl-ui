@@ -29,14 +29,34 @@ afterEach(() => {
 });
 
 describe("showcase navigation", () => {
-  it("shows the Rixl wordmark asset in the sidebar brand link", async () => {
+  it("links Rixl to rixl.com and UI to the docs home in the sidebar header", async () => {
     await page.viewport(1280, 900);
-    const brand = page.getByRole("link", {name: /^Rixl UI\b/});
-    await expect.element(brand).toBeVisible();
-    const logo = brand.element().querySelector("img");
+    const rixl = page.getByRole("link", {name: "Rixl", exact: true});
+    const ui = page.getByRole("link", {name: "Rixl UI", exact: true});
+    await expect.element(rixl).toHaveAttribute("href", "https://rixl.com");
+    await expect.element(ui).toHaveAttribute("href", "/");
+    const logo = rixl.element().querySelector("img");
     expect(logo?.getAttribute("src")).toBe("/logos/rixl-wordmark.svg");
-    expect(logo?.getAttribute("alt")).toBe("Rixl UI logo");
+    expect(logo?.getAttribute("alt")).toBe("Rixl");
     expect(logo?.className).toContain("dark:invert");
+    expect(ui.element().textContent).toBe("UI");
+    expect(document.querySelector(".docs-brand svg[aria-hidden='true']")).not.toBeNull();
+    expect(document.querySelector(".docs-brand [data-slot='badge']")).toBeNull();
+  });
+
+  it("moves the sidebar toggle between the sidebar header and top bar on desktop", async () => {
+    await page.viewport(1280, 900);
+    const collapse = page.getByRole("button", {name: "Collapse sidebar", exact: true});
+    const headerTrigger = () => document.querySelector(".docs-header [data-slot=sidebar-trigger]");
+    await expect.element(collapse).toBeVisible();
+    expect(headerTrigger()).toBeNull();
+    await collapse.click();
+    await expect.poll(() => headerTrigger()).not.toBeNull();
+    const reopen = page.elementLocator(headerTrigger()!);
+    await expect.element(reopen).toBeVisible();
+    await reopen.click();
+    await expect.element(collapse).toBeVisible();
+    await expect.poll(() => headerTrigger()).toBeNull();
   });
 
   it("highlights adjacent component labels without underlining the links", async () => {
