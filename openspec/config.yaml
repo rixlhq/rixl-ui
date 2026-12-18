@@ -19,6 +19,7 @@ rules:
     - "Every requirement has at least one scenario a test or the build can check."
     - "Describe behaviour a consumer or an end user can observe, not implementation."
     - "For visual layout changes, use the Shape and spacing rules in .agents/rules/code-style.md. Include a browser-checkable scenario for the affected relationship, such as an even inset around a selected pill or a long label clearing its count in LTR and RTL."
+    - "For sizing changes, specify design dimensions in rem and check the affected relationships at both 16px and 20px root font sizes. Compare fractional insets before rounding."
   design:
     - "Write design.md for any choice a reviewer could reasonably question, not only for the cases the schema lists."
     - "Record each such choice as a decision entry: **Chosen**, **Alternatives considered** (and why each lost), **Dropped** (anything tried or started and abandoned, why, and what replaced it), and **Evidence** (the doc, measurement or test it rests on)."
