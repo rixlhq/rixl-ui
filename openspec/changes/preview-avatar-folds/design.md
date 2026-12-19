@@ -4,11 +4,11 @@ The docs registry separates the home tile from the ordered detail examples. Base
 
 ## Goals / Non-Goals
 
-Ship the deterministic fold generator inside `@rixl/ui/avatar` so avatars without an explicit fallback show generated artwork automatically, and keep the docs gallery showcasing that real component API. Leave the low-level generator internal and keep existing `AvatarFallback` children as overrides.
+Ship the deterministic fold generator inside `@rixl/ui/avatar` as the single fallback mechanism, remove `AvatarFallback`, and keep the docs gallery showcasing `<Avatar name={name} />`. Leave the low-level generator internal.
 
 ## Decisions
 
-**Chosen** — Keep `avatarFolds` internal in `packages/ui/src/components/avatar/avatar-folds.ts`. Add optional `name` props to `Avatar` and `AvatarFallback`. When `Avatar` has no `AvatarFallback` child (direct or inside a `Fragment`), render Base UI's `AvatarPrimitive.Fallback` with the generated folds seeded by `name` or the first child `AvatarImage`'s `alt`. Explicit empty `<AvatarFallback />` inherits `Avatar`'s `name` via context without rendering a duplicate fallback; explicit `children` override the artwork.
+**Chosen** — Keep `avatarFolds` internal in `packages/ui/src/components/avatar/avatar-folds.ts`. Remove `AvatarFallback` and `AvatarFallbackProps` from the public API. `Avatar` accepts an optional `name` prop and renders Base UI's `AvatarPrimitive.Fallback` with the generated folds seeded by `name` or the first child `AvatarImage`'s `alt` (direct or inside a `Fragment`).
 
 **Chosen** — Use one docs gallery that inherits the docs theme. Show six columns when space permits and wrap on narrow screens. Use local input state, per-instance gradient IDs and a thin theme-aware inset rim.
 

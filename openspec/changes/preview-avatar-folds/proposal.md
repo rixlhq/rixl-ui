@@ -4,7 +4,7 @@ The Avatar examples show initials and photos. Readers need a way to judge whethe
 
 ## What Changes
 
-Move the deterministic fold generator into `@rixl/ui/avatar`. Add an optional `name` prop to `Avatar` and `AvatarFallback` so an `Avatar` without an explicit `AvatarFallback` automatically shows fold artwork (using `name`, or a child `AvatarImage`'s `alt`) while loading or when an image fails. Lead the Avatar docs page with one responsive gallery using `<Avatar name={name} />` directly. Keep explicit `AvatarFallback` children (initials or icons) as overrides.
+Move the deterministic fold generator into `@rixl/ui/avatar` and remove the `AvatarFallback` and `AvatarFallbackProps` exports. `Avatar` automatically renders generated fold artwork (using `name`, or a child `AvatarImage`'s `alt`) when no image is shown, while it loads, or if loading fails. Lead the Avatar docs page with one responsive gallery using `<Avatar name={name} />` directly and remove the initials/icon fallback example.
 
 ## Capabilities
 
@@ -14,7 +14,7 @@ Move the deterministic fold generator into `@rixl/ui/avatar`. Add an optional `n
 
 ### Modified Capabilities
 
-- `avatar` gains automatic generated fold fallbacks on `Avatar` and `AvatarFallback`.
+- `avatar` replaces `AvatarFallback` with automatic generated fold artwork on `Avatar`.
 
 ## Non-goals
 
@@ -22,8 +22,8 @@ Image upload, saved names, or exporting the low-level generator helper as public
 
 ## Acceptance
 
-The initial order starts with Max, Yusuf, Toheeb and Elizabeth. Typing updates the first avatar locally. The gallery shows twelve distinct names in the active docs theme. Changing the size preserves the artwork. The stacked group shows the visible members and an overflow count. An `Avatar` with `name` (or an `AvatarImage` with `alt`) and no `AvatarFallback` renders the generated folds until the image loads, and explicit `AvatarFallback` children still override it.
+The initial order starts with Max, Yusuf, Toheeb and Elizabeth. Typing updates the first avatar locally. The gallery shows twelve distinct names in the active docs theme. Changing the size preserves the artwork. The stacked group shows the visible members and an overflow count. An `Avatar` with `name` (or an `AvatarImage` with `alt`) renders the generated folds until the image loads.
 
 ## Impact
 
-Minor additive feature in `@rixl/ui/avatar` (optional `name` prop on `Avatar` and `AvatarFallback`, automatic fallback when omitted) plus docs showcase updates. Existing consumers using `AvatarFallback` with children are unchanged. No new dependencies or breaking changes.
+Breaking change in `@rixl/ui/avatar`: removes `AvatarFallback` and `AvatarFallbackProps`. Consumers should drop `<AvatarFallback>` and pass `name` on `<Avatar>` (or `alt` on `<AvatarImage>`). No new dependencies.

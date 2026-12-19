@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {Avatar, AvatarFallback} from "@rixl/ui/avatar";
+import {Avatar} from "@rixl/ui/avatar";
 import {Button} from "@rixl/ui/button";
 import {Input} from "@rixl/ui/input";
 
@@ -112,12 +112,10 @@ export function StackedGroupExample() {
         </li>
       ))}
       <li>
-        <Avatar className="size-10 ring-2 ring-rixl-bg">
-          <AvatarFallback className="text-xs">
-            <span aria-hidden="true">+3</span>
-            <span className="sr-only">3 more members</span>
-          </AvatarFallback>
-        </Avatar>
+        <span className="bg-rixl-surface-muted font-semibold tracking-tight ring-rixl-bg flex size-10 items-center justify-center rounded-full text-xs ring-2">
+          <span aria-hidden="true">+3</span>
+          <span className="sr-only">3 more members</span>
+        </span>
       </li>
     </ul>
   );

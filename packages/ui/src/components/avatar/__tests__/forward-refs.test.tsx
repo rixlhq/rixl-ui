@@ -1,6 +1,6 @@
 import {beforeEach, vi} from "vitest";
 import {describeForwardRefs} from "../../../../test/forward-ref";
-import {Avatar, AvatarFallback, AvatarImage} from "../avatar";
+import {Avatar, AvatarImage} from "../avatar";
 
 // Base UI renders the image only once it has loaded, and jsdom never loads one.
 class LoadedImage {
@@ -29,15 +29,5 @@ describeForwardRefs([
       </Avatar>
     ),
     slot: "avatar-image",
-  },
-  {
-    name: "AvatarFallback",
-    component: AvatarFallback,
-    element: (ref) => (
-      <Avatar>
-        <AvatarFallback ref={ref}>AA</AvatarFallback>
-      </Avatar>
-    ),
-    slot: "avatar-fallback",
   },
 ]);

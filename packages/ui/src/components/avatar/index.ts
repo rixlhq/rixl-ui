@@ -1,1 +1,1 @@
-export {Avatar, AvatarImage, AvatarFallback, type AvatarProps, type AvatarImageProps, type AvatarFallbackProps} from "./avatar";
+export {Avatar, AvatarImage, type AvatarProps, type AvatarImageProps} from "./avatar";

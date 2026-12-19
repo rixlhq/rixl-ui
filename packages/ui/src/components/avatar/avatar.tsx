@@ -1,38 +1,22 @@
-import {Children, Fragment, createContext, forwardRef, isValidElement, useContext, useId, useMemo, type ReactNode} from "react";
+import {Children, Fragment, forwardRef, isValidElement, useId, useMemo, type ReactNode} from "react";
 import {Avatar as AvatarPrimitive} from "@base-ui/react/avatar";
 import {cn} from "../../lib/cn";
 import {avatarFolds} from "./avatar-folds";
 
 /**
- * Rixl Avatar — image with generated fold artwork, initials or icon fallback.
+ * Rixl Avatar — photo with deterministic generated fold artwork.
  *
- * Ported from dashboard's shadcn Avatar (Base UI Avatar primitive).
- * Composed of three subcomponents:
+ * Built on Base UI's Avatar primitive. Composed of two subcomponents:
  *
- * - `Avatar` — the root (circular, fixed size-8). Automatically renders
- *   deterministic fold artwork from `name` (or a child `AvatarImage`'s `alt`)
- *   when no `AvatarFallback` is supplied.
- * - `AvatarImage` — the image; hides itself while loading or on error.
- * - `AvatarFallback` — shown while the image loads or when it fails.
- *   Pass `name` (or let it inherit `Avatar`'s `name`) for generated folds,
- *   or pass children for initials/an icon.
- *
- * Class names swapped to `--rixl-*` tokens per the hybrid policy.
+ * - `Avatar` — circular root (default `size-8`). Renders deterministic fold
+ *   artwork from `name` (or a child `AvatarImage`'s `alt`) when no image is
+ *   present, while it loads, or if loading fails.
+ * - `AvatarImage` — the photo; hides itself while loading or on error.
  */
-const AvatarNameContext = createContext<string | undefined>(undefined);
-
 interface AvatarProps extends AvatarPrimitive.Root.Props {
-  /** Name used to generate deterministic fold artwork when no AvatarFallback is rendered. */
+  /** Name used to generate deterministic fold artwork when no image is shown. */
   name?: string;
 }
-
-interface AvatarFallbackProps extends AvatarPrimitive.Fallback.Props {
-  /** Name used to generate deterministic fold artwork when no children are supplied. */
-  name?: string;
-}
-
-const fallbackBaseClasses =
-  "bg-rixl-surface-muted font-semibold tracking-tight relative flex size-full items-center justify-center rounded-full";
 
 function AvatarFoldsArtwork({name}: {name: string}) {
   const id = useId();
@@ -67,44 +51,37 @@ function AvatarFoldsArtwork({name}: {name: string}) {
   );
 }
 
-function inspectChildren(children: ReactNode): {hasFallback: boolean; imageAlt?: string} {
-  let hasFallback = false;
-  let imageAlt: string | undefined;
+function findImageAlt(children: ReactNode): string | undefined {
   for (const child of Children.toArray(children)) {
     if (!isValidElement<{alt?: string; children?: ReactNode}>(child)) continue;
-    if (child.type === AvatarFallback) {
-      hasFallback = true;
-    } else if (child.type === AvatarImage) {
-      imageAlt = imageAlt ?? child.props.alt;
-    } else if (child.type === Fragment) {
-      const nested = inspectChildren(child.props.children);
-      hasFallback = hasFallback || nested.hasFallback;
-      imageAlt = imageAlt ?? nested.imageAlt;
+    if (child.type === AvatarImage) return child.props.alt;
+    if (child.type === Fragment) {
+      const nested = findImageAlt(child.props.children);
+      if (nested !== undefined) return nested;
     }
   }
-  return {hasFallback, imageAlt};
+  return undefined;
 }
 
 const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar({className, name, children, ...props}, ref) {
-  const {hasFallback, imageAlt} = inspectChildren(children);
-  const contextName = name?.trim() || undefined;
-  const seed = contextName ?? (imageAlt?.trim() || undefined);
+  const seed = name?.trim() || findImageAlt(children)?.trim() || undefined;
   return (
-    <AvatarNameContext.Provider value={contextName}>
-      <AvatarPrimitive.Root
-        ref={ref}
-        data-slot="avatar"
-        className={cn("relative flex size-8 shrink-0 overflow-hidden rounded-full", className)}
-        {...props}
-      >
-        {children}
-        {!hasFallback && seed ? (
-          <AvatarPrimitive.Fallback data-slot="avatar-fallback" className={fallbackBaseClasses}>
-            <AvatarFoldsArtwork name={seed} />
-          </AvatarPrimitive.Fallback>
-        ) : null}
-      </AvatarPrimitive.Root>
-    </AvatarNameContext.Provider>
+    <AvatarPrimitive.Root
+      ref={ref}
+      data-slot="avatar"
+      className={cn("relative flex size-8 shrink-0 overflow-hidden rounded-full", className)}
+      {...props}
+    >
+      {children}
+      {seed ? (
+        <AvatarPrimitive.Fallback
+          data-slot="avatar-fallback"
+          className="bg-rixl-surface-muted relative flex size-full items-center justify-center rounded-full"
+        >
+          <AvatarFoldsArtwork name={seed} />
+        </AvatarPrimitive.Fallback>
+      ) : null}
+    </AvatarPrimitive.Root>
   );
 });
 Avatar.displayName = "Avatar";
@@ -121,21 +98,6 @@ const AvatarImage = forwardRef<HTMLImageElement, AvatarPrimitive.Image.Props>(fu
 });
 AvatarImage.displayName = "AvatarImage";
 
-const AvatarFallback = forwardRef<HTMLSpanElement, AvatarFallbackProps>(function AvatarFallback(
-  {className, name, children, ...props},
-  ref
-) {
-  const contextName = useContext(AvatarNameContext);
-  const seed = name === undefined ? contextName : name.trim() || undefined;
-  const content = children ?? (seed ? <AvatarFoldsArtwork name={seed} /> : null);
-  return (
-    <AvatarPrimitive.Fallback ref={ref} data-slot="avatar-fallback" className={cn(fallbackBaseClasses, className)} {...props}>
-      {content}
-    </AvatarPrimitive.Fallback>
-  );
-});
-AvatarFallback.displayName = "AvatarFallback";
-
-export {Avatar, AvatarImage, AvatarFallback};
+export {Avatar, AvatarImage};
 export type AvatarImageProps = AvatarPrimitive.Image.Props;
-export type {AvatarProps, AvatarFallbackProps};
+export type {AvatarProps};
