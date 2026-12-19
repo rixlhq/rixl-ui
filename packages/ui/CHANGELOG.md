@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.12.0](https://github.com/rixlhq/rixl-ui/compare/@rixl/ui-v0.11.0...@rixl/ui-v0.12.0) (2026-12-19)
+
+
+### ⚠ BREAKING CHANGES
+
+* **avatar:** AvatarFallback and AvatarFallbackProps have been removed from @rixl/ui/avatar. Remove <AvatarFallback> and rely on <Avatar name={...}> or <AvatarImage alt={...}> for automatic fold artwork.
+
+### Features
+
+* **avatar:** remove AvatarFallback ([80eabc7](https://github.com/rixlhq/rixl-ui/commit/80eabc7391680dbcaa55c8dededba48451988b0e))
+
+
+### Bug Fixes
+
+* **avatar:** show muted surface while loading and mount image immediately ([b8776ba](https://github.com/rixlhq/rixl-ui/commit/b8776bac12f637e86e97f7b384ab2278f9053393))
+
 ## [0.11.0](https://github.com/rixlhq/rixl-ui/compare/@rixl/ui-v0.10.0...@rixl/ui-v0.11.0) (2026-12-19)
 
 
