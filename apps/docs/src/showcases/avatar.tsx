@@ -10,15 +10,9 @@ export const description = "Represent a person with a photo, initials or a custo
 export function Showcase() {
   return (
     <div className="flex items-center gap-3">
-      <Avatar className="size-8">
-        <AvatarFallback>JL</AvatarFallback>
-      </Avatar>
-      <Avatar className="size-11">
-        <AvatarFallback>SK</AvatarFallback>
-      </Avatar>
-      <Avatar className="size-14">
-        <AvatarFallback>AM</AvatarFallback>
-      </Avatar>
+      <Avatar name="Toheeb" className="size-8" aria-hidden="true" />
+      <Avatar name="Yusuf" className="size-11" aria-hidden="true" />
+      <Avatar name="Max" className="size-14" aria-hidden="true" />
     </div>
   );
 }

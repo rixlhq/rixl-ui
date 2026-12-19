@@ -3,7 +3,7 @@ import {flushSync} from "react-dom";
 import {createRoot} from "react-dom/client";
 import {afterEach, beforeEach, expect, it, vi} from "vite-plus/test";
 import {page} from "vite-plus/test/browser";
-import {examples} from "../avatar";
+import {Showcase, examples} from "../avatar";
 import "../../styles.css";
 
 let host: HTMLDivElement;
@@ -36,6 +36,16 @@ function artwork(panel: Element) {
 function gallery() {
   return page.getByRole("list", {name: "Classic folds"}).element();
 }
+
+it("renders generated fold artwork in the overview tile", () => {
+  flushSync(() => root.render(<Showcase />));
+  const avatars = Array.from(host.querySelectorAll('[data-slot="avatar"]'));
+  expect(avatars).toHaveLength(3);
+  for (const avatar of avatars) {
+    expect(avatar.querySelector("svg")).not.toBeNull();
+  }
+  expect(new Set(avatars.map((avatar) => artwork(avatar).stops.join())).size).toBe(3);
+});
 
 it("shows twelve distinct names and keeps their artwork when the docs theme changes", () => {
   const grid = gallery();
