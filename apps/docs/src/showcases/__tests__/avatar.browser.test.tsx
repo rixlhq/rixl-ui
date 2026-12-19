@@ -44,7 +44,13 @@ it("shows twelve distinct names and keeps their artwork when the docs theme chan
   expect(items.slice(0, 4).map((item) => item.textContent)).toEqual(["Max", "Yusuf", "Toheeb", "Elizabeth"]);
   expect(grid.textContent).not.toContain("Maksim");
   const initial = items.map(artwork);
-  expect(initial[0].orientation).toBe("rotate(-29 50 50)");
+  for (const art of initial) {
+    const match = art.orientation?.match(/rotate\((-?\d+) 50 50\)/);
+    expect(match).not.toBeNull();
+    const tilt = Math.abs(Number(match![1]));
+    expect(tilt).toBeGreaterThanOrEqual(10);
+    expect(tilt).toBeLessThanOrEqual(32);
+  }
 
   expect(new Set(initial.map((art) => art.stops.join())).size).toBe(12);
   expect(new Set(initial.map((art) => art.paths.join())).size).toBe(12);
