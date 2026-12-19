@@ -1,4 +1,16 @@
-import {Children, Fragment, forwardRef, isValidElement, useId, useMemo, type ReactNode} from "react";
+import {
+  Children,
+  Fragment,
+  createContext,
+  forwardRef,
+  isValidElement,
+  useCallback,
+  useContext,
+  useId,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 import {Avatar as AvatarPrimitive} from "@base-ui/react/avatar";
 import {cn} from "../../lib/cn";
 import {avatarFolds} from "./avatar-folds";
@@ -8,13 +20,19 @@ import {avatarFolds} from "./avatar-folds";
  *
  * Built on Base UI's Avatar primitive. Composed of two subcomponents:
  *
- * - `Avatar` — circular root (default `size-8`). Renders deterministic fold
- *   artwork from `name` (or a child `AvatarImage`'s `alt`) when no image is
- *   present, while it loads, or if loading fails.
- * - `AvatarImage` — the photo; hides itself while loading or on error.
+ * - `Avatar` — circular root (default `size-8`). Renders a muted gray
+ *   surface while a child `AvatarImage` loads, and deterministic fold artwork
+ *   (from `name` or `AvatarImage` `alt`) when no image is provided or if
+ *   loading fails.
+ * - `AvatarImage` — the photo. Mounted immediately (`keepMounted` by default)
+ *   so cached images paint on reload before hydration completes.
  */
+type ImageStatus = Parameters<NonNullable<AvatarPrimitive.Image.Props["onLoadingStatusChange"]>>[0];
+
+const AvatarStatusContext = createContext<((status: ImageStatus) => void) | undefined>(undefined);
+
 interface AvatarProps extends AvatarPrimitive.Root.Props {
-  /** Name used to generate deterministic fold artwork when no image is shown. */
+  /** Name used to generate deterministic fold artwork when no image is shown or loading fails. */
   name?: string;
 }
 
@@ -51,47 +69,74 @@ function AvatarFoldsArtwork({name}: {name: string}) {
   );
 }
 
-function findImageAlt(children: ReactNode): string | undefined {
+function inspectChildren(children: ReactNode): {hasImage: boolean; imageAlt?: string} {
+  let hasImage = false;
+  let imageAlt: string | undefined;
   for (const child of Children.toArray(children)) {
     if (!isValidElement<{alt?: string; children?: ReactNode}>(child)) continue;
-    if (child.type === AvatarImage) return child.props.alt;
-    if (child.type === Fragment) {
-      const nested = findImageAlt(child.props.children);
-      if (nested !== undefined) return nested;
+    if (child.type === AvatarImage) {
+      hasImage = true;
+      imageAlt = imageAlt ?? child.props.alt;
+    } else if (child.type === Fragment) {
+      const nested = inspectChildren(child.props.children);
+      hasImage = hasImage || nested.hasImage;
+      imageAlt = imageAlt ?? nested.imageAlt;
     }
   }
-  return undefined;
+  return {hasImage, imageAlt};
+}
+
+function resolveSeed(name?: string, imageAlt?: string) {
+  return name?.trim() || imageAlt?.trim() || undefined;
 }
 
 const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar({className, name, children, ...props}, ref) {
-  const seed = name?.trim() || findImageAlt(children)?.trim() || undefined;
+  const [status, setStatus] = useState<ImageStatus>("idle");
+  const {hasImage, imageAlt} = inspectChildren(children);
+  const seed = resolveSeed(name, imageAlt);
+  const showFolds = seed !== undefined && (!hasImage || status === "error");
   return (
-    <AvatarPrimitive.Root
-      ref={ref}
-      data-slot="avatar"
-      className={cn("relative flex size-8 shrink-0 overflow-hidden rounded-full", className)}
-      {...props}
-    >
-      {children}
-      {seed ? (
-        <AvatarPrimitive.Fallback
-          data-slot="avatar-fallback"
-          className="bg-rixl-surface-muted relative flex size-full items-center justify-center rounded-full"
-        >
-          <AvatarFoldsArtwork name={seed} />
-        </AvatarPrimitive.Fallback>
-      ) : null}
-    </AvatarPrimitive.Root>
+    <AvatarStatusContext.Provider value={setStatus}>
+      <AvatarPrimitive.Root
+        ref={ref}
+        data-slot="avatar"
+        className={cn("relative flex size-8 shrink-0 overflow-hidden rounded-full", className)}
+        {...props}
+      >
+        {showFolds || hasImage ? (
+          <AvatarPrimitive.Fallback
+            data-slot="avatar-fallback"
+            className="bg-rixl-surface-muted absolute inset-0 flex size-full items-center justify-center rounded-full"
+          >
+            {showFolds ? <AvatarFoldsArtwork name={seed} /> : null}
+          </AvatarPrimitive.Fallback>
+        ) : null}
+        {children}
+      </AvatarPrimitive.Root>
+    </AvatarStatusContext.Provider>
   );
 });
 Avatar.displayName = "Avatar";
 
-const AvatarImage = forwardRef<HTMLImageElement, AvatarPrimitive.Image.Props>(function AvatarImage({className, ...props}, ref) {
+const AvatarImage = forwardRef<HTMLImageElement, AvatarPrimitive.Image.Props>(function AvatarImage(
+  {className, keepMounted = true, onLoadingStatusChange, ...props},
+  ref
+) {
+  const reportStatus = useContext(AvatarStatusContext);
+  const handleLoadingStatusChange = useCallback(
+    (status: ImageStatus) => {
+      reportStatus?.(status);
+      onLoadingStatusChange?.(status);
+    },
+    [reportStatus, onLoadingStatusChange]
+  );
   return (
     <AvatarPrimitive.Image
       ref={ref}
       data-slot="avatar-image"
-      className={cn("aspect-square size-full object-cover", className)}
+      keepMounted={keepMounted}
+      onLoadingStatusChange={handleLoadingStatusChange}
+      className={cn("relative aspect-square size-full object-cover data-[error]:hidden data-[loading]:hidden", className)}
       {...props}
     />
   );

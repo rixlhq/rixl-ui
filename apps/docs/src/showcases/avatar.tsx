@@ -47,7 +47,7 @@ export const examples: Example[] = [
     id: "generated",
     title: "Classic folds",
     description:
-      "Type a name to change the first avatar. Generated fold artwork appears automatically from name or AvatarImage alt while a photo loads or fails. Sizes assume a 16px root font.",
+      "Type a name to change the first avatar. Avatars with an image show a muted surface while loading and switch to fold artwork if loading fails. Sizes assume a 16px root font.",
     render: AvatarPreview,
     code: `<Avatar name="Max">
   <AvatarImage src={photoUrl} alt="Max" />

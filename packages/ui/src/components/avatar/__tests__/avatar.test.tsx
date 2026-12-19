@@ -1,5 +1,5 @@
 import {describe, it, expect, vi} from "vitest";
-import {act, render, screen} from "@testing-library/react";
+import {fireEvent, render, screen} from "@testing-library/react";
 import {Avatar, AvatarImage} from "../avatar";
 
 describe("Avatar", () => {
@@ -23,20 +23,19 @@ describe("Avatar", () => {
     expect(cls).toContain("rounded-full");
   });
 
-  it("renders generated fold artwork when name is provided", () => {
+  it("renders generated fold artwork immediately when no image is provided", () => {
     render(<Avatar data-testid="avatar" name="Max" />);
     const fb = screen.getByTestId("avatar").querySelector('[data-slot="avatar-fallback"]');
     const svg = fb?.querySelector("svg");
     expect(fb).toBeInTheDocument();
     expect(fb?.className).toContain("bg-rixl-surface-muted");
-    expect(fb?.className).toContain("relative");
     expect(fb?.className).toContain("rounded-full");
     expect(svg).toHaveAttribute("aria-hidden", "true");
     expect(svg?.querySelectorAll("linearGradient")).toHaveLength(4);
     expect(svg?.querySelectorAll("path")).toHaveLength(3);
   });
 
-  it("renders no fallback for a whitespace-only name or unnamed avatar", () => {
+  it("renders no fallback for a whitespace-only name or unnamed avatar without an image", () => {
     render(
       <>
         <Avatar data-testid="blank" name="   " />
@@ -47,84 +46,85 @@ describe("Avatar", () => {
     expect(screen.getByTestId("empty").querySelector('[data-slot="avatar-fallback"]')).not.toBeInTheDocument();
   });
 
-  it("shows generated folds from AvatarImage alt while loading or when the image fails", () => {
-    let onerror: (() => void) | null = null;
-    class FailingImage {
-      onload: (() => void) | null = null;
-      onerror: (() => void) | null = null;
-      referrerPolicy = "";
-      crossOrigin: string | null = null;
-      set src(_value: string) {
-        onerror = () => this.onerror?.();
-      }
-    }
-    vi.stubGlobal("Image", FailingImage);
+  it("mounts AvatarImage immediately for cached paint, shows gray while loading, and reveals folds only on error", () => {
+    vi.spyOn(HTMLImageElement.prototype, "complete", "get").mockReturnValue(false);
     render(
-      <Avatar data-testid="avatar">
-        <AvatarImage src="/broken.png" alt="Elizabeth" />
+      <Avatar data-testid="avatar" name="Elizabeth">
+        <AvatarImage data-testid="img" src="/broken.png" alt="Elizabeth" />
       </Avatar>
     );
     const avatar = screen.getByTestId("avatar");
-    expect(avatar.querySelector('[data-slot="avatar-fallback"] svg')).toBeInTheDocument();
-    act(() => {
-      onerror?.();
-    });
-    expect(avatar.querySelector('[data-slot="avatar-image"]')).not.toBeInTheDocument();
+    const img = screen.getByTestId("img");
+    expect(img).toHaveAttribute("data-loading");
+    expect(img.className).toContain("data-[loading]:hidden");
+    expect(img.className).toContain("data-[error]:hidden");
+    expect(avatar.querySelector('[data-slot="avatar-fallback"]')).toHaveClass("bg-rixl-surface-muted");
+    expect(avatar.querySelector('[data-slot="avatar-fallback"] svg')).not.toBeInTheDocument();
+
+    fireEvent.error(img);
+
+    expect(img).toHaveAttribute("data-error");
     expect(avatar.querySelector('[data-slot="avatar-fallback"] svg')).toBeInTheDocument();
   });
 
-  it("finds AvatarImage alt inside a Fragment", () => {
+  it("shows a cached image immediately without rendering the fallback", () => {
+    vi.spyOn(HTMLImageElement.prototype, "complete", "get").mockReturnValue(true);
+    vi.spyOn(HTMLImageElement.prototype, "naturalWidth", "get").mockReturnValue(64);
+    render(
+      <Avatar data-testid="avatar" name="Max">
+        <AvatarImage data-testid="img" src="/cached.png" alt="Max" />
+      </Avatar>
+    );
+    const avatar = screen.getByTestId("avatar");
+    const img = screen.getByTestId("img");
+    expect(img).not.toHaveAttribute("data-loading");
+    expect(img).not.toHaveAttribute("data-error");
+    expect(avatar.querySelector('[data-slot="avatar-fallback"]')).not.toBeInTheDocument();
+  });
+
+  it("finds AvatarImage alt inside a Fragment and shows its folds on error", () => {
     render(
       <>
         <Avatar data-testid="direct" name="Elizabeth" />
         <Avatar data-testid="fragment">
           <>
-            <AvatarImage src="/broken.png" alt="Elizabeth" />
+            <AvatarImage data-testid="frag-img" src="/broken.png" alt="Elizabeth" />
           </>
         </Avatar>
       </>
     );
+    fireEvent.error(screen.getByTestId("frag-img"));
     const stops = (id: string) => Array.from(screen.getByTestId(id).querySelectorAll("stop"), (el) => el.getAttribute("stop-color"));
     expect(stops("fragment")).toEqual(stops("direct"));
   });
 
   it("applies aspect-square, size-full, and object-cover to the image and hides the fallback once loaded", () => {
-    let onload: (() => void) | null = null;
-    class MockImage {
-      onload: (() => void) | null = null;
-      onerror: (() => void) | null = null;
-      referrerPolicy = "";
-      crossOrigin: string | null = null;
-      set src(_value: string) {
-        onload = () => this.onload?.();
-      }
-    }
-    vi.stubGlobal("Image", MockImage);
     render(
       <Avatar data-testid="avatar" name="Max">
         <AvatarImage data-testid="img" src="/me.png" alt="Max" />
       </Avatar>
     );
-    act(() => {
-      onload?.();
-    });
     const img = screen.getByTestId("img");
+    fireEvent.load(img);
     expect(img).toHaveAttribute("data-slot", "avatar-image");
+    expect(img).not.toHaveAttribute("data-loading");
+    expect(img).not.toHaveAttribute("data-error");
     expect(img.className).toContain("aspect-square");
     expect(img.className).toContain("size-full");
     expect(img.className).toContain("object-cover");
     expect(screen.getByTestId("avatar").querySelector('[data-slot="avatar-fallback"]')).not.toBeInTheDocument();
   });
 
-  it("renders Avatar name artwork over image alt when both are provided", () => {
+  it("renders Avatar name artwork over image alt on error when both are provided", () => {
     render(
       <>
         <Avatar data-testid="from-name" name="Max" />
         <Avatar data-testid="both" name="Max">
-          <AvatarImage src="/broken.png" alt="Elizabeth" />
+          <AvatarImage data-testid="both-img" src="/broken.png" alt="Elizabeth" />
         </Avatar>
       </>
     );
+    fireEvent.error(screen.getByTestId("both-img"));
     const stops = (id: string) => Array.from(screen.getByTestId(id).querySelectorAll("stop"), (el) => el.getAttribute("stop-color"));
     expect(stops("both")).toEqual(stops("from-name"));
   });
