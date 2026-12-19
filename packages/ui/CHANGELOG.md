@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.11.0](https://github.com/rixlhq/rixl-ui/compare/@rixl/ui-v0.10.0...@rixl/ui-v0.11.0) (2026-12-19)
+
+
+### Features
+
+* **avatar:** generate fold fallback artwork automatically ([9bebd27](https://github.com/rixlhq/rixl-ui/commit/9bebd278f704add32eb4264b4ad1692d8623d8b3))
+
+
+### Bug Fixes
+
+* **avatar:** balance fold geometry with even band-fitted shading ([60ad129](https://github.com/rixlhq/rixl-ui/commit/60ad129f01b07efad0e26d60b19c3195fb2ff848))
+
 ## [0.10.0](https://github.com/rixlhq/rixl-ui/compare/@rixl/ui-v0.9.0...@rixl/ui-v0.10.0) (2026-12-18)
 
 
