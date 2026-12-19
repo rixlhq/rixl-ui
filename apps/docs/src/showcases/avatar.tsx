@@ -1,10 +1,11 @@
 import {Avatar, AvatarFallback, AvatarImage} from "@rixl/ui/avatar";
 import type {Example} from "./registry";
+import {AvatarPreview, StackedGroupExample} from "./avatar-preview";
 import {Group} from "../components/showcase-layout";
 
 export const path = "avatar";
 export const title = "Avatar";
-export const description = "Represent a person with an image or their initials.";
+export const description = "Represent a person with a photo, initials or a custom fallback.";
 
 export function Showcase() {
   return (
@@ -50,9 +51,9 @@ function WithImageExample() {
   );
 }
 
-function FallbackOnlyExample() {
+function InitialsAndIconExample() {
   return (
-    <Group label="Fallback only">
+    <Group>
       <Avatar>
         <AvatarFallback>
           <span aria-hidden="true">AL</span>
@@ -62,33 +63,24 @@ function FallbackOnlyExample() {
       <Avatar>
         <AvatarFallback>
           <UserIcon />
+          <span className="sr-only">Unknown user</span>
         </AvatarFallback>
       </Avatar>
     </Group>
   );
 }
 
-function StackedGroupExample() {
-  return (
-    <Group label="Stacked group">
-      <div className="flex -space-x-2">
-        <Avatar className="ring-2 ring-rixl-surface">
-          <AvatarImage src="https://i.pravatar.cc/64?img=5" alt="E" />
-          <AvatarFallback>EL</AvatarFallback>
-        </Avatar>
-        <Avatar className="ring-2 ring-rixl-surface">
-          <AvatarImage src="https://i.pravatar.cc/64?img=6" alt="F" />
-          <AvatarFallback>FR</AvatarFallback>
-        </Avatar>
-        <Avatar className="ring-2 ring-rixl-surface">
-          <AvatarFallback>+4</AvatarFallback>
-        </Avatar>
-      </div>
-    </Group>
-  );
-}
-
 export const examples: Example[] = [
+  {
+    id: "generated",
+    title: "Classic folds",
+    description:
+      "Type a name to change the first avatar. Pass name to Avatar (or omit AvatarFallback with an AvatarImage alt) for deterministic fold artwork. Sizes assume a 16px root font.",
+    render: AvatarPreview,
+    code: `<Avatar name="Max">
+  <AvatarImage src={photoUrl} alt="Max" />
+</Avatar>`,
+  },
   {
     id: "sizes",
     title: "Sizes",
@@ -100,13 +92,28 @@ export const examples: Example[] = [
 </Avatar>`,
   },
   {id: "image", title: "With image", render: WithImageExample},
-  {id: "fallback", title: "Fallback", render: FallbackOnlyExample},
-  {id: "stacked", title: "Stacked group", render: StackedGroupExample},
+  {
+    id: "fallback",
+    title: "Initials and icons",
+    description: "AvatarFallback displays its children while the photo loads, if it fails or when there is no photo.",
+    render: InitialsAndIconExample,
+    code: `<Avatar>
+  <AvatarImage src={photoUrl} alt="Alex" />
+  <AvatarFallback>AL</AvatarFallback>
+</Avatar>`,
+  },
+  {
+    id: "stacked",
+    title: "Stacked group",
+    description: "Show a few members and use the last circle for the remaining count.",
+    render: StackedGroupExample,
+  },
 ];
 
 function UserIcon() {
   return (
     <svg
+      aria-hidden="true"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
