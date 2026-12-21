@@ -31,7 +31,7 @@ jobs:
           fetch-depth: 0
 
       - name: ⚙️ Setup Vite+
-        uses: voidzero-dev/setup-vp@v1.22.1
+        uses: voidzero-dev/setup-vp@v1.23.1
         with:
           cache: "true"
           run-install: "true"
@@ -118,7 +118,7 @@ jobs:
           persist-credentials: false
 
       - name: ⚙️ Setup Vite+
-        uses: voidzero-dev/setup-vp@v1.22.1
+        uses: voidzero-dev/setup-vp@v1.23.1
         with:
           cache: "true"
           run-install: "true"
