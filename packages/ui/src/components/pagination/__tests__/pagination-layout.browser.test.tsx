@@ -88,7 +88,7 @@ it("aligns the range and controls at opposite ends and preserves a large page on
   const field = getByRole("textbox");
   expect(getByText("Showing 40951–40960 of 100000").getBoundingClientRect().left).toBe(pager.getBoundingClientRect().left);
   expect(controls.getBoundingClientRect().right).toBe(pager.getBoundingClientRect().right);
-  expect(getComputedStyle(controls).backdropFilter).toContain("blur");
+  expect(getComputedStyle(controls).backgroundImage).toContain("linear-gradient");
   expect(controls).not.toHaveTextContent("/ 10000");
   expect(pager.querySelector('[data-slot="pagination-separator"]')).toBeNull();
   field.focus();

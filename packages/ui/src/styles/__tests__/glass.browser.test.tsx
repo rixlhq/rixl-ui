@@ -38,7 +38,6 @@ it("uses the closest theme on secondary buttons and custom media controls", () =
     const style = getComputedStyle(button);
     expect(style.color).toBe("rgb(18, 19, 22)");
     expect(style.backgroundImage).toContain("linear-gradient");
-    expect(style.backdropFilter).toContain("blur(18px)");
   }
 });
 
@@ -85,7 +84,6 @@ it.each(["light", "dark"])("keeps glass focus, square corners and pressed feedba
   );
   const button = getByRole("button", {name: "Save"});
   const style = getComputedStyle(button);
-  expect(style.backdropFilter).toContain("blur(18px)");
   expect(style.backgroundImage).toContain("linear-gradient");
   const edge = getComputedStyle(button, "::after");
   expect(edge.backgroundImage).toContain("radial-gradient");
@@ -139,7 +137,7 @@ it.each(["light", "dark"])("preserves glass and contrast through hover and press
     const blur = style.backdropFilter;
     const resting = style.backgroundColor;
     expect(gradient).toContain("linear-gradient");
-    expect(blur).toContain("blur");
+    expect(blur !== "none").toBe(["Edit", "More"].includes(button.textContent));
     async function checkGlass() {
       await Promise.all(button.getAnimations().map((animation) => animation.finished));
       expect(style.backgroundImage).toBe(gradient);

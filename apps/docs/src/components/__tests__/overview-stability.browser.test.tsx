@@ -50,12 +50,12 @@ it("uses glass for overview actions and popup triggers", async () => {
   await mount(1280);
   for (const name of ["Continue", "Cancel", "Toggle section", "Pick a date", "Edit profile", "Open popover", "Hover me", "Trigger toast"]) {
     const button = page.getByRole("button", {name}).first().element();
-    expect(getComputedStyle(button).backdropFilter, name).toContain("blur");
+    expect(getComputedStyle(button).backgroundImage, name).toContain("linear-gradient");
   }
   for (const slot of ["select-trigger", "dropdown-menu-trigger"]) {
     const triggers = document.querySelectorAll(`.docs-demo-cell [data-slot="${slot}"]`);
     expect(triggers.length).toBeGreaterThan(0);
-    for (const trigger of triggers) expect(getComputedStyle(trigger).backdropFilter, slot).toContain("blur");
+    for (const trigger of triggers) expect(getComputedStyle(trigger).backgroundImage, slot).toContain("linear-gradient");
   }
 });
 

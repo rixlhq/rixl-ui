@@ -131,12 +131,11 @@ describe("Dialog", () => {
     expect(footer!.className).toContain("flex-col-reverse");
   });
 
-  it("uses a lighter, blurred backdrop with interruptible starting/ending transitions", async () => {
+  it("uses a light dimming backdrop with interruptible starting/ending transitions", async () => {
     render(<Basic open />);
     await act(async () => {});
     const overlay = document.querySelector("[data-slot='dialog-overlay']");
     expect(overlay!.className).toContain("bg-rixl-overlay");
-    expect(overlay!.className).toContain("backdrop-blur-sm");
     expect(overlay!.className).toContain("data-starting-style:opacity-0");
     expect(overlay!.className).toContain("data-ending-style:opacity-0");
     const content = screen.getByTestId("content");

@@ -68,8 +68,7 @@ body {
   gap: 1rem;
   padding: 0 2.5rem;
   border-bottom: 1px solid var(--rixl-border);
-  background: color-mix(in srgb, var(--rixl-bg) 92%, transparent);
-  backdrop-filter: blur(8px);
+  background: var(--rixl-bg);
 }
 .docs-search-trigger {
   width: 15rem;
@@ -422,12 +421,6 @@ body {
   }
   .docs-header {
     gap: 0.5rem;
-  }
-}
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .docs-header {
-    background: var(--rixl-bg);
-    backdrop-filter: none;
   }
 }
 

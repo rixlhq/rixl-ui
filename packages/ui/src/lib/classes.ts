@@ -1,7 +1,7 @@
 import type {DOMAttributes, PointerEvent} from "react";
 import {mergeProps} from "@base-ui/react/merge-props";
 import {cn} from "./cn";
-import {glassField} from "./glass";
+import {glassBlur, glassField} from "./glass";
 
 /**
  * Class strings that several components repeat. Compose them with `cn` so a
@@ -133,6 +133,7 @@ export const inlineSurface = cn(glassField, "rixl-popup text-rixl-fg rounded-lg 
  */
 export const popupSurface = cn(
   glassField,
+  glassBlur,
   "rixl-popup text-rixl-fg z-50 max-h-(--available-height) max-w-[calc(100dvw-2rem)] origin-(--transform-origin) overflow-x-hidden overflow-y-auto overscroll-contain wrap-anywhere",
   "rounded-lg border border-rixl-field shadow-md outline-hidden",
   "transition-[scale,opacity] duration-(--rixl-motion-fast) ease-out motion-reduce:transition-none",

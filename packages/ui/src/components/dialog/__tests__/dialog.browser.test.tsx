@@ -114,11 +114,12 @@ describe("Dialog Browser Mode", () => {
     await expect.element(content).not.toBeInTheDocument();
   });
 
-  it("dims the page behind a modal even without backdrop blur", async () => {
+  it("dims the page behind a modal without blurring it", async () => {
     render(<TestDialog defaultOpen />);
     await expect.element(page.getByRole("dialog")).toBeVisible();
     const overlay = document.querySelector("[data-slot=dialog-overlay]")!;
     expect(getComputedStyle(overlay).backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
+    expect(getComputedStyle(overlay).backdropFilter).toBe("none");
   });
 
   it("opens modal dialog on trigger click and manages accessibility tree", async () => {

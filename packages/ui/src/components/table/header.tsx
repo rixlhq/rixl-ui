@@ -23,12 +23,7 @@ export const TableHeader = forwardRef<HTMLTableSectionElement, TableHeaderProps>
   <thead
     ref={ref}
     data-slot="table-header"
-    className={cn(
-      "[&_tr]:border-b",
-      sticky &&
-        "sticky top-0 z-10 bg-rixl-bg/90 backdrop-blur-sm [@media(prefers-reduced-transparency:reduce)]:bg-rixl-bg [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none",
-      className
-    )}
+    className={cn("[&_tr]:border-b", sticky && "sticky top-0 z-10 bg-rixl-bg", className)}
     {...props}
   />
 ));

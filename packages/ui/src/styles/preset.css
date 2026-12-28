@@ -516,9 +516,12 @@
   .rixl-glass:where(:not(.rixl-control), .bg-rixl-glass):where(:not([data-opaque], [data-opaque] *)) {
     --rixl-fill: linear-gradient(var(--rixl-glass-stops));
     --rixl-paint: var(--rixl-fill) var(--rixl-tint,);
+    /* Browsers rerun each filter on every frame, so controls in the layout go without one. */
     @layer components {
-      -webkit-backdrop-filter: blur(18px) saturate(175%);
-      backdrop-filter: blur(18px) saturate(175%);
+      &:where(:not(.rixl-control), .rixl-blur, .rixl-clear *) {
+        -webkit-backdrop-filter: blur(18px) saturate(175%);
+        backdrop-filter: blur(18px) saturate(175%);
+      }
     }
     &.rixl-popup {
       --rixl-fill: linear-gradient(var(--rixl-popup-stops));

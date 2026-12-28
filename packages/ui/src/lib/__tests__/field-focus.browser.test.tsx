@@ -123,7 +123,7 @@ describe.each(["light", "dark"])("%s field focus", (theme) => {
         const style = getComputedStyle(field);
         expect(style.borderTopColor).toBe(danger);
         expect(style.backgroundImage).toContain("linear-gradient");
-        expect(style.backdropFilter).toContain("blur");
+        expect(style.backdropFilter).toBe("none");
         if (input !== field) {
           expect(getComputedStyle(input).backgroundImage).toBe("none");
           expect(getComputedStyle(input).backdropFilter).toBe("none");

@@ -71,7 +71,7 @@ describe.each(["light", "dark"])("%s field boundaries", (theme) => {
       expect(paint.startsWith(rim)).toBe(true);
       expect(paint.match(/linear-gradient/g)).toHaveLength(1);
       expect(paint.slice(paint.lastIndexOf("linear-gradient"))).not.toMatch(/deg|to (left|right)/);
-      expect(style.backdropFilter).toContain("blur");
+      expect(style.backdropFilter).toBe("none");
       expect(style.borderTopWidth).toBe("1px");
       expect(style.borderTopColor).toBe("rgba(0, 0, 0, 0)");
       expect(getComputedStyle(field, "::after").backgroundImage).toBe("none");
