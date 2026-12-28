@@ -175,8 +175,9 @@ describe("showcase navigation", () => {
     const reset = page.getByRole("button", {name: "Reset cover"}).element();
     for (const item of [play, check, time, reset]) {
       expect(getComputedStyle(item).backgroundImage).toContain("linear-gradient");
-      expect(getComputedStyle(item).backdropFilter).toBe(getComputedStyle(reset).backdropFilter);
     }
+    for (const item of [play, check, time]) expect(getComputedStyle(item).backdropFilter).toContain("blur");
+    expect(getComputedStyle(reset).backdropFilter).toBe("none");
     for (const surface of [play.closest(".rixl-clear")!, play, check, time, reset]) {
       expect(getComputedStyle(surface, "::after").backgroundImage).toContain("radial-gradient");
     }
@@ -289,7 +290,6 @@ describe("showcase navigation", () => {
       const search = trigger.element();
       const style = getComputedStyle(search);
       expect(style.backgroundImage).toContain("linear-gradient");
-      expect(style.backdropFilter).toContain("blur");
       const box = search.getBoundingClientRect();
       expect(page.getByRole("tablist", {name: "Theme"}).element().getBoundingClientRect().height).toBe(box.height);
       if (width === 1441) expect(box.width).toBeGreaterThan(box.height);

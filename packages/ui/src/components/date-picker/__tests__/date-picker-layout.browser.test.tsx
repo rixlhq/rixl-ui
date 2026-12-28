@@ -420,7 +420,7 @@ describe("DatePicker surface (Browser Mode)", () => {
     expect(surface.border).toBe("1px");
     expect(surface.padding).toBe("12px");
     expect(surface.image).toContain("linear-gradient");
-    expect(surface.blur).toContain("blur");
+    expect(surface.blur).toBe("none");
     const navigation = calendarRoot().querySelectorAll("nav button");
     expect(navigation).toHaveLength(2);
     for (const button of navigation) {

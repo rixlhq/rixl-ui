@@ -4,7 +4,7 @@ import {cva, type VariantProps} from "class-variance-authority";
 import {LoaderCircle} from "lucide-react";
 import {cn} from "../../lib/cn";
 import {focusRing, invalidRing, pressable, withTouchPress} from "../../lib/classes";
-import {glassClass, primaryGlass, type GlassProps} from "../../lib/glass";
+import {glassBlur, glassClass, primaryGlass, type GlassProps} from "../../lib/glass";
 import {Tooltip} from "../tooltip";
 
 /**
@@ -176,7 +176,7 @@ function buttonAppearance(variant: ButtonVariant, glass: GlassProps["glass"]) {
   const surface = glass ?? filled;
   // Flat variants would paint opaque backgrounds under the gradient on hover and press.
   const paintVariant = surface ? null : variant;
-  return {surface, filled, paintVariant, glassVariant: surface && glassVariants[variant]};
+  return {surface, filled, paintVariant, glassVariant: surface && cn(glassVariants[variant], glass && glassBlur)};
 }
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(

@@ -47,6 +47,8 @@ function SliderThumbs({count, getAriaLabel, className}: SliderThumbsProps) {
         // dragging. Base UI positions it with inset and the `translate` property, so
         // the separate `scale` property can ease on press without lagging it.
         glassControl,
+        // A solid base keeps the end of the filled track from showing through.
+        "[--rixl-tint:var(--rixl-surface)]",
         "block shrink-0 rounded-full forced-colors:border contrast-more:border contrast-more:border-rixl-control-border",
         "transition-[box-shadow,scale] duration-(--rixl-motion-fast) ease-out",
         // Base UI focuses a nested range input.

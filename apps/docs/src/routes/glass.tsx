@@ -120,6 +120,10 @@ function Glass() {
           Primary buttons use a contrasting tint and destructive buttons use red glass. Secondary buttons, selected tabs and fields use
           neutral glass. Set <code>glass={"{false}"}</code> on a button for a flat fill.
         </p>
+        <p>
+          Over a photo or video, pass <code>glass</code> to blur what is behind a button or badge. Controls inside a <code>rixl-clear</code>{" "}
+          frame blur by default. Leave it off elsewhere, because each blur is redrawn on every frame and slows weaker graphics hardware.
+        </p>
         <CopyBlock text={"<Button glass>Play</Button>\n<Badge glass>Live</Badge>"} />
       </Usage>
       <Usage title="Clear">

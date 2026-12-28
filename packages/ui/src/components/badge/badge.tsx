@@ -3,7 +3,7 @@ import {mergeProps} from "@base-ui/react/merge-props";
 import {useRender} from "@base-ui/react/use-render";
 import {cva, type VariantProps} from "class-variance-authority";
 import {cn} from "../../lib/cn";
-import {glassControl, glassField, primaryGlass, type GlassProps} from "../../lib/glass";
+import {glassBlur, glassControl, glassField, primaryGlass, type GlassProps} from "../../lib/glass";
 import {focusRing, statusGlass, statusText} from "../../lib/classes";
 
 /**
@@ -56,7 +56,7 @@ function badgeSurface(variant: BadgeProps["variant"], glass: GlassProps["glass"]
   if (glass === false) return;
   if (variant === "destructive") return "rixl-rim";
   if (variant === "success" || variant === "warning") return badgeGlass;
-  if (glass) return glassControl;
+  if (glass) return cn(glassControl, glassBlur);
   if (variant === "default") return cn(glassField, primaryGlass);
   if (variant === "secondary") return cn(glassField, "shadow-sm");
 }
