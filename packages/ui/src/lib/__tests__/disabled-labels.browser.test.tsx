@@ -20,8 +20,9 @@ function DisabledControls() {
         <RadioGroupItem label="Free" value="free" />
         <RadioGroupItem label="Pro" value="pro" />
       </RadioGroup>
-      <RadioGroup legend="Terms">
+      <RadioGroup legend="Terms" defaultValue="annual">
         <RadioGroupItem label="Annual" value="annual" disabled />
+        <RadioGroupItem label="Monthly" value="monthly" disabled />
       </RadioGroup>
       <Switch label="Sound" disabled />
       <Slider label="Volume" disabled defaultValue={35} />
@@ -49,7 +50,7 @@ describe.each(["light", "dark"])("%s disabled controls", (theme) => {
         </main>
       );
       const host = getByTestId("host");
-      for (const name of ["Email", "Messages", "Free", "Pro", "Annual", "Sound", "Volume"]) {
+      for (const name of ["Email", "Messages", "Free", "Pro", "Annual", "Monthly", "Sound", "Volume"]) {
         const label = getByText(name);
         // A computed text colour alone misses opacity applied to the enclosing label or slider.
         for (let node: HTMLElement | null = label; node && node !== host; node = node.parentElement) {
@@ -70,7 +71,8 @@ describe.each(["light", "dark"])("%s disabled controls", (theme) => {
       expect(getByRole("checkbox", {name: "Messages"})).not.toBeChecked();
       expect(getByRole("radio", {name: "Free"})).toBeChecked();
       expect(getByRole("radio", {name: "Pro"})).not.toBeChecked();
-      expect(getByRole("radio", {name: "Annual"})).not.toBeChecked();
+      expect(getByRole("radio", {name: "Annual"})).toBeChecked();
+      expect(getByRole("radio", {name: "Monthly"})).not.toBeChecked();
       expect(getByRole("switch")).not.toBeChecked();
       const slider = getByRole("slider");
       expect(slider).toBeDisabled();
@@ -78,9 +80,10 @@ describe.each(["light", "dark"])("%s disabled controls", (theme) => {
       expect(getComputedStyle(host.querySelector('[data-slot="slider-thumb"]')!).opacity).toBe("1");
       slider.focus();
       expect(slider).not.toHaveFocus();
-      // Base UI can keep a disabled radio in the group's roving tab order.
+      // Base UI skips a fully disabled group, but an enabled group whose items are all disabled
+      // keeps one composite tab stop. Here that's the individually disabled Annual radio.
       await userEvent.tab();
-      const focused = getByRole("radio", {name: "Free"});
+      const focused = getByRole("radio", {name: "Annual"});
       expect(focused).toHaveFocus();
       expect(getComputedStyle(focused).opacity).toBe("1");
       expect(getComputedStyle(focused).outlineStyle).toBe("solid");
@@ -89,6 +92,8 @@ describe.each(["light", "dark"])("%s disabled controls", (theme) => {
       await userEvent.keyboard("{ArrowRight} ");
       expect(getByRole("radio", {name: "Free"})).toBeChecked();
       expect(getByRole("radio", {name: "Pro"})).not.toBeChecked();
+      expect(getByRole("radio", {name: "Annual"})).toBeChecked();
+      expect(getByRole("radio", {name: "Monthly"})).not.toBeChecked();
       expect(slider).toHaveAttribute("aria-valuenow", "35");
       expect(await axeViolations(document.body)).toEqual([]);
     }
@@ -98,8 +103,8 @@ describe.each(["light", "dark"])("%s disabled controls", (theme) => {
 it("retains the disabled selected radio's error border on keyboard focus", async () => {
   const {getByRole, getByTestId} = render(
     <div className="light">
-      <RadioGroup legend="Delivery" defaultValue="post" disabled>
-        <RadioGroupItem label="Post" value="post" variant="error" />
+      <RadioGroup legend="Delivery" defaultValue="post">
+        <RadioGroupItem label="Post" value="post" variant="error" disabled />
       </RadioGroup>
       <span data-testid="danger" className="text-rixl-danger" />
     </div>
