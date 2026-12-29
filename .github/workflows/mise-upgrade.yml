@@ -14,13 +14,10 @@ concurrency:
 
 jobs:
   upgrade:
-    if: github.repository == 'rixlhq/rixl-ui' && !github.event.repository.private && github.ref == 'refs/heads/main'
+    if: "!github.event.repository.private && github.ref == 'refs/heads/main'"
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: jdx/mise-action/upgrade@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+      - uses: jdx/mise-action/upgrade@52c224d3fd1306f28093070a2459b5ad26d3fcf7
         with:
-          min_version: "2026.12.21"
-          groups: bun,github-actions
-          # Publishing workflow changes needs Contents, Pull requests, and Workflows write access.
           token: ${{ secrets.BUILD_GITHUB_TOKEN }}
