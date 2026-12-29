@@ -1,18 +1,2 @@
 [upgrade_prs]
-minimum_release_age = "7d"
-automerge = false
-
-# Mise assigns each package to the first matching group. The workflow skips
-# this group. Use vp migrate for Vite+ and its matching Vite and Vitest pins.
-# OpenSpec upgrades regenerate the project's skills and instructions.
-[upgrade_prs.groups.manual]
-npm = ["vite-plus", "vite", "vitest", "@vitest/*", "@fission-ai/openspec"]
-bump = true
-
-[upgrade_prs.groups.bun]
-npm = ["*"]
-bump = true
-
-[upgrade_prs.groups.github-actions]
-github-actions = ["*"]
-bump = true
+automerge = true
