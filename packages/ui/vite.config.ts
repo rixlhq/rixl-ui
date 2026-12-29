@@ -117,9 +117,9 @@ export default defineConfig({
       cleanOnRerun: true,
       include: ["src/**/*.{ts,tsx}"],
       exclude: ["node_modules/", "dist/", "**/*.config.{js,ts}", "**/types.ts", "**/*.d.ts", "**/index.ts", "**/__tests__/**"],
-      // Measured 88.46 / 79.16 / 88.26 / 89.47 (unit and browser projects) when set, rounded down with at
+      // Measured 99.11 / 96.41 / 99.13 / 99.60 (unit and browser projects) when set, rounded down with at
       // least half a point spare: the figure can move a little between runs. Raise it as tests land; never lower it.
-      thresholds: {statements: 87, branches: 78, functions: 87, lines: 88},
+      thresholds: {statements: 98, branches: 95, functions: 98, lines: 99},
     },
   },
 });
