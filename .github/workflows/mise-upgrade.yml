@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   upgrade:
-    if: "!github.event.repository.private && github.ref == 'refs/heads/main'"
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
