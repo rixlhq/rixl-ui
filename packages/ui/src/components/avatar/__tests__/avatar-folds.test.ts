@@ -20,6 +20,59 @@ describe("avatarFolds", () => {
     expect(midtone).toBeLessThanOrEqual(max);
   });
 
+  it("keeps the seeded artwork stable", () => {
+    const glint = "oklch(0.926 0.081 32.99)";
+    const lit = "oklch(0.776 0.172 32.99)";
+    const base = "oklch(0.616 0.269 24.02)";
+    const shade = "oklch(0.396 0.216 6.62)";
+    const deep = "oklch(0.256 0.129 3.98)";
+
+    expect(avatarFolds("Max")).toEqual({
+      angle: -13,
+      flip: false,
+      shadow: deep,
+      gradients: [
+        [glint, lit, base],
+        [lit, base, shade, deep],
+        [glint, lit, base, shade],
+        [lit, base, shade, deep],
+      ],
+      vectors: [
+        {x1: 0.15, y1: 0.1, x2: 0.65, y2: 0.62},
+        {x1: 0.22, y1: 0.04, x2: 0.7, y2: 0.54},
+        {x1: 0.2, y1: 0, x2: 0.44, y2: 0.48},
+        {x1: 0.28, y1: 0, x2: 0.62, y2: 0.68},
+      ],
+      paths: ["M-20 66 C29 33 35 6 83 -15H130V130H-20Z", "M-20 38 C30 64 66 27 120 26V130H-20Z", "M-20 66 C34 56 63 79 120 69V130H-20Z"],
+    });
+  });
+
+  it.each([
+    {
+      name: "Yusuf",
+      angle: 24,
+      flip: false,
+      shadow: "oklch(0.249 0.095 172.78)",
+      paths: ["M-20 58 C29 30 54 12 75 -15H130V130H-20Z", "M-20 43 C27 60 82 19 120 42V130H-20Z", "M-20 67 C35 49 66 80 120 69V130H-20Z"],
+    },
+    {
+      name: "Elizabeth",
+      angle: -14,
+      flip: true,
+      shadow: "oklch(0.239 0.126 320.88)",
+      paths: ["M-20 59 C14 28 38 7 54 -15H130V130H-20Z", "M-20 42 C33 20 77 61 120 31V130H-20Z", "M-20 75 C38 75 69 54 120 71V130H-20Z"],
+    },
+  ])("keeps the lighting decisions stable for $name", ({name, angle, flip, shadow, paths}) => {
+    const artwork = avatarFolds(name);
+
+    expect({
+      angle: artwork.angle,
+      flip: artwork.flip,
+      shadow: artwork.shadow,
+      paths: artwork.paths,
+    }).toEqual({angle, flip, shadow, paths});
+  });
+
   it("derives distinct colors and curves with nearby hues and bounded diagonal tilts", () => {
     const avatars = Array.from({length: 512}, (_, index) => avatarFolds(`Guest ${index}`));
     expect(new Set(avatars.map((art) => art.gradients.flat().join())).size).toBe(avatars.length);
