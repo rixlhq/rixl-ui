@@ -5,14 +5,14 @@ import {Group} from "../components/showcase-layout";
 
 export const path = "tooltip";
 export const title = "Tooltip";
-export const description = "Explain a control with a short contextual label.";
+export const description = "Hover, focus or tap a control to read its label. Tap again or elsewhere to dismiss it.";
 export const notes =
   "Kumo's shape: `<Tooltip content=… render={<Button />}>children</Tooltip>`, with `side`, `align`, `delay` and `closeDelay`. Portalled contextual label anchored to a trigger. Scales from its trigger origin and skips transition duration on adjacent hovers (`data-instant:duration-0`).";
 
 export function Showcase() {
   return (
     <Tooltip content="Add to library" render={<Button variant="secondary" size="sm" />}>
-      Hover me
+      Hover or tap
     </Tooltip>
   );
 }
@@ -20,7 +20,7 @@ export function Showcase() {
 function BasicExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Tooltip content="Add to library" render={<Button variant="outline" />}>
-      Hover me
+      Hover or tap
     </Tooltip>
   );
 }

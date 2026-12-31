@@ -1,6 +1,7 @@
 import {afterEach, beforeEach, expect, it, vi} from "vitest";
 import {cleanup, render} from "@testing-library/react";
 import {cdp} from "vitest/browser";
+import {axeViolations} from "../../../test/a11y";
 import {Button} from "../../components/button";
 import {Checkbox} from "../../components/checkbox";
 import {Pagination, PaginationPageSize, PaginationControls} from "../../components/pagination";
@@ -9,6 +10,7 @@ import {Select, SelectTrigger, SelectValue} from "../../components/select";
 import {SidebarMenuButton, SidebarMenuSubButton, SidebarProvider} from "../../components/sidebar";
 import {Switch} from "../../components/switch";
 import {Tabs, TabsList, TabsTrigger} from "../../components/tabs";
+import {Tooltip} from "../../components/tooltip";
 
 beforeEach(async () => {
   await cdp().send("Emulation.setTouchEmulationEnabled", {enabled: true});
@@ -195,4 +197,32 @@ it("keeps the Glass tint without scaling under reduced motion and activates once
   );
   await expect.poll(() => glass.backgroundColor).toBe(tint);
   expect(onClick).toHaveBeenCalledOnce();
+});
+
+it("shows a tooltip on tap without swallowing the action and dismisses on a second or outside tap", async () => {
+  const action = vi.fn();
+  const {getByRole, queryByText} = render(
+    <div className="flex gap-6 p-12">
+      <Tooltip content="Helpful shortcut" render={<Button id="save" onClick={action} />}>
+        Save
+      </Tooltip>
+      <Button>Outside</Button>
+    </div>
+  );
+  const trigger = getByRole("button", {name: "Save"});
+  const tap = (target: Element) => hold(target, async () => {}, "touchEnd");
+  const label = () => queryByText("Helpful shortcut");
+  await hold(trigger, async () => {});
+  expect(label()).toBeNull();
+  await tap(trigger);
+  await expect.poll(label).toBeVisible();
+  expect(action).toHaveBeenCalledTimes(1);
+  expect(await axeViolations(document.body)).toEqual([]);
+  await tap(trigger);
+  await expect.poll(label).toBeNull();
+  await tap(trigger);
+  await expect.poll(label).toBeVisible();
+  expect(action).toHaveBeenCalledTimes(3);
+  await tap(getByRole("button", {name: "Outside"}));
+  await expect.poll(label).toBeNull();
 });

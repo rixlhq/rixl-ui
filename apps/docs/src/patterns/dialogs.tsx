@@ -52,7 +52,7 @@ export function CreateProject() {
       <output className="text-sm wrap-anywhere text-rixl-fg-muted">{project ? `Created ${project}.` : "No projects created yet."}</output>
       <Dialog open={open} onOpenChange={changeOpen} onOpenChangeComplete={announceCreation}>
         <DialogTrigger render={<Button>New project</Button>} />
-        <DialogContent size="sm" initialFocus={input}>
+        <DialogContent size="sm" initialFocus={input} closeLabel="Close new project">
           <DialogHeader>
             <DialogTitle>Create project</DialogTitle>
             <DialogDescription>Add a project to this workspace.</DialogDescription>

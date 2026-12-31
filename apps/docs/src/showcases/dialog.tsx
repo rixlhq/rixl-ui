@@ -1,4 +1,4 @@
-import {useState, type ReactElement, type SyntheticEvent} from "react";
+import {useRef, useState, type ReactElement, type SyntheticEvent} from "react";
 import {Badge} from "@rixl/ui/badge";
 import {Button} from "@rixl/ui/button";
 import {
@@ -67,7 +67,7 @@ function ProfileExample({compact = false}: {compact?: boolean}): ReactElement {
             </Button>
           }
         />
-        <DialogContent>
+        <DialogContent closeLabel="Close profile editor">
           <DialogHeader>
             <DialogTitle>Edit profile</DialogTitle>
             <DialogDescription>Changes are saved locally in this demo.</DialogDescription>
@@ -123,7 +123,7 @@ function CustomContentExample(_props: {state: Record<string, ControlValue>}) {
   return (
     <Dialog>
       <DialogTrigger render={<Button variant="outline">Notifications</Button>} />
-      <DialogContent size="sm">
+      <DialogContent size="sm" closeLabel="Close notifications">
         <DialogHeader>
           <DialogTitle>Notifications</DialogTitle>
           <DialogDescription>You have 3 unread notifications.</DialogDescription>
@@ -173,7 +173,7 @@ function SizesExample(_props: {state: Record<string, ControlValue>}) {
       {(["sm", "base", "lg", "xl"] as const).map((size) => (
         <Dialog key={size}>
           <DialogTrigger render={<Button variant="outline">{labels[size]}</Button>} />
-          <DialogContent size={size}>
+          <DialogContent size={size} closeLabel="Close dialog">
             <DialogHeader>
               <DialogTitle>{labels[size]} dialog</DialogTitle>
               <DialogDescription>This dialog uses the “{size}” size variant.</DialogDescription>
@@ -211,12 +211,15 @@ function AlertDialogExample() {
 }
 
 function LongContentExample() {
+  const activityTitle = useRef<HTMLHeadingElement>(null);
   return (
     <Dialog>
       <DialogTrigger render={<Button variant="outline">Review activity</Button>} />
-      <DialogContent size="lg">
+      <DialogContent size="lg" closeLabel="Close activity" initialFocus={activityTitle}>
         <DialogHeader>
-          <DialogTitle>Workspace activity</DialogTitle>
+          <DialogTitle ref={activityTitle} tabIndex={-1}>
+            Workspace activity
+          </DialogTitle>
           <DialogDescription>Scroll through the activity and close the review when you are done.</DialogDescription>
         </DialogHeader>
         <div className="space-y-4">
@@ -287,7 +290,7 @@ export function ProfileExample() {
     <div className="grid w-fit justify-items-center gap-2">
       <Dialog open={open} onOpenChange={changeOpen} onOpenChangeComplete={announceSave}>
         <DialogTrigger render={<Button variant="secondary">Edit profile</Button>} />
-        <DialogContent>
+        <DialogContent closeLabel="Close profile editor">
           <DialogHeader>
             <DialogTitle>Edit profile</DialogTitle>
             <DialogDescription>Changes are saved locally in this demo.</DialogDescription>

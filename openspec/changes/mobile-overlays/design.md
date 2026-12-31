@@ -39,3 +39,7 @@ Keep content readable and reachable without changing composition APIs. No gestur
 ## Migration Plan
 
 No import migration. Consumers relying on the inset phone layout must review the new default. Reverting the style changes restores it.
+
+## Touch follow-up
+
+Use the existing localized `closeLabel` in responsive examples. Keep alert confirmations explicit. Use a Base UI tooltip handle on completed taps so scrolling does not open a label. Leave the trigger action and outside dismissal intact.

@@ -48,7 +48,16 @@ it("keeps guide pills and component captions free of hover underlines", async ()
 
 it("uses glass for overview actions and popup triggers", async () => {
   await mount(1280);
-  for (const name of ["Continue", "Cancel", "Toggle section", "Pick a date", "Edit profile", "Open popover", "Hover me", "Trigger toast"]) {
+  for (const name of [
+    "Continue",
+    "Cancel",
+    "Toggle section",
+    "Pick a date",
+    "Edit profile",
+    "Open popover",
+    "Hover or tap",
+    "Trigger toast",
+  ]) {
     const button = page.getByRole("button", {name}).first().element();
     expect(getComputedStyle(button).backgroundImage, name).toContain("linear-gradient");
   }
