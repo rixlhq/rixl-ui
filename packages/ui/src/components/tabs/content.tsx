@@ -8,7 +8,8 @@ export type TabsContentProps = TabsPrimitive.Panel.Props;
 
 const contentVariants = cva(
   cn(
-    "min-w-0 flex-1 outline-none",
+    // A rapid return clears inert before Base UI clears the ending state.
+    "min-w-0 flex-1 outline-none data-ending-style:[&[inert]]:hidden",
     focusRingBorderless,
     "focus-visible:rounded-sm",
     // A short fade only: a slide restarts on every keyboard arrow press, and the initial 'none' direction skips the mount fade.

@@ -1,6 +1,6 @@
 import {describe, it, expect, afterEach} from "vitest";
 import {page, userEvent} from "vitest/browser";
-import {render, cleanup} from "@testing-library/react";
+import {render, cleanup, fireEvent} from "@testing-library/react";
 import {axeViolations} from "../../../../test/a11y";
 import {Tabs, TabsList, TabsTrigger, TabsContent} from "../index";
 
@@ -92,6 +92,34 @@ describe("Tabs Browser Mode", () => {
         return Math.max(Math.abs(pill.x - target.x), Math.abs(pill.y - target.y));
       })
       .toBeLessThan(0.1);
+  });
+
+  it("keeps one panel in layout throughout a tab switch", () => {
+    const {getByRole, getByTestId} = render(<TestTabs />);
+    const root = getByTestId("tabs-root");
+    const height = root.getBoundingClientRect().height;
+    const top = getByRole("tabpanel").getBoundingClientRect().top;
+
+    for (const name of ["Metrics", "Overview"]) {
+      // Read the first committed layout before a browser click could wait out the fade.
+      fireEvent.click(getByRole("tab", {name}));
+      expect(getByRole("tabpanel", {name}).getBoundingClientRect().top).toBe(top);
+      expect(root.getBoundingClientRect().height).toBe(height);
+    }
+  });
+
+  it("keeps a deliberately inert selected panel visible", () => {
+    const {getByText} = render(
+      <Tabs defaultValue="overview">
+        <TabsList>
+          <TabsTrigger value="overview">Overview</TabsTrigger>
+        </TabsList>
+        <TabsContent value="overview" inert>
+          Read only
+        </TabsContent>
+      </Tabs>
+    );
+    expect(getByText("Read only").getBoundingClientRect().height).toBeGreaterThan(0);
   });
 
   it("fades a newly activated panel in with no slide, and leaves the first panel still", async () => {
