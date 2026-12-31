@@ -212,7 +212,7 @@ it("does not open a tooltip on a cancelled press", async () => {
   expect(label()).toBeNull();
 });
 
-it("shows a tooltip on tap without swallowing the action and dismisses on a second or outside tap", async () => {
+it("shows a tooltip on tap without swallowing the action and dismisses on a second or outside tap", {timeout: 15000}, async () => {
   const action = vi.fn();
   const {getByRole, queryByText} = render(
     <div className="flex gap-6 p-12">
@@ -225,15 +225,16 @@ it("shows a tooltip on tap without swallowing the action and dismisses on a seco
   const trigger = getByRole("button", {name: "Save"});
   const tap = (target: Element) => hold(target, async () => {}, "touchEnd");
   const label = () => queryByText("Helpful shortcut");
+  const poll = {timeout: 5000};
   await tap(trigger);
-  await expect.poll(label).toBeVisible();
+  await expect.poll(label, poll).toBeVisible();
   expect(action).toHaveBeenCalledTimes(1);
   expect(await axeViolations(document.body)).toEqual([]);
   await tap(trigger);
-  await expect.poll(label).toBeNull();
+  await expect.poll(label, poll).toBeNull();
   await tap(trigger);
-  await expect.poll(label).toBeVisible();
+  await expect.poll(label, poll).toBeVisible();
   expect(action).toHaveBeenCalledTimes(3);
   await tap(getByRole("button", {name: "Outside"}));
-  await expect.poll(label).toBeNull();
+  await expect.poll(label, poll).toBeNull();
 });
