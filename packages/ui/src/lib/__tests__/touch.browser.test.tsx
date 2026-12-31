@@ -199,6 +199,19 @@ it("keeps the Glass tint without scaling under reduced motion and activates once
   expect(onClick).toHaveBeenCalledOnce();
 });
 
+it("does not open a tooltip on a cancelled press", async () => {
+  const {getByRole, queryByText} = render(
+    <Tooltip content="Helpful shortcut" render={<Button />}>
+      Save
+    </Tooltip>
+  );
+  const label = () => queryByText("Helpful shortcut");
+  await hold(getByRole("button", {name: "Save"}), async () => {
+    expect(label()).toBeNull();
+  });
+  expect(label()).toBeNull();
+});
+
 it("shows a tooltip on tap without swallowing the action and dismisses on a second or outside tap", async () => {
   const action = vi.fn();
   const {getByRole, queryByText} = render(
@@ -212,8 +225,6 @@ it("shows a tooltip on tap without swallowing the action and dismisses on a seco
   const trigger = getByRole("button", {name: "Save"});
   const tap = (target: Element) => hold(target, async () => {}, "touchEnd");
   const label = () => queryByText("Helpful shortcut");
-  await hold(trigger, async () => {});
-  expect(label()).toBeNull();
   await tap(trigger);
   await expect.poll(label).toBeVisible();
   expect(action).toHaveBeenCalledTimes(1);
