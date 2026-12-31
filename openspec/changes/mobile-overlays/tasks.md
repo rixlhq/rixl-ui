@@ -12,3 +12,7 @@
 ## Device follow-up
 
 - Verify iOS/Android software keyboards, safe-area spacing and touch scrolling on physical hardware; Chromium viewport tests do not verify these.
+
+## 3. Touch access
+
+- [x] 3.1 Cover immediate dialog dismissal and tooltip taps in Chromium, update the examples and verify both interactions.

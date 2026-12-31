@@ -1,4 +1,4 @@
-import type {ReactNode} from "react";
+import {useId, useRef, useState, type ReactNode} from "react";
 import {Tooltip as TooltipPrimitive} from "@base-ui/react/tooltip";
 import {cn} from "../../lib/cn";
 
@@ -7,6 +7,7 @@ import {cn} from "../../lib/cn";
  * Kumo's: `<Tooltip content="Save" render={<Button />}>Save</Tooltip>`.
  *
  * - `content` is the popup; `children` go inside the trigger.
+ * - A tap shows the label and still activates the trigger. Tap again or outside to dismiss.
  * - `render` is the trigger element, a `<button>` when omitted.
  * - `<TooltipProvider>` — timing context shared by the tooltips under it
  *   (default hover-intent delay of 500ms). While one tooltip is open its
@@ -24,9 +25,35 @@ function TooltipProvider({delay = TOOLTIP_DEFAULT_DELAY_MS, ...props}: TooltipPr
 }
 
 function Tooltip({content, children, render, className, delay, closeDelay, side = "top", align = "center", ...props}: TooltipProps) {
+  const [localHandle] = useState(() => TooltipPrimitive.createHandle());
+  const handle = props.handle ?? localHandle;
+  const triggerId = useId();
+  const openOnTap = useRef(false);
+
   return (
-    <TooltipPrimitive.Root {...props}>
-      <TooltipPrimitive.Trigger data-slot="tooltip-trigger" render={render} className={className} delay={delay} closeDelay={closeDelay}>
+    <TooltipPrimitive.Root {...props} handle={handle}>
+      <TooltipPrimitive.Trigger
+        id={triggerId}
+        data-slot="tooltip-trigger"
+        render={render}
+        className={className}
+        delay={delay}
+        closeDelay={closeDelay}
+        onPointerDown={(event) => {
+          // Base UI dismisses on pointer down. Only open on the click that completes a new tap.
+          openOnTap.current = event.pointerType === "touch" && !handle.isOpen;
+        }}
+        onPointerCancel={() => {
+          openOnTap.current = false;
+        }}
+        onClick={(event) => {
+          if (!openOnTap.current) return;
+          openOnTap.current = false;
+          if (props.disabled) return;
+          event.preventBaseUIHandler();
+          handle.open(triggerId);
+        }}
+      >
         {children}
       </TooltipPrimitive.Trigger>
       <TooltipPrimitive.Portal>

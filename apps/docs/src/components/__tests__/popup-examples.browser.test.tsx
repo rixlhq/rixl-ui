@@ -86,3 +86,15 @@ it.each(walkthroughs)("$title walkthrough moves the outline, keeps the selection
   await expect.element(selected).toHaveAttribute(walkthrough.selectionAttribute, "true");
   await expect.element(next).toHaveAttribute(walkthrough.selectionAttribute, "false");
 });
+
+it("lets phone users leave the activity dialog without scrolling to the final action", async () => {
+  await mount("/dialog");
+  const trigger = page.getByRole("button", {name: "Review activity"});
+  await trigger.click();
+  const close = page.getByRole("button", {name: "Close activity"});
+  await expect.element(close).toBeInViewport();
+  expect(await axeViolations(document.body)).toEqual([]);
+  await close.click();
+  await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
+  await expect.element(trigger).toHaveFocus();
+});

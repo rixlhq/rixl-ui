@@ -32,3 +32,7 @@ Gesture dismissal, a new drawer primitive, consumer application layouts, and rep
 ## Acceptance
 
 At 320px portrait and short landscape dimensions, overlays fit the viewport and final content/actions remain reachable. Desktop dialogs retain size variants. Checks and browser accessibility tests pass. Device keyboard/safe-area behavior remains a hardware verification item.
+
+## Touch follow-up
+
+Show a close button when a full-screen dialog example opens. Let touch users read tooltip labels without requiring hover.
