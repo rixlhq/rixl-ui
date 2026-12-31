@@ -1,4 +1,4 @@
-import {useId, useRef, useState, type ReactNode} from "react";
+import {useId, useRef, useState, type MouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode} from "react";
 import {Tooltip as TooltipPrimitive} from "@base-ui/react/tooltip";
 import {cn} from "../../lib/cn";
 
@@ -20,6 +20,32 @@ import {cn} from "../../lib/cn";
  */
 const TOOLTIP_DEFAULT_DELAY_MS = 500;
 
+type PreventableEvent<T> = T & {preventBaseUIHandler?: () => void};
+
+function useTouchTap(handle: TooltipPrimitive.Handle<unknown>, triggerId: string, disabled: boolean | undefined) {
+  const touchDown = useRef(false);
+  return {
+    onPointerDown(event: PreventableEvent<ReactPointerEvent<HTMLElement>>) {
+      touchDown.current = event.pointerType === "touch";
+      // Base UI dismisses an open tooltip on pointer down; touch taps toggle on the completed click instead.
+      if (touchDown.current && !disabled) event.preventBaseUIHandler?.();
+    },
+    onPointerCancel() {
+      touchDown.current = false;
+    },
+    onClick(event: PreventableEvent<MouseEvent<HTMLElement>>) {
+      const native = event.nativeEvent;
+      const pointerType = "pointerType" in native ? (native as globalThis.PointerEvent).pointerType : undefined;
+      const touch = pointerType === "touch" || touchDown.current;
+      touchDown.current = false;
+      if (!touch || disabled) return;
+      event.preventBaseUIHandler?.();
+      if (handle.isOpen) handle.close();
+      else handle.open(triggerId);
+    },
+  };
+}
+
 function TooltipProvider({delay = TOOLTIP_DEFAULT_DELAY_MS, ...props}: TooltipPrimitive.Provider.Props) {
   return <TooltipPrimitive.Provider delay={delay} {...props} />;
 }
@@ -28,7 +54,7 @@ function Tooltip({content, children, render, className, delay, closeDelay, side 
   const [localHandle] = useState(() => TooltipPrimitive.createHandle());
   const handle = props.handle ?? localHandle;
   const triggerId = useId();
-  const openOnTap = useRef(false);
+  const touchTap = useTouchTap(handle, triggerId, props.disabled);
 
   return (
     <TooltipPrimitive.Root {...props} handle={handle}>
@@ -39,20 +65,7 @@ function Tooltip({content, children, render, className, delay, closeDelay, side 
         className={className}
         delay={delay}
         closeDelay={closeDelay}
-        onPointerDown={(event) => {
-          // Base UI dismisses on pointer down. Only open on the click that completes a new tap.
-          openOnTap.current = event.pointerType === "touch" && !handle.isOpen;
-        }}
-        onPointerCancel={() => {
-          openOnTap.current = false;
-        }}
-        onClick={(event) => {
-          if (!openOnTap.current) return;
-          openOnTap.current = false;
-          if (props.disabled) return;
-          event.preventBaseUIHandler();
-          handle.open(triggerId);
-        }}
+        {...touchTap}
       >
         {children}
       </TooltipPrimitive.Trigger>
