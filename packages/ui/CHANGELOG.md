@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.13.1](https://github.com/rixlhq/rixl-ui/compare/@rixl/ui-v0.13.0...@rixl/ui-v0.13.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **dialog:** show a close button by default on full-screen phones ([32d451b](https://github.com/rixlhq/rixl-ui/commit/32d451b0bee081213b63c82978e408c2bc88dfe1))
+* **overlays:** make dialog dismissal and tooltips accessible on touch screens ([0d51aa8](https://github.com/rixlhq/rixl-ui/commit/0d51aa88475321e3788182800a06d8a367f47707))
+* **tooltip:** toggle touch tooltips on the completed click ([51952d4](https://github.com/rixlhq/rixl-ui/commit/51952d4f42f22f77c50fcf36edbe549d0d3fbaf4))
+
 ## [0.13.0](https://github.com/rixlhq/rixl-ui/compare/@rixl/ui-v0.12.0...@rixl/ui-v0.13.0) (2026-12-31)
 
 
