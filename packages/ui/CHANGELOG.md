@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.13.2](https://github.com/rixlhq/rixl-ui/compare/@rixl/ui-v0.13.1...@rixl/ui-v0.13.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **tabs:** keep outgoing panels out of the layout ([48c7745](https://github.com/rixlhq/rixl-ui/commit/48c77454b8cb20218cec1d320bfa461cd2188490))
+
 ## [0.13.1](https://github.com/rixlhq/rixl-ui/compare/@rixl/ui-v0.13.0...@rixl/ui-v0.13.1) (2026-12-31)
 
 
