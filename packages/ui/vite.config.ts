@@ -81,9 +81,7 @@ export default defineConfig({
     sourcemap: true,
     // Source maps already identify each module. Avoid repeating source paths in the shipped JS.
     inputOptions: {experimental: {attachDebugInfo: "none"}},
-    // Keep JSDoc in declarations and shorten names shared between generated JS chunks.
     outputOptions: {comments: {jsdoc: false}, minifyInternalExports: true},
-    target: "es2022",
   },
   test: {
     projects: [
