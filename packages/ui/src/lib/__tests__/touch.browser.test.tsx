@@ -24,13 +24,22 @@ afterEach(async () => {
 });
 
 // CDP targets the whole page, including the offset of Vitest's test frame.
-async function hold(target: Element, check: () => Promise<void>, end: "touchEnd" | "touchCancel" = "touchCancel") {
+function center(target: Element) {
   const box = target.getBoundingClientRect();
   const frame = window.frameElement?.getBoundingClientRect();
   const x = box.left + box.width / 2 + (frame?.left ?? 0);
   const y = box.top + box.height / 2 + (frame?.top ?? 0);
+  return {x, y};
+}
+
+// Let Chromium time the whole tap without a round trip to the test runner between down and up.
+function tap(target: Element) {
+  return cdp().send("Input.synthesizeTapGesture", {...center(target), gestureSourceType: "touch"});
+}
+
+async function hold(target: Element, check: () => Promise<void>, end: "touchEnd" | "touchCancel" = "touchCancel") {
   const session = cdp();
-  await session.send("Input.dispatchTouchEvent", {type: "touchStart", touchPoints: [{x, y}]});
+  await session.send("Input.dispatchTouchEvent", {type: "touchStart", touchPoints: [center(target)]});
   try {
     await check();
   } finally {
@@ -211,19 +220,35 @@ it("shows a tooltip on tap without swallowing the action and dismisses on a seco
     </div>
   );
   const trigger = getByRole("button", {name: "Save"});
-  const tap = (target: Element) => hold(target, async () => {}, "touchEnd");
   const label = () => queryByText("Helpful shortcut");
-  await hold(trigger, async () => {});
-  expect(label()).toBeNull();
-  await tap(trigger);
+  async function tapTrigger(expectedClicks: number) {
+    await tap(trigger);
+    await expect.poll(() => action).toHaveBeenCalledTimes(expectedClicks);
+  }
+
+  await tapTrigger(1);
   await expect.poll(label).toBeVisible();
-  expect(action).toHaveBeenCalledTimes(1);
   expect(await axeViolations(document.body)).toEqual([]);
-  await tap(trigger);
+  await tapTrigger(2);
   await expect.poll(label).toBeNull();
-  await tap(trigger);
+  await tapTrigger(3);
   await expect.poll(label).toBeVisible();
-  expect(action).toHaveBeenCalledTimes(3);
   await tap(getByRole("button", {name: "Outside"}));
   await expect.poll(label).toBeNull();
+});
+
+it("does not open the tooltip or activate its trigger on a cancelled press", async () => {
+  const action = vi.fn();
+  const cancel = vi.fn();
+  const {getByRole, queryByText} = render(
+    <Tooltip content="Helpful shortcut" render={<Button onClick={action} onPointerCancel={cancel} />}>
+      Save
+    </Tooltip>
+  );
+  await hold(getByRole("button", {name: "Save"}), async () => {
+    expect(queryByText("Helpful shortcut")).toBeNull();
+  });
+  await expect.poll(() => cancel).toHaveBeenCalledOnce();
+  expect(queryByText("Helpful shortcut")).toBeNull();
+  expect(action).not.toHaveBeenCalled();
 });
