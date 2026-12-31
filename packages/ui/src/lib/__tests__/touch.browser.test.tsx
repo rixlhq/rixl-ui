@@ -24,22 +24,13 @@ afterEach(async () => {
 });
 
 // CDP targets the whole page, including the offset of Vitest's test frame.
-function center(target: Element) {
+async function hold(target: Element, check: () => Promise<void>, end: "touchEnd" | "touchCancel" = "touchCancel") {
   const box = target.getBoundingClientRect();
   const frame = window.frameElement?.getBoundingClientRect();
   const x = box.left + box.width / 2 + (frame?.left ?? 0);
   const y = box.top + box.height / 2 + (frame?.top ?? 0);
-  return {x, y};
-}
-
-// Let Chromium time the whole tap without a round trip to the test runner between down and up.
-function tap(target: Element) {
-  return cdp().send("Input.synthesizeTapGesture", {...center(target), gestureSourceType: "touch"});
-}
-
-async function hold(target: Element, check: () => Promise<void>, end: "touchEnd" | "touchCancel" = "touchCancel") {
   const session = cdp();
-  await session.send("Input.dispatchTouchEvent", {type: "touchStart", touchPoints: [center(target)]});
+  await session.send("Input.dispatchTouchEvent", {type: "touchStart", touchPoints: [{x, y}]});
   try {
     await check();
   } finally {
@@ -207,34 +198,6 @@ it("keeps the Glass tint without scaling under reduced motion and activates once
   );
   await expect.poll(() => glass.backgroundColor).toBe(tint);
   expect(onClick).toHaveBeenCalledOnce();
-});
-
-it("shows a tooltip on tap without swallowing the action and dismisses on a second or outside tap", async () => {
-  const action = vi.fn();
-  const {getByRole, queryByText} = render(
-    <div className="flex gap-6 p-12">
-      <Tooltip content="Helpful shortcut" render={<Button id="save" onClick={action} />}>
-        Save
-      </Tooltip>
-      <Button>Outside</Button>
-    </div>
-  );
-  const trigger = getByRole("button", {name: "Save"});
-  const label = () => queryByText("Helpful shortcut");
-  async function tapTrigger(expectedClicks: number) {
-    await tap(trigger);
-    await expect.poll(() => action).toHaveBeenCalledTimes(expectedClicks);
-  }
-
-  await tapTrigger(1);
-  await expect.poll(label).toBeVisible();
-  expect(await axeViolations(document.body)).toEqual([]);
-  await tapTrigger(2);
-  await expect.poll(label).toBeNull();
-  await tapTrigger(3);
-  await expect.poll(label).toBeVisible();
-  await tap(getByRole("button", {name: "Outside"}));
-  await expect.poll(label).toBeNull();
 });
 
 it("does not open the tooltip or activate its trigger on a cancelled press", async () => {

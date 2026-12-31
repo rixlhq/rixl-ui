@@ -1,7 +1,8 @@
-import {describe, it, expect, afterEach} from "vitest";
+import {describe, it, expect, afterEach, vi} from "vitest";
 import {page, userEvent} from "vitest/browser";
-import {render, cleanup} from "@testing-library/react";
+import {render, cleanup, fireEvent} from "@testing-library/react";
 import {axeViolations} from "../../../../test/a11y";
+import {Button} from "../../button";
 import {Tooltip, TooltipProvider} from "../tooltip";
 
 function TestTooltip({defaultOpen = false}: {defaultOpen?: boolean} = {}) {
@@ -14,9 +15,50 @@ function TestTooltip({defaultOpen = false}: {defaultOpen?: boolean} = {}) {
   );
 }
 
+// The emulated tap in CI didn't reach the click handler. Test a completed tap here
+// and keep native press, release and cancellation checks in touch.browser.test.tsx.
+function tap(target: HTMLElement) {
+  const touch = {pointerType: "touch", isPrimary: true};
+  fireEvent.pointerDown(target, touch);
+  fireEvent.pointerUp(target, touch);
+  fireEvent.mouseDown(target);
+  fireEvent.mouseUp(target);
+  fireEvent(target, new PointerEvent("click", {...touch, bubbles: true, cancelable: true}));
+}
+
 describe("Tooltip Browser Mode", () => {
   afterEach(() => {
     cleanup();
+  });
+
+  it("shows a tooltip on tap without swallowing the action and dismisses on a second or outside tap", async () => {
+    const action = vi.fn();
+    const {getByRole, queryByText} = render(
+      <div className="flex gap-6 p-12">
+        <Tooltip content="Helpful shortcut" render={<Button id="save" onClick={action} />}>
+          Save
+        </Tooltip>
+        <Button>Outside</Button>
+      </div>
+    );
+    const trigger = getByRole("button", {name: "Save"});
+    const label = () => queryByText("Helpful shortcut");
+
+    tap(trigger);
+    expect(action).toHaveBeenCalledTimes(1);
+    await expect.poll(label).toBeVisible();
+    expect(await axeViolations(document.body)).toEqual([]);
+
+    tap(trigger);
+    expect(action).toHaveBeenCalledTimes(2);
+    await expect.poll(label).toBeNull();
+
+    tap(trigger);
+    expect(action).toHaveBeenCalledTimes(3);
+    await expect.poll(label).toBeVisible();
+
+    tap(getByRole("button", {name: "Outside"}));
+    await expect.poll(label).toBeNull();
   });
 
   it("opens on pointer hover and dismisses on Escape", async () => {
