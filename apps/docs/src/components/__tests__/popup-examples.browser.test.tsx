@@ -91,7 +91,7 @@ it("lets phone users leave the activity dialog without scrolling to the final ac
   await mount("/dialog");
   const trigger = page.getByRole("button", {name: "Review activity"});
   await trigger.click();
-  const close = page.getByRole("button", {name: "Close activity"});
+  const close = page.getByRole("button", {name: "Close", exact: true});
   await expect.element(close).toBeInViewport();
   expect(await axeViolations(document.body)).toEqual([]);
   await close.click();

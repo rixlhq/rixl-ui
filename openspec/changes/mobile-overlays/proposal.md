@@ -36,3 +36,7 @@ At 320px portrait and short landscape dimensions, overlays fit the viewport and 
 ## Touch follow-up
 
 Show a close button when a full-screen dialog example opens. Let touch users read tooltip labels without requiring hover.
+
+## Default dismissal
+
+A full-screen dialog covers its backdrop. Give responsive dialogs a built-in way out on phones even when the caller supplies no actions.

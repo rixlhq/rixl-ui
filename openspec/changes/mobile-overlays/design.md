@@ -43,3 +43,7 @@ No import migration. Consumers relying on the inset phone layout must review the
 ## Touch follow-up
 
 Use the existing localized `closeLabel` in responsive examples. Keep alert confirmations explicit. Use a Base UI tooltip handle on completed taps so scrolling does not open a label. Leave the trigger action and outside dismissal intact.
+
+## Default dismissal
+
+Use the same CSS breakpoint as the responsive panel for the automatic Close button and its header spacing. Reuse DialogClose for focus restoration. A nonblank closeLabel still names the button at all widths. A blank label opts out for custom dismissal.

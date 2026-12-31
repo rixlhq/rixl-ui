@@ -16,3 +16,4 @@
 ## 3. Touch access
 
 - [x] 3.1 Cover immediate dialog dismissal and tooltip taps in Chromium, update the examples and verify both interactions.
+- [x] 3.2 Provide default full-screen dismissal and verify focus, resizing and explicit overrides.

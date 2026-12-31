@@ -19,7 +19,7 @@ export const path = "dialog";
 export const title = "Dialog";
 export const description = "Open a focused task above the current page.";
 export const notes =
-  'By default, dialogs fill small screens and center from 640px up. Use placement for a side or bottom panel. Pass a localized closeLabel for a corner button or compose DialogClose for custom actions. Keep an action after long content. A centered role="alertdialog" confirmation ignores outside clicks.';
+  'By default, dialogs fill small screens and center from 640px up. Use placement for a side or bottom panel. Full-screen dialogs include a Close button. Set closeLabel to a localized name to show it at all sizes, or pass an empty string to supply your own DialogClose. Keep an action after long content. A centered role="alertdialog" confirmation ignores outside clicks.';
 
 const initialProfile = {name: "Alex Morgan", username: "@alex"};
 
@@ -67,7 +67,7 @@ function ProfileExample({compact = false}: {compact?: boolean}): ReactElement {
             </Button>
           }
         />
-        <DialogContent closeLabel="Close profile editor">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>Edit profile</DialogTitle>
             <DialogDescription>Changes are saved locally in this demo.</DialogDescription>
@@ -173,7 +173,7 @@ function SizesExample(_props: {state: Record<string, ControlValue>}) {
       {(["sm", "base", "lg", "xl"] as const).map((size) => (
         <Dialog key={size}>
           <DialogTrigger render={<Button variant="outline">{labels[size]}</Button>} />
-          <DialogContent size={size} closeLabel="Close dialog">
+          <DialogContent size={size}>
             <DialogHeader>
               <DialogTitle>{labels[size]} dialog</DialogTitle>
               <DialogDescription>This dialog uses the “{size}” size variant.</DialogDescription>
@@ -215,7 +215,7 @@ function LongContentExample() {
   return (
     <Dialog>
       <DialogTrigger render={<Button variant="outline">Review activity</Button>} />
-      <DialogContent size="lg" closeLabel="Close activity" initialFocus={activityTitle}>
+      <DialogContent size="lg" initialFocus={activityTitle}>
         <DialogHeader>
           <DialogTitle ref={activityTitle} tabIndex={-1}>
             Workspace activity
@@ -290,7 +290,7 @@ export function ProfileExample() {
     <div className="grid w-fit justify-items-center gap-2">
       <Dialog open={open} onOpenChange={changeOpen} onOpenChangeComplete={announceSave}>
         <DialogTrigger render={<Button variant="secondary">Edit profile</Button>} />
-        <DialogContent closeLabel="Close profile editor">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>Edit profile</DialogTitle>
             <DialogDescription>Changes are saved locally in this demo.</DialogDescription>

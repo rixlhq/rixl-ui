@@ -80,10 +80,24 @@ describe("Dialog", () => {
     expect(cls).toContain("shadow-lg");
   });
 
-  it.each<DialogRole>(["dialog", "alertdialog"])("renders no close button of its own for role=%s", async (role) => {
+  it("provides a mobile close button without requiring caller actions", async () => {
+    render(
+      <Dialog open>
+        <DialogContent>
+          <DialogTitle>Plain</DialogTitle>
+        </DialogContent>
+      </Dialog>
+    );
+    expect(await screen.findByRole("button", {name: "Close"})).toHaveClass("sm:hidden");
+  });
+
+  it.each([
+    {role: "alertdialog", closeLabel: undefined},
+    {role: "dialog", closeLabel: " "},
+  ] as const)("leaves dismissal to the caller for $role with closeLabel=$closeLabel", async ({role, closeLabel}) => {
     render(
       <Dialog open role={role}>
-        <DialogContent>
+        <DialogContent closeLabel={closeLabel}>
           <DialogTitle>Plain</DialogTitle>
         </DialogContent>
       </Dialog>
