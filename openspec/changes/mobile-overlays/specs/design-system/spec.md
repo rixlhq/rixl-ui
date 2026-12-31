@@ -51,3 +51,18 @@ Full-screen docs dialogs SHALL offer immediate dismissal. Tooltip triggers SHALL
 - **WHEN** a user taps an enabled tooltip trigger
 - **THEN** the label opens and the trigger action still runs once
 - **AND** another tap on the trigger or outside dismisses the label
+
+### Requirement: Default full-screen dismissal
+
+Responsive DialogContent SHALL provide a close button below the sm breakpoint when closeLabel is omitted. Alerts and other placements SHALL retain explicit dismissal controls.
+
+#### Scenario: No footer or close label
+
+- **WHEN** a responsive dialog opens on a phone with only a title and description
+- **THEN** a Close button dismisses the dialog and restores focus to its trigger
+- **AND** the automatic button is hidden at desktop widths
+
+#### Scenario: Caller controls dismissal
+
+- **WHEN** a caller supplies closeLabel
+- **THEN** a nonblank name shows the named button at every width and a blank name suppresses it

@@ -11,28 +11,36 @@ import {dialogCloseVariants, dialogContentVariants} from "./dialog-variants";
 import {useDialogRole} from "./use-dialog-role";
 export type DialogContentProps = DialogPrimitive.Popup.Props &
   VariantProps<typeof dialogContentVariants> & {
-    /** A localized accessible name opts into the built-in close button. */
+    /** Full-screen dialogs default to "Close". A localized name shows the button at all sizes. An empty string hides it. */
     closeLabel?: string;
     overlayProps?: DialogOverlayProps;
   };
 export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
   ({className, children, size, placement, closeLabel, overlayProps, ...props}, ref) => {
     const panelPlacement = useDialogRole() === "alertdialog" ? "centered" : (placement ?? "responsive");
-    const label = closeLabel?.trim();
+    const mobileOnly = panelPlacement === "responsive" && closeLabel === undefined;
+    const label = mobileOnly ? "Close" : closeLabel?.trim();
+    const headerSpace = mobileOnly ? "max-sm:[&>:first-child]:pe-11" : "[&>:first-child]:pe-11";
     return (
       <DialogPortal>
         <DialogOverlay {...overlayProps} />
         <DialogPrimitive.Popup
           ref={ref}
           data-slot="dialog-content"
-          className={cn(dialogContentVariants({size, placement: panelPlacement}), label && "[&>:first-child]:pe-11", className)}
+          className={cn(dialogContentVariants({size, placement: panelPlacement}), label && headerSpace, className)}
           {...props}
         >
           {children}
           {label && (
             <DialogClose
               aria-label={label}
-              render={<Button variant="ghost" shape="circle" className={dialogCloseVariants({placement: panelPlacement})} />}
+              render={
+                <Button
+                  variant="ghost"
+                  shape="circle"
+                  className={cn(dialogCloseVariants({placement: panelPlacement}), mobileOnly && "sm:hidden")}
+                />
+              }
             >
               <X aria-hidden="true" />
             </DialogClose>

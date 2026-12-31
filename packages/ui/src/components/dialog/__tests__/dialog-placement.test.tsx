@@ -105,7 +105,7 @@ describe("DialogContent placement", () => {
   });
 
   it("a dialog is full-screen on small viewports and centered from sm up", async () => {
-    expect(await renderedClasses("dialog")).toEqual(classSet([...SHARED, ...RESPONSIVE_ONLY].join(" ")));
+    expect(await renderedClasses("dialog")).toEqual(classSet([...SHARED, ...RESPONSIVE_ONLY, "max-sm:[&>:first-child]:pe-11"].join(" ")));
   });
 
   it("an alertdialog is centered at every viewport", async () => {

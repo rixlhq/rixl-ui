@@ -2,7 +2,7 @@ import {afterEach, describe, expect, it} from "vitest";
 import {page, userEvent} from "vitest/browser";
 import {cleanup, render} from "@testing-library/react";
 import {axeViolations} from "../../../../test/a11y";
-import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose} from "../dialog";
+import {Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose} from "../dialog";
 import {Popover, PopoverContent, PopoverTrigger} from "../../popover";
 import {
   DropdownMenu,
@@ -58,6 +58,33 @@ describe("mobile overlay layout", () => {
   afterEach(async () => {
     cleanup();
     await page.viewport(1280, 720);
+  });
+
+  it("offers dismissal without caller actions only while the responsive dialog fills the screen", async () => {
+    await page.viewport(640, 700);
+    render(
+      <Dialog>
+        <DialogTrigger>View details</DialogTrigger>
+        <DialogContent>
+          <DialogTitle>Details</DialogTitle>
+          <DialogDescription>Review the project.</DialogDescription>
+        </DialogContent>
+      </Dialog>
+    );
+    const trigger = page.getByRole("button", {name: "View details"});
+    await trigger.click();
+    const dialog = page.getByRole("dialog");
+    await expect.element(dialog).toBeVisible();
+    const close = page.getByRole("button", {name: "Close"});
+    await expect.element(close).not.toBeInTheDocument();
+    await page.viewport(375, 667);
+    await expect.element(close).toBeInViewport();
+    expect(close.element().offsetWidth).toBe(44);
+    expect(close.element().offsetHeight).toBe(44);
+    expect(await axeViolations(document.body)).toEqual([]);
+    await close.click();
+    await expect.element(dialog).not.toBeInTheDocument();
+    await expect.element(trigger).toHaveFocus();
   });
 
   it.each([
