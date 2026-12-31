@@ -2,11 +2,12 @@ import {afterEach, expect, it, vi} from "vitest";
 import {cdp, userEvent} from "vitest/browser";
 import {cleanup, render} from "@testing-library/react";
 import {axeViolations} from "../../../../test/a11y";
+import {disableTouchEmulation, enableTouchEmulation} from "../../../../test/touch-emulation";
 import {Switch} from "../switch";
 
 afterEach(async () => {
   cleanup();
-  await cdp().send("Emulation.setTouchEmulationEnabled", {enabled: false});
+  await disableTouchEmulation();
 });
 
 // CDP positions include the test frame. Start at the thumb so its travel is measurable.
@@ -31,7 +32,7 @@ function pointer(track: HTMLElement, type: "mouse" | "touch" = "mouse") {
     offset: () => thumb.getBoundingClientRect().left - rect.left,
     async down() {
       if (type === "mouse") return mouse("mousePressed", 0);
-      await session.send("Emulation.setTouchEmulationEnabled", {enabled: true});
+      await enableTouchEmulation();
       await session.send("Input.dispatchTouchEvent", {type: "touchStart", touchPoints: [{x, y}]});
     },
     move(dx: number, dy = 0) {

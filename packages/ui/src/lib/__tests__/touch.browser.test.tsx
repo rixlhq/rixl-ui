@@ -2,6 +2,7 @@ import {afterEach, beforeEach, expect, it, vi} from "vitest";
 import {cleanup, render} from "@testing-library/react";
 import {cdp} from "vitest/browser";
 import {axeViolations} from "../../../test/a11y";
+import {disableTouchEmulation, enableTouchEmulation} from "../../../test/touch-emulation";
 import {Button} from "../../components/button";
 import {Checkbox} from "../../components/checkbox";
 import {Pagination, PaginationPageSize, PaginationControls} from "../../components/pagination";
@@ -13,12 +14,12 @@ import {Tabs, TabsList, TabsTrigger} from "../../components/tabs";
 import {Tooltip} from "../../components/tooltip";
 
 beforeEach(async () => {
-  await cdp().send("Emulation.setTouchEmulationEnabled", {enabled: true});
+  await enableTouchEmulation();
 });
 
 afterEach(async () => {
   cleanup();
-  await cdp().send("Emulation.setTouchEmulationEnabled", {enabled: false});
+  await disableTouchEmulation();
   await cdp().send("Emulation.setEmulatedMedia", {features: []});
 });
 
@@ -199,20 +200,7 @@ it("keeps the Glass tint without scaling under reduced motion and activates once
   expect(onClick).toHaveBeenCalledOnce();
 });
 
-it("does not open a tooltip on a cancelled press", async () => {
-  const {getByRole, queryByText} = render(
-    <Tooltip content="Helpful shortcut" render={<Button />}>
-      Save
-    </Tooltip>
-  );
-  const label = () => queryByText("Helpful shortcut");
-  await hold(getByRole("button", {name: "Save"}), async () => {
-    expect(label()).toBeNull();
-  });
-  expect(label()).toBeNull();
-});
-
-it("shows a tooltip on tap without swallowing the action and dismisses on a second or outside tap", {timeout: 15000}, async () => {
+it("shows a tooltip on tap without swallowing the action and dismisses on a second or outside tap", async () => {
   const action = vi.fn();
   const {getByRole, queryByText} = render(
     <div className="flex gap-6 p-12">
@@ -225,16 +213,17 @@ it("shows a tooltip on tap without swallowing the action and dismisses on a seco
   const trigger = getByRole("button", {name: "Save"});
   const tap = (target: Element) => hold(target, async () => {}, "touchEnd");
   const label = () => queryByText("Helpful shortcut");
-  const poll = {timeout: 5000};
+  await hold(trigger, async () => {});
+  expect(label()).toBeNull();
   await tap(trigger);
-  await expect.poll(label, poll).toBeVisible();
+  await expect.poll(label).toBeVisible();
   expect(action).toHaveBeenCalledTimes(1);
   expect(await axeViolations(document.body)).toEqual([]);
   await tap(trigger);
-  await expect.poll(label, poll).toBeNull();
+  await expect.poll(label).toBeNull();
   await tap(trigger);
-  await expect.poll(label, poll).toBeVisible();
+  await expect.poll(label).toBeVisible();
   expect(action).toHaveBeenCalledTimes(3);
   await tap(getByRole("button", {name: "Outside"}));
-  await expect.poll(label, poll).toBeNull();
+  await expect.poll(label).toBeNull();
 });
