@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.13.0](https://github.com/rixlhq/rixl-ui/compare/@rixl/ui-v0.12.0...@rixl/ui-v0.13.0) (2026-12-31)
+
+
+### ⚠ BREAKING CHANGES
+
+* **config:** The package now declares Node.js 26 as its minimum supported version.
+
+### Performance Improvements
+
+* **glass:** blur only surfaces that float over content ([25e0c88](https://github.com/rixlhq/rixl-ui/commit/25e0c8897f8eef315db9cd729800d774950acfea))
+* **glass:** blur only surfaces that float over content ([cdee1ec](https://github.com/rixlhq/rixl-ui/commit/cdee1ec5d125a27fa012ed7402369af811ce54e8))
+
+
+### Build System
+
+* **config:** require Node 26 and use the default pack target ([#135](https://github.com/rixlhq/rixl-ui/issues/135)) ([a09644c](https://github.com/rixlhq/rixl-ui/commit/a09644cedc8b44e1a4e442e9745aef851d7e3478))
+
 ## [0.12.0](https://github.com/rixlhq/rixl-ui/compare/@rixl/ui-v0.11.0...@rixl/ui-v0.12.0) (2026-12-19)
 
 
